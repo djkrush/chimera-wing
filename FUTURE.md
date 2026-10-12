@@ -25,7 +25,7 @@ Each milestone is a release the game can ship on its own. Items link to the cata
 | M2 | **Arsenal and economy** (shipped, see the README) | Ordnance, barrier and escort modules, Mk II / Mk III upgrades, a price table, supply raids, save v4 | Gives credits a use in every galaxy (see Economy) |
 | M3 | **Vertical stages** (shipped, see the README) | Traffic between squadrons, gunship mini-bosses, squadron bonus, rear attacks, fire budgets, shot-down %, bullet types by color, off-screen warnings, screen shake | The vertical stages repeat the same five waves; this makes them a 1942-style run |
 | M4 | **Hulls and the gun ladder** (shipped, see the README) | Two guns per form (a start gun and a market upgrade), one form per gun, 16 new guns, gun levels bought at markets, specials tied to hulls, two new hulls, pilot perks with a mechanic, unique hull art | Every hull becomes its own ship, and credits get a steady use in every galaxy |
-| M5 | **Bosses and rewards** (interviewed, see the M5 spec) | Side bosses become long ground fortresses flown in passes, a double-helix finale, part-reactive bosses, second forms, readable turret patterns, PASSES and NO DAMAGE bonuses, color chains, gun challenges | Rewards for playing well, not just for playing longer |
+| M5 | **Bosses and rewards** (shipped, see the README) | Side bosses become long ground fortresses flown in passes, a double-helix finale, part-reactive bosses, second forms, readable turret patterns, PASSES and NO DAMAGE bonuses, color chains, gun challenges | Rewards for playing well, not just for playing longer |
 | M6 | **Stages** (each feature needs an interview first, see the M6 spec) | Branching legs, new mission kinds, risk contracts, hazards, checkpoints, speed control, weapon-swap beam, planet briefings | Variety between missions late in the campaign |
 | — | **Later** | Carrier upgrades, card game, music, passive slots, planet reputation, more galaxies, touch polish, save slots, score attack | Worth doing, but they don't fix the long-campaign problem |
 
@@ -238,7 +238,7 @@ gates allow (LV3, LV4, LV5), on top of the hulls and the M2 sinks:
 The SPHINX (60k) and a second hull's guns are the stretch goals on top. Leveling every gun in the game
 costs about 225k, so no one does it all. If the climb feels slow, lower `GUN_PRICE` for rungs 4 to 8
 first, then the level multipliers.
-### M5: bosses and rewards (interviewed and approved 2026-10-11)
+### M5: bosses and rewards (shipped)
 
 The interview kept eight features (some merged) and dropped ten (moved to Later, with the reason). Kept:
 
@@ -497,7 +497,8 @@ warnings, screen shake by distance and the near-miss sound (SUPERCRUISE), readab
 
 ### Bosses (M5)
 
-Candidates only: each needs an interview before it is planned (see the M5 spec).
+Interviewed: fortresses, reacting parts, second forms and turret patterns shipped in M5 (see the README);
+twin bosses and ordered locks were dropped (see Later).
 
 - **Ground fortresses instead of beached warships (Truxton, Thunder Force IV).** The side-mission bosses
   (`bosses.js`) are painted as battleships, destroyers and carriers sitting on landing legs, which reads
@@ -548,7 +549,8 @@ Candidates only: each needs an interview before it is planned (see the M5 spec).
 
 ### Rewards (M5)
 
-Candidates only: each needs an interview before it is planned (see the M5 spec).
+Interviewed: color chains, gun challenges, NO DAMAGE and PASSES shipped in M5 (see the README); the rest
+was dropped (see Later).
 
 - **Color chains (Radiant Silvergun).** Three kills of the same color start a chain that grows. For us:
   chain methylated (gray) or acetylated (gold) planes for credits and XP.

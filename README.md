@@ -118,6 +118,11 @@ base of 1,000). LV4 is sold from the Magellanic Cloud on and LV5 in Andromeda (`
 `NEEDS ANDROMEDA`). A level counts on every hull that carries the gun. Market gun rows show the form
 (`FTR`, `GRD`, `BTL` in the form's color) and which hulls take the gun, owned ones in white.
 
+**Gun challenges:** every gun counts what it destroys, on any hull (shots copied by the Wingman, side
+fighters and the option trail count too). At 100 kills, plus 50 per rung (the Free Way needs 500), the
+challenge is done and that gun's levels are **25% off** for good, on top of MAVERICK's discount. The
+hangar and the GUN LEVELS page show the count.
+
 | Gun | Form | Rung | Price | What it does | LV2 / LV3 / LV4 / LV5 |
 |---|---|---|---|---|---|
 | Twin cannon | Fighter | 0 | 1,200 | Fast pairs of bolts | Faster bolts / third stream / wider streams / pierces one plane |
@@ -282,6 +287,15 @@ upgrades and a trained point every sixth level (3, 9, 15...) add to them, up to 
   that came and the ones you shot down (traffic that gets away is missed). The clear screen shows
   SHOT DOWN and pays 100 points per percent plus credits; 100% is PERFECT and pays double. The debrief
   shows the mission's average.
+- **Color chains:** down planes of one color in a row (plain gray, gold acetylated or red) and the
+  fourth starts paying: 100, 200, 400, 800, then 1,600 points a kill while the chain lasts (gray chains
+  pay a tenth: gray planes are everywhere). Another color, or 3 seconds without a kill, ends it. The HUD
+  shows CHAIN Xn. Methylators and ground targets don't count.
+- **NO DAMAGE:** a leg in which nothing hit the ship (shield, barrier or Battloid armor) pays 5,000 points
+  and credits on the clear screen.
+- **PASSES:** after a fortress or capital ship, finishing at par (3 passes in the Milky Way, 4 in the
+  Magellanic Cloud, 5 in Andromeda, 6 for the Citadel) pays 5,000 points and credits, and every pass
+  fewer pays that again. Bosses never escape.
 - **Epigenetic memory:** if one form gets 60% or more of your kills in a stage, the next squadron
   adapts and takes half damage from it. Keep transforming.
 ## The two kinds of stage
@@ -310,6 +324,10 @@ or tap) to go on. Held fire doesn't skip it.
   Knock out its gun turrets, fighter hangars and histone reactor cores, and the fighters it
   launches. If you reach the end of the ship with targets left, you come about and fly over it
   again, and again, until every target is gone. The HUD shows the pass and the targets left.
+  While it comes about, its cores spray a spiral.
+  Every boss's guns fire fixed volleys in a fixed order (aimed rounds, then broadsides), so a fight can
+  be learned. From the Magellanic Cloud on, its cores and a few inner guns stay **sealed under armor**
+  until everything else is down; then the armor blows off and the second form opens.
 - **Side-scrolling** (U.N. Squadron-style): you face right and every form can fly anywhere
   on the left side of the screen. Every ship here, yours and the enemy's, is drawn in side profile.
   Enemies include:
@@ -327,7 +345,13 @@ or tap) to go on. Held fire doesn't skip it.
   ground and the scroll slows. Destroy every gun turret, missile launcher, ship elevator (they lift
   planes up to take off), radar mast and reactor core on it to win; towers topple as they fall. Reach
   its far end with targets left and you loop around for another pass, as over a capital ship. The core stays shielded while the turrets stand (each system's base has its
-  own twist on this).
+  own twist on this). From the Magellanic Cloud on, fortresses have a sealed second form too.
+  Voss's Citadel is a base with four giant **double-helix towers**: guns ride the base-pair rungs and the
+  cores are histone spools wound into the strands.
+- **Bosses react** to what you destroy (fortresses and capital ships alike), all for points: a radar can
+  guard a **hatch** that opens for 8 seconds when the radar falls (one hit: 5,000); on walled citadels and
+  battleships a destroyed gun can **break loose** and drift at you while the guns beside it hold their fire
+  (shoot it down for 1,500). And destroy every turret before a radar and that radar hides something.
 
 ## Special weapons
 

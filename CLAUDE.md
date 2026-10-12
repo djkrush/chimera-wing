@@ -150,7 +150,8 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
 - **Shot-down %:** `this.tally` (`n` planes spawned, `k` destroyed) is reset per leg and counted in the spawn
   functions and `killEnemy`; `tallyLeg()` runs on entering `clear` (not for `capital` or `challenge` legs), pays
   points and `bonusCr`, sets `this.shotDown` for the banner and pushes the percent to `mission.shotDown` for the
-  debrief.
+  debrief. `legBonuses(passes, par)` adds the clear screen's NO DAMAGE (`legHurt` set in `hitPlayer`/`takeHit`)
+  and PASSES lines (`this.legBonus`). `chainKill(e)` (from `killEnemy`) runs color chains (`this.chain`).
 - **Side missions** (`side.js`): `initSide()` builds a timed event script. `updateSide()` spawns patterns
   (`migLine`, `migSwoop`, `migRear`, `bomber`, `sam`, `methyl`, `splitterLine`, `droneSwarm`,
   `armoredPair`, `boss`). Each enemy's `beh` field picks its movement in `updateSideEnemy`. Everything
@@ -174,7 +175,15 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   passes with targets left, the ship flies a loop (`startLoop`/`updateLoop`, `p.loopT`) and it comes
   round again (`B.pass`). Only on-screen parts fire or can be hit (`bossLive()`). Elevators lift planes
   (`q.lift`, then `bossLaunch`). Win = every target dead. The fortress is scenery: shots pass through it
-  and the ship can fly over the whole screen.
+  and the ship can fly over the whole screen. `FORT_TALL` gives a style a taller sheet (the helix towers).
+- **Boss programs, reactions and second forms** (`bosses.js`, shared with `capital.js`): guns fire by
+  `PROGRAMS` (fixed volleys on a cycle off the boss clock, rippling by `q.idx`; `runProgram`, `fortAct`),
+  never random cooldowns. `REACTIONS[style]` gives `weak` (a radar guards a hatch, `addHatch`) and `loose`
+  (a dead turret's gun drifts at you; `heldFire` silences guns within 120 px); `partReacts` runs them and
+  the radar's hidden gold chips. These live in the boss's `bonus` list (`bonusLive`, `bonusHitTest`,
+  `damageBonus`, kind `b` in `allTargets`), never count toward the win, and pay points only. From the
+  Magellanic Cloud on, `sealForm2` seals the cores and adds inner guns (`q.sealed`, unhittable and silent);
+  `openForm2` opens them when everything else is down (`B.form`).
 - **Homing missiles** re-check `targetable()` every frame, so they drop targets that die, leave the
   screen, get shielded or are removed. New target kinds must be added to `findTarget`/`targetable`.
 - **Capital ships** (`capital.js`, vertical boss): a `capital` leg starts as a `normal` leg with `capLeg` set (two
@@ -185,7 +194,8 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   returns target slots. The ship is drawn with a transform (`placeCapital`: center, angle, scale) through
   three phases: `zoom` (it grows from far away to full size), `pass` (it scrolls under you; only now can
   targets be hit) and, when a pass ends with targets left, `spin` (seen from far away, it turns 180
-  degrees) before the next zoom. `capitalToScreen(lx, ly)` maps hull coordinates to the screen.
+  degrees) before the next zoom. `capitalToScreen(lx, ly)` maps hull coordinates to the screen. Every ship carries one `radar` target (the
+  hidden bonus, and the guard of a `weak` hatch) and runs the same programs, reactions and second forms.
   Specials and homing missiles reach its targets through `capitalOnScreen()`/`damageCapTarget()`.
   The planet's `boss`/`capital` field or the system's picks the id.
 - **Carrier** (`carrier.js`): drawn to scale with the ship (`CAR`: a 360×720 top view, a 580-wide side
@@ -209,7 +219,9 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   `hullGuns(h, f)` = the two that are owned (`canMount` = in `fit`). Buying a hull adds its start guns
   (`startGuns(h)`). `HULLS[h].form[f]` is the hull's damage multiplier in that form. Gun levels are
   **bought**, never earned in flight: `gunLevel(id)` reads `camp.gunLv[id]` (1 to 5, the market's GUN
-  LEVELS page in `starbase.js`), and `fireWeapon()` reads the level. `triggerGun()` runs every frame
+  LEVELS page in `starbase.js`), and `fireWeapon()` reads the level. Gun challenges: `killEnemy` credits a kill
+  to the fitted gun of the shot's form (`gunKill`, `camp.gunKills`); at `gunGoal(id)` the challenge is done
+  (`challengeDone`) and `gunLevelPrice` takes 25% off. `triggerGun()` runs every frame
   (charge meter `p.charge`, swivel angle `p.swivel`; the hyper beam, thunder sword and lightning lock have
   their own `triggerHyper/Sword/Lock`) and calls `fireWeapon()`; it, `updateBullets()`, `steerBullet()`,
   `drawPlayerBullet()` and `drawGunFx()` (chain lightning, locks, charge glows) live in `weapons.js`;
@@ -259,17 +271,19 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   `upLevel(key)` adds them to Mk I. `marketGal(key)` (`world.js`) says which galaxy first sells a
   market entry (guns, modules, Mk tiers). Guns cost `GUN_PRICE[rung]`; levels cost `GUN_LV_MUL[n]` times
   that (rung 0 from 1,000) and LV4 / LV5 need the galaxy in `GUN_LV_GAL` (`gunLevelGate`).
-- `Game.camp` is the whole saved campaign (`v: 6`: pilot, hull, owned hulls, `up`, `train`, money, xp,
+- `Game.camp` is the whole saved campaign (`v: 7`: pilot, hull, owned hulls, `up`, `train`, money, xp,
   level, `specs` (specials owned), `passives`, `pending` choices, `cleared` missions, `at` planet, `seen`
   galaxies, loop, story beats, score, `guns` owned, `fit[hull]`, `gunLv[id]`, `ord` (ordnance stock),
-  `ordLast` (last ordnance fitted), and `mods` and `mod` (modules owned and fitted)). It is saved as JSON in `localStorage['chimera.save']` by
+  `ordLast` (last ordnance fitted), `mods` and `mod` (modules owned and fitted), and `gunKills[id]` (gun challenges)). It is saved as JSON in `localStorage['chimera.save']` by
   `saveCampaign()` whenever the carrier docks, you buy something or you launch from the hangar.
   `continueCampaign()` migrates step by step: `migrateSave()` (v1 → v2), `migrateV2()` (v2 → v3),
   `migrateV3()` (v3 → v4), then `migrateV4()` (v4 → v5: earned gun XP becomes bought levels at the old
   thresholds, owned hulls' start guns are added, and fits the ladder doesn't allow go back to the start gun),
-  then `migrateV5()` (v5 → v6: specials learned at level-ups are dropped; owned hulls' start specials are owned).
+  then `migrateV5()` (v5 → v6: specials learned at level-ups are dropped; owned hulls' start specials are owned),
+  then `migrateV6()` (v6 → v7: gun challenge counts start at zero).
 - Pickups (`tet.js`): `this.pickups` entries have a `kind`. `tet`: acetylated kills may drop one (`dropTet`); collecting
-  it restores a silenced form. `cell`: the red squadron's shield cell (`dropCell`, `collectCell`).
+  it restores a silenced form. `cell`: the red squadron's shield cell (`dropCell`, `collectCell`). `chip`: a boss
+  radar's gold (`collectChip`); pickups with a `life` blink, then vanish.
 
 ## Conventions
 

@@ -131,6 +131,15 @@ Object.assign(Game, {
       const L = 1 + ((this.t / 120 | 0) % 5);
       this.howArtGun(ctx, 'twin', x, y + 60, L, 'TWIN CANNON LV' + L);
     });
+    page('WHAT ARE GUN CHALLENGES?', [
+      'EVERY GUN COUNTS WHAT IT DESTROYS, ON ANY HULL. SHOTS COPIED BY ESCORTS AND OPTIONS COUNT TOO.',
+      'AT 100 KILLS (MORE FOR DEARER GUNS, UP TO 500) ITS LEVELS ARE 25% OFF FOR GOOD. THE HANGAR SHOWS THE COUNT.'],
+    (ctx, x, y) => {
+      const n = Math.min(100, (this.t >> 2) % 130), done = n >= 100;
+      NES.text(ctx, 'KILLS', x, y - 24, C.aqua, { align: 'center' });
+      NES.text(ctx, n + '/100', x, y - 10, done ? C.gold : C.white, { align: 'center', scale: 2 });
+      if (done) NES.text(ctx, '25% OFF', x, y + 14, C.gold, { align: 'center' });
+    });
     list('WHICH GUNS ARE THERE?', GUN_IDS.map(id => { const G = GUNS[id]; return [G.name, FORMS[G.form].name + ', ' + (G.rung ? this.gunPrice(id) + ' CR. ' : 'ON THE CHIMERA. ') + G.desc.join(' '), C.aqua]; }),
       (ctx, x, y, hi, items) => this.howArtGun(ctx, GUN_IDS.find(id => GUNS[id].name === items[hi][0]), x, y + 60));
     list('WHAT CAN EACH HULL CARRY?', HULLS.map(h => [h.name, h.fit.map((f, i) => FORMS[i].short + ' ' + f.filter(g => g).map(g => GUNS[g].short).join('>')).join('. ') +
@@ -190,6 +199,15 @@ Object.assign(Game, {
         const hull = this.bossArt(this.systemDef().boss).hull, sx = (hull.width >> 1) - 140;
         ctx.drawImage(hull, sx, 0, 280, hull.height, x - 70, Math.round(y - hull.height / 4), 140, hull.height >> 1);
       }
+    });
+    page('HOW DO BOSSES FIGHT BACK?', [
+      'EACH GUN FIRES THE SAME VOLLEYS IN THE SAME ORDER, PASS AFTER PASS: LEARN THEM.',
+      'A RADAR MAY GUARD A HATCH. KILL IT AND HIT THE HATCH FOR 5000. SOME GUNS BREAK LOOSE AND DRIFT AT YOU.',
+      'FROM THE MAGELLANIC CLOUD ON, THE CORES HIDE UNDER ARMOR TILL ALL ELSE FALLS.'],
+    (ctx, x, y) => {
+      this.drawSealed(ctx, x - 24, y, 12);
+      SNES.add(ctx, () => NES.draw(ctx, SNES.glow(11 + ((this.t >> 2) & 1) * 2, '#a02060'), x + 24, y));
+      NES.disc(ctx, x + 24, y, 5, (this.t >> 2) & 1 ? C.pink : C.magenta);
     });
     page('WHAT IF I GET SHOT DOWN?', [
       'THERE ARE NO LIVES. SHIELDS SOAK HITS. AT ZERO THE HUD FLASHES DANGER, AND ONE MORE HIT FAILS THE MISSION.',
@@ -316,6 +334,15 @@ Object.assign(Game, {
       NES.text(ctx, 'SHOT DOWN', x, y - 30, C.aqua, { align: 'center' });
       NES.text(ctx, n + '%', x, y - 14, perfect ? C.gold : C.white, { align: 'center', scale: 2 });
       if (perfect && (this.t >> 3) & 1) NES.text(ctx, 'PERFECT!', x, y + 14, C.gold, { align: 'center', scale: 2, shadow: C.darkred });
+    });
+
+    page('WHAT OTHER BONUSES ARE THERE?', [
+      'CHAINS: DOWN PLANES OF ONE COLOR IN A ROW. FROM THE FOURTH, EACH PAYS MORE, UP TO 1600. GRAY CHAINS PAY A TENTH.',
+      'NO DAMAGE: NOTHING HIT YOU ALL LEG. PASSES: A BOSS DOWN IN FEW PASSES. BOTH PAY POINTS AND CREDITS.'],
+    (ctx, x, y) => {
+      const n = 3 + ((this.t >> 5) % 6), col = [CHAIN_COL.gold, CHAIN_COL.red, CHAIN_COL.gray][(this.t >> 8) % 3];
+      NES.text(ctx, 'CHAIN X' + n, x, y - 14, col, { align: 'center', scale: 2 });
+      NES.text(ctx, 'NO DAMAGE', x, y + 14, C.lime, { align: 'center' });
     });
 
     topic('THE SCIENCE');
