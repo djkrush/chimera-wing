@@ -8,12 +8,13 @@
 // boss fights are capital-ship flyovers (capital.js).
 //
 // The fortress is painted once by the shipyard (shipyard.js): FORT_H tall above the ground plus a
-// FORT_DEEP footing, as long as its galaxy's FORT_SIZE says. It lives in scroll coordinates (B.wx), so
+// FORT_DEEP footing (taller for FORT_TALL styles), as long as its galaxy's FORT_SIZE says. It lives in scroll coordinates (B.wx), so
 // it stays locked to the terrain. It is scenery: shots and the ship pass over it, and only the targets
 // on it take hits. The painter returns one slot per target (canvas coordinates; the ground is
 // y = FORT_H). Turrets, launchers, elevators, radars and cores are drawn live on top.
 
 const FORT_H = 120, FORT_DEEP = 6, FORT_BERM = 64;
+const FORT_TALL = { helix: 214 };   // styles taller than FORT_H (the helix towers rise off the top of the screen)
 const LOOP_T = 72, LOOP_R = 26;   // the come-about loop: frames, radius
 
 // Size by galaxy (row 3 is the finale): length in px and how many targets of each kind.
@@ -315,6 +316,82 @@ const BASE_STYLES = {
     for (let x = x0 + 40; x < x1 - 40; x += 40 + Math.floor(R() * 40)) S.disc(x, G - hill(x) + 6 + R() * 8, 1 + R(), M.scorch);
     return { out, stacks: [] };
   },
+
+  // HELIX (Voss's Citadel): a low armored base with four double-helix towers rising off the top of the
+  // screen. The two sugar-phosphate strands twist round each other (the front one drawn higher), joined by
+  // base-pair rungs in the four base colors; turrets ride the rungs and the cores are histone spools with
+  // the DNA wound round them. The rest of the guns, the silos, elevators and masts stand on the base.
+  helix(S, M, L, bays, bx, R, wreck) {
+    const G = S.h - FORT_DEEP, top = G - 26, x0 = FORT_BERM - 6, x1 = L - FORT_BERM + 6;
+    S.rect(0, G, L, FORT_DEEP, M.dark, 1);
+    S.poly([[-2, G], [FORT_BERM + 2, top + 4], [FORT_BERM + 10, top + 4], [FORT_BERM + 10, G]], M.dirt, 1);
+    S.poly([[L + 2, G], [L - FORT_BERM - 2, top + 4], [L - FORT_BERM - 10, top + 4], [L - FORT_BERM - 10, G]], M.dirt, 1);
+    S.rect(x0, top, x1 - x0, G - top, M.wall, 2);
+    YARD.modules(S, x0 + 4, top + 6, x1 - x0 - 8, 12, M.wall, M.mod, 3, R.seed, 8, 0.25);
+    YARD.plates(S, x0, top, x1 - x0, G - top, M.wall, M.wallL, M.seam, 22, 8, R.seed + 1);
+    S.rect(x0, top + 2, x1 - x0, 2, M.trim);
+    YARD.windows(S, x0 + 6, top + 14, x1 - x0 - 12, 8, M.lamp, 3, 2);
+    S.rect(x0, G - 5, x1 - x0, 5, M.dark, 3);
+    fortStripes(S, M, x0, G - 5, x1 - x0, 2);
+    const towers = [0.16, 0.39, 0.61, 0.84].map(f => Math.round(L * f)), A = 18, k = 0.055;
+    const pair = [M.lamp, M.trim, M.yellow, M.armor];   // the four bases, as rung colors
+    for (const cx of towers) {
+      S.rect(cx - 30, top - 14, 60, 16, M.armor, 3);                                          // the tower's footing
+      fortStripes(S, M, cx - 30, top - 14, 60, 2);
+      S.rect(cx - 2, 0, 5, top - 14, M.dark, 2);                                              // the support mast behind
+      for (let y = 0; y < top - 14; y++) {
+        const a = y * k + cx, s1 = Math.sin(a), s2 = Math.sin(a + Math.PI);
+        if (y % 8 === 4) S.rect(cx + Math.min(s1, s2) * A, y, Math.abs(s1 - s2) * A + 1, 2, pair[(y >> 3) % 4], 4);   // base pairs
+        for (const [s, front] of [[s1, Math.cos(a) > 0], [s2, Math.cos(a) < 0]]) S.rect(cx + s * A - 2, y, 5, 1, front ? M.metal : M.wall, front ? 6 : 3);
+      }
+    }
+    const near = x => towers.some(t => Math.abs(t - x) < 40), place = x => { while (near(x)) x += 12; return Math.min(x, x1 - 24); };
+    let ti = 0, ci = 0;
+    const out = bays.map((kind, i) => {
+      if (kind === 'turret' && ti < 8) {   // two turrets on each tower's rungs
+        const cx = towers[ti >> 1], y = (ti & 1 ? 120 : 58) + (ti >> 1) * 6, box = [cx - 16, y - 12, 32, 24];
+        ti++;
+        if (wreck) { S.disc(cx, y, 7, M.black, 5); for (let j = 0; j < 6; j++) S.px(cx + (j * 7) % 16 - 8, y + (j * 5) % 12 - 6, M.scorch); }
+        else S.rect(cx - 12, y + 3, 24, 3, M.armor, 5);
+        return { slot: [cx, y], box, fall: false };
+      }
+      if (kind === 'core') {   // a histone spool on the second and third towers
+        const cx = towers[1 + (ci++ % 2)], y = 90, box = [cx - 20, y - 20, 40, 40];
+        if (wreck) { S.disc(cx, y, 12, M.black, 5); S.disc(cx, y, 6, M.scorch, 5); }
+        else { S.disc(cx, y, 17, M.armor, 5); S.disc(cx, y, 14, M.black, 5); }
+        return { slot: [cx, y], box, fall: false };
+      }
+      const x = place(bx(i));
+      if (kind === 'turret') {
+        const h = 10 + Math.floor(R() * 3) * 6, box = [x - 14, top - h - 8, 28, h + 12];
+        if (wreck) { fortRubble(S, M, x - 14, 28, top + 1); return { slot: [x, top - h - 8], box }; }
+        S.rect(x - 13, top - h, 26, h + 2, M.wallL, 3); S.rect(x - 10, top - h - 6, 20, 7, M.armor, 4);
+        S.rect(x - 13, top - h + 1, 26, 1, M.trim);
+        return { slot: [x, top - h - 8], box };
+      }
+      if (kind === 'launcher') {
+        const box = [x - 19, top - 16, 38, 20];
+        if (wreck) { fortRubble(S, M, x - 19, 38, top + 1); return { slot: [x, top - 14], box }; }
+        S.rect(x - 18, top - 12, 36, 14, M.armor, 3);
+        for (let j = -12; j <= 8; j += 10) S.rect(x + j, top - 9, 6, 6, M.black);
+        fortStripes(S, M, x - 18, top - 12, 36, 2);
+        return { slot: [x, top - 14], box };
+      }
+      if (kind === 'elevator') {
+        const box = [x - 18, top - 30, 37, 34];
+        S.rect(x - 15, top - 2, 30, 12, M.black, 2);
+        if (wreck) { fortRubble(S, M, x - 18, 37, top + 2); return { slot: [x, top - 2], box }; }
+        for (const s of [-1, 1]) S.rect(x + s * 16 - 1, top - 26, 3, 28, M.metal, 4);
+        S.rect(x - 17, top - 28, 35, 3, M.metal, 4);
+        fortStripes(S, M, x - 17, top - 28, 35, 1);
+        return { slot: [x, top - 2], box };
+      }
+      const box = [x - 10, top - 44, 21, 48];   // radar
+      if (wreck) fortRubble(S, M, x - 10, 21, top + 1); else fortMast(S, M, x, top, 40);
+      return { slot: [x, top - 44], box };
+    });
+    return { out, stacks: [] };
+  },
 };
 
 Object.assign(Game, {
@@ -332,7 +409,7 @@ Object.assign(Game, {
     const def = BOSSES[id], row = this.fortRow(def), dirt = this.planetSky()[2], key = id + '/' + row + '/' + dirt;
     if (baseArt[key]) return baseArt[key];
     const size = FORT_SIZE[row], L = size.len, bays = this.fortBays(BASE_LAYOUTS[def.layout](size));
-    const pal = def.pal, S = YARD.sheet(L, FORT_H + FORT_DEEP);
+    const pal = def.pal, FH = FORT_TALL[def.style] || FORT_H, S = YARD.sheet(L, FH + FORT_DEEP);
     const concrete = SNES.mix(pal.hull, '#8c8a80', 0.55);
     const M = {
       wall: S.mat(concrete), wallL: S.mat(SNES.mix(concrete, '#ffffff', 0.12)), seam: S.mat(concrete, { base: 1 }),
@@ -349,7 +426,7 @@ Object.assign(Game, {
       return (BASE_STYLES[def.style] || BASE_STYLES.citadel)(sheet, M, L, bays, bx, R, wreck);
     };
     const { out, stacks } = paint(S, false), hull = S.bake({ shadow: 3 });
-    const S2 = YARD.sheet(L, FORT_H + FORT_DEEP);
+    const S2 = YARD.sheet(L, FH + FORT_DEEP);
     S2.mats.push(...S.mats.slice(1));   // same materials, same ids
     paint(S2, true);
     const wreck = S2.bake({ shadow: 3 });
@@ -358,7 +435,7 @@ Object.assign(Game, {
     T.poly([[2, 9], [4, 3], [8, 1], [14, 1], [18, 4], [19, 9]], tm, 1); T.rect(6, 4, 9, 1, td);
     const Bs = YARD.sheet(31, 5), bm = Bs.mat(SNES.mix(pal.deck, '#000000', 0.2));
     Bs.rect(1, 0, 15, 2, bm, 1); Bs.rect(3, 3, 13, 2, bm, 1);
-    return (baseArt[key] = { hull, wreck, len: L, bays, out, stacks, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
+    return (baseArt[key] = { hull, wreck, h: FH, len: L, bays, out, stacks, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
   },
 
   makeBoss(id) {
@@ -366,7 +443,7 @@ Object.assign(Game, {
     const m = def.hp * (1 + Math.max(0, this.stage - 3) * 0.05) * this.hpMul();   // gentle growth with progress
     const parts = art.bays.map((kind, i) => {
       const [x, y] = art.out[i].slot, P = BASE_PART[kind], hp = Math.max(1, Math.round(P.hp * m));
-      return { kind, sx: x, sy: y - FORT_H, box: art.out[i].box, id: kind + i, r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0,
+      return { kind, sx: x, sy: y - art.h, box: art.out[i].box, fall: art.out[i].fall !== false, id: kind + i, r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0,
         cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI, lift: 0, fallT: 0, fallDir: 1 };
     });
     this.lastBossName = def.name;
@@ -585,9 +662,9 @@ Object.assign(Game, {
     const B = this.boss;
     if (pt.dead) return;
     pt.dead = true; pt.lift = 0;
-    pt.fallT = 36; pt.fallDir = Math.random() < 0.5 ? -1 : 1;   // its tower topples and slumps into the rubble
+    pt.fallT = pt.fall ? 36 : 0; pt.fallDir = Math.random() < 0.5 ? -1 : 1;   // its tower topples and slumps into the rubble
     this.explode(pt.x, pt.y, pt.kind === 'core' ? 24 : 16);
-    this.dust(B.x + pt.box[0], SIDE_GROUND - FORT_H + pt.box[1] + pt.box[3], pt.box[2]);
+    this.dust(B.x + pt.box[0], SIDE_GROUND - B.art.h + pt.box[1] + pt.box[3], pt.box[2]);
     this.punch(pt.kind === 'core' ? 3 : 2, pt.x, pt.y);
     Sound.sfx('boom');
     if (pt.kind === 'turret' && B.def.regrow && !B.regrew) { B.regrew = true; B.regrow = { part: pt, t: 300 }; }
@@ -632,7 +709,7 @@ Object.assign(Game, {
   drawBoss(ctx) {
     const B = this.boss, A = B.art, bx = B.x, gy = SIDE_GROUND;
     if (B.phase !== 'pass' || bx >= W || bx + B.len <= 0) return;
-    const s0 = Math.max(0, -bx), s1 = Math.min(B.len, W - bx), h = A.hull.height, top = gy - FORT_H;   // only the slice on screen
+    const s0 = Math.max(0, -bx), s1 = Math.min(B.len, W - bx), h = A.hull.height, top = gy - A.h;   // only the slice on screen
     const fallen = B.parts.filter(q => q.dead && bx + q.box[0] < W && bx + q.box[0] + q.box[2] > 0);
     ctx.save();   // the intact works, with the fallen bays cut out...
     ctx.beginPath(); ctx.rect(bx + s0, top, s1 - s0, h);
