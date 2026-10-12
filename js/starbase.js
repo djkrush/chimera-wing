@@ -73,13 +73,16 @@ Object.assign(Game, {
     }
     if (U.page === 'ord') {   // ordnance: every kind this galaxy sells, bought by the rack
       const gi = this.galaxyDef().index;
-      return [...ORDNANCE.filter(o => o.gal <= gi).map(o => {
+      return [...ORDNANCE.filter(o => o.gal <= gi && (this.ownsAllParts(gi) || c.hulls.some(h => this.ordAllowed(o.id, h)))).map(o => {
         const ok = this.ordAllowed(o.id);
         return { label: o.name, right: o.price + ' CR', col: ok && c.money >= o.price ? C.white : C.gray, act: () => this.buyOrdnance(o.id),
           info: 'OWN ' + this.ordStock(o.id) + ', CARRY ' + this.ordCarry(o.id) + '. ' + o.uses + ' PER RACK. ' + (ok ? o.desc : 'NOT FOR THIS HULL.') };
       }), { label: 'BACK', act: () => this.basePage('shop') }];
     }
-    if (U.page === 'specials') return [...SPECIAL_SHOP.map(id => this.specialRow(id)), { label: 'BACK', act: () => this.basePage('shop') }];
+    if (U.page === 'specials') {   // specials for your hulls; the rest once you own every part for them
+      const all = this.ownsAllParts(this.galaxyDef().index);
+      return [...SPECIAL_SHOP.filter(id => all || this.specialFits(id)).map(id => this.specialRow(id)), { label: 'BACK', act: () => this.basePage('shop') }];
+    }
     if (U.page === 'levels') {   // every gun you own, by form and rung
       const own = GUN_IDS.filter(id => c.guns.includes(id)).sort((a, b) => GUNS[a].form - GUNS[b].form || GUNS[a].rung - GUNS[b].rung);
       return [...own.map(id => this.gunLevelRow(id)), { label: 'BACK', act: () => this.basePage('shop') }];
@@ -88,7 +91,7 @@ Object.assign(Game, {
       const rows = [{ label: 'ORDNANCE', right: '>', col: C.orange, act: () => this.basePage('ord'), info: 'MISSILES, BOMBS AND SHIELD CELLS, BY THE RACK.' },
         { label: 'GUN LEVELS', right: '>', col: C.orange, act: () => this.basePage('levels'), info: 'LEVEL UP THE GUNS YOU OWN. EVERY STARBASE SELLS LEVELS.' },
         { label: 'SPECIALS', right: '>', col: C.orange, act: () => this.basePage('specials'), info: 'EACH HULL CAN BUY A SECOND SPECIAL. EVERY STARBASE SELLS THEM.' },
-        ...P.market.map(key => {
+        ...this.marketStock(P).map(key => {
           if (key.startsWith('gun:')) return this.gunRow(key.slice(4));
           if (key.startsWith('mod:')) return this.moduleRow(key.slice(4));
           const u = UPGRADES[key], n = c.up[this.upKey(key)] || 0, price = upgradePrice(key, n), need = this.mkNeeds(key);
@@ -131,7 +134,7 @@ Object.assign(Game, {
   gunPrice(id) { return GUN_PRICE[GUNS[id].rung]; },
   specialPrice(id) { return GUN_PRICE[specialRung(id)]; },
   // The galaxy a special is first sold in (like guns: rungs 0-3, 4-6, 7-8), or null once you're there.
-  specialGate(id) { const r = specialRung(id), g = r <= 3 ? 0 : r <= 6 ? 1 : 2; return this.galaxyDef().index >= g ? null : GALAXIES[g].name.split(' ')[0]; },
+  specialGate(id) { const g = this.specialGal(id); return this.galaxyDef().index >= g ? null : GALAXIES[g].name.split(' ')[0]; },
   // A special for sale: the hulls that buy it and start with it (owned in white), like a gun row.
   specialRow(id) {
     const S = SPECIALS[SPECIAL_IDX[id]], c = this.camp, txt = t => [t, C.aqua], ups = [], starts = [];
@@ -198,7 +201,27 @@ Object.assign(Game, {
     return (up[below] || 0) >= UPGRADES[below].max ? null : u.mk === 2 ? 'MK I' : 'MK II';
   },
 
-  marketShort(P) { return [...new Set(P.market.map(k => (k.startsWith('gun:') ? 'GUNS' : k.startsWith('mod:') ? 'MODS' : UPGRADES[k].short)))].join(' '); },
+  // What a planet's market sells you: its own general stock, the hull bonuses for the hull you fly, and
+  // every gun its galaxy sells for a hull you own that you don't have yet. Guns for hulls you don't own
+  // (the planet's own picks) only come back once you own every gun and special for yours.
+  marketStock(P) {
+    const gi = SYSTEM_BY_ID[P.sys].galIndex, c = this.camp, hullUp = k => UPGRADES[k] && UPGRADES[k].hull;
+    const general = P.market.filter(k => !k.startsWith('gun:') && !hullUp(k));
+    const mine = GUN_IDS.filter(id => GUNS[id].gal <= gi && this.gunFits(id) && !c.guns.includes(id))
+      .sort((a, b) => GUNS[a].form - GUNS[b].form || GUNS[a].rung - GUNS[b].rung).map(id => 'gun:' + id);
+    const other = this.ownsAllParts(gi) ? P.market.filter(k => k.startsWith('gun:') && !this.gunFits(k.slice(4))) : [];
+    return [...Object.keys(UPGRADES).filter(hullUp), ...general, ...mine, ...other];
+  },
+  gunFits(id) { return this.camp.hulls.some(h => HULLS[h].fit[GUNS[id].form].includes(id)); },
+  specialFits(id) { return this.camp.hulls.some(h => HULLS[h].sp.includes(id)); },
+  specialGal(id) { const r = specialRung(id); return r <= 3 ? 0 : r <= 6 ? 1 : 2; },
+  // True once you own every gun and special galaxy gi sells for the hulls you own.
+  ownsAllParts(gi) {
+    const c = this.camp;
+    return GUN_IDS.every(id => GUNS[id].gal > gi || !this.gunFits(id) || c.guns.includes(id))
+      && SPECIAL_SHOP.every(id => this.specialGal(id) > gi || !this.specialFits(id) || c.specs.includes(id));
+  },
+  marketShort(P) { return [...new Set(this.marketStock(P).filter(k => !(UPGRADES[k] && UPGRADES[k].hull)).map(k => (k.startsWith('gun:') ? 'GUNS' : k.startsWith('mod:') ? 'MODS' : UPGRADES[k].short)))].join(' ') || 'HULL BONUSES'; },
 
   basePage(page) {
     this.baseUI = { page, sel: 0 };

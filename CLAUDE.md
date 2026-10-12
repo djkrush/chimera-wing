@@ -125,7 +125,8 @@ leg (`MISSION_KINDS`). `Game.legBoss` is true on a boss leg (side.js only adds t
 it grows with the system's `tier` (its place in the galaxy chain) and the planet's place in its system,
 like open-world zones. `hpMul()` makes enemies and bosses tougher in later galaxies.
 
-- **Vertical stages:** four squadrons in turn (`squads`, `nextSquadron()`), wave layouts (`buildNormalWaves`, `buildChallengeWaves`), spline flight paths
+- **Vertical stages:** squadrons in turn (`squads` from `squadCount()`: 2 on Earth, 3 on the next two planets,
+  then 4; a capital approach flies 2; `nextSquadron()`), wave layouts (`buildNormalWaves`, `buildChallengeWaves`), spline flight paths
   (`PATH_DEFS` → `PATHS`), formation slots, dives, methylator beams. Between squadrons, `checkStageEnd` runs an
   intermission (`startIntermission`, `this.inter`) that waits for a called heavy to die or leave.
 - **Traffic** (`traffic.js`, vertical `normal` legs): `buildTraffic(stage, squads)` lays a timeline of groups
@@ -330,7 +331,9 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   kinds flight in `steerBullet()`, art in `drawPlayerBullet()` (keep the form's color family: Fighter
   white and yellow, Guardian aqua and green, Battloid orange and red) and a picture in `howArtGun`.
   Anything that seeks or hits outside `collide()` should use `allTargets()`/`damageAny()`. Markets pick
-  it up from `MARKET_POOL` automatically.
+  it up from `MARKET_POOL` automatically. A market's rows come from `marketStock(P)` (`starbase.js`): the
+  planet's general stock, the hull bonuses, and every gun for an owned hull; parts for hulls you don't own
+  (its own gun picks, the SPECIALS and ORDNANCE pages) only show once `ownsAllParts(gi)`.
 - **New market upgrade:** add it to `UPGRADES` (`starbase.js`) and `MARKET_POOL` (`world.js`), then read
   `upLevel('key')` where it acts. Add its key to `MK_KEYS` to give it Mk II and Mk III tiers.
 - **New ordnance:** add it to `ORDNANCE` (`arsenal.js`: `family`, `uses` per rack, `carry`, `price`,

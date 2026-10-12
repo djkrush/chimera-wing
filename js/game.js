@@ -255,7 +255,7 @@ const Game = {
     this.waves = type === 'normal' ? buildNormalWaves() : type === 'challenge' ? buildChallengeWaves(this.stage) : [];
     this.waveI = 0;
     this.squad = 0;                                        // squadrons flown so far in a vertical stage
-    this.squads = this.capLeg ? 2 : 4;   // about 90 to 150 seconds a leg; a capital ship's approach is shorter
+    this.squads = this.capLeg ? 2 : this.squadCount();   // about 90 to 150 seconds at 4; a capital ship's approach is shorter
     this.capT = 0;
     this.traffic = type === 'normal' ? this.buildTraffic(this.stage, this.squads) : null;   // traffic.js
     this.inter = null;
@@ -650,6 +650,12 @@ const Game = {
       this.tallyLeg();
       this.legBonuses();
     }
+  },
+
+  // Squadrons in a vertical leg grow with the campaign: 2 on Earth, 3 on the next two planets, then 4.
+  squadCount() {
+    const P = this.mission ? this.mission.planet : this.planetHere(), n = PLANETS.indexOf(P);
+    return this.camp && this.camp.loop ? 4 : Math.min(4, 2 + Math.ceil(Math.max(0, n) / 2));
   },
 
   // The next squadron flies in once the last one is gone. Epigenetic memory carries over: if one

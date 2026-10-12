@@ -85,6 +85,10 @@ Centauri, drone swarms at Barnard's Star, armored planes and tanks further out).
 | Modules | A barrier or escort to fit in the hangar (see Modules below) |
 
 - **Every market sells ordnance** (see Ordnance below) from its ORDNANCE page.
+- **Markets sell for the hulls you own.** Every market has the HULL WEAPONS, SHIELDS and SPECIAL bonuses
+  and every gun its galaxy sells for a hull you own (that you don't have yet). Guns, specials and ordnance
+  for hulls you don't own stay hidden until you own every gun and special the galaxy sells for yours; a
+  shipyard still sells its hull either way.
 
 - Some planets have a **shipyard** that sells a hull. Each hull has its own strengths, two guns per
   form (the **start** gun it comes with and an **upgrade** sold at markets, shown `start > upgrade`) and
@@ -303,7 +307,8 @@ upgrades and a trained point every sixth level (3, 9, 15...) add to them, up to 
 When Mira or Voss radios in during a stage, the action **pauses** until you've read it: press A (or B,
 or tap) to go on. Held fire doesn't skip it.
 
-- **Vertical** (Galaga-style, top-down, you fly up): four squadrons of 40 planes fly into formation and
+- **Vertical** (Galaga-style, top-down, you fly up): squadrons of 40 planes (two on Earth, three on the next
+  two planets, then four) fly into formation and
   dive at you, one after another. Every form can fly up, down, left and right in the lower part of the
   screen, and the ship banks as it turns. Planes shoot as they fly in, as they dive, and now and then
   from the formation, but each carries only so many rounds, so an old formation goes quiet. On a
