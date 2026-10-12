@@ -1686,7 +1686,7 @@ const Game = {
     }
     // Dialogue box sits above the player's ship so it stays visible during the intro.
     const by = 90;
-    NES.box(ctx, 4, by, 248, 84, C.black, who.col);
+    NES.box(ctx, 4, by, 248, 98, C.black, who.col);   // six lines of text, then a row for the page and the prompt
     this.drawPortrait(ctx, -64, by + 8, I.who);
     NES.text(ctx, who.name, 12, by + 7, who.col);
     let left = I.full ? Infinity : Math.floor(I.t / 1.5);
@@ -1695,10 +1695,10 @@ const Game = {
       NES.text(ctx, l.slice(0, left), 12, by + 20 + i * 10, C.white);
       left -= l.length;
     });
-    if (I.pages.length > 1) NES.text(ctx, (I.page + 1) + '/' + I.pages.length, 10, by + 74, C.gray);
+    if (I.pages.length > 1) NES.text(ctx, (I.page + 1) + '/' + I.pages.length, 12, by + 85, C.gray);
     if (I.full && (this.t >> 4) & 1) {
       const last = I.page === I.pages.length - 1;
-      NES.text(ctx, last ? 'PRESS SPACE / A' : 'NEXT: SPACE / A', 244, by + 74, C.white, { align: 'right' });
+      NES.text(ctx, last ? 'PRESS SPACE / A' : 'NEXT: SPACE / A', 244, by + 85, C.white, { align: 'right' });
     }
   },
 
