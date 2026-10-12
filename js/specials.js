@@ -457,8 +457,9 @@ Object.assign(Game, {
     }
     lines.forEach((l, i) => NES.text(ctx, l, 128, 162 + i * 9, C.aqua, center));
     NES.text(ctx, extra, 128, 182, col, center);
-    NES.text(ctx, 'D-PAD: PICK AND CHANGE', 128, 196, C.gray, center);
-    if ((this.t >> 4) & 1) NES.text(ctx, 'SPACE / A: LAUNCH', 128, 210, C.white, center);
+    if (row < 3) { const g = this.fittedGun(row); NES.text(ctx, this.challengeText(g), 128, 191, this.challengeDone(g) ? C.gold : C.gray, center); }
+    NES.text(ctx, 'D-PAD: PICK AND CHANGE', 128, 201, C.gray, center);
+    if ((this.t >> 4) & 1) NES.text(ctx, 'SPACE / A: LAUNCH', 128, 212, C.white, center);
   },
 
   // Tap a row to pick it; tap the picked row's left or right half to change it; tap LAUNCH to go.

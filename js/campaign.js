@@ -63,7 +63,7 @@ Object.assign(Game, {
 
   // ---- Campaign start, save and load --------------------------------------------------
   newCamp(pilot) {
-    return { v: 6, pilot, hull: 0, hulls: [0], up: {}, train: { weapons: 0, shields: 0, special: 0 }, money: 0, xp: 0,
+    return { v: 7, pilot, gunKills: {}, hull: 0, hulls: [0], up: {}, train: { weapons: 0, shields: 0, special: 0 }, money: 0, xp: 0,
       level: 1, specs: [HULLS[0].sp[0]], passives: [], pending: [], cleared: {}, at: 'earth', loop: 0, beats: [], seen: [], score: 0,
       guns: this.startGuns(0), fit: {}, gunLv: {}, // guns owned, fit[hull] = [gun0, gun1, gun2], levels bought per gun
       ord: {}, ordLast: null, mods: [], mod: null };  // ordnance stock, last one fitted, modules owned and fitted (arsenal.js)
@@ -105,7 +105,8 @@ Object.assign(Game, {
     if (c && c.v === 3) c = this.migrateV3(c);
     if (c && c.v === 4) c = this.migrateV4(c);
     if (c && c.v === 5) c = this.migrateV5(c);
-    if (!c || c.v !== 6 || !PILOTS[c.pilot] || !PLANET_BY_ID[c.at] || !HULLS[c.hull]) {
+    if (c && c.v === 6) c = this.migrateV6(c);
+    if (!c || c.v !== 7 || !PILOTS[c.pilot] || !PLANET_BY_ID[c.at] || !HULLS[c.hull]) {
       Sound.sfx('denied');
       this.toast('SAVE DATA UNREADABLE');
       return;
@@ -195,6 +196,13 @@ Object.assign(Game, {
     c.pending = (c.pending || []).filter(k => k !== 'special');
     delete c.learned;
     c.v = 6;
+    return c;
+  },
+
+  // Version 6 saves: gun challenges start counting from zero.
+  migrateV6(c) {
+    c.gunKills = {};
+    c.v = 7;
     return c;
   },
 

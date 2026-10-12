@@ -145,10 +145,11 @@ Object.assign(Game, {
     const row = { ...this.partRow(S.name, this.specialPrice(id), c.specs.includes(id), spans, () => this.buySpecial(id)), tag: 'SPC', tagCol: C.gold }, gate = this.specialGate(id);
     return gate && !c.specs.includes(id) ? { ...row, right: 'NEEDS ' + gate, col: C.gray } : row;
   },
-  // Price of a gun's level n (the level it goes to); MAVERICK pays 25% less.
+  // Price of a gun's level n (the level it goes to); MAVERICK pays 25% less, and so does a gun whose
+  // challenge is done (weapons.js). The two stack.
   gunLevelPrice(id, n) {
     const base = GUNS[id].rung ? this.gunPrice(id) : 1000;
-    return Math.round(base * GUN_LV_MUL[n] * (this.hasPerk('levels') ? 0.75 : 1) / 10) * 10;
+    return Math.round(base * GUN_LV_MUL[n] * (this.hasPerk('levels') ? 0.75 : 1) * (this.challengeDone(id) ? 0.75 : 1) / 10) * 10;
   },
   // The galaxy level n needs, or null once you're there.
   gunLevelGate(n) { const g = GUN_LV_GAL[n]; return this.galaxyDef().index >= g ? null : GALAXIES[g].name.split(' ')[0]; },
@@ -174,7 +175,7 @@ Object.assign(Game, {
     const G = GUNS[id], lv = this.gunLevel(id), n = lv + 1, price = n <= 5 ? this.gunLevelPrice(id, n) : 0, gate = n <= 5 && this.gunLevelGate(n);
     return { label: G.short + ' LV' + lv, right: n > 5 ? 'MAX' : gate ? 'NEEDS ' + gate : price + ' CR', tag: FORMS[G.form].short, tagCol: FORM_TAG_COL[G.form],
       col: n > 5 ? C.gold : gate || this.camp.money < price ? C.gray : C.white,
-      info: this.gunInfo(id, n > 5 ? 'MAX LEVEL.' : 'LV' + n + ': ' + G.lv[lv - 1] + '.'), act: () => this.buyGunLevel(id) };
+      info: this.gunInfo(id, (n > 5 ? 'MAX LEVEL.' : 'LV' + n + ': ' + G.lv[lv - 1] + '.') + ' ' + this.challengeText(id) + '.'), act: () => this.buyGunLevel(id) };
   },
 
   // A part for sale (gun or module): its price, or OWNED once bought.

@@ -235,6 +235,26 @@ Object.assign(Game, {
     return G.cap;
   },
 
+  // Gun challenges: every gun counts its kills (camp.gunKills, copies by escorts and options included);
+  // at 100 + 50 per rung its levels are 25% off for good.
+  gunGoal(id) { return 100 + 50 * GUNS[id].rung; },
+  gunKills(id) { return Math.min(this.gunGoal(id), (this.camp && this.camp.gunKills && this.camp.gunKills[id]) || 0); },
+  challengeDone(id) { return this.gunKills(id) >= this.gunGoal(id); },
+  gunKill(id) {
+    const c = this.camp;
+    if (!c || c.test || !GUNS[id] || this.challengeDone(id)) return;
+    const k = c.gunKills || (c.gunKills = {});
+    k[id] = (k[id] || 0) + 1;
+    if (k[id] < this.gunGoal(id)) return;
+    const p = this.player;
+    this.popup(clamp(p.x, 70, W - 70), p.y - 30, GUNS[id].short + ' CHALLENGE DONE', C.gold);
+    Sound.sfx('oneup');
+  },
+  // The challenge as one line: kills so far, or done.
+  challengeText(id) {
+    return this.challengeDone(id) ? 'CHALLENGE DONE: LEVELS 25% OFF' : 'CHALLENGE: KILLS ' + this.gunKills(id) + '/' + this.gunGoal(id) + ' FOR 25% OFF';
+  },
+
   fireWeapon() {
     const p = this.player, f = p.form, gun = this.fittedGun(f), G = GUNS[gun], L = this.gunLevel(gun), hyper = this.hyperT > 0;
     const k = this.gunPower() * (hyper ? 1.5 : 1);
