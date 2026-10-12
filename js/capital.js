@@ -233,10 +233,14 @@ Object.assign(Game, {
     const targets = T.map(q => ({ ...q, hp: Math.round(q.hp * k), max: Math.round(q.hp * k), prog: q.kind === 'turret' ? (q.big ? 'capBig' : 'capSmall') : null,
       dead: false, x: 0, y: -99, cd: randi(60, 160), flash: 0, aim: Math.PI / 2, rings: 0 }));
     targets.slice().sort((a, b) => a.ly - b.ly).forEach((q, i) => { q.idx = i; });   // the program ripple runs bow to stern
+    const gal = this.systemDef().galIndex;
+    if (gal >= 1) this.sealForm2(targets, gal === 1 ? 2 : 3, (c, [dx, dy]) => ({   // a second form from the Magellanic Cloud on
+      kind: 'turret', lx: c.lx + dx, ly: c.ly + dy, big: false, r: 7, hp: Math.round(4 * k), max: Math.round(4 * k), prog: 'capSmall', idx: c.idx,
+      dead: false, x: 0, y: -99, cd: 0, flash: 0, aim: Math.PI / 2, rings: 0 }), INNER_GUNS.capital);
     Sound.playSong(Sound.SONGS.boss);
     const bonus = [];
     if (REACTIONS[def.style].includes('weak')) for (const q of targets) if (q.kind === 'radar') this.addHatch(bonus, q, () => this.capitalToScreen(q.lx, q.ly + 20));
-    return { bonus, id, def, art, y: 0, speed: 0.85, pass: 1, flip: false, phase: 'zoom', pt: 0, dying: 0, t: 0, targets,
+    return { bonus, id, def, art, y: 0, speed: 0.85, pass: 1, flip: false, phase: 'zoom', pt: 0, dying: 0, t: 0, targets, form: targets.some(q => q.sealed) ? 1 : 2,
       cy: 0, ang: 0, s: 1 };
   },
 
@@ -260,7 +264,7 @@ Object.assign(Game, {
   capitalOnScreen() {
     const K = this.capital;
     if (!K || K.phase !== 'pass') return [];
-    return K.targets.filter(q => !q.dead && q.y > -8 && q.y < H + 8);
+    return K.targets.filter(q => !q.dead && !q.sealed && q.y > -8 && q.y < H + 8);
   },
 
   // Where the ship is drawn: center (CX, cy), rotation and scale, by phase. The zoom ends exactly
@@ -294,14 +298,16 @@ Object.assign(Game, {
     for (const q of K.targets) {
       [q.x, q.y] = this.capitalToScreen(q.lx, q.ly);
       if (q.flash > 0) q.flash--;
+      if (q.rise > 0) q.rise--;
       if (q.kind === 'turret' && p.alive) q.aim += clamp(angDiff(q.aim, Math.atan2(p.y - q.y, p.x - q.x)), -0.03, 0.03);
     }
     if (K.pass === 1 && K.phase === 'zoom' && K.pt === 1) this.say(def.intro);   // while it's far off and can't be hit
     if (K.phase === 'spin' && K.pt % 6 === 0 && K.pt < CAP_SPIN - 10) {   // scripted: each core sprays a spiral while the ship turns
-      for (const q of K.targets) if (q.kind === 'core' && !q.dead) this.ringShot(q.x, q.y, 2, 1.1, K.pt * 0.21);
+      for (const q of K.targets) if (q.kind === 'core' && !q.dead && !q.sealed) this.ringShot(q.x, q.y, 2, 1.1, K.pt * 0.21);
     }
     if (K.phase !== 'pass') return;
     this.updateBonus(K);
+    if (K.form === 1 && K.targets.every(q => q.sealed || q.dead)) this.openForm2(K, K.targets);   // bosses.js
     if (K.dying > 0) {
       if (K.dying % 5 === 0) {
         const [x, y] = this.capitalToScreen(rand(-def.w / 2, def.w / 2) * 0.8, rand(0, def.len));
@@ -313,7 +319,7 @@ Object.assign(Game, {
     const lvl = Math.min(this.stage / 5, 3);
     K.clock = (K.clock || 0) + 1;
     for (const q of K.targets) {
-      if (q.dead || q.y < 4 || q.y > H - 50) continue;
+      if (q.dead || q.sealed || q.y < 4 || q.y > H - 50) continue;
       if (q.kind === 'turret') {   // its program (PROGRAMS in bosses.js): aimed rounds, then a broadside
         if (this.heldFire(K, q)) continue;
         this.runProgram(q, K.clock, lvl, ([, act, n]) => {
@@ -431,6 +437,10 @@ Object.assign(Game, {
       NES.disc(ctx, x, y, q.kind === 'core' ? 9 : 6, '#181010');
       NES.disc(ctx, x - 1, y - 1, q.kind === 'core' ? 5 : 3, '#302018');
       if ((t >> 2) & 1) SNES.add(ctx, () => NES.draw(ctx, SNES.glow(3, '#c04010'), x + ((t >> 3) % 3) - 1, y));
+      return;
+    }
+    if (q.sealed) {   // the second form, still under armor
+      if (q.kind === 'core') this.drawSealed(ctx, x, y, 12);
       return;
     }
     if (q.kind === 'turret') {

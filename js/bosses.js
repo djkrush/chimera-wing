@@ -48,6 +48,14 @@ const REACTIONS = {
 };
 const HATCH_T = 480, LOOSE_T = 360;
 
+// Second forms (Magellanic Cloud on, and the finale): the cores and a few inner guns stay sealed under
+// armor until every other target is down; then the armor blows off and they open. Inner guns sit at
+// these offsets from a core (fortress styles in canvas px; capital ships in the hull's frame).
+const INNER_GUNS = {
+  citadel: [[-26, -34], [26, -34], [0, -40]], foundry: [[-22, -24], [22, -24], [0, -32]],
+  nest: [[-24, -16], [24, -16], [0, -26]], helix: [[0, -26], [0, 26], [0, -50]], capital: [[-22, 0], [22, 0], [0, -26]],
+};
+
 // Turret programs: fixed volleys on a cycle instead of random cooldowns, so a fight can be learned.
 // T = cycle length in frames; steps = [frame in the cycle, action, argument]. Every part runs its cycle
 // off its boss's clock, 8 frames later than the part before it along the hull, so a row of guns fires
@@ -415,7 +423,7 @@ const BASE_STYLES = {
       if (wreck) fortRubble(S, M, x - 10, 21, top + 1); else fortMast(S, M, x, top, 40);
       return { slot: [x, top - 44], box };
     });
-    return { out, stacks: [] };
+    return { out, stacks: [], towers };
   },
 };
 
@@ -450,7 +458,7 @@ Object.assign(Game, {
       const R = YARD.rng(seed); R.seed = seed % 97;
       return (BASE_STYLES[def.style] || BASE_STYLES.citadel)(sheet, M, L, bays, bx, R, wreck);
     };
-    const { out, stacks } = paint(S, false), hull = S.bake({ shadow: 3 });
+    const { out, stacks, towers = [] } = paint(S, false), hull = S.bake({ shadow: 3 });
     const S2 = YARD.sheet(L, FH + FORT_DEEP);
     S2.mats.push(...S.mats.slice(1));   // same materials, same ids
     paint(S2, true);
@@ -460,7 +468,7 @@ Object.assign(Game, {
     T.poly([[2, 9], [4, 3], [8, 1], [14, 1], [18, 4], [19, 9]], tm, 1); T.rect(6, 4, 9, 1, td);
     const Bs = YARD.sheet(31, 5), bm = Bs.mat(SNES.mix(pal.deck, '#000000', 0.2));
     Bs.rect(1, 0, 15, 2, bm, 1); Bs.rect(3, 3, 13, 2, bm, 1);
-    return (baseArt[key] = { hull, wreck, h: FH, len: L, bays, out, stacks, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
+    return (baseArt[key] = { hull, wreck, h: FH, len: L, bays, out, stacks, towers, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
   },
 
   makeBoss(id) {
@@ -473,6 +481,12 @@ Object.assign(Game, {
         cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI, lift: 0, fallT: 0, fallDir: 1 };
     });
     this.lastBossName = def.name;
+    const row = this.fortRow(def);
+    if (row >= 1) this.sealForm2(parts, row === 1 ? 2 : 3, (c, [dx, dy]) => {   // inner guns, from the Magellanic Cloud on
+      const P = BASE_PART.turret, hp = Math.max(1, Math.round(P.hp * m));
+      return { kind: 'turret', prog: 'turret', idx: c.idx, sx: c.sx + dx, sy: c.sy + dy, box: null, fall: false, id: 'inner' + c.idx + dx,
+        r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0, cd: 0, flash: 0, shielded: false, aim: Math.PI, lift: 0, fallT: 0, fallDir: 1 };
+    }, INNER_GUNS[def.style] || INNER_GUNS.citadel);
     const bonus = [];
     if (REACTIONS[def.style].includes('weak')) for (const q of parts) if (q.kind === 'radar') this.addHatch(bonus, q,
       () => [q.x, SIDE_GROUND - art.h + q.box[1] + q.box[3] + 6]);   // in the wall under the mast
@@ -480,6 +494,7 @@ Object.assign(Game, {
       bonus, id, def, art, len: art.len, wx: this.scroll + W + 8, x: W + 8, pass: 1, phase: 'pass', pt: 0, t: 0, dying: 0,
       said: false, parts, beamCd: 150, beamT: 0, beamAng: 0, beamDir: 1, phase2: false,
       swapT: 300, open: 0, shieldT: 0, regrow: null, regrew: false, clock: 0,
+      form: parts.some(q => q.sealed) ? 1 : 2, forkT: 0,
     };
   },
 
@@ -507,18 +522,42 @@ Object.assign(Game, {
     }
   },
 
+  // Seal the cores for a second form and add n inner guns round them (made by `gun(core, offset)`).
+  sealForm2(parts, n, gun, offs) {
+    const cores = parts.filter(q => q.kind === 'core');
+    for (const q of cores) q.sealed = true;
+    for (let i = 0; i < n; i++) {
+      const g = gun(cores[i % cores.length], offs[Math.floor(i / cores.length) % offs.length]);
+      g.sealed = true; g.inner = true;
+      parts.push(g);
+    }
+  },
+  // Everything but the sealed second form is down: the armor blows off and the form opens.
+  openForm2(B, parts) {
+    B.form = 2; B.forkT = 60;
+    for (const q of parts) if (q.sealed) {
+      q.sealed = false; q.rise = 40;
+      this.explode(q.x, q.y, 12, [C.lgray, C.gray, C.white]);
+      if (q.kind === 'core' && this.onScreen(q, -8)) this.ringShot(q.x, q.y, 16, 1.1, 0);   // scripted: the reveal volley
+    }
+    if (this.boss === B) for (let x = 0; x < W; x += 30) this.dust(x, SIDE_GROUND - 8, 30);   // the outer walls crumble
+    this.punch(3);
+    this.popup(CX, 70, 'SECOND FORM!', C.pink);
+    Sound.sfx('boom'); Sound.sfx('charge');
+  },
+
   bossTurrets() { return this.boss.parts.filter(q => q.kind === 'turret'); },
   bossLeft() { return this.boss.parts.filter(q => !q.dead).length; },
   onScreen(q, m = 0) { return q.x > -m && q.x < W + m; },
   // The targets that can be hit right now: alive and on screen, during a pass.
   bossLive() {
     const B = this.boss;
-    return !B || B.dying || B.phase !== 'pass' ? [] : B.parts.filter(q => !q.dead && this.onScreen(q, 8));
+    return !B || B.dying || B.phase !== 'pass' ? [] : B.parts.filter(q => !q.dead && !q.sealed && this.onScreen(q, 8));
   },
 
   // The core the beam fires from: the first one on screen that is alive and open.
   beamCore() {
-    const cores = this.bossCores().filter(q => !q.dead && q.x > 60 && q.x < W - 8);
+    const cores = this.bossCores().filter(q => !q.dead && !q.sealed && q.x > 60 && q.x < W - 8);
     return cores.find(q => !q.shielded) || cores[0];
   },
 
@@ -539,7 +578,7 @@ Object.assign(Game, {
       cores.forEach((q, i) => { q.shielded = live.length > 1 && i !== B.open; });
       return;
     }
-    const seen = turrets.filter(q => !q.dead && this.onScreen(q));   // the turn passes among the guns you can see
+    const seen = turrets.filter(q => !q.dead && !q.sealed && this.onScreen(q));   // the turn passes among the guns you can see
     if (rule === 'swapTurret' && seen.length > 1) {
       if (--B.swapT <= 0) { B.swapT = 240; B.open = (B.open + 1) % seen.length; Sound.sfx('charge'); }
       turrets.forEach(q => { q.shielded = !q.dead && seen.indexOf(q) !== B.open % seen.length; });
@@ -555,6 +594,7 @@ Object.assign(Game, {
     for (const pt of B.parts) {
       if (pt.flash > 0) pt.flash--;
       if (pt.fallT > 0) pt.fallT--;
+      if (pt.rise > 0) pt.rise--;
       pt.x = B.x + pt.sx; pt.y = SIDE_GROUND + pt.sy;
       if (pt.kind === 'turret' && p.alive) pt.aim += clamp(angDiff(pt.aim, Math.atan2(p.y - pt.y, p.x - pt.x)), -0.04, 0.04);
     }
@@ -582,6 +622,8 @@ Object.assign(Game, {
       return;
     }
     if (B.shieldT > 0) B.shieldT--;
+    if (B.forkT > 0) B.forkT--;
+    if (B.form === 1 && B.parts.every(q => q.sealed || q.dead)) this.openForm2(B, B.parts);
     this.updateBossShields();
     this.updateBonus(B);
 
@@ -600,7 +642,7 @@ Object.assign(Game, {
     const lvl = Math.min(this.stage / 5, 3) + (def.fast ? 0.5 : 0);
     B.clock++;
     for (const q of B.parts) {
-      if (q.dead || q.x < 8 || q.x > W - 8) continue;
+      if (q.dead || q.sealed || q.x < 8 || q.x > W - 8) continue;
       if (q.kind === 'core' && B.pass > 1 && q.salute !== B.pass && q.x < W - 20) {   // scripted: a core greets each new pass with a ring
         q.salute = B.pass;
         this.ringShot(q.x, q.y, 12, 1, 0);
@@ -614,7 +656,7 @@ Object.assign(Game, {
         if (this.enemies.length < 8) q.lift = 40;   // the platform rises, then the plane takes off
       }
     }
-    const exposed = this.bossCores().some(q => !q.dead && !q.shielded);
+    const exposed = this.bossCores().some(q => !q.dead && !q.shielded && !q.sealed);
     if (!exposed && !B.phase2) return;
     if (!B.phase2) { B.phase2 = true; B.beamCd = 120; if (def.shield === 'turrets') this.say(VOSS.bossPhase2); }
     if (B.beamT > 0 && !this.beamCore()) B.beamT = 0;   // its core fell or left the screen mid-sweep: the beam dies with it
@@ -735,7 +777,7 @@ Object.assign(Game, {
     if (q.kind !== 'radar') return;
     const h = B.bonus.find(o => o.kind === 'hatch' && o.from === q);
     if (h) { h.open = HATCH_T; this.popup(clamp(q.x, 60, W - 60), q.y - 10, 'HATCH OPEN!', C.pink); Sound.sfx('charge'); }
-    if (parts.every(o => o.kind !== 'turret' || o.dead)) {   // the guns went first: the control tower's gold
+    if (parts.every(o => o.kind !== 'turret' || o.dead || o.sealed)) {   // the guns went first: the control tower's gold
       for (let i = 0; i < 5; i++) this.pickups.push({ kind: 'chip', x: q.x, y: q.y, vx: rand(-1.4, 1.4), vy: rand(-1.8, -0.6), t: 0, life: 300 });
       this.popup(clamp(q.x, 60, W - 60), q.y - 18, 'BONUS!', C.gold);
       Sound.sfx('cash');
@@ -811,7 +853,7 @@ Object.assign(Game, {
     pt.dead = true; pt.lift = 0;
     pt.fallT = pt.fall ? 36 : 0; pt.fallDir = Math.random() < 0.5 ? -1 : 1;   // its tower topples and slumps into the rubble
     this.explode(pt.x, pt.y, pt.kind === 'core' ? 24 : 16);
-    this.dust(B.x + pt.box[0], SIDE_GROUND - B.art.h + pt.box[1] + pt.box[3], pt.box[2]);
+    if (pt.box) this.dust(B.x + pt.box[0], SIDE_GROUND - B.art.h + pt.box[1] + pt.box[3], pt.box[2]);
     this.punch(pt.kind === 'core' ? 3 : 2, pt.x, pt.y);
     Sound.sfx('boom');
     if (pt.kind === 'turret' && B.def.regrow && !B.regrew) { B.regrew = true; B.regrow = { part: pt, t: 300 }; }
@@ -858,7 +900,7 @@ Object.assign(Game, {
     const B = this.boss, A = B.art, bx = B.x, gy = SIDE_GROUND;
     if (B.phase !== 'pass' || bx >= W || bx + B.len <= 0) return;
     const s0 = Math.max(0, -bx), s1 = Math.min(B.len, W - bx), h = A.hull.height, top = gy - A.h;   // only the slice on screen
-    const fallen = B.parts.filter(q => q.dead && bx + q.box[0] < W && bx + q.box[0] + q.box[2] > 0);
+    const fallen = B.parts.filter(q => q.dead && q.box && bx + q.box[0] < W && bx + q.box[0] + q.box[2] > 0);
     ctx.save();   // the intact works, with the fallen bays cut out...
     ctx.beginPath(); ctx.rect(bx + s0, top, s1 - s0, h);
     for (const q of fallen) ctx.rect(bx + q.box[0], top + q.box[1], q.box[2], q.box[3]);
@@ -875,15 +917,21 @@ Object.assign(Game, {
     }
     for (const q of B.parts) {
       if (!this.onScreen(q, 24)) continue;
-      const x = Math.round(q.x), y = Math.round(q.y);
+      const x = Math.round(q.x);
+      let y = Math.round(q.y);
       if (q.dead) {   // embers in the rubble, and a wisp of smoke
-        const ey = top + q.box[1] + q.box[3] - 6;
+        const ey = q.box ? top + q.box[1] + q.box[3] - 6 : y;
         if ((this.t >> 2) & 1) { ctx.fillStyle = C.red; ctx.fillRect(x - 2, ey, 2, 1); ctx.fillRect(x + 4, ey + 2, 1, 1); }
         if (this.t % 14 === 0) this.parts.push({ x: x + rand(-4, 4), y: ey, vx: -this.scrollSpeed(), vy: -0.4, life: 24, max: 24, cols: [C.gray, C.lgray], sz: 2 });
         continue;
       }
+      if (q.sealed) {   // the second form, still under armor
+        if (q.kind === 'core') this.drawSealed(ctx, x, y, q.r + 1);
+        continue;
+      }
       const white = q.flash > 0;
       if (q.kind === 'turret') {   // a gun housing whose twin barrels swing to track you
+        if (q.rise > 0) { y += Math.round(q.rise / 4); }   // inner guns rise into place
         SNES.drawRot(ctx, A.barrels, x, y - 1, q.aim - Math.PI);
         NES.draw(ctx, A.housing, x, y + 1);
         ctx.fillStyle = (this.t >> 3) & 1 ? C.red : C.darkred; ctx.fillRect(x - 1, y, 2, 1);
@@ -912,6 +960,12 @@ Object.assign(Game, {
       if (q.shielded && q.kind !== 'core') this.drawShieldRing(ctx, x, y, 10);
     }
     this.drawBonus(ctx, B, A.housing);
+    if (B.forkT > 0) for (const tx of A.towers) {   // the helix unzips like a replication fork, baring the spools
+      const sx = bx + tx, k = Math.round((60 - B.forkT) / 4);
+      if (sx < -30 || sx > W + 30) continue;
+      ctx.fillStyle = (this.t >> 1) & 1 ? C.lime : C.aqua;
+      for (let yy = 0; yy < 70; yy += 2) { const d = Math.round(k * (1 - yy / 70)); ctx.fillRect(sx - 18 - d, yy, 2, 1); ctx.fillRect(sx + 17 + d, yy, 2, 1); }
+    }
     if (B.beamT > 0 && B.beamT < 140 && this.beamCore()) {
       const r = this.bossBeamRay();
       const cols = [C.lime, C.aqua, C.white];
@@ -933,6 +987,15 @@ Object.assign(Game, {
     ctx.rotate(q.fallDir * k * k * 0.9);
     ctx.drawImage(A.hull, x0, y0, w, h, -Math.round(w / 2), -h, w, h);
     ctx.restore();
+  },
+
+  // An armored plate over a sealed second-form target: riveted, with a seam across it.
+  drawSealed(ctx, x, y, r) {
+    NES.disc(ctx, x, y, r, '#404050');
+    NES.disc(ctx, x - 1, y - 1, r - 2, '#686878');
+    ctx.fillStyle = '#303040'; ctx.fillRect(x - r + 2, y, r * 2 - 3, 1);
+    ctx.fillStyle = C.lgray;
+    for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.fillRect(x + dx * (r - 4), y + dy * (r - 4), 1, 1);
   },
 
   // COMING ABOUT banner while the ship loops around (drawn in the centered panel).
