@@ -330,8 +330,8 @@ Each boss gets reactions from its style (see Where, below). All of them pay **po
   ripple, left to right, a few frames apart. Difficulty (`lvl`) adds steps or shortens waits, never randomness.
 - Capital-ship turrets tie their volleys to the ship's heading: a `side` step fires broadside straight left
   and right of the hull, and the spin fires one fixed spiral from each core while the ship turns.
-- **Scripted volleys** are hand-made bursts at set pieces: when a second form opens, when a fortress rolls in
-  for each pass after the first (one ring from its first core), and the HELIX towers' spirals.
+- **Scripted volleys** are hand-made bursts at set pieces: when a second form opens, on each pass after the
+  first, a ring from every live core as it comes on screen, and the HELIX towers' spirals.
 - Same bullet kinds and caps as today (`eShot`, `eBulRoom`); EMP still jams them.
 
 #### 7. PASSES bonus (both boss kinds)

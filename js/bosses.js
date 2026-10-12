@@ -36,6 +36,19 @@ const BASE_PART = {   // hit radius, base hp, points
 };
 const FORT_KINDS = ['turret', 'launcher', 'elevator', 'radar', 'core'];
 
+// Turret programs: fixed volleys on a cycle instead of random cooldowns, so a fight can be learned.
+// T = cycle length in frames; steps = [frame in the cycle, action, argument]. Every part runs its cycle
+// off its boss's clock, 8 frames later than the part before it along the hull, so a row of guns fires
+// in a ripple. Difficulty (lvl) shortens the cycle and adds a round to aimed volleys, never randomness.
+const PROGRAMS = {
+  turret: { T: 300, steps: [[0, 'aim'], [120, 'fan']] },                     // an aimed pair, then a fixed fan
+  launcher: { T: 240, steps: [[0, 'missile']] },
+  core: { T: 220, steps: [[0, 'ring']] },                                    // each ring turned a step from the last
+  spiral: { T: 240, steps: [0, 1, 2, 3, 4, 5].map(k => [k * 6, 'spiral', k]) },   // helix tower guns: a sweep down the left
+  capBig: { T: 180, steps: [[0, 'aim', 3], [90, 'side']] },                  // capital ships: aimed, then a broadside
+  capSmall: { T: 200, steps: [[0, 'aim', 1], [110, 'side']] },
+};
+
 // shield: 'turrets'    = cores shielded while any turret stands
 //         'launch'     = core shielded while the elevators launch a swarm
 //         'swapCore'   = one core shielded at a time, picked at random (like X-inactivation)
@@ -443,15 +456,39 @@ Object.assign(Game, {
     const m = def.hp * (1 + Math.max(0, this.stage - 3) * 0.05) * this.hpMul();   // gentle growth with progress
     const parts = art.bays.map((kind, i) => {
       const [x, y] = art.out[i].slot, P = BASE_PART[kind], hp = Math.max(1, Math.round(P.hp * m));
-      return { kind, sx: x, sy: y - art.h, box: art.out[i].box, fall: art.out[i].fall !== false, id: kind + i, r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0,
+      const prog = kind === 'turret' && art.out[i].fall === false ? 'spiral' : PROGRAMS[kind] ? kind : null;
+      return { kind, prog, idx: i, sx: x, sy: y - art.h, box: art.out[i].box, fall: art.out[i].fall !== false, id: kind + i, r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0,
         cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI, lift: 0, fallT: 0, fallDir: 1 };
     });
     this.lastBossName = def.name;
     return {
       id, def, art, len: art.len, wx: this.scroll + W + 8, x: W + 8, pass: 1, phase: 'pass', pt: 0, t: 0, dying: 0,
       said: false, parts, beamCd: 150, beamT: 0, beamAng: 0, beamDir: 1, phase2: false,
-      swapT: 300, open: 0, shieldT: 0, regrow: null, regrew: false,
+      swapT: 300, open: 0, shieldT: 0, regrow: null, regrew: false, clock: 0,
     };
+  },
+
+  // Run a part's program: does its cycle reach a step this frame? Then `act(step, cycle)`.
+  runProgram(q, clock, lvl, act) {
+    const P = PROGRAMS[q.prog], T = Math.round(P.T * (1 - 0.09 * lvl)), t = clock - q.idx * 8;
+    if (t < 0) return;
+    const at = t % T, cycle = Math.floor(t / T);
+    for (const st of P.steps) if (Math.round(st[0] * T / P.T) === at) act(st, cycle);
+  },
+
+  // A fortress part's program step.
+  fortAct(q, [, act, k], cycle, lvl) {
+    const sp = 1.7 + lvl * 0.15;
+    if (act === 'aim' && !q.shielded) this.spreadShot(q.x + Math.cos(q.aim) * 14, q.y + Math.sin(q.aim) * 14, lvl >= 2 ? 3 : 2, 0.3, sp);
+    else if (act === 'fan' && !q.shielded) {   // a fixed 3-way fan: up and to the left, then straight up, by turns
+      const a = cycle & 1 ? -Math.PI / 2 : -Math.PI * 0.75;
+      for (let i = -1; i <= 1; i++) if (!(this.empT > 0)) this.eShot(q.x, q.y - 4, Math.cos(a + i * 0.35) * sp * 0.85, Math.sin(a + i * 0.35) * sp * 0.85);
+    } else if (act === 'missile') { this.spreadShot(q.x, q.y - 6, 3, 0.35, 1.1 + lvl * 0.1); Sound.sfx('missile'); }
+    else if (act === 'ring') this.ringShot(q.x, q.y, q.shielded ? 6 : 8, 1.2 + lvl * 0.1, cycle * 0.2);
+    else if (act === 'spiral' && !q.shielded && !(this.empT > 0)) {   // one round of a sweep from up-left to down-left
+      const a = Math.PI - 0.9 + k * 0.36;
+      this.eShot(q.x - 6, q.y, Math.cos(a) * 1.5, Math.sin(a) * 1.5);
+    }
   },
 
   bossCores() { return this.boss.parts.filter(q => q.kind === 'core'); },
@@ -542,27 +579,24 @@ Object.assign(Game, {
       Sound.sfx('restore');
     }
 
-    // Attacks stay readable: small aimed spreads, slow missile fans, an occasional ring. Only what's on
+    // Attacks follow each part's program (PROGRAMS); elevators launch on their own timer. Only what's on
     // screen fires.
     const lvl = Math.min(this.stage / 5, 3) + (def.fast ? 0.5 : 0);
+    B.clock++;
     for (const q of B.parts) {
       if (q.dead || q.x < 8 || q.x > W - 8) continue;
+      if (q.kind === 'core' && B.pass > 1 && q.salute !== B.pass && q.x < W - 20) {   // scripted: a core greets each new pass with a ring
+        q.salute = B.pass;
+        this.ringShot(q.x, q.y, 12, 1, 0);
+        Sound.sfx('charge');
+      }
+      if (q.prog) this.runProgram(q, B.clock, lvl, (st, cycle) => this.fortAct(q, st, cycle, lvl));
+      if (q.kind !== 'elevator') continue;
       if (q.lift > 0 && --q.lift === 0) this.bossLaunch(q);
-      if (--q.cd > 0) continue;
-      if (q.kind === 'turret') {
-        q.cd = Math.max(70, 120 - lvl * 12) + randi(0, 40);
-        if (!q.shielded) this.spreadShot(q.x + Math.cos(q.aim) * 14, q.y + Math.sin(q.aim) * 14, lvl >= 2 ? 3 : 2, 0.3, 1.7 + lvl * 0.15);
-      } else if (q.kind === 'launcher') {
-        q.cd = 220 - lvl * 15;
-        this.spreadShot(q.x, q.y - 6, 3, 0.35, 1.1 + lvl * 0.1);
-        Sound.sfx('missile');
-      } else if (q.kind === 'elevator') {
+      if (--q.cd <= 0) {
         q.cd = def.shield === 'launch' ? 300 : 420;
         if (this.enemies.length < 8) q.lift = 40;   // the platform rises, then the plane takes off
-      } else if (q.kind === 'core') {
-        q.cd = q.shielded ? 260 : 200;
-        this.ringShot(q.x, q.y, q.shielded ? 6 : 8, 1.2 + lvl * 0.1, B.t * 0.05);
-      } else q.cd = 999;   // radar: just a target
+      }
     }
     const exposed = this.bossCores().some(q => !q.dead && !q.shielded);
     if (!exposed && !B.phase2) return;

@@ -229,8 +229,9 @@ Object.assign(Game, {
       ...L.hangars.slice(0, def.hangars).map(([lx, ly]) => ({ kind: 'hangar', lx, ly, r: 10, hp: 10 })),
       ...((def.cores > 1 && L.cores2) || L.cores).slice(0, def.cores).map(([lx, ly]) => ({ kind: 'core', lx, ly, r: 11, hp: 22 })),
     ];
-    const targets = T.map(q => ({ ...q, hp: Math.round(q.hp * k), max: Math.round(q.hp * k),
-      dead: false, x: 0, y: -99, cd: randi(60, 160), flash: 0, aim: Math.PI / 2 }));
+    const targets = T.map(q => ({ ...q, hp: Math.round(q.hp * k), max: Math.round(q.hp * k), prog: q.kind === 'turret' ? (q.big ? 'capBig' : 'capSmall') : null,
+      dead: false, x: 0, y: -99, cd: randi(60, 160), flash: 0, aim: Math.PI / 2, rings: 0 }));
+    targets.slice().sort((a, b) => a.ly - b.ly).forEach((q, i) => { q.idx = i; });   // the program ripple runs bow to stern
     Sound.playSong(Sound.SONGS.boss);
     return { id, def, art, y: 0, speed: 0.85, pass: 1, flip: false, phase: 'zoom', pt: 0, dying: 0, t: 0, targets,
       cy: 0, ang: 0, s: 1 };
@@ -293,6 +294,9 @@ Object.assign(Game, {
       if (q.kind === 'turret' && p.alive) q.aim += clamp(angDiff(q.aim, Math.atan2(p.y - q.y, p.x - q.x)), -0.03, 0.03);
     }
     if (K.pass === 1 && K.phase === 'zoom' && K.pt === 1) this.say(def.intro);   // while it's far off and can't be hit
+    if (K.phase === 'spin' && K.pt % 6 === 0 && K.pt < CAP_SPIN - 10) {   // scripted: each core sprays a spiral while the ship turns
+      for (const q of K.targets) if (q.kind === 'core' && !q.dead) this.ringShot(q.x, q.y, 2, 1.1, K.pt * 0.21);
+    }
     if (K.phase !== 'pass') return;
     if (K.dying > 0) {
       if (K.dying % 5 === 0) {
@@ -303,19 +307,24 @@ Object.assign(Game, {
       return;
     }
     const lvl = Math.min(this.stage / 5, 3);
+    K.clock = (K.clock || 0) + 1;
     for (const q of K.targets) {
       if (q.dead || q.y < 4 || q.y > H - 50) continue;
-      if (q.kind === 'turret' && --q.cd <= 0) {
-        q.cd = Math.max(70, (q.big ? 150 : 120) - lvl * 15) + randi(0, 40);
-        const a = q.aim, sp = 1.6 + lvl * 0.15;
-        if (p.alive && q.y < p.y - 24 && Math.abs(angDiff(a, Math.atan2(p.y - q.y, p.x - q.x))) < 0.4) {   // only guns ahead of you that are on target fire
-          const n = q.big ? 3 : 1;
+      if (q.kind === 'turret') {   // its program (PROGRAMS in bosses.js): aimed rounds, then a broadside
+        this.runProgram(q, K.clock, lvl, ([, act, n]) => {
+          const a = q.aim, sp = 1.6 + lvl * 0.15;
+          if (this.empT > 0 || !p.alive) return;
+          if (act === 'side') {   // straight out of both sides of the hull, square to its course
+            if (q.y < p.y + 30) for (const s of [-1, 1]) this.eShot(q.x + s * 10, q.y, s * sp * 0.8, 0);
+            return;
+          }
+          if (q.y >= p.y - 24 || Math.abs(angDiff(a, Math.atan2(p.y - q.y, p.x - q.x))) >= 0.4) return;   // only guns ahead of you that are on target
           for (let i = 0; i < n; i++) {
             const b = a + (i - (n - 1) / 2) * 0.12;
-            if (!(this.empT > 0)) this.eShot(q.x + Math.cos(a) * 14, q.y + Math.sin(a) * 14, Math.cos(b) * sp, Math.sin(b) * sp);
+            this.eShot(q.x + Math.cos(a) * 14, q.y + Math.sin(a) * 14, Math.cos(b) * sp, Math.sin(b) * sp);
           }
           this.spark(q.x + Math.cos(a) * 16, q.y + Math.sin(a) * 16, C.yellow, 3);
-        }
+        });
       } else if (q.kind === 'hangar' && q.y < 150 && --q.cd <= 0) {
         q.cd = 210;
         if (this.enemies.length < 8) {
@@ -324,7 +333,7 @@ Object.assign(Game, {
         }
       } else if (q.kind === 'core' && --q.cd <= 0) {
         q.cd = 230;
-        this.ringShot(q.x, q.y, 8, 1.2 + lvl * 0.1, K.t * 0.05);
+        this.ringShot(q.x, q.y, 8, 1.2 + lvl * 0.1, q.rings++ * 0.2);   // each ring turned a fixed step from the last
       }
     }
     if (K.y - def.len > H + 20) {   // flown the whole length with targets left: come about
