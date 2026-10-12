@@ -238,7 +238,7 @@ gates allow (LV3, LV4, LV5), on top of the hulls and the M2 sinks:
 The SPHINX (60k) and a second hull's guns are the stretch goals on top. Leveling every gun in the game
 costs about 225k, so no one does it all. If the climb feels slow, lower `GUN_PRICE` for rungs 4 to 8
 first, then the level multipliers.
-### M5: bosses and rewards (interviewed 2026-10-11, spec awaiting OK)
+### M5: bosses and rewards (interviewed and approved 2026-10-11)
 
 The interview kept eight features (some merged) and dropped ten (moved to Later, with the reason). Kept:
 
