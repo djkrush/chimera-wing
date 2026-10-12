@@ -381,6 +381,21 @@ Each boss gets reactions from its style (see Where, below). All of them pay **po
 8. **Gun challenges**, save v7.
 9. Tuning, HOW TO pages, README and CLAUDE.md.
 
+**Tuning check (2026-10-11).** An invulnerable auto-pilot (Fighter form only, perfect aim, no specials) flew
+each galaxy's fortress. Passes it needed, against par:
+
+| Fortress | Gear | Passes | Par |
+|---|---|---|---|
+| Earth, HISTONE BUNKER | start hull, LV1 | 2 | 3 |
+| X-INACTIVATOR (late Milky Way) | start hull, LV1 | 3 | 3 |
+| HDAC FORTRESS (Magellanic) | start hull, LV1 / HYDRA LV3 / WYVERN LV4 maxed | 6 / 5 / 2 | 4 |
+| HP1 BASTION (Andromeda) | BEHEMOTH LV4 maxed | 3 | 5 |
+| VOSS'S CITADEL | SPHINX LV5 maxed | 3 | 6 |
+
+Par sits between middling and maxed gear, so it rewards upgrades; a player who dodges and switches forms
+lands between the bot's numbers. Part hp stays as the spec says. Revisit if playtests find late fortresses
+too short.
+
 ### M6: stages (interview first)
 
 M6 is a list of candidate features, not a plan. The user likes some and not others, so **every feature

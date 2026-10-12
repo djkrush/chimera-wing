@@ -619,6 +619,7 @@ const Game = {
       this.clearDelay = 90;
       this.setState('clear');
       this.tallyLeg();
+      this.legBonuses();   // NO DAMAGE counts on every leg
       return;
     }
     if (this.capT) { if (--this.capT === 0) this.capitalArrives(); return; }   // capital.js: the ship is on its way
