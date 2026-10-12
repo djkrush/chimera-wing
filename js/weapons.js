@@ -177,6 +177,7 @@ Object.assign(Game, {
   allTargets() {
     const out = this.enemies.filter(e => !e.dead).map(o => ({ o, r: ENEMY[o.type].hit, kind: 'e' }));
     for (const pt of this.bossLive()) out.push({ o: pt, r: pt.r, kind: 'p' });
+    for (const o of this.bonusLive()) out.push({ o, r: o.r, kind: 'b' });   // bosses.js: hatches and loose guns
     for (const q of this.capitalOnScreen()) out.push({ o: q, r: q.r, kind: 'c' });
     return out;
   },
@@ -184,6 +185,7 @@ Object.assign(Game, {
     if (t.o.dead) return;
     if (t.kind === 'e') this.damageEnemy(t.o, d, form);
     else if (t.kind === 'p') this.damageBossPart(t.o, d, form, hx, hy);
+    else if (t.kind === 'b') this.damageBonus(t.o, d);
     else this.damageCapTarget(t.o, d, form, hx, hy);
   },
   // Everything within R of x, y takes d.

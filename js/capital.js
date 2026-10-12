@@ -48,7 +48,7 @@ const CAPITALS = {
     pal: { hull: '#6c58a0', deck: '#403468', metal: '#a898d0', trim: '#e070d0' },
     intro: 'MY DREADNOUGHT RUNS ON HISTONE CORES. WRAPPED TIGHT, KEPT QUIET.' },
 };
-const CAPITAL_PTS = { turret: 500, hangar: 1000, core: 3000 };
+const CAPITAL_PTS = { turret: 500, hangar: 1000, core: 3000, radar: 800 };
 const CAP_ZOOM = 110, CAP_SPIN = 70;   // frames: zoom in to the stern, spin around (seen from far away)
 const capitalArt = {};                 // baked once per ship type
 
@@ -89,7 +89,7 @@ const CAP_STYLES = {
     for (const [x, rx] of [[0, 12], [-0.4, 7], [0.4, 7]]) S.ellipse(cx + x * hw, L - 6, rx, 4, M.noz, 3);
     YARD.modules(S, 0, L * 0.06, w, L * 0.9, M.deck, M.mod, 3, 3, 14, 0.4);
     YARD.plates(S, 0, 0, w, L, M.deck, M.deckL, M.seam, 20, 14, 3);
-    return { turrets: slots, hangars: [[-hw * 0.45, L * 0.83 + 14], [hw * 0.45, L * 0.83 + 14]], cores: [[0, L * 0.035], [0, L * 0.93]],
+    return { turrets: slots, hangars: [[-hw * 0.45, L * 0.83 + 14], [hw * 0.45, L * 0.83 + 14]], cores: [[0, L * 0.035], [0, L * 0.93]], radar: [0, L * 0.46],
       jets: [[0, L - 2, 6], [-hw * 0.4, L - 3, 4], [hw * 0.4, L - 3, 4]] };
   },
 
@@ -125,7 +125,7 @@ const CAP_STYLES = {
     YARD.modules(S, 0, L * 0.6, w, L * 0.4, M.metal, M.mod, 4, 8, 10, 0.5);
     YARD.plates(S, 0, 0, w, L, M.hull, M.hullL, M.seam, 22, 12, 5);
     YARD.plates(S, 0, 0, w, L, M.deck, M.deckL, M.seam, 12, 10, 6);
-    return { turrets, hangars, cores: [cores[0]], cores2: cores.slice(1),   // one core on the spine, or the twin bridge domes
+    return { turrets, hangars, cores: [cores[0]], cores2: cores.slice(1), radar: [0, L * 0.81],   // one core on the spine, or the twin bridge domes
       jets: [[0, L - 2, 7], [-hw * 0.35, L - 2, 7], [hw * 0.35, L - 2, 7], [-hw * 0.7, L - 2, 4], [hw * 0.7, L - 2, 4]] };
   },
 
@@ -158,7 +158,7 @@ const CAP_STYLES = {
     YARD.modules(S, 0, 0, w, L, M.hull, M.mod, 2, 15, 12, 0.55);
     YARD.modules(S, 0, 0, w, L, M.metal, M.mod, 4, 17, 10, 0.4);
     YARD.plates(S, 0, 0, w, L, M.hull, M.hullL, M.seam, 18, 12, 8);
-    return { turrets, hangars, cores: [[0, L * 0.45], [0, L * 0.8]],
+    return { turrets, hangars, cores: [[0, L * 0.45], [0, L * 0.8]], radar: [0, L * 0.31],
       jets: [-0.65, -0.22, 0.22, 0.65].map(x => [x * hw, L - 2, 5]) };
   },
 
@@ -191,7 +191,7 @@ const CAP_STYLES = {
     YARD.modules(S, 0, L * 0.4, w, L * 0.3, M.hullL, M.mod, 5, 22, 8, 0.6);
     YARD.plates(S, 0, 0, w, L, M.deck, M.deckL, M.seam, 16, 12, 9);
     YARD.plates(S, 0, 0, w, L, M.hull, M.hullL, M.seam, 18, 12, 10);
-    return { turrets, hangars, cores, jets: [[-hw * 0.62, L - 2, 6], [hw * 0.62, L - 2, 6]] };
+    return { turrets, hangars, cores, radar: [0, L * 0.53], jets: [[-hw * 0.62, L - 2, 6], [hw * 0.62, L - 2, 6]] };
   },
 };
 
@@ -228,12 +228,15 @@ Object.assign(Game, {
       ...L.turrets.slice(0, def.turrets).map(([lx, ly, big]) => ({ kind: 'turret', lx, ly, big, r: big ? 9 : 7, hp: big ? 7 : 4 })),
       ...L.hangars.slice(0, def.hangars).map(([lx, ly]) => ({ kind: 'hangar', lx, ly, r: 10, hp: 10 })),
       ...((def.cores > 1 && L.cores2) || L.cores).slice(0, def.cores).map(([lx, ly]) => ({ kind: 'core', lx, ly, r: 11, hp: 22 })),
+      { kind: 'radar', lx: L.radar[0], ly: L.radar[1], r: 7, hp: 6 },   // the hidden bonus's control tower
     ];
     const targets = T.map(q => ({ ...q, hp: Math.round(q.hp * k), max: Math.round(q.hp * k), prog: q.kind === 'turret' ? (q.big ? 'capBig' : 'capSmall') : null,
       dead: false, x: 0, y: -99, cd: randi(60, 160), flash: 0, aim: Math.PI / 2, rings: 0 }));
     targets.slice().sort((a, b) => a.ly - b.ly).forEach((q, i) => { q.idx = i; });   // the program ripple runs bow to stern
     Sound.playSong(Sound.SONGS.boss);
-    return { id, def, art, y: 0, speed: 0.85, pass: 1, flip: false, phase: 'zoom', pt: 0, dying: 0, t: 0, targets,
+    const bonus = [];
+    if (REACTIONS[def.style].includes('weak')) for (const q of targets) if (q.kind === 'radar') this.addHatch(bonus, q, () => this.capitalToScreen(q.lx, q.ly + 20));
+    return { bonus, id, def, art, y: 0, speed: 0.85, pass: 1, flip: false, phase: 'zoom', pt: 0, dying: 0, t: 0, targets,
       cy: 0, ang: 0, s: 1 };
   },
 
@@ -298,6 +301,7 @@ Object.assign(Game, {
       for (const q of K.targets) if (q.kind === 'core' && !q.dead) this.ringShot(q.x, q.y, 2, 1.1, K.pt * 0.21);
     }
     if (K.phase !== 'pass') return;
+    this.updateBonus(K);
     if (K.dying > 0) {
       if (K.dying % 5 === 0) {
         const [x, y] = this.capitalToScreen(rand(-def.w / 2, def.w / 2) * 0.8, rand(0, def.len));
@@ -311,6 +315,7 @@ Object.assign(Game, {
     for (const q of K.targets) {
       if (q.dead || q.y < 4 || q.y > H - 50) continue;
       if (q.kind === 'turret') {   // its program (PROGRAMS in bosses.js): aimed rounds, then a broadside
+        if (this.heldFire(K, q)) continue;
         this.runProgram(q, K.clock, lvl, ([, act, n]) => {
           const a = q.aim, sp = 1.6 + lvl * 0.15;
           if (this.empT > 0 || !p.alive) return;
@@ -350,10 +355,11 @@ Object.assign(Game, {
       this.damageCapTarget(q, b.dmg, b.form, b.x, b.y);
       return;
     }
+    this.bonusHitTest(b);
   },
 
   damageCapTarget(q, d, form, hx, hy) {
-    const K = this.capital;
+    const K = this.capital, def = K.def;
     if (q.dead || K.dying) return;
     if (form >= 0 && this.adapt === form) { d *= 0.5; this.spark(hx, hy, C.lgray); }
     this.hitsTotal++;
@@ -368,6 +374,7 @@ Object.assign(Game, {
     const pts = CAPITAL_PTS[q.kind];
     this.addScore(pts);
     this.popup(q.x, q.y - 8, String(pts), C.gold);
+    this.partReacts(K, q, def.style, K.targets);
     if (!this.capitalLeft()) { K.dying = 150; this.eBul = []; Sound.sfx('boom'); }
   },
 
@@ -414,6 +421,7 @@ Object.assign(Game, {
       });
       for (const q of K.targets) this.drawCapTarget(ctx, K, q, (w >> 1) + q.lx, q.ly);
     });
+    if (K.phase === 'pass') this.drawBonus(ctx, K, A.turretSmall);
   },
 
   drawCapTarget(ctx, K, q, x, y) {
@@ -429,6 +437,11 @@ Object.assign(Game, {
       const img = q.big ? A.turretBig : A.turretSmall;
       SNES.drawRot(ctx, img, x, y, q.aim - K.ang + Math.PI / 2);
       if (q.flash) SNES.add(ctx, () => NES.draw(ctx, SNES.glow(q.big ? 10 : 7, '#a0a0a0'), x, y));
+    } else if (q.kind === 'radar') {   // a spinning dish on its mast (seen from above)
+      const w = Math.round(Math.abs(Math.cos(t * 0.05)) * 7) + 1;
+      NES.disc(ctx, x, y, 4, q.flash ? C.white : C.gray);
+      ctx.fillStyle = q.flash ? C.white : C.lgray; ctx.fillRect(x - w, y - 1, w * 2 + 1, 3);
+      ctx.fillStyle = C.red; ctx.fillRect(x, y, 1, 1);
     } else if (q.kind === 'hangar') {
       ctx.fillStyle = (t >> 3) & 1 ? C.yellow : C.orange;
       for (let k = -8; k <= 8; k += 4) { ctx.fillRect(x + k, y - 9, 1, 1); ctx.fillRect(x + k, y + 8, 1, 1); }

@@ -36,6 +36,18 @@ const BASE_PART = {   // hit radius, base hp, points
 };
 const FORT_KINDS = ['turret', 'launcher', 'elevator', 'radar', 'core'];
 
+// Reactions: parts whose loss changes the fight (Darius Twin, Strikers 1945). All pay points only.
+// weak  = destroying a radar opens a sealed hatch under it for 8 seconds: one hit pops it (5,000)
+// loose = a destroyed turret's gun breaks free and drifts at you; guns within 120 px of where it broke
+//         off hold fire until it's shot down (1,500) or crashes
+// Every boss with a radar also hides a bonus: destroy every turret before a radar, and that radar's
+// wreck spills five gold chips (1,000 each) that hang in the air for 5 seconds.
+const REACTIONS = {
+  citadel: ['loose'], foundry: ['weak'], nest: ['weak'], helix: ['weak', 'loose'],      // fortress styles
+  battleship: ['loose'], twin: ['loose'], destroyer: ['weak'], carrier: ['weak'],         // capital-ship styles
+};
+const HATCH_T = 480, LOOSE_T = 360;
+
 // Turret programs: fixed volleys on a cycle instead of random cooldowns, so a fight can be learned.
 // T = cycle length in frames; steps = [frame in the cycle, action, argument]. Every part runs its cycle
 // off its boss's clock, 8 frames later than the part before it along the hull, so a row of guns fires
@@ -461,8 +473,11 @@ Object.assign(Game, {
         cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI, lift: 0, fallT: 0, fallDir: 1 };
     });
     this.lastBossName = def.name;
+    const bonus = [];
+    if (REACTIONS[def.style].includes('weak')) for (const q of parts) if (q.kind === 'radar') this.addHatch(bonus, q,
+      () => [q.x, SIDE_GROUND - art.h + q.box[1] + q.box[3] + 6]);   // in the wall under the mast
     return {
-      id, def, art, len: art.len, wx: this.scroll + W + 8, x: W + 8, pass: 1, phase: 'pass', pt: 0, t: 0, dying: 0,
+      bonus, id, def, art, len: art.len, wx: this.scroll + W + 8, x: W + 8, pass: 1, phase: 'pass', pt: 0, t: 0, dying: 0,
       said: false, parts, beamCd: 150, beamT: 0, beamAng: 0, beamDir: 1, phase2: false,
       swapT: 300, open: 0, shieldT: 0, regrow: null, regrew: false, clock: 0,
     };
@@ -479,6 +494,7 @@ Object.assign(Game, {
   // A fortress part's program step.
   fortAct(q, [, act, k], cycle, lvl) {
     const sp = 1.7 + lvl * 0.15;
+    if (q.kind === 'turret' && this.heldFire(this.boss, q)) return;
     if (act === 'aim' && !q.shielded) this.spreadShot(q.x + Math.cos(q.aim) * 14, q.y + Math.sin(q.aim) * 14, lvl >= 2 ? 3 : 2, 0.3, sp);
     else if (act === 'fan' && !q.shielded) {   // a fixed 3-way fan: up and to the left, then straight up, by turns
       const a = cycle & 1 ? -Math.PI / 2 : -Math.PI * 0.75;
@@ -491,7 +507,6 @@ Object.assign(Game, {
     }
   },
 
-  bossCores() { return this.boss.parts.filter(q => q.kind === 'core'); },
   bossTurrets() { return this.boss.parts.filter(q => q.kind === 'turret'); },
   bossLeft() { return this.boss.parts.filter(q => !q.dead).length; },
   onScreen(q, m = 0) { return q.x > -m && q.x < W + m; },
@@ -568,6 +583,7 @@ Object.assign(Game, {
     }
     if (B.shieldT > 0) B.shieldT--;
     this.updateBossShields();
+    this.updateBonus(B);
 
     // DNMT1 copies the pattern back: the first lost turret grows back once.
     if (B.regrow && --B.regrow.t <= 0) {
@@ -666,7 +682,104 @@ Object.assign(Game, {
       this.damageBossPart(pt, b.dmg, b.form, b.x, b.y);
       return;
     }
+    this.bonusHitTest(b);
   },
+
+  // ---- Reactions (both boss kinds: B is a fortress or a capital ship) ----------------------
+  addHatch(list, from, pos) { list.push({ kind: 'hatch', from, pos, open: 0, r: 8, x: -99, y: -99, dead: false }); },
+  // The hatches, loose guns and so on that can be hit right now.
+  bonusLive() {
+    const B = this.boss || this.capital;
+    if (!B || B.dying || (this.capital && this.capital.phase !== 'pass') || (this.boss && this.boss.phase !== 'pass')) return [];
+    return B.bonus.filter(o => !o.dead && (o.kind !== 'hatch' || o.open > 0) && this.onScreen(o, 8) && o.y > -8 && o.y < H + 8);
+  },
+  bonusHitTest(b) {
+    for (const o of this.bonusLive()) {
+      if (Math.hypot(b.x - o.x, b.y - o.y) >= o.r + 2) continue;
+      b.dead = true;
+      this.damageBonus(o, b.dmg);
+      return true;
+    }
+    return false;
+  },
+  damageBonus(o, d) {
+    if (o.dead) return;
+    if (o.kind === 'hatch') {   // one hit pops it
+      o.dead = true;
+      this.explode(o.x, o.y, 20, [C.magenta, C.pink, C.white]);
+      this.addScore(5000);
+      this.popup(o.x, o.y - 10, 'WEAK POINT 5000', C.gold);
+      Sound.sfx('boom');
+      return;
+    }
+    o.hp -= d; o.flash = 4;
+    Sound.sfx('bossHit');
+    if (o.hp > 0) return;
+    o.dead = true;
+    this.explode(o.x, o.y, 14);
+    this.addScore(1500);
+    this.popup(o.x, o.y - 8, '1500', C.gold);
+    Sound.sfx('explode');
+  },
+  // Do this gun's neighbors have a loose gun in the air? Then it holds its fire.
+  heldFire(B, q) {
+    return B.bonus.some(o => o.kind === 'loose' && !o.dead && Math.abs(o.from.x - q.x) < 120 && Math.abs(o.from.y - q.y) < 120);
+  },
+  // A part fell: maybe its gun breaks loose, a hatch opens, or a radar spills gold. style = the reactions' key.
+  partReacts(B, q, style, parts) {
+    const R = REACTIONS[style] || [];
+    if (q.kind === 'turret' && R.includes('loose')) {
+      B.bonus.push({ kind: 'loose', from: q, x: q.x, y: q.y, vx: rand(-0.6, 0.6), vy: -1.2, hp: Math.max(1, Math.round(q.max * 0.4)), r: 8, t: LOOSE_T, ang: 0, flash: 0, dead: false });
+      this.popup(q.x, q.y - 16, 'LOOSE!', C.orange);
+    }
+    if (q.kind !== 'radar') return;
+    const h = B.bonus.find(o => o.kind === 'hatch' && o.from === q);
+    if (h) { h.open = HATCH_T; this.popup(clamp(q.x, 60, W - 60), q.y - 10, 'HATCH OPEN!', C.pink); Sound.sfx('charge'); }
+    if (parts.every(o => o.kind !== 'turret' || o.dead)) {   // the guns went first: the control tower's gold
+      for (let i = 0; i < 5; i++) this.pickups.push({ kind: 'chip', x: q.x, y: q.y, vx: rand(-1.4, 1.4), vy: rand(-1.8, -0.6), t: 0, life: 300 });
+      this.popup(clamp(q.x, 60, W - 60), q.y - 18, 'BONUS!', C.gold);
+      Sound.sfx('cash');
+    }
+  },
+  updateBonus(B) {
+    const p = this.player;
+    for (const o of B.bonus) {
+      if (o.dead) continue;
+      if (o.flash > 0) o.flash--;
+      if (o.kind === 'hatch') {
+        [o.x, o.y] = o.pos();
+        if (o.open > 0 && --o.open === 0) { o.dead = true; this.popup(o.x, o.y - 8, 'SEALED', C.lgray); }
+        continue;
+      }
+      // a loose gun: tumbles free, then drifts at you until it crashes
+      const d = Math.hypot(p.x - o.x, p.y - o.y) || 1;
+      o.vx = o.vx * 0.97 + (p.x - o.x) / d * 0.02; o.vy = o.vy * 0.97 + (p.y - o.y) / d * 0.02 + 0.01;
+      o.x += o.vx; o.y += o.vy; o.ang += 0.12;
+      if (this.t % 4 === 0) this.spark(o.x, o.y, C.orange, 1);
+      if (--o.t <= 0 || o.y > (this.isSide ? SIDE_GROUND : H)) { o.dead = true; this.explode(o.x, o.y, 10); Sound.sfx('explode'); }
+    }
+  },
+  drawBonus(ctx, B, gun) {
+    for (const o of B.bonus) {
+      if (o.dead || !this.onScreen(o, 16)) continue;
+      const x = Math.round(o.x), y = Math.round(o.y);
+      if (o.kind === 'hatch') {
+        if (!o.open) {   // sealed: an armored plate with rivets
+          ctx.fillStyle = '#383848'; ctx.fillRect(x - 6, y - 4, 12, 8);
+          ctx.fillStyle = C.gray; ctx.fillRect(x - 5, y - 3, 1, 1); ctx.fillRect(x + 4, y - 3, 1, 1); ctx.fillRect(x - 5, y + 2, 1, 1); ctx.fillRect(x + 4, y + 2, 1, 1);
+          continue;
+        }
+        SNES.add(ctx, () => NES.draw(ctx, SNES.glow(9 + ((this.t >> 2) & 1) * 2, '#a02060'), x, y));
+        NES.disc(ctx, x, y, 5, (this.t >> 2) & 1 ? C.pink : C.magenta);
+        if (o.open < 120 && (this.t >> 3) & 1) NES.text(ctx, 'HIT!', x, y - 14, C.white, { align: 'center' });
+        continue;
+      }
+      SNES.drawRot(ctx, gun, x, y, o.ang);
+      if (o.flash) SNES.add(ctx, () => NES.draw(ctx, SNES.glow(8, '#a0a0a0'), x, y));
+    }
+  },
+
+  bossCores() { return this.boss.parts.filter(q => q.kind === 'core'); },
 
   damageBossPart(pt, d, form, hx, hy) {
     const B = this.boss;
@@ -702,6 +815,7 @@ Object.assign(Game, {
     this.punch(pt.kind === 'core' ? 3 : 2, pt.x, pt.y);
     Sound.sfx('boom');
     if (pt.kind === 'turret' && B.def.regrow && !B.regrew) { B.regrew = true; B.regrow = { part: pt, t: 300 }; }
+    this.partReacts(B, pt, B.def.style, B.parts);
     const pts = BASE_PART[pt.kind].pts;
     this.addScore(pts);
     this.popup(pt.x, pt.y - 8, String(pts), C.gold);
@@ -797,6 +911,7 @@ Object.assign(Game, {
       } else this.drawBossCore(ctx, B, q);
       if (q.shielded && q.kind !== 'core') this.drawShieldRing(ctx, x, y, 10);
     }
+    this.drawBonus(ctx, B, A.housing);
     if (B.beamT > 0 && B.beamT < 140 && this.beamCore()) {
       const r = this.bossBeamRay();
       const cols = [C.lime, C.aqua, C.white];
