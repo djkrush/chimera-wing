@@ -80,7 +80,7 @@ const GALAXIES = [
         sideKinds: ['splitterLine', 'splitterLine'], bonus: { money: 1500, xp: 200 },
         planets: [
           { id: 'proxima', name: 'PROXIMA B', terrain: 'desert', sky: [C.darkred, C.maroon, C.brown, C.red], disc: [C.red, C.orange],
-            order: 'sv', hulls: [1] },
+            order: 'sv' },
           { id: 'toliman', name: 'TOLIMAN', terrain: 'ocean', sky: [C.teal, C.dgreen, C.olive, C.cyan], disc: [C.teal, C.cyan],
             missions: ['patrol', 'bonus', 'strike'] },
           ['PROXIMA D', 'D'], ['KENTAURUS', 'F'], ['CHIRON', 'I'],
@@ -89,7 +89,7 @@ const GALAXIES = [
         boss: 'queen', capital: 'ark', acetyl: 0.1, swap: { fighter: [['drone', 0.5]] },
         sideKinds: ['droneSwarm', 'droneSwarm'], bonus: { money: 1500, xp: 200 },
         planets: [
-          { id: 'hive', name: 'BARNARD B', terrain: 'hive', sky: [C.brown, C.olive, C.maroon, C.gold], disc: [C.olive, C.gold], hulls: [2] },
+          { id: 'hive', name: 'BARNARD B', terrain: 'hive', sky: [C.brown, C.olive, C.maroon, C.gold], disc: [C.olive, C.gold] },
           { id: 'nectar', name: 'NECTAR', terrain: 'hive', sky: [C.olive, C.gold, C.brown, C.cream], disc: [C.gold, C.yellow], order: 'sv' },
           ['APIARY', 'H'], ['COMB', 'H'], ['PROPOLIS', 'D'], ['DRONEFALL', 'F'],
         ] },
@@ -98,7 +98,7 @@ const GALAXIES = [
         planets: [
           { id: 'agouti', name: 'AGOUTI PRIME', terrain: 'fields', sky: [C.brown, C.olive, C.maroon, C.gold], disc: [C.gold, C.brown], order: 'sv' },
           { id: 'calico', name: 'CALICO', terrain: 'fields', sky: [C.gray, C.rust, C.brown, C.orange], disc: [C.orange, C.lgray],
-            missions: ['raid', 'bonus', 'strike'], hulls: [3] },
+            missions: ['raid', 'bonus', 'strike'] },
           ['THE PUP', 'I'], ['TORTIE', 'F'], ['BRINDLE', 'D'], ['CANIS', 'O'],
         ] },
     ] },
@@ -110,7 +110,7 @@ const GALAXIES = [
         planets: [
           { id: 'taue', name: 'HONGERWINTER', terrain: 'ice', sky: [C.navy, C.blue, C.gray, C.lgray], disc: [C.lgray, C.sky] },
           { id: 'tauf', name: 'IMPRINT', terrain: 'ice', sky: [C.navy, C.violet, C.purple, C.lavender], disc: [C.violet, C.lavender],
-            order: 'sv', hulls: [4] },
+            order: 'sv' },
           ['R136', 'T'], ['DORADO', 'O'], ['SPINDLE', 'F'], ['WEBFALL', 'H'], ['NEBULA RIDGE', 'C'], ['CRADLE', 'O'],
         ] },
       { id: 'sdor', name: 'S DORADUS', base: 'FLARE HAVEN', x: 190, y: 44, col: C.yellow, links: ['tarantula', 'sn87'],
@@ -148,7 +148,7 @@ const GALAXIES = [
         sideKinds: ['splitterLine', 'droneSwarm', 'armoredPair', 'tankCol'], bonus: { money: 5000, xp: 500 },
         planets: [
           { id: 'aegir', name: 'AEGIR', terrain: 'ocean', sky: [C.purple, C.violet, C.navy, C.lavender], disc: [C.violet, C.pink],
-            order: 'sv', hulls: [6] },
+            order: 'sv' },
           ['P1', 'T'], ['P2', 'T'], ['EVENT HORIZON', 'I'], ['ACCRETION', 'D'], ['SPIRAL', 'C'], ['MARROW', 'H'],
           { id: 'citadel', name: 'THE CITADEL', terrain: 'tech', sky: [C.maroon, C.purple, C.black, C.magenta], disc: [C.magenta, C.purple],
             missions: ['raid', 'patrol', 'strike'] },
@@ -156,8 +156,13 @@ const GALAXIES = [
     ] },
 ];
 
-// Hulls sold at a generated planet: a few markets carry one (the rest come from the story planets).
-const EXTRA_HULLS = { sdor: 5, sn87: 3, n44: 7, ngc206: 8, mayall: 6, m32: 4 };
+// Shipyards: the planet (by id) that sells each hull, three per galaxy in ladder order, spread evenly
+// along the campaign so every stretch has a new hull to save for.
+const SHIPYARDS = {
+  'sol-mercury': 1, 'acen-kentaurus': 2, 'barn-dronefall': 3,          // Milky Way: MANTICORE, GRIFFIN, HYDRA
+  'tarantula-dorado': 4, 'sdor-corona': 5, 'n44-shell': 7,           // Magellanic Cloud: WYVERN, BASILISK, BEHEMOTH
+  'mayall-granite': 6, 'm32-briar': 8,                               // Andromeda: PHOENIX, SPHINX
+};
 
 // ---- Build the tables ---------------------------------------------------------------
 const SYSTEMS = [], PLANETS = [];
@@ -183,7 +188,7 @@ GALAXIES.forEach((G, gi) => {
         P.market = [];
         while (P.market.length < n) P.market.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
       }
-      if (!P.hulls) P.hulls = i === 2 && EXTRA_HULLS[S.id] !== undefined ? [EXTRA_HULLS[S.id]] : [];
+      P.hulls = SHIPYARDS[P.id] !== undefined ? [SHIPYARDS[P.id]] : [];
       P.orbit = { a: r() * TAU, size: 3 + Math.floor(r() * 3) };
       P.index = i; P.sys = S.id; P.ring = P.ring ?? i;
       PLANETS.push(P);

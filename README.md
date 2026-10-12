@@ -90,21 +90,21 @@ Centauri, drone swarms at Barnard's Star, armored planes and tanks further out).
   for hulls you don't own stay hidden until you own every gun and special the galaxy sells for yours; a
   shipyard still sells its hull either way.
 
-- Some planets have a **shipyard** that sells a hull. Each hull has its own strengths, two guns per
+- Eight planets have a **shipyard** that sells a hull, three per galaxy in ladder order (two in Andromeda). Each hull has its own strengths, two guns per
   form (the **start** gun it comes with and an **upgrade** sold at markets, shown `start > upgrade`) and
   two **specials** the same way (see Special weapons):
 
 | Hull | Fighter | Guardian | Battloid | Specials | Strength | Stats | Speed | Price | Sold at |
 |---|---|---|---|---|---|---|---|---|---|
 | VX-3 CHIMERA | Twin | Spread | Laser | Cluster bomb > Gene shield | Balanced | – | 100% | – | (starting ship) |
-| VX-5 MANTICORE | Twin > Vulcan | Spread > Wave | Laser > Grenade | Thunder laser > Mega crush | Fighter ×1.4 | WPN+1 SPC+1 | 110% | 4,000 | Proxima B |
-| VX-6 GRIFFIN | Vulcan > Ripple | Wave > Bomb | Grenade > Charge | Gene shield > Reflect field | Battloid ×1.4 | SHD+2 | 90% | 5,000 | Barnard B |
-| VX-9 HYDRA | Ripple > Gun pod | Bomb > Swivel | Charge > Rail | TET burst > Wingman | All ×1.1 | SHD+1 | 110% | 9,000 | Calico (Sirius), Neutrino (SN 1987A) |
-| VX-7 WYVERN | Gun pod > Tail vulcan | Swivel > Flak field | Rail > Hyper beam | Chrono field > Force pod | Guardian ×1.4 | SHD+1 SPC+1 | 100% | 12,000 | Imprint (Tarantula), Rosewater (M32) |
-| VX-8 BASILISK | Tail vulcan > Needle | Flak field > Diagonal | Hyper beam > Thunder sword | Mega crush > Gravity bomb | Fighter/Guardian ×1.2 | WPN+2 SHD−1 SPC+2 | 115% | 18,000 | Lumina (S Doradus) |
-| VX-10 BEHEMOTH | Needle > Rocket salvo | Diagonal > Mortar | Thunder sword > Canister | Cluster bomb > EMP blast | Fighter ×1.1, Battloid ×1.2 | WPN+1 SHD+2 | 85% | 25,000 | Blister (N44 Bubble) |
-| VX-12 PHOENIX | Rocket salvo > Afterburner | Mortar > Orbit ring | Canister > Homing | Hyper mode > Missile barrage | All ×1.3 | +1 each | 115% | 30,000 | Relic (Mayall II), Aegir (M31 Nucleus) |
-| VX-11 SPHINX | Afterburner > Free Way | Orbit ring > Chain arc | Homing > Lightning lock | Wingman > Missile barrage | Fighter ×1.2, Guardian ×1.1 | WPN+1 | 120% | 60,000 | Azure (NGC 206) |
+| VX-5 MANTICORE | Twin > Vulcan | Spread > Wave | Laser > Grenade | Thunder laser > Mega crush | Fighter ×1.4 | WPN+1 SPC+1 | 110% | 4,000 | Mercury (Sol) |
+| VX-6 GRIFFIN | Vulcan > Ripple | Wave > Bomb | Grenade > Charge | Gene shield > Reflect field | Battloid ×1.4 | SHD+2 | 90% | 5,000 | Kentaurus (Alpha Centauri) |
+| VX-9 HYDRA | Ripple > Gun pod | Bomb > Swivel | Charge > Rail | TET burst > Wingman | All ×1.1 | SHD+1 | 110% | 9,000 | Dronefall (Barnard's Star) |
+| VX-7 WYVERN | Gun pod > Tail vulcan | Swivel > Flak field | Rail > Hyper beam | Chrono field > Force pod | Guardian ×1.4 | SHD+1 SPC+1 | 100% | 12,000 | Dorado (Tarantula) |
+| VX-8 BASILISK | Tail vulcan > Needle | Flak field > Diagonal | Hyper beam > Thunder sword | Mega crush > Gravity bomb | Fighter/Guardian ×1.2 | WPN+2 SHD−1 SPC+2 | 115% | 18,000 | Corona (S Doradus) |
+| VX-10 BEHEMOTH | Needle > Rocket salvo | Diagonal > Mortar | Thunder sword > Canister | Cluster bomb > EMP blast | Fighter ×1.1, Battloid ×1.2 | WPN+1 SHD+2 | 85% | 25,000 | Shell (N44 Bubble) |
+| VX-12 PHOENIX | Rocket salvo > Afterburner | Mortar > Orbit ring | Canister > Homing | Hyper mode > Missile barrage | All ×1.3 | +1 each | 115% | 30,000 | Granite (Mayall II) |
+| VX-11 SPHINX | Afterburner > Free Way | Orbit ring > Chain arc | Homing > Lightning lock | Wingman > Missile barrage | Fighter ×1.2, Guardian ×1.1 | WPN+1 | 120% | 60,000 | Briar (M32) |
 
 ### Guns
 

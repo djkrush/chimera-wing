@@ -374,8 +374,8 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   type, intro). A new `CAP_STYLES` hull must return at least as many slots as the ship mounts.
 - **New hull:** add it to `HULLS` at the end (`pilots.js`, with `rung`, `fit`, `sp` and `form`; saves store
   the index), a Fighter (top-down and side rows) and a `HULL_PARTS` entry (head, shoulder, pack) in
-  `sprites.js` with a `HULL_ART` row at the same index, and put its index in a planet's `hulls` (or
-  `EXTRA_HULLS` in `world.js`) to sell it. Its Guardian and Battloid come from `hullParts()`, which
+  `sprites.js` with a `HULL_ART` row at the same index, and give it a shipyard in
+  `SHIPYARDS` (`world.js`: planet id to hull index; it fills each planet's `hulls`). Its Guardian and Battloid come from `hullParts()`, which
   stamps the parts onto the shared bodies (add a style to `PARTS` for a new look).
 - **HOW TO PLAY** (`howto.js`): an illustrated FAQ. `howPages()` builds the topics and pages once:
   `page(q, paragraphs, art)` or `list(q, items, art)` (lists come from the game's tables and split over
