@@ -15,7 +15,7 @@
 
 const FORT_H = 120, FORT_DEEP = 6, FORT_BERM = 64;
 const FORT_TALL = { helix: 214 };   // styles taller than FORT_H (the helix towers rise off the top of the screen)
-const LOOP_T = 72, LOOP_R = 26;   // the come-about loop: frames, radius
+const TURN_T = 72;   // the come-about: frames for the ship's 180-degree turn
 
 // Size by galaxy (row 3 is the finale): length in px and how many targets of each kind.
 const FORT_SIZE = [
@@ -595,7 +595,7 @@ Object.assign(Game, {
       if (pt.flash > 0) pt.flash--;
       if (pt.fallT > 0) pt.fallT--;
       if (pt.rise > 0) pt.rise--;
-      pt.x = B.x + pt.sx; pt.y = SIDE_GROUND + pt.sy;
+      pt.x = B.x + (B.flip ? B.len - pt.sx : pt.sx); pt.y = SIDE_GROUND + pt.sy;   // a return pass meets it from the other end
       if (pt.kind === 'turret' && p.alive) pt.aim += clamp(angDiff(pt.aim, Math.atan2(p.y - pt.y, p.x - pt.x)), -0.04, 0.04);
     }
     if (B.dying > 0) {
@@ -606,8 +606,8 @@ Object.assign(Game, {
       if (--B.dying === 0) this.bossDefeated();
       return;
     }
-    if (B.phase === 'about') {   // the ship loops around; the fortress comes round again from the right
-      if (++B.pt >= LOOP_T) { B.phase = 'pass'; B.pt = 0; B.pass++; B.wx = this.scroll + W + 8; }
+    if (B.phase === 'about') {   // the ship turns around; the fortress comes again from ahead
+      if (++B.pt >= TURN_T) { B.phase = 'pass'; B.pt = 0; B.pass++; B.wx = this.scroll + W + 8; B.flip = this.mirror; }
       return;
     }
     if (!B.said && B.x < W - 120) {
@@ -618,7 +618,7 @@ Object.assign(Game, {
     if (B.x + B.len < -8) {   // flown its whole length with targets left: come about
       B.phase = 'about'; B.pt = 0; B.beamT = 0;
       this.eBul = [];
-      this.startLoop();
+      this.startTurn();
       return;
     }
     if (B.shieldT > 0) B.shieldT--;
@@ -691,21 +691,50 @@ Object.assign(Game, {
     }
   },
 
-  // The come-about: a loop flown on the spot (controls locked, nothing can hit the ship) while the
-  // fortress comes round again.
-  startLoop() {
-    const p = this.player;
-    p.loopT = LOOP_T;
-    p.loopX = clamp(p.x, 18 + LOOP_R, W - 10 - LOOP_R);
-    p.loopY = clamp(p.y - LOOP_R, 22 + LOOP_R, SIDE_GROUND - 14 - LOOP_R);
+  // The come-about: the ship turns 180 degrees (controls locked, nothing can hit it) and the next pass is
+  // flown the other way. The game keeps flying "right" and mirrors the playfield instead (this.mirror,
+  // drawWorld): everything on screen is mirrored once so nothing jumps, and the ship swings across to the
+  // back of the screen while it turns.
+  startTurn() {
+    const p = this.player, scr = x => (this.mirror ? W - x : x);
+    p.turnT = TURN_T;
+    p.turnS0 = scr(p.x); p.turnY = p.y; p.turnX = clamp(p.x, 40, 140);
+    this.mirror = !this.mirror;
+    p.turnS1 = scr(p.turnX); p.turnScale = -1;
+    p.x = this.mirror ? W - p.turnS0 : p.turnS0;   // the same spot on screen, in the flipped playfield
+    this.mirrorActors();
     Sound.sfx('whoosh');
   },
-  updateLoop(p) {
-    const a = (1 - p.loopT / LOOP_T) * TAU;
-    p.x = p.loopX + Math.sin(a) * LOOP_R; p.y = p.loopY + Math.cos(a) * LOOP_R;
-    p.loopAng = -a; p.tilt = 0;
-    p.loopT--;
+  updateTurn(p) {
+    const k = 1 - p.turnT / TURN_T, e = k * k * (3 - 2 * k), s = p.turnS0 + (p.turnS1 - p.turnS0) * e;
+    p.x = this.mirror ? W - s : s;
+    p.y = Math.max(22, p.turnY - Math.sin(k * Math.PI) * 16);
+    p.turnScale = -Math.cos(k * Math.PI);   // seen from the side, the turn squeezes the ship to a sliver and back
+    p.tilt = 0;
+    if (--p.turnT === 0) { p.x = p.turnX; p.y = p.turnY; }
     p.invuln = Math.max(p.invuln, 1);
+  },
+  // The playfield flips: put everything at its mirrored place, flying the mirrored way.
+  mirrorActors() {
+    const m = o => { o.x = W - o.x; if (o.vx !== undefined) o.vx = -o.vx; };
+    for (const e of this.enemies) {
+      m(e);
+      if (e.hd !== undefined) e.hd = Math.PI - e.hd;
+      if (e.px !== undefined) e.px = W - e.px;
+      if (e.fireXs) e.fireXs = [];   // a gunship's firing marks don't survive the turn
+    }
+    for (const list of [this.pickups, this.parts, this.pops, this.booms]) for (const o of list) m(o);
+    for (const w of this.warns) { w.x = W - w.x; w.dir = Math.PI - w.dir; }
+    if (this.boss) for (const o of this.boss.bonus) if (o.kind === 'loose') m(o);
+    if (this.grav) this.grav.x = W - this.grav.x;
+    this.pBul = []; this.eBul = [];
+  },
+  // Text in the playfield reads the right way round even while it is mirrored.
+  fieldText(ctx, text, x, y, col, opts) {
+    if (!this.mirror) { NES.text(ctx, text, x, y, col, opts); return; }
+    ctx.save(); ctx.translate(x * 2, 0); ctx.scale(-1, 1);
+    NES.text(ctx, text, x, y, col, opts);
+    ctx.restore();
   },
 
   checkBossBeam() {
@@ -813,7 +842,7 @@ Object.assign(Game, {
         }
         SNES.add(ctx, () => NES.draw(ctx, SNES.glow(9 + ((this.t >> 2) & 1) * 2, '#a02060'), x, y));
         NES.disc(ctx, x, y, 5, (this.t >> 2) & 1 ? C.pink : C.magenta);
-        if (o.open < 120 && (this.t >> 3) & 1) NES.text(ctx, 'HIT!', x, y - 14, C.white, { align: 'center' });
+        if (o.open < 120 && (this.t >> 3) & 1) this.fieldText(ctx, 'HIT!', x, y - 14, C.white, { align: 'center' });
         continue;
       }
       SNES.drawRot(ctx, gun, x, y, o.ang);
@@ -853,7 +882,7 @@ Object.assign(Game, {
     pt.dead = true; pt.lift = 0;
     pt.fallT = pt.fall ? 36 : 0; pt.fallDir = Math.random() < 0.5 ? -1 : 1;   // its tower topples and slumps into the rubble
     this.explode(pt.x, pt.y, pt.kind === 'core' ? 24 : 16);
-    if (pt.box) this.dust(B.x + pt.box[0], SIDE_GROUND - B.art.h + pt.box[1] + pt.box[3], pt.box[2]);
+    if (pt.box) this.dust(B.x + (B.flip ? B.len - pt.box[0] - pt.box[2] : pt.box[0]), SIDE_GROUND - B.art.h + pt.box[1] + pt.box[3], pt.box[2]);
     this.punch(pt.kind === 'core' ? 3 : 2, pt.x, pt.y);
     Sound.sfx('boom');
     if (pt.kind === 'turret' && B.def.regrow && !B.regrew) { B.regrew = true; B.regrow = { part: pt, t: 300 }; }
@@ -894,14 +923,19 @@ Object.assign(Game, {
     this.setState('clear');
     this.tallyLeg();   // game.js: shot-down %
     this.legBonuses(B.pass, par);   // game.js: NO DAMAGE and PASSES
+    if (this.mirror) this.startTurn();   // won on a return pass: turn back for the flight home (the carrier lands the usual way)
     Sound.playSong(Sound.SONGS.victory);
   },
 
   drawBoss(ctx) {
     const B = this.boss, A = B.art, bx = B.x, gy = SIDE_GROUND;
     if (B.phase !== 'pass' || bx >= W || bx + B.len <= 0) return;
-    const s0 = Math.max(0, -bx), s1 = Math.min(B.len, W - bx), h = A.hull.height, top = gy - A.h;   // only the slice on screen
-    const fallen = B.parts.filter(q => q.dead && q.box && bx + q.box[0] < W && bx + q.box[0] + q.box[2] > 0);
+    // Only the slice on screen. On a return pass (B.flip) the painting is mirrored about the fortress's
+    // middle, so it keeps its true facing on the mirrored playfield; parts and shots use their game x.
+    const s0 = Math.max(0, B.flip ? bx + B.len - W : -bx), s1 = Math.min(B.len, B.flip ? bx + B.len : W - bx), h = A.hull.height, top = gy - A.h;
+    const fallen = B.parts.filter(q => q.dead && q.box && bx + q.box[0] < W + B.len && bx + q.box[0] + q.box[2] > -B.len);
+    const art = fn => { ctx.save(); if (B.flip) { ctx.translate(bx * 2 + B.len, 0); ctx.scale(-1, 1); } fn(); ctx.restore(); };
+    art(() => {
     ctx.save();   // the intact works, with the fallen bays cut out...
     ctx.beginPath(); ctx.rect(bx + s0, top, s1 - s0, h);
     for (const q of fallen) ctx.rect(bx + q.box[0], top + q.box[1], q.box[2], q.box[3]);
@@ -913,8 +947,15 @@ Object.assign(Game, {
       ctx.drawImage(A.wreck, x0, y0, w, bh, bx + x0, top + y0, w, bh);
       if (q.fallT > 0) this.drawTopple(ctx, A, q, bx, top);
     }
-    if (this.t % 9 === 0) for (const [x, y] of A.stacks) {   // chimney smoke
-      if (bx + x > -10 && bx + x < W + 10) this.parts.push({ x: bx + x + rand(-1, 1), y: top + y, vx: -this.scrollSpeed() - 0.2, vy: -0.4, life: 50, max: 50, cols: [C.lgray, C.gray], sz: 3 });
+    if (B.forkT > 0) for (const tx of A.towers) {   // the helix unzips like a replication fork, baring the spools
+      const sx = bx + tx, k = Math.round((60 - B.forkT) / 4);
+      ctx.fillStyle = (this.t >> 1) & 1 ? C.lime : C.aqua;
+      for (let yy = 0; yy < 70; yy += 2) { const d = Math.round(k * (1 - yy / 70)); ctx.fillRect(sx - 18 - d, yy, 2, 1); ctx.fillRect(sx + 17 + d, yy, 2, 1); }
+    }
+    });
+    if (this.t % 9 === 0) for (const [sx, y] of A.stacks) {   // chimney smoke
+      const x = bx + (B.flip ? B.len - sx : sx);
+      if (x > -10 && x < W + 10) this.parts.push({ x: x + rand(-1, 1), y: top + y, vx: -this.scrollSpeed() - 0.2, vy: -0.4, life: 50, max: 50, cols: [C.lgray, C.gray], sz: 3 });
     }
     for (const q of B.parts) {
       if (!this.onScreen(q, 24)) continue;
@@ -961,12 +1002,6 @@ Object.assign(Game, {
       if (q.shielded && q.kind !== 'core') this.drawShieldRing(ctx, x, y, 10);
     }
     this.drawBonus(ctx, B, A.housing);
-    if (B.forkT > 0) for (const tx of A.towers) {   // the helix unzips like a replication fork, baring the spools
-      const sx = bx + tx, k = Math.round((60 - B.forkT) / 4);
-      if (sx < -30 || sx > W + 30) continue;
-      ctx.fillStyle = (this.t >> 1) & 1 ? C.lime : C.aqua;
-      for (let yy = 0; yy < 70; yy += 2) { const d = Math.round(k * (1 - yy / 70)); ctx.fillRect(sx - 18 - d, yy, 2, 1); ctx.fillRect(sx + 17 + d, yy, 2, 1); }
-    }
     if (B.beamT > 0 && B.beamT < 140 && this.beamCore()) {
       const r = this.bossBeamRay();
       const cols = [C.lime, C.aqua, C.white];
@@ -999,7 +1034,7 @@ Object.assign(Game, {
     for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.fillRect(x + dx * (r - 4), y + dy * (r - 4), 1, 1);
   },
 
-  // COMING ABOUT banner while the ship loops around (drawn in the centered panel).
+  // COMING ABOUT banner while the ship turns around (drawn in the centered panel).
   drawBossText(ctx) {
     const B = this.boss;
     if (!B || B.phase !== 'about') return;

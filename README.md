@@ -349,7 +349,8 @@ or tap) to go on. Held fire doesn't skip it.
   walled citadel, a half-buried foundry or hangar domes dug into a hillside. It rolls in with the
   ground and the scroll slows. Destroy every gun turret, missile launcher, ship elevator (they lift
   planes up to take off), radar mast and reactor core on it to win; towers topple as they fall. Reach
-  its far end with targets left and you loop around for another pass, as over a capital ship. The core stays shielded while the turrets stand (each system's base has its
+  its far end with targets left and the ship turns around: the next pass is flown the other way, right
+  to left, back over the same fortress (and the one after that left to right again). The core stays shielded while the turrets stand (each system's base has its
   own twist on this). From the Magellanic Cloud on, fortresses have a sealed second form too.
   Voss's Citadel is a base with four giant **double-helix towers**: guns ride the base-pair rungs and the
   cores are histone spools wound into the strands.

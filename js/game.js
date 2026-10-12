@@ -211,7 +211,7 @@ const Game = {
   // cold and shots still in the air vanish, so nothing flies on through the end sequences.
   gunsCold() {
     const B = this.boss, K = this.capital;
-    return this.state !== 'play' || !this.player.alive || this.player.loopT > 0 || !!(B && B.dying > 0) || !!(K && K.dying > 0);
+    return this.state !== 'play' || !this.player.alive || this.player.turnT > 0 || !!(B && B.dying > 0) || !!(K && K.dying > 0);
   },
   ceaseFire() { this.pBul = []; this.laser = null; },
 
@@ -264,14 +264,14 @@ const Game = {
     this.formation = { t: 0, ox: 0, spread: 1, bt: 0 };
     this.attackCd = 90;
     this.volleyCd = 150;   // first formation potshot
-    this.boss = null; this.capital = null; this.bossWin = false;
+    this.boss = null; this.capital = null; this.bossWin = false; this.mirror = false;   // mirror: a fortress pass flown right to left
     this.stageHits = 0;
     this.adapt = this.nextAdapt;
     this.formKills = [0, 0, 0];
     const p = this.player;
     p.silenced = [false, false, false];
     p.silenceT = [0, 0, 0];
-    p.shieldT = 0; p.alive = true; p.hidden = false; p.morphT = 0; p.invuln = 0; p.loopT = 0;
+    p.shieldT = 0; p.alive = true; p.hidden = false; p.morphT = 0; p.invuln = 0; p.turnT = 0;
     this.shields = this.maxShields();   // repaired on the carrier before every takeoff
     if (this.special && !this.special.ord) this.special.ammo = this.specialAmmo();   // and rearmed (ordnance isn't: it carries over)
     this.clearSpecialFx();
@@ -404,7 +404,10 @@ const Game = {
     // START opens the game menu on every screen past the title (in menus A picks, so START is free).
     if (Input.just('start') && !['title', 'howto', 'setup', 'pilot'].includes(st)) { this.openGameMenu(); return; }
     this.updateStars(st === 'intro' || st === 'hangar' || st === 'sortie' ? 3 : st === 'takeoff' || st === 'landing' ? 2 : 1);
-    if (this.isSide && !this.inMenu() && !(this.chronoT > 0 && (this.t & 1))) this.scroll += this.scrollSpeed();   // side.js: slower over a fortress
+    if (this.isSide && !this.inMenu() && !(this.chronoT > 0 && (this.t & 1))) {
+      this.scroll += this.scrollSpeed();   // side.js: slower over a fortress
+      this.bgScroll += this.mirror ? -this.scrollSpeed() : this.scrollSpeed();   // the backdrop runs the way you fly
+    }
     if (this.radio && --this.radio.t <= 0) this.radio = this.radioQ.shift() || null;
     switch (this.state) {
       case 'title': this.updateTitle(); break;
@@ -1130,7 +1133,7 @@ const Game = {
     if (p.invuln > 0) p.invuln--; else p.invMax = 0;
     if (p.battCd > 0) p.battCd--;
     if (p.fireCd > 0) p.fireCd--;
-    if (p.loopT > 0) { this.updateLoop(p); return; }   // bosses.js: coming about over a fortress
+    if (p.turnT > 0) { this.updateTurn(p); return; }   // bosses.js: coming about over a fortress
 
     const cur = p.morphT > 0 ? p.nextForm : p.form;
     if (Input.just('transform')) this.cycleForm(1);
@@ -1149,6 +1152,7 @@ const Game = {
     let dx = 0, dy = 0;
     if (Input.pressed('left')) dx--;
     if (Input.pressed('right')) dx++;
+    if (this.mirror) dx = -dx;   // a mirrored pass: the stick still moves the ship the way it's pushed on screen
     if (Input.pressed('up')) dy--;
     if (Input.pressed('down')) dy++;
     // Every form flies in all four directions.
@@ -1397,6 +1401,7 @@ const Game = {
     ctx.save();
     if (sk) ctx.translate(randi(-sk, sk), randi(-sk, sk));   // shake moves the playfield, not the HUD
     if (this.isSide) this.drawSideBG(ctx); else this.drawTopBG(ctx);
+    if (this.mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }   // a return pass over a fortress: the playfield flips, the backdrop doesn't
     if (this.carrier) this.drawCarrier(ctx);
     if (this.capital) this.drawCapital(ctx);
     if (this.boss) this.drawBoss(ctx);
@@ -1409,8 +1414,9 @@ const Game = {
     // Invulnerable: see-through for the first two thirds, then blinking, so you can tell when it ends.
     if (p.alive && !p.hidden) {
       const steady = p.invuln > (p.invMax || 0) / 3, draw = () => this.drawShip(ctx, p.form, p.x, p.y, p.morphT, true, this.isSide, undefined, p.tilt);
-      if (p.loopT > 0) {   // coming about: the ship turns through a loop
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.loopAng); ctx.translate(-p.x, -p.y); draw(); ctx.restore();
+      if (p.turnT > 0) {   // coming about: the ship turns 180 degrees
+        const k = Math.sign(p.turnScale || 1) * Math.max(0.15, Math.abs(p.turnScale));
+        ctx.save(); ctx.translate(Math.round(p.x), 0); ctx.scale(k, 1); ctx.translate(-Math.round(p.x), 0); draw(); ctx.restore();
       } else if (p.invuln <= 0) draw();
       else if (steady) SNES.half(ctx, draw, 0.5);
       else if ((this.t >> 2) & 1) draw();
@@ -1566,7 +1572,7 @@ const Game = {
       // explosions glow: each spark adds light, so dense bursts bloom toward white
       SNES.add(ctx, () => NES.draw(ctx, SNES.glow(q.sz + 1, col), q.x, q.y));
     }
-    for (const q of this.pops) NES.text(ctx, q.text, q.x, q.y, q.col, { align: 'center' });
+    for (const q of this.pops) this.fieldText(ctx, q.text, q.x, q.y, q.col, { align: 'center' });   // bosses.js
   },
 
   // A framed gauge: dark socket, then a fill with a lit top and a shadowed bottom.

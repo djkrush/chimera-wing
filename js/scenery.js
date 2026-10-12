@@ -305,7 +305,7 @@ Object.assign(Game, {
 
   // Side missions: sky, far range, drifting clouds (see-through), near hills, the ground.
   drawSideLayers(ctx) {
-    const S = this.scenery(), s = this.scroll;
+    const S = this.scenery(), s = this.bgScroll;   // runs backward on a mirrored fortress pass
     SNES.bands(ctx, 0, SIDE_GROUND, S.sideSky);
     for (const st of this.stars) {
       if (st.y < 70 && (this.t + st.ph) % 60 < 48) { ctx.fillStyle = st.c; ctx.fillRect(st.x | 0, st.y | 0, 1, 1); }

@@ -244,7 +244,7 @@ The interview kept eight features (some merged) and dropped ten (moved to Later,
 
 | # | Feature | Decision |
 |---|---|---|
-| 1 | Ground fortresses | Kept, changed: side bosses become very long fortresses (never navy ships) flown over in **passes**, with a half-loop come-about between them; ship elevators lift planes; size grows by galaxy; the finale is a base with **double-helix towers** |
+| 1 | Ground fortresses | Kept, changed: side bosses become very long fortresses (never navy ships) flown over in **passes**, with a 180-degree come-about between them (each extra pass flown the other way); ship elevators lift planes; size grows by galaxy; the finale is a base with **double-helix towers** |
 | 2 | Parts that change the fight | Kept for fortresses and capital ships: **weak point opens**, **guns stop while a part is loose** (they resume as before once it dies), **hidden bonus**. Points only. "Frantic" dropped |
 | 4 | Multi-section bosses | Kept: a **second form** opens when the first form's targets are down. Every boss from the Magellanic Cloud on; the Milky Way stays single-form |
 | 6 | Readable turret patterns | Kept for fortresses and capital ships; **scripted volleys** (18) folded in |
@@ -280,9 +280,10 @@ The interview kept eight features (some merged) and dropped ten (moved to Later,
   boss's layout flavor (std, hive, twinCore). Part hp stays as today (`BASE_PART` times `def.hp`, `hpMul()`).
 - **Passes.** The fortress scrolls in with the ground and never stops the scroll (no `scrollLock`); it moves at
   about 1 px a frame, so a pass of a 3-screen fortress takes about 28 seconds. When its right end leaves the
-  left edge with targets left, the ship flies a **half-loop** (about 70 frames, controls locked, enemy bullets
+  left edge with targets left, the ship **turns 180 degrees** (about 70 frames, controls locked, enemy bullets
   cleared, the ground keeps scrolling), the screen shows COMING ABOUT / PASS n / n TARGETS LEFT as on capital
-  ships, and the fortress rolls in again from the right with its surviving targets. Hit tests and turrets
+  ships, and the next pass is flown **the other way** (right to left, then left to right again), meeting the
+  fortress from the end it just left, with its surviving targets. (Changed after M5 shipped: it was a loop.) Hit tests and turrets
   only work on the part of the fortress that's on screen.
 - **Ship elevators** replace hangars on fortresses (capital ships keep hangars): a lift platform rises out of
   a pit and a plane takes off from it (the boss's `launch` type). The elevator is the target. NEST's elevators

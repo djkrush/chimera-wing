@@ -7,7 +7,7 @@
 
 Object.assign(Game, {
   initSide() {
-    this.scroll = 0;
+    this.scroll = 0; this.bgScroll = 0;
     const s = this.stage;
     const kinds = ['migLine', 'migLine', 'migSwoop', 'migRear', 'bomber', 'sam', 'sam', ...this.systemSideKinds()];
     if (s >= 4) kinds.push('tankCol');

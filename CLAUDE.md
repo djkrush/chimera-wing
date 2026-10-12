@@ -173,8 +173,13 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   second time with `wreck` set (rubble in every bay) for `A.wreck`, which shows through a bay once its
   target falls (`drawTopple` tips the old structure into it). The fortress lives in scroll coordinates
   (`B.wx`; the scroll slows to `scrollSpeed()` 1 over it), so it stays on the terrain. When its far end
-  passes with targets left, the ship flies a loop (`startLoop`/`updateLoop`, `p.loopT`) and it comes
-  round again (`B.pass`). Only on-screen parts fire or can be hit (`bossLive()`). Elevators lift planes
+  passes with targets left, the ship turns 180 degrees (`startTurn`/`updateTurn`, `p.turnT`) and it comes
+  round again (`B.pass`), flown the other way. A reversed pass keeps the game logic flying right and
+  mirrors the playfield instead: `this.mirror` flips everything `drawWorld` draws after the backdrop (which
+  runs backward on `bgScroll`), swaps left and right on the stick, and `mirrorActors()` mirrors everything in
+  flight once so nothing jumps. The fortress itself is mirrored in game x (`B.flip`: parts at `len - sx`, its
+  painting flipped about its middle) so it keeps its true facing. Text in the playfield goes through
+  `fieldText()`. Winning on a reversed pass turns the ship back before the landing. Only on-screen parts fire or can be hit (`bossLive()`). Elevators lift planes
   (`q.lift`, then `bossLaunch`). Win = every target dead. The fortress is scenery: shots pass through it
   and the ship can fly over the whole screen. `FORT_TALL` gives a style a taller sheet (the helix towers).
 - **Boss programs, reactions and second forms** (`bosses.js`, shared with `capital.js`): guns fire by

@@ -190,7 +190,7 @@ Object.assign(Game, {
       (ctx, x, y, hi) => this.howArtStage(ctx, x, y, ['v', 's', 'raid', 'bonus', (this.t >> 7) & 1 ? 'v' : 's', 'raid'][hi]));
     page('WHAT IS A STRONGHOLD?', [
       'EACH PLANET\'S LAST MISSION. IT OPENS ONCE THE OTHERS ARE FLOWN, AND ENDS IN A BOSS:',
-      'A GROUND FORTRESS SEVERAL SCREENS LONG (DESTROY EVERY TURRET, LAUNCHER, ELEVATOR, RADAR AND CORE) OR A CAPITAL SHIP THAT FLIES UNDER YOU. MISS A TARGET AND YOU COME ABOUT FOR ANOTHER PASS.'],
+      'A GROUND FORTRESS SEVERAL SCREENS LONG (DESTROY EVERY TURRET, LAUNCHER, ELEVATOR, RADAR AND CORE) OR A CAPITAL SHIP THAT FLIES UNDER YOU. MISS A TARGET AND YOU TURN BACK FOR ANOTHER PASS.'],
     (ctx, x, y) => {
       if ((this.t >> 8) & 1) {
         const hull = this.capitalArt(this.systemDef().capital).hull, s = Math.min(140 / hull.width, 180 / hull.height);
