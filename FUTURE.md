@@ -25,7 +25,7 @@ Each milestone is a release the game can ship on its own. Items link to the cata
 | M2 | **Arsenal and economy** (shipped, see the README) | Ordnance, barrier and escort modules, Mk II / Mk III upgrades, a price table, supply raids, save v4 | Gives credits a use in every galaxy (see Economy) |
 | M3 | **Vertical stages** (shipped, see the README) | Traffic between squadrons, gunship mini-bosses, squadron bonus, rear attacks, fire budgets, shot-down %, bullet types by color, off-screen warnings, screen shake | The vertical stages repeat the same five waves; this makes them a 1942-style run |
 | M4 | **Hulls and the gun ladder** (shipped, see the README) | Two guns per form (a start gun and a market upgrade), one form per gun, 16 new guns, gun levels bought at markets, specials tied to hulls, two new hulls, pilot perks with a mechanic, unique hull art | Every hull becomes its own ship, and credits get a steady use in every galaxy |
-| M5 | **Bosses and rewards** (each feature needs an interview first, see the M5 spec) | Side bosses become ground fortresses, part-reactive and multi-section bosses, escape timers, readable turret patterns, boss %, chains, grazing, weapon challenges, secrets | Rewards for playing well, not just for playing longer |
+| M5 | **Bosses and rewards** (interviewed, see the M5 spec) | Side bosses become long ground fortresses flown in passes, a double-helix finale, part-reactive bosses, second forms, readable turret patterns, PASSES and NO DAMAGE bonuses, color chains, gun challenges | Rewards for playing well, not just for playing longer |
 | M6 | **Stages** (each feature needs an interview first, see the M6 spec) | Branching legs, new mission kinds, risk contracts, hazards, checkpoints, speed control, weapon-swap beam, planet briefings | Variety between missions late in the campaign |
 | — | **Later** | Carrier upgrades, card game, music, passive slots, planet reputation, more galaxies, touch polish, save slots, score attack | Worth doing, but they don't fix the long-campaign problem |
 
@@ -238,34 +238,147 @@ gates allow (LV3, LV4, LV5), on top of the hulls and the M2 sinks:
 The SPHINX (60k) and a second hull's guns are the stretch goals on top. Leveling every gun in the game
 costs about 225k, so no one does it all. If the climb feels slow, lower `GUN_PRICE` for rungs 4 to 8
 first, then the level multipliers.
-### M5: bosses and rewards (interview first)
+### M5: bosses and rewards (interviewed 2026-10-11, spec awaiting OK)
 
-Like M6, M5 is a list of candidate features. **Every feature needs an interview with the user before it
-gets a spec**: keep, change or drop it, then settle the open questions below. Only interviewed features
-are written up (rules, numbers, files, a build step) and go into M5; a dropped feature moves to the
-catalog's Later list with a note saying why. Interview one feature at a time and record the answers here.
-The catalog sections Bosses (M5) and Rewards (M5) hold the background for each.
+The interview kept eight features (some merged) and dropped ten (moved to Later, with the reason). Kept:
 
-| Feature | Status | Questions for the interview |
+| # | Feature | Decision |
 |---|---|---|
-| Ground fortresses instead of beached warships | draft written (catalog), needs interview | Are CITADEL, FOUNDRY and NEST the right three styles, and which boss gets which? How should destruction look? Should fortresses also get M5's multi-section or part-reactive rules? |
-| Parts that change the fight | needs interview | Which reactions (a weak point opens, the boss goes frantic, guns stop while parts fly loose)? Side fortresses, capital ships or both? |
-| Twin bosses | needs interview | A pair of capital ships, a pair of fortresses, or both? What happens if the wrong one dies first? |
-| Multi-section bosses | needs interview | How many sections? Does a fortress break open into a second form? Which bosses? |
-| Ordered locks | needs interview | Which epigenetic order to teach (for example a demethylase before a histone core)? How is the order shown on screen? |
-| Readable turret patterns | needs interview | Fixed volleys tied to a capital ship's rotation, side fortress turrets, or both? |
-| Boss destruction % and escape timers | needs interview | Does a boss leave after a time limit? Pay per target killed before it escapes, or a percent bonus? Does a capital ship's last pass count as its escape? |
-| Color chains | needs interview | Chain gray (methylated) or gold (acetylated) planes, or both? What does a chain pay, and how is it shown? |
-| Earn the special in flight | needs interview | What earns a use (shooting bullets, a kill streak)? Does it fit the low SPC stats from the stats patch? |
-| Weapon challenges | needs interview | Which challenges (hits without a miss, kills with one gun)? Per gun, tied to M4's gun levels? What do they pay? |
-| Grazing | needs interview | Points only, or a meter that pays out? Does it reward risk too much now that shields are low? |
-| Timed pickups | needs interview | Which pickups lose value over time? Points or credits? |
-| Hidden secrets | needs interview | Where do they hide (scenery, fortress parts, off the path)? What do they give? |
-| Destroy-everything and no-hit bonuses | needs interview | Per leg or per mission? How do they relate to the shot-down % that already shipped? |
-| Collisions cost power, not a hit | needs interview | With M4's bought gun levels, should a collision drop a gun level for the leg, or keep costing a shield? |
-| Fair homing for divers | needs interview | Widen the dead zone above the ship? Do divers stop firing when close? |
-| Boss in a band | needs interview | Use the heavy's movement rule for new free-flying vertical bosses? Which bosses would those be? |
-| Scripted volleys | needs interview | Hand-made bursts in set pieces: which set pieces? |
+| 1 | Ground fortresses | Kept, changed: side bosses become very long fortresses (never navy ships) flown over in **passes**, with a half-loop come-about between them; ship elevators lift planes; size grows by galaxy; the finale is a base with **double-helix towers** |
+| 2 | Parts that change the fight | Kept for fortresses and capital ships: **weak point opens**, **guns stop while a part is loose** (they resume as before once it dies), **hidden bonus**. Points only. "Frantic" dropped |
+| 4 | Multi-section bosses | Kept: a **second form** opens when the first form's targets are down. Every boss from the Magellanic Cloud on; the Milky Way stays single-form |
+| 6 | Readable turret patterns | Kept for fortresses and capital ships; **scripted volleys** (18) folded in |
+| 7 | Boss % and escape | Changed: bosses never escape. A **PASSES** bonus (points and credits) pays for finishing in few passes |
+| 8 | Color chains | Kept: plain (methylated, gray chain), gold (acetylated) and red planes chain. Points only |
+| 10 | Weapon challenges | Changed: one kill-count challenge per gun; finishing it makes all that gun's levels **25% off** |
+| 14 | No-hit bonus | Kept, per leg: **NO DAMAGE** on the clear screen, points and credits (PERFECT already covers destroy-everything) |
+
+#### 1. Fortresses (`bosses.js`)
+
+- **Look.** No hulls, keels, bows, legs or shadow gap: the fortress is built into the ground (foundations under
+  `SIDE_GROUND`, earth berms at both ends in the planet's terrain colors), reinforced concrete and armor plate,
+  the boss palette only as trim and lights, hazard stripes, scorch marks. Three `BASE_STYLES` replace
+  battleship, destroyer and carrier, each painted as repeating segments along any length:
+  - **CITADEL** (was battleship): stepped walls, corner towers carrying the turrets, roof silo doors for the
+    launchers, radar masts, the core behind armored glass. HISTONE BUNKER, X-INACTIVATOR, HDAC FORTRESS, CTCF BARRIER.
+  - **FOUNDRY** (was destroyer): a long low works of half-buried bunkers with gun slits, smokestacks, cooling
+    towers, conveyor gantries, the core in a reactor hall. DNMT1 COPIER, IMPRINT KEEP, DNMT3 FOUNDRY, HP1 BASTION.
+  - **NEST** (was carrier): domed hangar mounds dug into a hillside, elevator pits, launch rails, a buried
+    reactor dome. HIVE NEST, THE REMODELER, SIRTUIN SPIRE.
+  - **HELIX** (new, VOSS'S CITADEL only): a low armored base with four giant **double-helix towers** rising off
+    the top of the screen. Base-pair rungs carry turrets, histone spools wound into the strands are the cores.
+- **Size by galaxy** (one screen = 424 px; targets are form 1 + form 2):
+
+  | Galaxy | Length | Targets | Passes a good player needs |
+  |---|---|---|---|
+  | Milky Way | 3 screens (about 1,270 px) | 10 to 14 | about 3 |
+  | Magellanic Cloud | 4 screens (about 1,700 px) | 16 to 20 | about 4 |
+  | Andromeda | 5 screens (about 2,120 px) | 22 to 28 | about 5 |
+  | Voss's Citadel | 6 screens | about 32 | 6 or more |
+
+  `BASE_LAYOUTS` become per-galaxy count tables (turret, launcher, elevator, radar, core), keeping each
+  boss's layout flavor (std, hive, twinCore). Part hp stays as today (`BASE_PART` times `def.hp`, `hpMul()`).
+- **Passes.** The fortress scrolls in with the ground and never stops the scroll (no `scrollLock`); it moves at
+  about 1 px a frame, so a pass of a 3-screen fortress takes about 28 seconds. When its right end leaves the
+  left edge with targets left, the ship flies a **half-loop** (about 70 frames, controls locked, enemy bullets
+  cleared, the ground keeps scrolling), the screen shows COMING ABOUT / PASS n / n TARGETS LEFT as on capital
+  ships, and the fortress rolls in again from the right with its surviving targets. Hit tests and turrets
+  only work on the part of the fortress that's on screen.
+- **Ship elevators** replace hangars on fortresses (capital ships keep hangars): a lift platform rises out of
+  a pit and a plane takes off from it (the boss's `launch` type). The elevator is the target. NEST's elevators
+  launch swarms as today's `launch` shield rule does.
+- **Shield rules** carry over unchanged (`turrets`, `launch`, `swapCore`, `swapTurret`), counting the targets
+  of the current form. DNMT1's regrowing turret stays.
+- **Destruction.** Each target leaves a wreck painted into the fortress; towers topple, walls slump into
+  smoke and dust (gray `parts` puffs rising and drifting with the scroll). When the last target falls,
+  explosions ripple along the visible length, then the 20,000-point win as today.
+- **Docs.** CLAUDE.md (art direction: capital ships stay Yamato and Star Destroyer warships; side bosses are
+  ground fortresses), README, the `bosses.js` header, HOW TO's missions page, and Mira's `base` hint.
+
+#### 2. Parts that change the fight (both boss kinds)
+
+Each boss gets reactions from its style (see Where, below). All of them pay **points only**.
+
+- **Weak point opens.** A guard part (a radar mast, a smokestack, a capital ship's bridge dome) protects a
+  sealed hatch. Destroy the guard and the hatch opens for 8 seconds, glowing: a hit in that time pops it for
+  5,000 points. Missed: it reseals for good.
+- **Loose part.** When a turret tower's base is destroyed, its top breaks free and drifts slowly toward the
+  ship as a free target (hp like a turret, sparks trailing). While it's loose, every turret within 120 px of
+  where it broke off holds fire. Destroy it for 1,500 points; the guns then resume as before.
+- **Hidden bonus.** Destroy every turret before the radar (the control tower). The radar's wreck then spills
+  five gold chips that fall and hang for 5 seconds: 1,000 points each when you fly into them.
+- **Where:** CITADEL and battleship/twin capital ships have **loose parts**; FOUNDRY, NEST, destroyer and
+  carrier capital ships have **weak points**; every boss that mounts a radar has the **hidden bonus**
+  (capital ships gain one radar target for it). HELIX has all three.
+
+#### 4. Second forms (both boss kinds, Magellanic Cloud on)
+
+- A boss's targets are split into form 1 (the outer guns, launchers, elevators or hangars, radar) and
+  form 2 (the cores plus 2 or 3 inner guns). Form 2's targets are drawn as sealed armor until form 1 is down.
+- **Fortress:** when form 1 falls, the outer walls crumble in a dust burst along the visible length and the
+  inner keep / reactor hall / buried dome rises a few pixels into view with form 2's targets. The HELIX
+  towers' strands split apart (like a replication fork) to bare the histone spools.
+- **Capital ship:** armor plates along the spine blow off as debris and open a glowing reactor trench with
+  form 2's targets. If form 1 falls mid-pass, form 2 opens at once; the pass goes on.
+- A scripted volley (6) marks the change. Milky Way bosses keep one form with the cores in it, as today.
+
+#### 6. Readable turret patterns and scripted volleys
+
+- Every turret, launcher and core runs a **fixed program** on a beat instead of random cooldowns, so a
+  fight can be learned. A program is a short list of steps such as `aim2` (an aimed pair), `fan3` (a 3-way
+  fan straight at its facing), `wait`, `ring` (a ring at a fixed rotation). Turrets of a group fire in a
+  ripple, left to right, a few frames apart. Difficulty (`lvl`) adds steps or shortens waits, never randomness.
+- Capital-ship turrets tie their volleys to the ship's heading: a `side` step fires broadside straight left
+  and right of the hull, and the spin fires one fixed spiral from each core while the ship turns.
+- **Scripted volleys** are hand-made bursts at set pieces: when a second form opens, when a fortress rolls in
+  for each pass after the first (one ring from its first core), and the HELIX towers' spirals.
+- Same bullet kinds and caps as today (`eShot`, `eBulRoom`); EMP still jams them.
+
+#### 7. PASSES bonus (both boss kinds)
+
+- **Par** = 3 passes in the Milky Way, 4 in the Magellanic Cloud, 5 in Andromeda, 6 for the finale. On the
+  clear screen, `steps = max(0, par + 1 - passes)` pays 5,000 points and round10(100 + 40 x tier) credits a
+  step (into `mission.bonusCr`), shown as PASSES n under SHOT DOWN. Finishing at par pays one step.
+- Bosses never leave.
+
+#### 8. Color chains (all stages)
+
+- Kills are tagged by the plane's color: plain (gray chain), gold (acetylated) or red. Three kills in a row
+  of the same color start a chain; each further link pays 100, 200, 400, 800, then 1,600 points per link.
+  A kill of another color, or 3 seconds without a kill, ends it. Boss parts, ground targets and methylators
+  don't count and don't break it.
+- HUD: a small CHAIN xN counter in the chain's color under the score while a chain runs, and a popup with
+  the link's points.
+
+#### 10. Gun challenges (save v7)
+
+- Every gun counts kills made with it (`camp.gunKills[id]`): planes and ground units hit last by a bullet
+  of that gun, including copies fired by the Wingman, side fighters and option trail. Specials and ordnance
+  don't count.
+- Target = 100 + 50 x rung kills (Twin cannon 100, Free Way 500). When it's reached, every remaining level of
+  that gun is 25% off. It stacks with MAVERICK's perk (0.75 x 0.75).
+- Shown as `KILLS 87/150` on the hangar's gun row and on the market's GUN LEVELS page, then `CHALLENGE -25%`.
+  A popup GUN CHALLENGE DONE when it's reached in flight (not a radio message).
+- `migrateV6()` (v6 to v7) adds an empty `gunKills`. Test campaigns don't count.
+
+#### 14. NO DAMAGE bonus (per leg)
+
+- A leg in which nothing reached `takeHit()` (shield, barrier or Battloid armor) shows NO DAMAGE on the
+  clear screen under SHOT DOWN: 5,000 points and round10(100 + 40 x tier) credits. A silencing beam isn't
+  a hit. Every leg counts, capital and challenge legs too.
+
+#### Build steps
+
+1. **Fortress engine:** long scrolling fortress, passes and the half-loop come-about, elevators, size tables;
+   first with the CITADEL art. Mira's `base` hint rewritten.
+2. **FOUNDRY and NEST art**, destruction (toppling, dust), and the docs.
+3. **HELIX finale.**
+4. **Turret programs** and scripted volleys on fortresses and capital ships.
+5. **Reactions:** weak point, loose part, hidden bonus (radar targets added to capital ships).
+6. **Second forms** on fortresses and capital ships.
+7. **PASSES, NO DAMAGE and color chains.**
+8. **Gun challenges**, save v7.
+9. Tuning, HOW TO pages, README and CLAUDE.md.
 
 ### M6: stages (interview first)
 
@@ -486,6 +599,17 @@ Candidates only: each needs an interview before it is planned (see the M6 spec).
 
 ### Later
 
+- **Dropped from M5 in the interview (2026-10-11):**
+  - **Twin bosses:** passes, second forms and reactions already add enough to each boss fight.
+  - **Ordered locks:** not wanted.
+  - **Earn the special in flight:** breaks the rule that nothing is earned in flight; specials come from SPC and markets.
+  - **Grazing:** rewards risk while shields are low.
+  - **Timed pickups:** the reactions' bonus drops already cover it.
+  - **Hidden secrets:** not wanted.
+  - **Collisions cost a gun level:** gun levels are bought, so they aren't taken away in flight.
+  - **Fair homing for divers:** already fair (divers stop steering at y = 170 and don't fire within 24 px above you).
+  - **Boss in a band:** capital ships with passes and second forms are the vertical boss.
+  - **Frantic parts** (from Parts that change the fight): not wanted; the other three reactions stay.
 - **Space carrier upgrades.** Spend credits on the carrier itself: a faster jump drive (shorter travel),
   a repair bay (start missions with bonus shields), a hangar for a second ship, deck guns that cover
   takeoffs and landings, a science lab that raises TET capsule drops, and a cosmetic paint shop. Also the
