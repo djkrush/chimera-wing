@@ -188,7 +188,7 @@ const Game = {
   special: null, lastSpecial: 0, laser: null, crushT: 0,   // mission special weapon
   pickups: [], radioQ: [], hintsSeen: new Set(),           // TET capsules, queued radio, Mira's tips
   camp: null, mission: null, inBase: false, carrier: null, // campaign (campaign.js), carrier (carrier.js)
-  capital: null, legBoss: false, scrollLock: false,        // capital ship (capital.js); leg ends in a boss; base arrived
+  capital: null, legBoss: false,                           // capital ship (capital.js); leg ends in a boss
   wingT: 0, tetT: 0, lastBossName: '',
   warns: [], shake: 0, opts: { shake: true },               // edge warnings, screen shake, options
   tally: { n: 0, k: 0 }, shotDown: null,                    // shot-down % (tallyLeg)
@@ -210,7 +210,7 @@ const Game = {
   // cold and shots still in the air vanish, so nothing flies on through the end sequences.
   gunsCold() {
     const B = this.boss, K = this.capital;
-    return this.state !== 'play' || !this.player.alive || !!(B && B.dying > 0) || !!(K && K.dying > 0);
+    return this.state !== 'play' || !this.player.alive || this.player.loopT > 0 || !!(B && B.dying > 0) || !!(K && K.dying > 0);
   },
   ceaseFire() { this.pBul = []; this.laser = null; },
 
@@ -262,14 +262,14 @@ const Game = {
     this.formation = { t: 0, ox: 0, spread: 1, bt: 0 };
     this.attackCd = 90;
     this.volleyCd = 150;   // first formation potshot
-    this.boss = null; this.capital = null; this.bossWin = false; this.scrollLock = false;
+    this.boss = null; this.capital = null; this.bossWin = false;
     this.stageHits = 0;
     this.adapt = this.nextAdapt;
     this.formKills = [0, 0, 0];
     const p = this.player;
     p.silenced = [false, false, false];
     p.silenceT = [0, 0, 0];
-    p.shieldT = 0; p.alive = true; p.hidden = false; p.morphT = 0; p.invuln = 0;
+    p.shieldT = 0; p.alive = true; p.hidden = false; p.morphT = 0; p.invuln = 0; p.loopT = 0;
     this.shields = this.maxShields();   // repaired on the carrier before every takeoff
     if (this.special && !this.special.ord) this.special.ammo = this.specialAmmo();   // and rearmed (ordnance isn't: it carries over)
     this.clearSpecialFx();
@@ -402,7 +402,7 @@ const Game = {
     // START opens the game menu on every screen past the title (in menus A picks, so START is free).
     if (Input.just('start') && !['title', 'howto', 'setup', 'pilot'].includes(st)) { this.openGameMenu(); return; }
     this.updateStars(st === 'intro' || st === 'hangar' || st === 'sortie' ? 3 : st === 'takeoff' || st === 'landing' ? 2 : 1);
-    if (this.isSide && !this.inMenu() && !this.scrollLock && !(this.chronoT > 0 && (this.t & 1))) this.scroll += 1.5;   // a boss base stops the scroll
+    if (this.isSide && !this.inMenu() && !(this.chronoT > 0 && (this.t & 1))) this.scroll += this.scrollSpeed();   // side.js: slower over a fortress
     if (this.radio && --this.radio.t <= 0) this.radio = this.radioQ.shift() || null;
     switch (this.state) {
       case 'title': this.updateTitle(); break;
@@ -1081,6 +1081,7 @@ const Game = {
     if (p.invuln > 0) p.invuln--; else p.invMax = 0;
     if (p.battCd > 0) p.battCd--;
     if (p.fireCd > 0) p.fireCd--;
+    if (p.loopT > 0) { this.updateLoop(p); return; }   // bosses.js: coming about over a fortress
 
     const cur = p.morphT > 0 ? p.nextForm : p.form;
     if (Input.just('transform')) this.cycleForm(1);
@@ -1103,7 +1104,7 @@ const Game = {
     if (Input.pressed('down')) dy++;
     // Every form flies in all four directions.
     if (this.isSide) {
-      const maxX = this.boss ? W - 10 : W - 164;   // at a boss base you can fly the whole screen
+      const maxX = this.boss ? W - 10 : W - 164;   // over a fortress you can fly the whole screen
       p.x = clamp(p.x + dx * sp, 18, maxX);
       p.y = clamp(p.y + dy * sp, 22, SIDE_GROUND - 14);
     } else {
@@ -1221,14 +1222,14 @@ const Game = {
     if (o.dead || o.x < -8 || o.x > W + 8 || o.y < -8 || o.y > H + 8) return false;
     if (this.enemies.includes(o)) return true;
     const B = this.boss;
-    if (B && B.parts.includes(o)) return !B.dying && !B.entering && !o.shielded;
+    if (B && B.parts.includes(o)) return this.bossLive().includes(o) && !o.shielded;
     return this.capitalOnScreen().includes(o);
   },
 
   findTarget(x, y) {
     let best = null, bd = Infinity;
     const side = this.isSide;
-    const all = [...this.enemies, ...(this.boss ? this.boss.parts : []), ...this.capitalOnScreen()];
+    const all = [...this.enemies, ...this.bossLive(), ...this.capitalOnScreen()];
     for (const o of all) {
       if (!this.targetable(o)) continue;
       const behind = side ? o.x < x : o.y > y;   // prefer targets in front of the missile
@@ -1358,7 +1359,9 @@ const Game = {
     // Invulnerable: see-through for the first two thirds, then blinking, so you can tell when it ends.
     if (p.alive && !p.hidden) {
       const steady = p.invuln > (p.invMax || 0) / 3, draw = () => this.drawShip(ctx, p.form, p.x, p.y, p.morphT, true, this.isSide, undefined, p.tilt);
-      if (p.invuln <= 0) draw();
+      if (p.loopT > 0) {   // coming about: the ship turns through a loop
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.loopAng); ctx.translate(-p.x, -p.y); draw(); ctx.restore();
+      } else if (p.invuln <= 0) draw();
       else if (steady) SNES.half(ctx, draw, 0.5);
       else if ((this.t >> 2) & 1) draw();
     }
@@ -1402,7 +1405,7 @@ const Game = {
       case 'intro': this.drawIntro(ctx); break;
       case 'hangar': this.drawHangar(ctx); break;
       case 'takeoff': case 'landing': this.drawCarrierText(ctx); break;
-      case 'play': this.drawCapitalText(ctx); break;
+      case 'play': this.drawCapitalText(ctx); this.drawBossText(ctx); break;
       case 'clear':
         if (this.bossWin && this.stateT > 30) {
           NES.text(ctx, this.lastBossName, 128, 86, C.gold, { align: 'center', shadow: C.darkred });
@@ -1560,12 +1563,11 @@ const Game = {
     NES.text(ctx, 'LV', W - 42, 231, C.red);
     NES.text(ctx, String(this.camp ? this.camp.level : 1).padStart(2, '0'), W - 22, 231, C.white);
 
-    if (this.boss && !this.radio) {
-      const B = this.boss;
-      const tot = B.parts.reduce((s, q) => s + q.max, 0);
-      const cur = B.parts.reduce((s, q) => s + Math.max(0, q.hp), 0);
-      NES.text(ctx, this.villain() === 'echo' ? 'ECHO' : 'VOSS', 4, 11, CAST[this.villain()].col);
-      this.drawBar(ctx, 40, 12, W - 80, 5, cur / tot, C.pink);
+    if (this.boss && !this.radio) {   // fortress: targets left, and which pass this is
+      const B = this.boss, left = this.bossLeft();
+      NES.text(ctx, 'PASS ' + B.pass, 4, 11, C.gold);
+      this.drawBar(ctx, 56, 12, W - 112, 5, left / B.parts.length, C.pink);
+      NES.text(ctx, String(left), W - 4, 11, C.white, { align: 'right' });
     }
     if (this.capital && !this.radio) {   // capital ship: targets left, and which pass this is
       const K = this.capital, left = this.capitalLeft();

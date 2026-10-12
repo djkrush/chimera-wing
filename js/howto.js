@@ -181,11 +181,15 @@ Object.assign(Game, {
       (ctx, x, y, hi) => this.howArtStage(ctx, x, y, ['v', 's', 'raid', 'bonus', (this.t >> 7) & 1 ? 'v' : 's', 'raid'][hi]));
     page('WHAT IS A STRONGHOLD?', [
       'EACH PLANET\'S LAST MISSION. IT OPENS ONCE THE OTHERS ARE FLOWN, AND ENDS IN A BOSS:',
-      'A GROUNDED WARSHIP (DESTROY EVERY TURRET, LAUNCHER, HANGAR, RADAR AND CORE) OR A CAPITAL SHIP THAT FLIES UNDER YOU (HIT ITS TARGETS AS IT PASSES).'],
+      'A GROUND FORTRESS SEVERAL SCREENS LONG (DESTROY EVERY TURRET, LAUNCHER, ELEVATOR, RADAR AND CORE) OR A CAPITAL SHIP THAT FLIES UNDER YOU. MISS A TARGET AND YOU COME ABOUT FOR ANOTHER PASS.'],
     (ctx, x, y) => {
-      const hull = (this.t >> 8) & 1 ? this.capitalArt(this.systemDef().capital).hull : this.bossArt(this.systemDef().boss).hull;
-      const s = Math.min(140 / hull.width, 180 / hull.height);
-      ctx.drawImage(hull, Math.round(x - hull.width * s / 2), Math.round(y - hull.height * s / 2), Math.round(hull.width * s), Math.round(hull.height * s));
+      if ((this.t >> 8) & 1) {
+        const hull = this.capitalArt(this.systemDef().capital).hull, s = Math.min(140 / hull.width, 180 / hull.height);
+        ctx.drawImage(hull, Math.round(x - hull.width * s / 2), Math.round(y - hull.height * s / 2), Math.round(hull.width * s), Math.round(hull.height * s));
+      } else {   // a stretch of the fortress, half size
+        const hull = this.bossArt(this.systemDef().boss).hull, sx = (hull.width >> 1) - 140;
+        ctx.drawImage(hull, sx, 0, 280, hull.height, x - 70, Math.round(y - hull.height / 4), 140, hull.height >> 1);
+      }
     });
     page('WHAT IF I GET SHOT DOWN?', [
       'THERE ARE NO LIVES. SHIELDS SOAK HITS. AT ZERO THE HUD FLASHES DANGER, AND ONE MORE HIT FAILS THE MISSION.',

@@ -173,10 +173,10 @@ Object.assign(Game, {
   },
 
   // ---- Hitting things that aren't bullets ------------------------------------------------
-  // Everything a gun can hurt right now: planes, a boss warship's parts and a capital ship's targets.
+  // Everything a gun can hurt right now: planes, a fortress's parts and a capital ship's targets.
   allTargets() {
-    const out = this.enemies.filter(e => !e.dead).map(o => ({ o, r: ENEMY[o.type].hit, kind: 'e' })), B = this.boss;
-    if (B && !B.dying && !B.entering && B.x <= W) for (const pt of B.parts) if (!pt.dead) out.push({ o: pt, r: pt.r, kind: 'p' });
+    const out = this.enemies.filter(e => !e.dead).map(o => ({ o, r: ENEMY[o.type].hit, kind: 'e' }));
+    for (const pt of this.bossLive()) out.push({ o: pt, r: pt.r, kind: 'p' });
     for (const q of this.capitalOnScreen()) out.push({ o: q, r: q.r, kind: 'c' });
     return out;
   },
@@ -589,7 +589,7 @@ Object.assign(Game, {
       } else if (b.kind === 'grenade') { b.vx *= 0.96; b.vy *= 0.96; }
     } else if (b.kind === 'burn') {     // fire on the ground, scrolling away with it
       if (this.isSide) {
-        if (b.y < SIDE_GROUND - 4) b.vy = Math.min(4, b.vy + 0.2); else { b.y = SIDE_GROUND - 4; b.vy = 0; b.vx = -1.5; }
+        if (b.y < SIDE_GROUND - 4) b.vy = Math.min(4, b.vy + 0.2); else { b.y = SIDE_GROUND - 4; b.vy = 0; b.vx = -this.scrollSpeed(); }
       }
       if (this.t % 3 === 0) this.parts.push({ x: b.x + rand(-b.zone.r, b.zone.r) * 0.7, y: b.y, vx: 0, vy: -0.6, life: 10, max: 10, cols: [C.yellow, C.orange, C.red], sz: 1 });
     } else if (b.kind === 'orbit' && b.orbit) {   // circle the ship, blocking bullets; then fly off ahead
@@ -618,8 +618,7 @@ Object.assign(Game, {
     this.punch(R >= 28 ? 1.5 : 1, b.x, b.y);
     Sound.sfx('explode');
     for (const e of this.enemies) if (!e.dead && Math.hypot(e.x - b.x, e.y - b.y) < R + ENEMY[e.type].hit) this.damageEnemy(e, d, b.form);
-    const B = this.boss;
-    if (B && !B.dying && !B.entering) for (const pt of B.parts) if (!pt.dead && Math.hypot(pt.x - b.x, pt.y - b.y) < R + pt.r) this.damageBossPart(pt, d, b.form, pt.x, pt.y);
+    for (const pt of this.bossLive()) if (Math.hypot(pt.x - b.x, pt.y - b.y) < R + pt.r) this.damageBossPart(pt, d, b.form, pt.x, pt.y);
     for (const q of this.capitalOnScreen()) if (Math.hypot(q.x - b.x, q.y - b.y) < R + q.r) this.damageCapTarget(q, d, b.form, q.x, q.y);
   },
 

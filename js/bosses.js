@@ -1,216 +1,222 @@
 'use strict';
-// Side-mission bosses: grounded warships. At the end of an assault a battleship, Star Destroyer or
-// drone carrier sits on its landing legs, bow toward you, and the scroll stops when it arrives. To win,
-// destroy every target on it: gun turrets, missile launchers, fighter hangars, radar masts and reactor
-// cores. Each system's ship adds a twist through its shield rule, and some rebuild a turret. Vertical
+// Side-mission bosses: ground fortresses. At the end of an assault the scroll slows and a fortress
+// several screens long rolls in with the ground: walls, towers, missile silos and elevator pits built
+// into the earth. Fly its length and destroy every target on it: gun turrets, missile launchers, ship
+// elevators (they lift planes up to take off), radar masts and reactor cores. Reach its far end with
+// targets left and the ship loops around while the fortress comes round again, for as many passes as it
+// takes. Each system's base adds a twist through its shield rule, and some rebuild a turret. Vertical
 // boss fights are capital-ship flyovers (capital.js).
 //
-// The hull is painted once by the shipyard (shipyard.js), BASE_W x BASE_H with its bottom row on the
-// ground. It is scenery: shots and the ship pass over it, and only the targets on it take hits. The
-// painter returns target slots per kind; sx, sy are from the hull's left edge at ground level, so sy
-// is negative (up). Turrets, launchers, radars, hangar lights and cores are drawn live on top.
+// The fortress is painted once by the shipyard (shipyard.js): FORT_H tall above the ground plus a
+// FORT_DEEP footing, as long as its galaxy's FORT_SIZE says. It lives in scroll coordinates (B.wx), so
+// it stays locked to the terrain. It is scenery: shots and the ship pass over it, and only the targets
+// on it take hits. The painter returns one slot per target (canvas coordinates; the ground is
+// y = FORT_H). Turrets, launchers, elevators, radars and cores are drawn live on top.
 
-const BASE_W = 340, BASE_H = 150;
+const FORT_H = 120, FORT_DEEP = 6, FORT_BERM = 64;
+const LOOP_T = 72, LOOP_R = 26;   // the come-about loop: frames, radius
 
-// How many targets of each kind a layout mounts (the painter says where).
+// Size by galaxy (row 3 is the finale): length in px and how many targets of each kind.
+const FORT_SIZE = [
+  { len: 1272, turret: 6, launcher: 2, elevator: 1, radar: 1, core: 1 },
+  { len: 1696, turret: 9, launcher: 3, elevator: 2, radar: 2, core: 1 },
+  { len: 2120, turret: 12, launcher: 4, elevator: 3, radar: 2, core: 2 },
+  { len: 2544, turret: 14, launcher: 5, elevator: 4, radar: 3, core: 2 },
+];
+// A layout's flavor reshapes the counts.
 const BASE_LAYOUTS = {
-  std: { turret: 4, launcher: 1, hangar: 1, radar: 1, core: 1 },        // four turrets and one core
-  hive: { turret: 3, launcher: 1, hangar: 2, radar: 1, core: 1 },       // two drone hangars, a core it shields itself
-  twinCore: { turret: 3, hangar: 1, radar: 1, core: 2 },                // two cores (X-Inactivator)
+  std: c => c,
+  hive: c => ({ ...c, turret: c.turret - 2, elevator: c.elevator + 2 }),   // drone elevators, a core it shields itself
+  twinCore: c => ({ ...c, turret: c.turret - 1, core: 2 }),                // two cores, one shielded at a time
 };
 const BASE_PART = {   // hit radius, base hp, points
-  turret: { r: 8, hp: 12, pts: 1000 }, launcher: { r: 8, hp: 14, pts: 1000 }, hangar: { r: 11, hp: 16, pts: 1500 },
+  turret: { r: 8, hp: 12, pts: 1000 }, launcher: { r: 8, hp: 14, pts: 1000 }, elevator: { r: 10, hp: 16, pts: 1500 },
   radar: { r: 7, hp: 8, pts: 800 }, core: { r: 11, hp: 40, pts: 3000 },
 };
+const FORT_KINDS = ['turret', 'launcher', 'elevator', 'radar', 'core'];
 
 // shield: 'turrets'    = cores shielded while any turret stands
-//         'launch'     = core shielded while the hangars launch a swarm
+//         'launch'     = core shielded while the elevators launch a swarm
 //         'swapCore'   = one core shielded at a time, picked at random (like X-inactivation)
-//         'swapTurret' = one turret open at a time, in turn (like imprinting); cores as 'turrets'
+//         'swapTurret' = one turret on screen open at a time, in turn (like imprinting); cores as 'turrets'
 const BOSSES = {
-  bunker: { name: 'HISTONE BUNKER', style: 'battleship', layout: 'std', shield: 'turrets', launch: 'fighter', hp: 0.6,
+  bunker: { name: 'HISTONE BUNKER', style: 'citadel', layout: 'std', shield: 'turrets', launch: 'fighter', hp: 0.6,
     pal: { hull: '#6c7c5c', deck: '#4c5840', metal: '#a0ac90', trim: '#a83020' } },
-  copier: { name: 'DNMT1 COPIER', style: 'destroyer', layout: 'std', shield: 'turrets', launch: 'splitter', hp: 0.65,
+  copier: { name: 'DNMT1 COPIER', style: 'foundry', layout: 'std', shield: 'turrets', launch: 'splitter', hp: 0.65,
     pal: { hull: '#4c8c8c', deck: '#2c5c64', metal: '#8cc4c0', trim: '#d8e0e8' },
     regrow: true, intro: 'MY COPIER REBUILDS WHAT YOU BREAK. DNMT1 NEVER FORGETS A PATTERN.' },
-  queen: { name: 'HIVE NEST', style: 'carrier', layout: 'hive', shield: 'launch', launch: 'drone', hp: 0.6,
+  queen: { name: 'HIVE NEST', style: 'nest', layout: 'hive', shield: 'launch', launch: 'drone', hp: 0.6,
     pal: { hull: '#8c7c40', deck: '#5c5030', metal: '#c0ac68', trim: '#e8c030' },
     intro: 'MY NEST. ITS DRONES WILL SWARM YOU WHILE THE CORE HIDES BEHIND THEM.' },
-  xinact: { name: 'X-INACTIVATOR', style: 'battleship', layout: 'twinCore', shield: 'swapCore', launch: 'fighter', hp: 0.65,
+  xinact: { name: 'X-INACTIVATOR', style: 'citadel', layout: 'twinCore', shield: 'swapCore', launch: 'fighter', hp: 0.65,
     pal: { hull: '#9c5c3c', deck: '#6c3c2c', metal: '#c89c7c', trim: '#f0d0a0' },
     intro: 'TWO CORES, ONE SWITCHED OFF. WHICH ONE? EVEN I DO NOT KNOW.' },
-  twins: { name: 'IMPRINT KEEP', style: 'destroyer', layout: 'std', shield: 'swapTurret', launch: 'fighter', hp: 0.65,
+  twins: { name: 'IMPRINT KEEP', style: 'foundry', layout: 'std', shield: 'swapTurret', launch: 'fighter', hp: 0.65,
     pal: { hull: '#4c64a8', deck: '#2c3c70', metal: '#98a8d8', trim: '#80d0f8' },
     intro: 'ONLY ONE PARENT GETS TO SPEAK AT A TIME. GUESS WHICH.' },
   // ---- Magellanic Cloud and Andromeda (tougher through hpMul in campaign.js) ----
-  hdac: { name: 'HDAC FORTRESS', style: 'battleship', layout: 'std', shield: 'turrets', launch: 'fighter', hp: 0.7,
+  hdac: { name: 'HDAC FORTRESS', style: 'citadel', layout: 'std', shield: 'turrets', launch: 'fighter', hp: 0.7,
     pal: { hull: '#a08038', deck: '#6c5424', metal: '#d8c080', trim: '#f0e0a0' },
     intro: 'MY FORTRESS STRIPS ACETYL MARKS. CLOSED CHROMATIN, CLOSED SKIES.' },
-  dnmt3: { name: 'DNMT3 FOUNDRY', style: 'destroyer', layout: 'std', shield: 'turrets', launch: 'splitter', hp: 0.7,
+  dnmt3: { name: 'DNMT3 FOUNDRY', style: 'foundry', layout: 'std', shield: 'turrets', launch: 'splitter', hp: 0.7,
     pal: { hull: '#3c7c9c', deck: '#24506c', metal: '#88c0d8', trim: '#f8f0c0' },
     regrow: true, intro: 'DNMT1 ONLY COPIES. MY FOUNDRY WRITES NEW MARKS FROM SCRATCH.' },
-  remodeler: { name: 'THE REMODELER', style: 'carrier', layout: 'hive', shield: 'launch', launch: 'drone', hp: 0.7,
+  remodeler: { name: 'THE REMODELER', style: 'nest', layout: 'hive', shield: 'launch', launch: 'drone', hp: 0.7,
     pal: { hull: '#4c8c4c', deck: '#2c5c34', metal: '#98c890', trim: '#d8f080' },
     intro: 'MY REMODELER SLIDES ITS ARMOR LIKE NUCLEOSOMES. NOTHING STAYS OPEN.' },
-  ctcf: { name: 'CTCF BARRIER', style: 'battleship', layout: 'twinCore', shield: 'swapCore', launch: 'fighter', hp: 0.75,
+  ctcf: { name: 'CTCF BARRIER', style: 'citadel', layout: 'twinCore', shield: 'swapCore', launch: 'fighter', hp: 0.75,
     pal: { hull: '#5c6cb0', deck: '#384478', metal: '#a8b4e0', trim: '#f8d878' },
     intro: 'CTCF KEEPS ENHANCERS FROM THE WRONG GENES. MINE KEEPS YOU OUT.' },
-  hp1: { name: 'HP1 BASTION', style: 'destroyer', layout: 'std', shield: 'swapTurret', launch: 'splitter', hp: 0.75,
+  hp1: { name: 'HP1 BASTION', style: 'foundry', layout: 'std', shield: 'swapTurret', launch: 'splitter', hp: 0.75,
     pal: { hull: '#7c6c5c', deck: '#4c4038', metal: '#c0b098', trim: '#e84830' },
     intro: 'HP1 HOLDS HETEROCHROMATIN SHUT. MY BASTION HOLDS THIS WORLD THE SAME WAY.' },
-  sirtuin: { name: 'SIRTUIN SPIRE', style: 'carrier', layout: 'hive', shield: 'launch', launch: 'drone', hp: 0.75,
+  sirtuin: { name: 'SIRTUIN SPIRE', style: 'nest', layout: 'hive', shield: 'launch', launch: 'drone', hp: 0.75,
     pal: { hull: '#a0506c', deck: '#6c3048', metal: '#e098b0', trim: '#fce0a8' },
     regrow: true, intro: 'SIRTUINS RUN ON NAD+. MY SPIRE RUNS ON YOUR PATIENCE.' },
-  citadel: { name: "VOSS'S CITADEL", style: 'battleship', layout: 'std', shield: 'turrets', launch: 'methyl', hp: 1.1,
+  citadel: { name: "VOSS'S CITADEL", style: 'helix', layout: 'std', shield: 'turrets', launch: 'methyl', hp: 1.1,
     pal: { hull: '#6c58a0', deck: '#403468', metal: '#a898d0', trim: '#e070d0' },
     regrow: true, fast: true, intro: 'MY CITADEL. EVERY WEAPON YOU HAVE SEEN, ALL AT ONCE.' },
 };
-const baseArt = {};   // baked once per boss
+const baseArt = {};   // baked once per boss, size and planet
 
-// Side profiles, bow left. Each paints the hull and returns its target slots [x, y] per kind (canvas
-// coordinates; the ground is y = BASE_H), in the order they are used.
+// Hazard stripes (yellow and black diagonals) over a strip that is already built.
+function fortStripes(S, M, x, y, w, h) {
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) S.px(x + xx, y + yy, ((xx + yy) >> 2) & 1 ? M.black : M.yellow);
+}
+
+// Fortress styles. Each paints the ground works along length L and returns one slot [x, y] per bay
+// (bays = the target kind of each bay, left to right; bx(i) = the bay's center; R = seeded random).
 const BASE_STYLES = {
-  // A Yamato-style battleship: flared bow with the wave-motion gun, red lower hull, triple turrets
-  // fore and aft, the pagoda tower and funnel amidships, a hangar door aft.
-  battleship(S, M) {
-    const G = BASE_H, K = G - 26, D = G - 72;
-    S.poly([[2, D - 2], [30, D], [338, D], [338, K - 8], [326, K], [64, K]], M.hull, 2);
-    S.recolor(0, K - 16, BASE_W, 17, M.hull, M.trim);
-    S.rect(26, D - 3, 312, 3, M.deck, 3);
-    [[140, 226, 22], [150, 214, 36], [160, 204, 50], [168, 196, 62], [176, 188, 70]].forEach(([x0, x1, h], i) => {   // pagoda
-      S.rect(x0, D - h, x1 - x0, h - (i ? 14 - i : 3), i % 2 ? M.hullL : M.metal, 3 + i);
-      YARD.windows(S, x0 + 3, D - h + 3, x1 - x0 - 6, 5, i === 3 ? M.glass : M.black, 3, 1);
-    });
-    S.rect(181, D - 76, 2, 8, M.dark, 8);                                                   // mast
-    S.rect(170, D - 64, 24, 2, M.metal, 8);                                                 // rangefinder
-    S.poly([[226, D - 3], [250, D - 3], [256, D - 40], [232, D - 44]], M.metal, 4);          // funnel
-    S.poly([[232, D - 44], [256, D - 40], [255, D - 36], [233, D - 40]], M.black);
-    const turret = [[56, D - 6], [98, D - 12], [292, D - 6], [128, D - 26], [240, D - 50]];
-    S.rect(84, D - 8, 28, 5, M.metal, 4);                                                    // raised barbette
-    S.rect(116, D - 24, 24, 21, M.metal, 3);
-    S.rect(252, D - 10, 22, 7, M.metal, 4);                                                  // launcher bed
-    S.disc(14, D + 6, 9, M.metal, 3); S.disc(14, D + 6, 6, M.black);                         // bow muzzle
-    for (const x of [284, 244]) { S.rect(x - 16, K - 44, 32, 28, M.metal, 3); S.rect(x - 14, K - 42, 28, 24, M.black); }
-    S.disc(180, K - 34, 13, M.metal, 3);
-    for (const x of [100, 282]) {                                                            // landing legs
-      S.poly([[x - 7, K], [x + 7, K], [x + 13, G - 4], [x - 13, G - 4]], M.dark, 1);
-      S.rect(x - 18, G - 5, 36, 5, M.metal, 1);
+  // CITADEL: a curtain wall on an earth berm, buttresses and gun slits, towers for the turrets, silo
+  // blocks for the launchers, elevator pits under gantries, lattice radar masts, and the keep with the
+  // core behind armored glass.
+  citadel(S, M, L, bays, bx, R) {
+    const G = FORT_H, top = G - 40, x0 = FORT_BERM - 6, x1 = L - FORT_BERM + 6;
+    S.rect(0, G, L, FORT_DEEP, M.dark, 1);                                                  // footing
+    S.poly([[-2, G], [FORT_BERM + 2, top + 6], [FORT_BERM + 10, top + 6], [FORT_BERM + 10, G]], M.dirt, 1);
+    S.poly([[L + 2, G], [L - FORT_BERM - 2, top + 6], [L - FORT_BERM - 10, top + 6], [L - FORT_BERM - 10, G]], M.dirt, 1);
+    S.rect(x0, top, x1 - x0, G - top, M.wall, 2);                                           // the curtain wall
+    for (let x = x0; x < x1 - 6; x += 12) S.rect(x, top - 5, 7, 5, M.wall, 2);               // crenels
+    YARD.modules(S, x0 + 4, top + 12, x1 - x0 - 8, 16, M.wall, M.mod, 3, R.seed, 8, 0.2);
+    YARD.plates(S, x0, top, x1 - x0, G - top, M.wall, M.wallL, M.seam, 24, 10, R.seed + 1);
+    for (let x = x0 + 24; x < x1 - 20; x += 48) {                                           // buttresses
+      S.poly([[x - 6, top + 10], [x + 6, top + 10], [x + 10, G], [x - 10, G]], M.wallL, 3);
+      S.rect(x - 1, top + 16, 2, 6, M.black);
     }
-    for (const y of [D + 8, D + 24]) S.rect(334, y, 5, 10, M.noz, 3);
-    YARD.modules(S, 30, D, 300, K - D - 18, M.hull, M.mod, 3, 31, 10, 0.3);
-    YARD.windows(S, 40, D + 8, 280, 8, M.lamp, 2, 1);
-    YARD.plates(S, 0, 0, BASE_W, BASE_H, M.hull, M.hullL, M.seam, 24, 10, 32);
-    return { turret, launcher: [[262, D - 14]], hangar: [[284, K - 30], [244, K - 30]], radar: [[182, D - 78]],
-      core: [[180, K - 34], [14, D + 6]] };
-  },
-
-  // A Star Destroyer wedge: the prow low at the front, the deck climbing to a stepped superstructure
-  // and the bridge tower at the stern.
-  destroyer(S, M) {
-    const G = BASE_H, K = G - 24, D = G - 70, top = x => (K - 22) + (x - 4) / 246 * (D - 8 - (K - 22));
-    S.poly([[4, K - 22], [250, D - 8], [338, D - 8], [338, K], [20, K]], M.hull, 2);
-    for (let x = 6; x < 250; x++) S.px(x, top(x) + 1, M.trim);
-    S.rect(20, K - 6, 318, 6, M.deck, 2);
-    [[236, 334, 20], [250, 326, 34], [264, 318, 46]].forEach(([x0, x1, h], i) => {
-      S.rect(x0, D - 8 - h, x1 - x0, h, i === 1 ? M.metal : M.hullL, 3 + i);
-      YARD.windows(S, x0 + 3, D - 5 - h, x1 - x0 - 6, 5, M.black, 2, 1);
+    S.rect(x0, top + 4, x1 - x0, 2, M.trim);                                                // trim band
+    YARD.windows(S, x0 + 8, top + 26, x1 - x0 - 16, 9, M.black, 2, 4);                      // gun slits
+    S.rect(x0, G - 6, x1 - x0, 6, M.dark, 3);                                               // plinth
+    fortStripes(S, M, x0, G - 6, x1 - x0, 2);
+    const slots = bays.map((kind, i) => {
+      const x = bx(i);
+      if (kind === 'turret') {   // a tower with the gun on its roof
+        const h = 22 + Math.floor(R() * 4) * 8;
+        S.rect(x - 15, top - h, 30, h + 4, M.wallL, 3);
+        S.rect(x - 12, top - h - 6, 24, 7, M.armor, 4);
+        S.rect(x - 1, top - h + 6, 2, 5, M.black);
+        YARD.windows(S, x - 11, top - h + 14, 22, 6, M.lamp, 2, 1);
+        S.rect(x - 15, top - h + 1, 30, 1, M.trim);
+        return [x, top - h - 8];
+      }
+      if (kind === 'launcher') {   // a silo block with its hatches
+        S.rect(x - 18, top - 12, 36, 14, M.armor, 3);
+        for (let k = -12; k <= 8; k += 10) S.rect(x + k, top - 9, 6, 6, M.black);
+        fortStripes(S, M, x - 18, top - 12, 36, 2);
+        return [x, top - 14];
+      }
+      if (kind === 'elevator') {   // a pit cut into the wall walk, under a lifting gantry
+        S.rect(x - 15, top - 2, 30, 12, M.black, 2);
+        for (const s of [-1, 1]) S.rect(x + s * 16 - 1, top - 26, 3, 28, M.metal, 4);
+        S.rect(x - 17, top - 28, 35, 3, M.metal, 4);
+        fortStripes(S, M, x - 17, top - 28, 35, 1);
+        return [x, top - 2];
+      }
+      if (kind === 'radar') {   // a lattice mast
+        for (const s of [-1, 1]) S.poly([[x + s * 8, top], [x + s * 8 - s * 2, top], [x + s, top - 40], [x, top - 40]], M.metal, 3);
+        for (let k = 1; k < 5; k++) S.rect(x - 7 + k, top - k * 8, 15 - k * 2, 1, M.metal, 3);
+        return [x, top - 44];
+      }
+      // core: the keep, the core behind armored glass
+      S.rect(x - 30, top - 44, 60, 48, M.wallL, 4);
+      S.rect(x - 34, top - 50, 14, 54, M.armor, 5); S.rect(x + 20, top - 50, 14, 54, M.armor, 5);
+      S.rect(x - 22, top - 52, 44, 8, M.armor, 5);
+      S.disc(x, top - 22, 15, M.armor, 5); S.disc(x, top - 22, 13, M.black);
+      YARD.windows(S, x - 32, top - 40, 10, 4, M.lamp, 2, 1); YARD.windows(S, x + 22, top - 40, 10, 4, M.lamp, 2, 1);
+      S.rect(x - 34, top - 50, 68, 1, M.trim);
+      return [x, top - 22];
     });
-    S.rect(286, D - 64, 10, 12, M.metal, 6);                                                 // bridge neck
-    S.rect(266, D - 72, 52, 10, M.metal, 7);                                                 // bridge
-    YARD.windows(S, 268, D - 69, 48, 4, M.glass, 3, 1);
-    for (const x of [276, 308]) S.disc(x, D - 74, 5, M.hullL, 8);                            // sensor domes
-    const turret = [70, 120, 170, 215, 36].map(x => [x, top(x) - 5]);
-    for (const [x, y] of turret) S.rect(x - 9, y + 3, 18, 4, M.metal, 3);
-    S.rect(238, D - 31, 22, 3, M.metal, 5);
-    for (const x of [150, 96]) { S.rect(x - 16, K - 30, 32, 24, M.metal, 3); S.rect(x - 14, K - 28, 28, 20, M.black); }
-    S.disc(206, K - 30, 13, M.metal, 3); S.disc(304, D - 20, 11, M.metal, 4);
-    for (const x of [80, 290]) {
-      S.poly([[x - 7, K], [x + 7, K], [x + 13, G - 4], [x - 13, G - 4]], M.dark, 1);
-      S.rect(x - 18, G - 5, 36, 5, M.metal, 1);
-    }
-    for (const y of [D + 4, D + 22, D + 40]) S.rect(334, y, 5, 10, M.noz, 3);
-    YARD.modules(S, 10, D - 8, 330, K - D, M.hull, M.mod, 3, 33, 10, 0.4);
-    YARD.modules(S, 230, D - 80, 110, 80, M.hullL, M.mod, 5, 34, 8, 0.5);
-    YARD.plates(S, 0, 0, BASE_W, BASE_H, M.hull, M.hullL, M.seam, 22, 10, 35);
-    return { turret, launcher: [[248, D - 35]], hangar: [[150, K - 18], [96, K - 18]], radar: [[292, D - 78]],
-      core: [[206, K - 30], [304, D - 20]] };
-  },
-
-  // A drone carrier: a long flat-top with hangar bays along its side and the island aft.
-  carrier(S, M) {
-    const G = BASE_H, K = G - 26, D = G - 80;
-    S.poly([[6, D + 6], [20, D - 6], [330, D - 6], [338, D], [338, K - 6], [326, K], [40, K], [6, K - 30]], M.hull, 2);
-    S.rect(14, D - 10, 324, 4, M.deck, 3);
-    YARD.windows(S, 18, D - 10, 316, 14, M.lamp, 1, 1);
-    [[226, 290, 20], [232, 284, 34], [240, 276, 46]].forEach(([x0, x1, h], i) => {
-      S.rect(x0, D - 10 - h, x1 - x0, h, i % 2 ? M.metal : M.hullL, 4 + i);
-      YARD.windows(S, x0 + 3, D - 7 - h, x1 - x0 - 6, 4, i === 2 ? M.glass : M.black, 2, 1);
-    });
-    S.rect(256, D - 68, 3, 12, M.dark, 7);
-    const hangar = [[60, K - 26], [120, K - 26], [180, K - 26]];
-    for (const [x, y] of hangar) { S.rect(x - 18, y - 16, 36, 30, M.metal, 3); S.rect(x - 16, y - 14, 32, 26, M.black); }
-    const turret = [[44, D - 14], [124, D - 14], [204, D - 14], [312, D - 14]];
-    for (const [x, y] of turret) S.rect(x - 9, y + 2, 18, 3, M.metal, 4);
-    S.rect(140, D - 16, 24, 6, M.metal, 4);
-    S.disc(290, K - 28, 13, M.metal, 3); S.disc(232, K - 28, 11, M.metal, 3);
-    for (const x of [90, 290]) {
-      S.poly([[x - 7, K], [x + 7, K], [x + 13, G - 4], [x - 13, G - 4]], M.dark, 1);
-      S.rect(x - 18, G - 5, 36, 5, M.metal, 1);
-    }
-    for (const y of [D + 6, D + 24]) S.rect(334, y, 5, 10, M.noz, 3);
-    YARD.modules(S, 10, D - 6, 330, K - D, M.hull, M.mod, 3, 36, 10, 0.4);
-    YARD.plates(S, 0, 0, BASE_W, BASE_H, M.hull, M.hullL, M.seam, 20, 10, 37);
-    return { turret, launcher: [[152, D - 20]], hangar, radar: [[257, D - 70]], core: [[290, K - 28], [232, K - 28]] };
+    for (let x = x0 + 30; x < x1; x += 50 + Math.floor(R() * 40)) S.disc(x, top + 10 + R() * 20, 1 + R() * 1.5, M.scorch);   // scorch marks
+    return slots;
   },
 };
 
 Object.assign(Game, {
+  // Which FORT_SIZE row: the galaxy, or the finale's own row.
+  fortRow(def) { return def.style === 'helix' ? 3 : Math.min(2, this.systemDef().galIndex); },
+
+  // The fortress's bays, left to right: each kind spread evenly over the length.
+  fortBays(counts) {
+    const items = [];
+    FORT_KINDS.forEach((k, j) => { for (let i = 0; i < counts[k]; i++) items.push({ k, f: (i + 0.5) / counts[k] + j * 0.001 }); });
+    return items.sort((a, b) => a.f - b.f).map(o => o.k);
+  },
+
   bossArt(id) {
-    if (baseArt[id]) return baseArt[id];
-    const def = BOSSES[id], pal = def.pal, S = YARD.sheet(BASE_W, BASE_H);
+    const def = BOSSES[id], row = this.fortRow(def), dirt = this.planetSky()[2], key = id + '/' + row + '/' + dirt;
+    if (baseArt[key]) return baseArt[key];
+    const size = FORT_SIZE[row], L = size.len, bays = this.fortBays(BASE_LAYOUTS[def.layout](size));
+    const pal = def.pal, S = YARD.sheet(L, FORT_H + FORT_DEEP);
+    const concrete = SNES.mix(pal.hull, '#8c8a80', 0.55);
     const M = {
-      hull: S.mat(pal.hull), hullL: S.mat(SNES.mix(pal.hull, '#ffffff', 0.12)), seam: S.mat(pal.hull, { base: 1 }),
-      deck: S.mat(pal.deck), metal: S.mat(pal.metal), trim: S.mat(pal.trim), dark: S.mat(SNES.mix(pal.deck, '#000000', 0.4)),
-      noz: S.mat('#303440'), glass: S.mat('#f8d858', { flat: true }), black: S.mat('#080810', { flat: true }),
-      lamp: S.mat('#f8e070', { flat: true }),
+      wall: S.mat(concrete), wallL: S.mat(SNES.mix(concrete, '#ffffff', 0.12)), seam: S.mat(concrete, { base: 1 }),
+      armor: S.mat(pal.metal), metal: S.mat(SNES.mix(pal.metal, '#808080', 0.35)), trim: S.mat(pal.trim),
+      dark: S.mat(SNES.mix(pal.deck, '#000000', 0.4)), dirt: S.mat(dirt),
+      black: S.mat('#080810', { flat: true }), lamp: S.mat('#f8e070', { flat: true }),
+      yellow: S.mat('#e8b820', { flat: true }), scorch: S.mat('#201810', { flat: true }),
     };
-    M.mod = { metal: S.mat(SNES.mix(pal.metal, pal.hull, 0.4)), light: S.mat(pal.metal), dark: M.dark, black: M.black };
-    const slots = BASE_STYLES[def.style](S, M);
+    M.mod = { metal: S.mat(SNES.mix(pal.metal, concrete, 0.5)), light: S.mat(pal.metal), dark: M.dark, black: M.black };
+    const seed = [...id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7), R = YARD.rng(seed);
+    R.seed = seed % 97;
+    const gap = (L - 2 * FORT_BERM - 40) / bays.length, bx = i => Math.round(FORT_BERM + 20 + (i + 0.5) * gap);
+    const slots = (BASE_STYLES[def.style] || BASE_STYLES.citadel)(S, M, L, bays, bx, R);
     const hull = S.bake({ shadow: 3 });
-    // live parts: a gun housing, its barrels (pivoting on the image center, pointing left) and a missile rack
+    // live parts: a gun housing, its barrels (pivoting on the image center, pointing left)
     const T = YARD.sheet(20, 10), tm = T.mat(pal.metal), td = T.mat(SNES.mix(pal.deck, '#000000', 0.3));
     T.poly([[2, 9], [4, 3], [8, 1], [14, 1], [18, 4], [19, 9]], tm, 1); T.rect(6, 4, 9, 1, td);
     const Bs = YARD.sheet(31, 5), bm = Bs.mat(SNES.mix(pal.deck, '#000000', 0.2));
     Bs.rect(1, 0, 15, 2, bm, 1); Bs.rect(3, 3, 13, 2, bm, 1);
-    return (baseArt[id] = { hull, slots, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
+    return (baseArt[key] = { hull, len: L, bays, slots, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
   },
 
   makeBoss(id) {
     const def = BOSSES[id], art = this.bossArt(id);
     const m = def.hp * (1 + Math.max(0, this.stage - 3) * 0.05) * this.hpMul();   // gentle growth with progress
-    const parts = [];
-    for (const [kind, n] of Object.entries(BASE_LAYOUTS[def.layout])) {
-      art.slots[kind].slice(0, n).forEach(([x, y]) => {
-        const P = BASE_PART[kind], hp = Math.max(1, Math.round(P.hp * m));
-        parts.push({ kind, sx: x, sy: y - BASE_H, id: kind + parts.length, r: P.r, hp, max: hp, dead: false, x: 0, y: 0,
-          cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI });
-      });
-    }
+    const parts = art.bays.map((kind, i) => {
+      const [x, y] = art.slots[i], P = BASE_PART[kind], hp = Math.max(1, Math.round(P.hp * m));
+      return { kind, sx: x, sy: y - FORT_H, id: kind + i, r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0,
+        cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI, lift: 0 };
+    });
     this.lastBossName = def.name;
     return {
-      id, def, hull: art.hull, art,
-      x: W + 8, homeX: W - BASE_W - 8, t: 0, entering: true, dying: 0,
-      parts, ringCd: 200, beamCd: 150, beamT: 0, beamAng: 0, beamDir: 1, phase2: false,
+      id, def, art, len: art.len, wx: this.scroll + W + 8, x: W + 8, pass: 1, phase: 'pass', pt: 0, t: 0, dying: 0,
+      said: false, parts, beamCd: 150, beamT: 0, beamAng: 0, beamDir: 1, phase2: false,
       swapT: 300, open: 0, shieldT: 0, regrow: null, regrew: false,
     };
   },
 
   bossCores() { return this.boss.parts.filter(q => q.kind === 'core'); },
   bossTurrets() { return this.boss.parts.filter(q => q.kind === 'turret'); },
+  bossLeft() { return this.boss.parts.filter(q => !q.dead).length; },
+  onScreen(q, m = 0) { return q.x > -m && q.x < W + m; },
+  // The targets that can be hit right now: alive and on screen, during a pass.
+  bossLive() {
+    const B = this.boss;
+    return !B || B.dying || B.phase !== 'pass' ? [] : B.parts.filter(q => !q.dead && this.onScreen(q, 8));
+  },
 
-  // The core the beam fires from: the first one that is alive and open.
+  // The core the beam fires from: the first one on screen that is alive and open.
   beamCore() {
-    const cores = this.bossCores().filter(q => !q.dead);
+    const cores = this.bossCores().filter(q => !q.dead && q.x > 60 && q.x < W - 8);
     return cores.find(q => !q.shielded) || cores[0];
   },
 
@@ -231,10 +237,10 @@ Object.assign(Game, {
       cores.forEach((q, i) => { q.shielded = live.length > 1 && i !== B.open; });
       return;
     }
-    const liveTurrets = turrets.filter(q => !q.dead);
-    if (rule === 'swapTurret' && liveTurrets.length > 1) {
-      if (--B.swapT <= 0) { B.swapT = 240; B.open = (B.open + 1) % liveTurrets.length; Sound.sfx('charge'); }
-      liveTurrets.forEach((q, i) => { q.shielded = i !== B.open % liveTurrets.length; });
+    const seen = turrets.filter(q => !q.dead && this.onScreen(q));   // the turn passes among the guns you can see
+    if (rule === 'swapTurret' && seen.length > 1) {
+      if (--B.swapT <= 0) { B.swapT = 240; B.open = (B.open + 1) % seen.length; Sound.sfx('charge'); }
+      turrets.forEach(q => { q.shielded = !q.dead && seen.indexOf(q) !== B.open % seen.length; });
     } else turrets.forEach(q => { q.shielded = false; });
     if (rule === 'launch') { for (const q of cores) q.shielded = B.shieldT > 0; return; }
     for (const q of cores) q.shielded = turretsUp;
@@ -243,30 +249,37 @@ Object.assign(Game, {
   updateBoss() {
     const B = this.boss, p = this.player, def = B.def;
     B.t++;
-    for (const pt of B.parts) if (pt.flash > 0) pt.flash--;
+    B.x = Math.round(B.wx - this.scroll);
+    for (const pt of B.parts) {
+      if (pt.flash > 0) pt.flash--;
+      pt.x = B.x + pt.sx; pt.y = SIDE_GROUND + pt.sy;
+      if (pt.kind === 'turret' && p.alive) pt.aim += clamp(angDiff(pt.aim, Math.atan2(p.y - pt.y, p.x - pt.x)), -0.04, 0.04);
+    }
     if (B.dying > 0) {
       if (B.dying % 5 === 0) {
-        this.explode(B.x + rand(0, BASE_W), SIDE_GROUND - rand(0, BASE_H), 10);
+        this.explode(rand(Math.max(0, B.x), Math.min(W, B.x + B.len)), SIDE_GROUND - rand(0, FORT_H * 0.7), 10);
         Sound.sfx('explode');
       }
       if (--B.dying === 0) this.bossDefeated();
       return;
     }
-    if (B.entering) {   // rolls in with the ground, then the scroll stops
-      B.x -= 1.5;
-      if (B.x <= B.homeX) {
-        B.x = B.homeX; B.entering = false; this.scrollLock = true;
-        this.say(def.intro || VOSS.bossShield);
-        this.hint('base');
-      }
+    if (B.phase === 'about') {   // the ship loops around; the fortress comes round again from the right
+      if (++B.pt >= LOOP_T) { B.phase = 'pass'; B.pt = 0; B.pass++; B.wx = this.scroll + W + 8; }
+      return;
     }
-    for (const pt of B.parts) {
-      pt.x = B.x + pt.sx; pt.y = SIDE_GROUND + pt.sy;
-      if (pt.kind === 'turret' && p.alive) pt.aim += clamp(angDiff(pt.aim, Math.atan2(p.y - pt.y, p.x - pt.x)), -0.04, 0.04);
+    if (!B.said && B.x < W - 120) {
+      B.said = true;
+      this.say(def.intro || VOSS.bossShield);
+      this.hint('base');
+    }
+    if (B.x + B.len < -8) {   // flown its whole length with targets left: come about
+      B.phase = 'about'; B.pt = 0; B.beamT = 0;
+      this.eBul = [];
+      this.startLoop();
+      return;
     }
     if (B.shieldT > 0) B.shieldT--;
     this.updateBossShields();
-    if (B.entering) return;
 
     // DNMT1 copies the pattern back: the first lost turret grows back once.
     if (B.regrow && --B.regrow.t <= 0) {
@@ -278,10 +291,13 @@ Object.assign(Game, {
       Sound.sfx('restore');
     }
 
-    // Attacks stay readable: small aimed spreads, slow missile fans, an occasional ring.
+    // Attacks stay readable: small aimed spreads, slow missile fans, an occasional ring. Only what's on
+    // screen fires.
     const lvl = Math.min(this.stage / 5, 3) + (def.fast ? 0.5 : 0);
     for (const q of B.parts) {
-      if (q.dead || --q.cd > 0) continue;
+      if (q.dead || q.x < 8 || q.x > W - 8) continue;
+      if (q.lift > 0 && --q.lift === 0) this.bossLaunch(q);
+      if (--q.cd > 0) continue;
       if (q.kind === 'turret') {
         q.cd = Math.max(70, 120 - lvl * 12) + randi(0, 40);
         if (!q.shielded) this.spreadShot(q.x + Math.cos(q.aim) * 14, q.y + Math.sin(q.aim) * 14, lvl >= 2 ? 3 : 2, 0.3, 1.7 + lvl * 0.15);
@@ -289,9 +305,9 @@ Object.assign(Game, {
         q.cd = 220 - lvl * 15;
         this.spreadShot(q.x, q.y - 6, 3, 0.35, 1.1 + lvl * 0.1);
         Sound.sfx('missile');
-      } else if (q.kind === 'hangar') {
+      } else if (q.kind === 'elevator') {
         q.cd = def.shield === 'launch' ? 300 : 420;
-        this.bossLaunch(q);
+        if (this.enemies.length < 8) q.lift = 40;   // the platform rises, then the plane takes off
       } else if (q.kind === 'core') {
         q.cd = q.shielded ? 260 : 200;
         this.ringShot(q.x, q.y, q.shielded ? 6 : 8, 1.2 + lvl * 0.1, B.t * 0.05);
@@ -300,7 +316,7 @@ Object.assign(Game, {
     const exposed = this.bossCores().some(q => !q.dead && !q.shielded);
     if (!exposed && !B.phase2) return;
     if (!B.phase2) { B.phase2 = true; B.beamCd = 120; if (def.shield === 'turrets') this.say(VOSS.bossPhase2); }
-    if (B.beamT > 0 && !this.beamCore()) B.beamT = 0;   // its core fell mid-sweep while other targets stand: the beam dies with it
+    if (B.beamT > 0 && !this.beamCore()) B.beamT = 0;   // its core fell or left the screen mid-sweep: the beam dies with it
     if (B.beamT > 0) {
       B.beamT--;
       if (B.beamT < 140) {
@@ -319,7 +335,7 @@ Object.assign(Game, {
     }
   },
 
-  // A hangar launches escorts. The Hive shields its core while a swarm is out.
+  // An elevator's platform reaches the top: escorts take off. The Hive shields its core while a swarm is out.
   bossLaunch(q) {
     const B = this.boss, type = B.def.launch, swarm = B.def.shield === 'launch';
     if (this.enemies.length >= 8) return;
@@ -328,8 +344,25 @@ Object.assign(Game, {
     for (let i = 0; i < n; i++) {
       const kind = type === 'methyl' && i === 0 && this.enemies.every(e => e.type !== 'methyl') ? 'methyl'
         : type === 'methyl' ? 'fighter' : type;
-      this.spawnSideEnemy(kind, kind === 'methyl' ? 'methyl' : 'swoop', q.x - 12 - i * 10, q.y - i * 8);
+      this.spawnSideEnemy(kind, kind === 'methyl' ? 'methyl' : 'swoop', q.x - i * 12, q.y - 14 - i * 10);
     }
+  },
+
+  // The come-about: a loop flown on the spot (controls locked, nothing can hit the ship) while the
+  // fortress comes round again.
+  startLoop() {
+    const p = this.player;
+    p.loopT = LOOP_T;
+    p.loopX = clamp(p.x, 18 + LOOP_R, W - 10 - LOOP_R);
+    p.loopY = clamp(p.y - LOOP_R, 22 + LOOP_R, SIDE_GROUND - 14 - LOOP_R);
+    Sound.sfx('whoosh');
+  },
+  updateLoop(p) {
+    const a = (1 - p.loopT / LOOP_T) * TAU;
+    p.x = p.loopX + Math.sin(a) * LOOP_R; p.y = p.loopY + Math.cos(a) * LOOP_R;
+    p.loopAng = -a; p.tilt = 0;
+    p.loopT--;
+    p.invuln = Math.max(p.invuln, 1);
   },
 
   checkBossBeam() {
@@ -342,10 +375,8 @@ Object.assign(Game, {
   },
 
   bossHitTest(b) {
-    const B = this.boss;
-    if (B.dying || B.x > W) return;
-    for (const pt of B.parts) {
-      if (pt.dead || Math.hypot(b.x - pt.x, b.y - pt.y) >= pt.r + 2) continue;
+    for (const pt of this.bossLive()) {
+      if (Math.hypot(b.x - pt.x, b.y - pt.y) >= pt.r + 2) continue;
       b.dead = true;
       this.damageBossPart(pt, b.dmg, b.form, b.x, b.y);
       return;
@@ -379,7 +410,7 @@ Object.assign(Game, {
   destroyPart(pt) {
     const B = this.boss;
     if (pt.dead) return;
-    pt.dead = true;
+    pt.dead = true; pt.lift = 0;
     this.explode(pt.x, pt.y, pt.kind === 'core' ? 24 : 16);
     this.punch(pt.kind === 'core' ? 3 : 2, pt.x, pt.y);
     Sound.sfx('boom');
@@ -387,7 +418,7 @@ Object.assign(Game, {
     const pts = BASE_PART[pt.kind].pts;
     this.addScore(pts);
     this.popup(pt.x, pt.y - 8, String(pts), C.gold);
-    if (B.parts.every(q => q.dead) && !B.regrow) {   // every target down: the base goes up
+    if (B.parts.every(q => q.dead) && !B.regrow) {   // every target down: the fortress goes up
       B.dying = 120;
       B.beamT = 0;
       this.eBul = [];
@@ -395,17 +426,14 @@ Object.assign(Game, {
   },
 
   bossDefeated() {
-    const B = this.boss, p = this.player;
+    const B = this.boss, p = this.player, x0 = Math.max(0, B.x), x1 = Math.min(W, B.x + B.len);
     this.addScore(20000);
-    this.popup(B.x + BASE_W / 2, SIDE_GROUND - 60, '20000', C.gold);
-    for (let i = 0; i < 6; i++) {
-      this.booms.push({ x: B.x + rand(0, BASE_W), y: SIDE_GROUND - rand(0, BASE_H), n: 16, delay: i * 6 });
-    }
+    this.popup((x0 + x1) / 2, SIDE_GROUND - 60, '20000', C.gold);
+    for (let i = 0; i < 6; i++) this.booms.push({ x: rand(x0, x1), y: SIDE_GROUND - rand(0, FORT_H * 0.7), n: 16, delay: i * 6 });
     for (const e of this.enemies) { e.dead = true; this.explode(e.x, e.y, 8); this.tally.k++; }   // the blast takes them: shot down
     this.enemies = [];
     this.eBul = [];
     this.boss = null;
-    this.scrollLock = false;
     this.say(this.isFinale() ? VOSS.finalDown : VOSS.bossDown);
     p.silenced = [false, false, false];
     p.silenceT = [0, 0, 0];
@@ -418,16 +446,17 @@ Object.assign(Game, {
   },
 
   drawBoss(ctx) {
-    const B = this.boss, A = B.art;
-    const bx = Math.round(B.x), gy = SIDE_GROUND;
-    SNES.half(ctx, () => { ctx.fillStyle = '#000010'; ctx.fillRect(bx + 10, gy - 2, BASE_W - 10, 4); }, 0.5);   // ground shadow
-    ctx.drawImage(B.hull, bx, gy - BASE_H);
+    const B = this.boss, A = B.art, bx = B.x, gy = SIDE_GROUND;
+    if (B.phase !== 'pass' || bx >= W || bx + B.len <= 0) return;
+    const s0 = Math.max(0, -bx), s1 = Math.min(B.len, W - bx), h = A.hull.height;   // only the slice on screen
+    ctx.drawImage(A.hull, s0, 0, s1 - s0, h, bx + s0, gy - FORT_H, s1 - s0, h);
     for (const q of B.parts) {
+      if (!this.onScreen(q, 24)) continue;
       const x = Math.round(q.x), y = Math.round(q.y);
       if (q.dead) {
         NES.disc(ctx, x, y, q.kind === 'core' ? 8 : 5, C.black);
         if ((this.t >> 2) & 1) { ctx.fillStyle = C.red; ctx.fillRect(x - 1, y, 2, 1); }
-        if (this.t % 12 === 0) this.parts.push({ x: x + rand(-3, 3), y, vx: 0, vy: -0.4, life: 20, max: 20, cols: [C.gray, C.lgray], sz: 2 });
+        if (this.t % 12 === 0) this.parts.push({ x: x + rand(-3, 3), y, vx: -1, vy: -0.4, life: 20, max: 20, cols: [C.gray, C.lgray], sz: 2 });
         continue;
       }
       const white = q.flash > 0;
@@ -444,10 +473,14 @@ Object.assign(Game, {
           ctx.fillStyle = C.red; ctx.fillRect(x + k - 1, y - up, 3, 1);
         }
         if (white) SNES.add(ctx, () => NES.draw(ctx, SNES.glow(9, '#a0a0a0'), x, y));
-      } else if (q.kind === 'hangar') {
+      } else if (q.kind === 'elevator') {   // the lift platform: it rises out of the pit before a launch
+        const up = q.lift > 0 ? Math.round((1 - q.lift / 40) * 14) : 0;
+        ctx.fillStyle = C.gray; ctx.fillRect(x - 13, y - up, 26, 3);
+        ctx.fillStyle = C.lgray; ctx.fillRect(x - 13, y - up, 26, 1);
         ctx.fillStyle = (this.t >> 3) & 1 ? C.yellow : C.orange;
-        for (let k = -10; k <= 10; k += 5) ctx.fillRect(x + k, y - 13, 1, 1);
-        if (white) SNES.half(ctx, () => { ctx.fillStyle = C.white; ctx.fillRect(x - 14, y - 12, 28, 24); }, 0.6);
+        for (let k = -12; k <= 12; k += 6) ctx.fillRect(x + k, y - 23, 1, 1);
+        if (q.lift > 0 && (this.t >> 2) & 1) { ctx.fillStyle = C.red; ctx.fillRect(x - 17, y - 29, 2, 2); ctx.fillRect(x + 16, y - 29, 2, 2); }
+        if (white) SNES.half(ctx, () => { ctx.fillStyle = C.white; ctx.fillRect(x - 14, y - 10, 28, 14); }, 0.6);
       } else if (q.kind === 'radar') {
         const w = Math.round(Math.abs(Math.cos(this.t * 0.05)) * 7) + 1;   // spinning dish
         ctx.fillStyle = C.gray; ctx.fillRect(x, y, 1, 8);
@@ -466,6 +499,16 @@ Object.assign(Game, {
         ctx.fillRect(Math.round(px) - 2, Math.round(py) - 2, 5, 5);
       }
     }
+  },
+
+  // COMING ABOUT banner while the ship loops around (drawn in the centered panel).
+  drawBossText(ctx) {
+    const B = this.boss;
+    if (!B || B.phase !== 'about') return;
+    const center = { align: 'center' };
+    NES.text(ctx, 'COMING ABOUT', 128, 168, C.gold, { align: 'center', scale: 2, shadow: C.navy });
+    NES.text(ctx, 'PASS ' + (B.pass + 1), 128, 190, C.white, center);
+    NES.text(ctx, this.bossLeft() + ' TARGETS LEFT', 128, 202, C.aqua, center);
   },
 
   // The histone core, with DNA wrapped around it.

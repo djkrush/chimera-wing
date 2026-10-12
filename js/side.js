@@ -1,7 +1,7 @@
 'use strict';
 // Side-scrolling stages, in the style of U.N. Squadron. The ship faces right and flies freely.
 // Enemy squads arrive on a timed script (with extra patterns per system). A stronghold's assault ends
-// at the system's boss base (bosses.js); other side legs just end when their script has played out.
+// at the system's ground fortress (bosses.js); other side legs just end when their script has played out.
 // A GROUND RAID (this.raid) swaps much of the air traffic for tank columns and missile sites. A SUPPLY
 // RAID (this.convoy) is a short run at Voss's SAM convoys: unarmed cargo tanks that pay when destroyed.
 
@@ -32,6 +32,9 @@ Object.assign(Game, {
     if (this.legBoss) events.push({ t: dur + 150, kind: 'boss' });
     this.side = { events, i: 0, t: 0 };
   },
+
+  // Ground scroll per frame: it slows while a fortress passes under you.
+  scrollSpeed() { return this.boss ? 1 : 1.5; },
 
   updateSide() {
     const S = this.side;
@@ -171,15 +174,14 @@ Object.assign(Game, {
         if (e.st % 100 === 50 && e.x < W - 10 && this.spendAmmo(e)) this.spreadShot(e.x - 14, e.y, 3, 0.25, 2);   // a fan spends one round
         break;
       case 'ground':
-        e.vx = this.scrollLock ? 0 : -1.5;   // moves with the ground
+        e.vx = -this.scrollSpeed();   // moves with the ground
         e.vy = 0;
         if (e.x < W - 8 && e.x > 30 && e.st % Math.max(70, 110 - this.stage * 4) === 0) this.enemyFire(e);
         break;
       case 'tank':   // drives slowly right against the scroll, so it crawls across the screen
-        e.vx = (this.scrollLock ? 0 : -1.5) + 0.5;
+        e.vx = 0.5 - this.scrollSpeed();
         e.vy = 0;
         if (e.x < W - 8 && e.x > 20 && e.st % Math.max(60, 100 - this.stage * 3) === 30) this.enemyFire(e);
-        if (this.scrollLock && e.x > W + 20) e.dead = true;
         break;
       case 'gunship':   // steady crossing; an aimed pair each time it passes a fire point
         e.vx = -e.spd * 0.7;

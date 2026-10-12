@@ -272,8 +272,7 @@ Object.assign(Game, {
         if (d < 20 && this.t % 4 === 0) this.damageEnemy(e, 0.6 * this.gunPower(), -1);
       }
       if (this.t % 6 === 0) {
-        const B = this.boss;
-        if (B && !B.dying && !B.entering) for (const pt of B.parts) if (!pt.dead && Math.hypot(pt.x - G.x, pt.y - G.y) < 40 + pt.r) this.damageBossPart(pt, 1, -1, pt.x, pt.y);
+        for (const pt of this.bossLive()) if (Math.hypot(pt.x - G.x, pt.y - G.y) < 40 + pt.r) this.damageBossPart(pt, 1, -1, pt.x, pt.y);
         for (const q of this.capitalOnScreen()) if (Math.hypot(q.x - G.x, q.y - G.y) < 40 + q.r) this.damageCapTarget(q, 1, -1, q.x, q.y);
       }
     }
@@ -302,8 +301,7 @@ Object.assign(Game, {
     for (const e of this.enemies) {
       if (!e.dead && e.x > -8 && e.x < W + 8 && e.y > -8 && e.y < H + 8) this.damageEnemy(e, 6, -1);
     }
-    const B = this.boss;
-    if (B && !B.dying && !B.entering) for (const pt of B.parts) if (!pt.dead) this.damageBossPart(pt, 20, -1, pt.x, pt.y);
+    for (const pt of this.bossLive()) this.damageBossPart(pt, 20, -1, pt.x, pt.y);
     for (const q of this.capitalOnScreen()) this.damageCapTarget(q, 8, -1, q.x, q.y);
   },
 
@@ -330,10 +328,7 @@ Object.assign(Game, {
     for (const e of this.enemies) {
       if (!e.dead && this.inLaser(e.x, e.y, ENEMY[e.type].hit)) this.damageEnemy(e, 1, -1);
     }
-    const B = this.boss;
-    if (B && !B.dying && !B.entering) {
-      for (const pt of B.parts) if (!pt.dead && this.inLaser(pt.x, pt.y, pt.r)) this.damageBossPart(pt, 1, -1, pt.x, pt.y);
-    }
+    for (const pt of this.bossLive()) if (this.inLaser(pt.x, pt.y, pt.r)) this.damageBossPart(pt, 1, -1, pt.x, pt.y);
     for (const q of this.capitalOnScreen()) if (this.inLaser(q.x, q.y, q.r)) this.damageCapTarget(q, 1, -1, q.x, q.y);
   },
 
