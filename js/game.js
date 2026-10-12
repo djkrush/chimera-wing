@@ -8,6 +8,7 @@ const OX = (W - 256) >> 1;  // left edge of a centered 256-wide panel (menus and
 const PY = 212;        // player's home row
 const PY_MIN = 132;    // highest the ship can climb in vertical stages (just below where methylators hover)
 const SIDE_GROUND = 206;   // top of the ground strip in side-scrolling missions
+const CHAIN_COL = { gray: C.lgray, gold: C.gold, red: C.red };   // color chains: the HUD counter and popups
 const TAU = Math.PI * 2;
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -249,6 +250,7 @@ const Game = {
     this.enemies = []; this.eBul = []; this.pBul = [];
     this.laser = null; this.crushT = 0; this.wingT = 0; this.tetT = 0; this.warns = []; this.shake = 0;
     this.tally = { n: 0, k: 0 }; this.shotDown = null;   // planes spawned and destroyed this leg (shot-down %)
+    this.legHurt = false; this.legBonus = []; this.chain = null;   // NO DAMAGE, the clear screen's extra bonuses, color chains
     if (this.isSide) this.initSide();
     this.waves = type === 'normal' ? buildNormalWaves() : type === 'challenge' ? buildChallengeWaves(this.stage) : [];
     this.waveI = 0;
@@ -562,6 +564,7 @@ const Game = {
       if (this.isSide) this.updateSide(); else this.trafficTick();   // traffic.js
     }
     this.updatePlayer(!this.gunsCold());
+    if (this.chain && --this.chain.t <= 0) this.chain = null;   // 3 seconds without a kill ends a chain
     this.updatePassives();   // skills.js
     this.updateModule();     // arsenal.js
     if (!slow) {
@@ -639,10 +642,12 @@ const Game = {
       this.addScore(this.resultBonus);
       if (this.mission) this.mission.bonusCr += this.stageHits * 10 + (perfect ? 500 : 0);
       Sound.playSong(perfect ? Sound.SONGS.victory : Sound.SONGS.stage);
+      this.legBonuses();
     } else {
       this.clearDelay = 90;
       this.setState('clear');
       this.tallyLeg();
+      this.legBonuses();
     }
   },
 
@@ -673,6 +678,42 @@ const Game = {
     this.shotDown = { pct, perfect, pts, cr };
     this.clearDelay = Math.max(this.clearDelay, 160);   // time to read it
     if (perfect) Sound.sfx('oneup');
+  },
+
+  // The clear screen's extra lines: NO DAMAGE (nothing hit the ship all leg) and, after a boss, PASSES
+  // (one step for finishing at par, more for fewer passes). Each step pays 5,000 and some credits.
+  legBonuses(passes, par) {
+    const cr = round10(100 + 40 * this.systemDef().tier), out = [];
+    if (!this.legHurt) out.push({ text: 'NO DAMAGE', steps: 1, col: C.lime });
+    if (passes) out.push({ text: 'PASSES ' + passes, steps: Math.max(0, par + 1 - passes), col: C.gold });
+    for (const b of out) {
+      b.pts = 5000 * b.steps; b.cr = cr * b.steps;
+      this.addScore(b.pts);
+      if (this.mission) this.mission.bonusCr += b.cr;
+    }
+    this.legBonus = out;
+    if (out.length) this.clearDelay = Math.max(this.clearDelay, 220);
+  },
+  drawLegBonus(ctx, y) {
+    this.legBonus.forEach((b, i) => {
+      const txt = b.steps ? b.text + '  +' + b.pts + '  +' + b.cr + ' CR' : b.text + '  NO BONUS';
+      NES.text(ctx, txt, 128, y + i * 11, b.steps ? b.col : C.lgray, { align: 'center', shadow: C.navy });
+    });
+  },
+
+  // Color chains: kills of one color in a row (plain gray, gold acetylated or red planes). The fourth kill
+  // and every one after it pays 100, 200, 400, 800, then 1,600 points (a tenth of that for gray). Methylators, ground targets and
+  // boss parts don't count and don't break one.
+  chainKill(e) {
+    if (e.type === 'methyl' || e.type === 'sam' || e.type === 'tank') return;
+    const col = e.red ? 'red' : e.acetyl ? 'gold' : 'gray';
+    if (this.chain && this.chain.col === col) this.chain.n++; else this.chain = { col, n: 1 };
+    const c = this.chain;
+    c.t = 180;
+    if (c.n < 4) return;
+    const pts = (col === 'gray' ? 10 : 100) * 2 ** Math.min(4, c.n - 4);   // gray planes are everywhere: their chains pay a tenth
+    this.addScore(pts);
+    this.popup(e.x, e.y - 14, 'CHAIN ' + c.n + ' +' + pts, CHAIN_COL[col]);
   },
 
   gameOver() {
@@ -1017,6 +1058,7 @@ const Game = {
     if (e.cargo) this.cargoKill(e);   // supply raid: the cargo pays (side.js)
     this.addScore(pts);
     this.tally.k++;
+    this.chainKill(e);
     if (diving || pts >= 300) this.popup(e.x, e.y - 4, String(pts), e.acetyl ? C.gold : C.white);
     this.explode(e.x, e.y, e.type === 'methyl' ? 18 : 12);
     Sound.sfx('explode');
@@ -1140,6 +1182,7 @@ const Game = {
   hitPlayer() {
     const p = this.player;
     if (!p.alive || p.invuln > 0 || p.shieldT > 0) return;
+    this.legHurt = true;   // armor, barrier or shield: no NO DAMAGE bonus this leg
     if (p.form === 2 && p.morphT === 0) {
       // Battloid armor soaks the hit, then the robot is forced back into a flight form.
       const nf = this.nextAvailable(2, 1);
@@ -1413,8 +1456,14 @@ const Game = {
           NES.text(ctx, 'BONUS 20000', 128, 110, C.white, { align: 'center' });
         }
         if (this.shotDown && this.stateT > (this.bossWin ? 60 : 20)) this.drawShotDown(ctx, this.bossWin ? 128 : 96);
+        if (this.legBonus.length && this.stateT > (this.bossWin ? 100 : 60)) {
+          this.drawLegBonus(ctx, this.bossWin ? (this.shotDown ? 172 : 128) : 140);
+        }
         break;
-      case 'result': this.drawResult(ctx); break;
+      case 'result':
+        this.drawResult(ctx);
+        if (this.legBonus.length && this.stateT > 110) this.drawLegBonus(ctx, 134);
+        break;
       case 'gameover': this.drawGameOver(ctx); break;
     }
   },
@@ -1563,6 +1612,9 @@ const Game = {
     NES.text(ctx, 'LV', W - 42, 231, C.red);
     NES.text(ctx, String(this.camp ? this.camp.level : 1).padStart(2, '0'), W - 22, 231, C.white);
 
+    if (this.chain && this.chain.n >= 3 && this.state === 'play') {   // a running color chain
+      NES.text(ctx, 'CHAIN X' + this.chain.n, 4, this.boss || this.capital ? 21 : 11, CHAIN_COL[this.chain.col]);
+    }
     if (this.boss && !this.radio) {   // fortress: targets left, and which pass this is
       const B = this.boss, left = this.bossLeft();
       NES.text(ctx, 'PASS ' + B.pass, 4, 11, C.gold);

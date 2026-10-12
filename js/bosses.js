@@ -877,7 +877,7 @@ Object.assign(Game, {
   },
 
   bossDefeated() {
-    const B = this.boss, p = this.player, x0 = Math.max(0, B.x), x1 = Math.min(W, B.x + B.len);
+    const B = this.boss, p = this.player, x0 = Math.max(0, B.x), x1 = Math.min(W, B.x + B.len), par = [3, 4, 5, 6][this.fortRow(B.def)];
     this.addScore(20000);
     this.popup((x0 + x1) / 2, SIDE_GROUND - 60, '20000', C.gold);
     for (let i = 0; i < 6; i++) this.booms.push({ x: rand(x0, x1), y: SIDE_GROUND - rand(0, FORT_H * 0.7), n: 16, delay: i * 6 });
@@ -893,6 +893,7 @@ Object.assign(Game, {
     this.clearDelay = 300;
     this.setState('clear');
     this.tallyLeg();   // game.js: shot-down %
+    this.legBonuses(B.pass, par);   // game.js: NO DAMAGE and PASSES
     Sound.playSong(Sound.SONGS.victory);
   },
 

@@ -344,7 +344,8 @@ Each boss gets reactions from its style (see Where, below). All of them pay **po
 #### 8. Color chains (all stages)
 
 - Kills are tagged by the plane's color: plain (gray chain), gold (acetylated) or red. Three kills in a row
-  of the same color start a chain; each further link pays 100, 200, 400, 800, then 1,600 points per link.
+  of the same color start a chain; each further link pays 100, 200, 400, 800, then 1,600 points per link
+  (gray chains a tenth of that, 10 to 160: gray planes are most of every leg, so their chains never end).
   A kill of another color, or 3 seconds without a kill, ends it. Boss parts, ground targets and methylators
   don't count and don't break it.
 - HUD: a small CHAIN xN counter in the chain's color under the score while a chain runs, and a popup with

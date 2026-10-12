@@ -109,6 +109,7 @@ Object.assign(Game, {
   takeHit() {
     const p = this.player;
     this.quietT = 0;   // TURTLE's recharge waits for 10 seconds without a hit
+    this.legHurt = true;   // no NO DAMAGE bonus this leg
     if (this.barrier > 0) { this.barrierHit(); return true; }   // a barrier module soaks it first (arsenal.js)
     if (this.shields <= 0 && this.hasPassive('second') && !this.secondUsed) {   // SECOND WIND: once per leg
       this.secondUsed = true;

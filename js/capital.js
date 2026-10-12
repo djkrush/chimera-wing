@@ -385,7 +385,7 @@ Object.assign(Game, {
   },
 
   capitalDefeated() {
-    const p = this.player;
+    const p = this.player, K = this.capital;
     this.addScore(20000);
     this.popup(CX, 100, '20000', C.gold);
     for (const e of this.enemies) { e.dead = true; this.explode(e.x, e.y, 8); }
@@ -399,6 +399,7 @@ Object.assign(Game, {
     this.bossWin = true;
     this.clearDelay = 240;
     this.setState('clear');
+    this.legBonuses(K.pass, 3 + Math.min(2, this.systemDef().galIndex));   // game.js: NO DAMAGE and PASSES
     Sound.playSong(Sound.SONGS.victory);
   },
 
