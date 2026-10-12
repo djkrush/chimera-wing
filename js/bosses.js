@@ -83,14 +83,37 @@ const baseArt = {};   // baked once per boss, size and planet
 function fortStripes(S, M, x, y, w, h) {
   for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) S.px(x + xx, y + yy, ((xx + yy) >> 2) & 1 ? M.black : M.yellow);
 }
+// A heap of broken concrete, armor and a bent girder on `base`, w wide: what a bay leaves when it falls.
+function fortRubble(S, M, x0, w, base) {
+  const r = YARD.rng(Math.round(x0) * 13 + 5);
+  for (let k = 0; k < w / 3; k++) {
+    const cw = 3 + Math.floor(r() * 7), ch = 2 + Math.floor(r() * 4), cx = x0 + Math.floor(r() * (w - cw));
+    S.rect(cx, base - ch - Math.floor(r() * (10 - ch)) * (1 - Math.abs(cx + cw / 2 - x0 - w / 2) / w), cw, ch + 2,
+      [M.wallL, M.wall, M.dark, M.armor][k % 4], 3 + (k & 1));
+  }
+  S.poly([[x0 + w * 0.25, base - 1], [x0 + w * 0.25 + 2, base - 1], [x0 + w * 0.65, base - 11], [x0 + w * 0.65 - 2, base - 11]], M.metal, 5);
+  for (let k = 0; k < w / 4; k++) S.px(x0 + r() * w, base - r() * 9, M.scorch);
+}
+// The upper half of an ellipse standing on `base` (domes and cupolas: no bulge below the line).
+function fortDome(S, x, base, rx, ry, m, l) {
+  for (let y = 0; y <= ry; y++) { const w = Math.round(rx * Math.sqrt(1 - (y / (ry + 0.3)) ** 2)); S.rect(x - w, base - y, w * 2 + 1, 1, m, l); }
+}
+// A lattice radar mast on `base`, `h` tall.
+function fortMast(S, M, x, base, h) {
+  for (const s of [-1, 1]) S.poly([[x + s * 8, base], [x + s * 6, base], [x + s, base - h], [x, base - h]], M.metal, 3);
+  for (let y = 8; y < h - 4; y += 8) { const k = 1 - y / h; S.rect(x - Math.round(7 * k), base - y, Math.round(14 * k) + 1, 1, M.metal, 3); }
+}
 
-// Fortress styles. Each paints the ground works along length L and returns one slot [x, y] per bay
-// (bays = the target kind of each bay, left to right; bx(i) = the bay's center; R = seeded random).
+// Fortress styles. Each paints the ground works along length L and returns, per bay, the target's slot
+// [x, y] and the box [x, y, w, h] its structure stands in (canvas coordinates; bays = the target kind of
+// each bay, left to right; bx(i) = the bay's center; R = seeded random). With `wreck` set, every bay's
+// structure is painted as rubble instead (the same calls to R, so the rest comes out the same): the
+// wreck sheet shows through a bay's box once its target falls. `stacks` are chimneys that smoke.
 const BASE_STYLES = {
   // CITADEL: a curtain wall on an earth berm, buttresses and gun slits, towers for the turrets, silo
   // blocks for the launchers, elevator pits under gantries, lattice radar masts, and the keep with the
   // core behind armored glass.
-  citadel(S, M, L, bays, bx, R) {
+  citadel(S, M, L, bays, bx, R, wreck) {
     const G = FORT_H, top = G - 40, x0 = FORT_BERM - 6, x1 = L - FORT_BERM + 6;
     S.rect(0, G, L, FORT_DEEP, M.dark, 1);                                                  // footing
     S.poly([[-2, G], [FORT_BERM + 2, top + 6], [FORT_BERM + 10, top + 6], [FORT_BERM + 10, G]], M.dirt, 1);
@@ -107,46 +130,190 @@ const BASE_STYLES = {
     YARD.windows(S, x0 + 8, top + 26, x1 - x0 - 16, 9, M.black, 2, 4);                      // gun slits
     S.rect(x0, G - 6, x1 - x0, 6, M.dark, 3);                                               // plinth
     fortStripes(S, M, x0, G - 6, x1 - x0, 2);
-    const slots = bays.map((kind, i) => {
+    const out = bays.map((kind, i) => {
       const x = bx(i);
       if (kind === 'turret') {   // a tower with the gun on its roof
-        const h = 22 + Math.floor(R() * 4) * 8;
+        const h = 22 + Math.floor(R() * 4) * 8, box = [x - 16, top - h - 8, 32, h + 12];
+        if (wreck) { fortRubble(S, M, x - 16, 32, top + 1); return { slot: [x, top - h - 8], box }; }
         S.rect(x - 15, top - h, 30, h + 4, M.wallL, 3);
         S.rect(x - 12, top - h - 6, 24, 7, M.armor, 4);
         S.rect(x - 1, top - h + 6, 2, 5, M.black);
         YARD.windows(S, x - 11, top - h + 14, 22, 6, M.lamp, 2, 1);
         S.rect(x - 15, top - h + 1, 30, 1, M.trim);
-        return [x, top - h - 8];
+        return { slot: [x, top - h - 8], box };
       }
       if (kind === 'launcher') {   // a silo block with its hatches
+        const box = [x - 19, top - 16, 38, 20];
+        if (wreck) { fortRubble(S, M, x - 19, 38, top + 1); return { slot: [x, top - 14], box }; }
         S.rect(x - 18, top - 12, 36, 14, M.armor, 3);
         for (let k = -12; k <= 8; k += 10) S.rect(x + k, top - 9, 6, 6, M.black);
         fortStripes(S, M, x - 18, top - 12, 36, 2);
-        return [x, top - 14];
+        return { slot: [x, top - 14], box };
       }
       if (kind === 'elevator') {   // a pit cut into the wall walk, under a lifting gantry
+        const box = [x - 18, top - 30, 37, 34];
         S.rect(x - 15, top - 2, 30, 12, M.black, 2);
+        if (wreck) { fortRubble(S, M, x - 18, 37, top + 2); return { slot: [x, top - 2], box }; }
         for (const s of [-1, 1]) S.rect(x + s * 16 - 1, top - 26, 3, 28, M.metal, 4);
         S.rect(x - 17, top - 28, 35, 3, M.metal, 4);
         fortStripes(S, M, x - 17, top - 28, 35, 1);
-        return [x, top - 2];
+        return { slot: [x, top - 2], box };
       }
       if (kind === 'radar') {   // a lattice mast
-        for (const s of [-1, 1]) S.poly([[x + s * 8, top], [x + s * 8 - s * 2, top], [x + s, top - 40], [x, top - 40]], M.metal, 3);
-        for (let k = 1; k < 5; k++) S.rect(x - 7 + k, top - k * 8, 15 - k * 2, 1, M.metal, 3);
-        return [x, top - 44];
+        const box = [x - 10, top - 44, 21, 48];
+        if (wreck) fortRubble(S, M, x - 10, 21, top + 1); else fortMast(S, M, x, top, 40);
+        return { slot: [x, top - 44], box };
       }
       // core: the keep, the core behind armored glass
+      const box = [x - 35, top - 53, 70, 57];
+      if (wreck) { fortRubble(S, M, x - 35, 70, top + 1); S.disc(x, top - 6, 8, M.black, 4); return { slot: [x, top - 22], box }; }
       S.rect(x - 30, top - 44, 60, 48, M.wallL, 4);
       S.rect(x - 34, top - 50, 14, 54, M.armor, 5); S.rect(x + 20, top - 50, 14, 54, M.armor, 5);
       S.rect(x - 22, top - 52, 44, 8, M.armor, 5);
       S.disc(x, top - 22, 15, M.armor, 5); S.disc(x, top - 22, 13, M.black);
       YARD.windows(S, x - 32, top - 40, 10, 4, M.lamp, 2, 1); YARD.windows(S, x + 22, top - 40, 10, 4, M.lamp, 2, 1);
       S.rect(x - 34, top - 50, 68, 1, M.trim);
-      return [x, top - 22];
+      return { slot: [x, top - 22], box };
     });
     for (let x = x0 + 30; x < x1; x += 50 + Math.floor(R() * 40)) S.disc(x, top + 10 + R() * 20, 1 + R() * 1.5, M.scorch);   // scorch marks
-    return slots;
+    return { out, stacks: [] };
+  },
+
+  // FOUNDRY: a long low works half-buried behind an earth bank: sawtooth roofs, gun slits, a conveyor
+  // gantry, smokestacks; pillboxes for the turrets, the core in a reactor hall by a cooling tower.
+  foundry(S, M, L, bays, bx, R, wreck) {
+    const G = FORT_H, top = G - 30, x0 = FORT_BERM - 6, x1 = L - FORT_BERM + 6;
+    S.rect(0, G, L, FORT_DEEP, M.dark, 1);
+    S.poly([[-2, G], [FORT_BERM + 4, top + 8], [FORT_BERM + 12, top + 8], [FORT_BERM + 12, G]], M.dirt, 1);
+    S.poly([[L + 2, G], [L - FORT_BERM - 4, top + 8], [L - FORT_BERM - 12, top + 8], [L - FORT_BERM - 12, G]], M.dirt, 1);
+    S.rect(x0, top, x1 - x0, G - top, M.wall, 2);                                           // the works
+    for (let x = x0; x < x1 - 24; x += 24) {                                                // sawtooth roof lights
+      S.poly([[x, top], [x + 18, top - 9], [x + 18, top]], M.wall, 2);
+      S.rect(x + 18, top - 9, 2, 9, M.lamp, 2);
+    }
+    YARD.modules(S, x0 + 4, top + 4, x1 - x0 - 8, 12, M.wall, M.mod, 3, R.seed, 8, 0.25);
+    YARD.plates(S, x0, top, x1 - x0, G - top, M.wall, M.wallL, M.seam, 20, 8, R.seed + 1);
+    S.rect(x0, top + 1, x1 - x0, 1, M.trim);
+    YARD.windows(S, x0 + 6, top + 18, x1 - x0 - 12, 7, M.black, 3, 2);                      // gun slits
+    for (let x = x0; x < x1; x += 2) S.rect(x, G - 10 - Math.round(3 + 2 * Math.sin(x * 0.09) + 2 * Math.sin(x * 0.023)), 2, 12, M.dirt, 3);   // the earth bank
+    for (let x = x0 + 40; x < x1 - 40; x += 70) S.rect(x - 1, top - 34, 2, 34, M.metal, 3);  // gantry legs
+    S.rect(x0 + 40, top - 36, x1 - x0 - 80, 2, M.metal, 3);                                 // conveyor gantry
+    S.rect(x0 + 40, top - 30, x1 - x0 - 80, 1, M.metal, 3);
+    for (let x = x0 + 44; x < x1 - 44; x += 8) S.poly([[x, top - 30], [x + 1, top - 30], [x + 5, top - 34], [x + 4, top - 34]], M.metal, 3);
+    const stacks = [];
+    const out = bays.map((kind, i) => {
+      const x = bx(i);
+      if (kind === 'turret') {   // a pillbox dome on the roof
+        const box = [x - 16, top - 22, 32, 24];
+        if (wreck) { fortRubble(S, M, x - 16, 32, top + 1); return { slot: [x, top - 16], box }; }
+        fortDome(S, x, top, 15, 14, M.armor, 4); S.rect(x - 15, top, 31, 3, M.dark, 4);
+        S.rect(x - 8, top - 6, 16, 2, M.black);
+        return { slot: [x, top - 16], box };
+      }
+      if (kind === 'launcher') {   // a missile shed with its roof hatches
+        const box = [x - 19, top - 16, 38, 18];
+        if (wreck) { fortRubble(S, M, x - 19, 38, top + 1); return { slot: [x, top - 14], box }; }
+        S.rect(x - 18, top - 12, 36, 14, M.armor, 3);
+        for (let k = -12; k <= 8; k += 10) S.rect(x + k, top - 9, 6, 6, M.black);
+        fortStripes(S, M, x - 18, top - 12, 36, 2);
+        return { slot: [x, top - 14], box };
+      }
+      if (kind === 'elevator') {   // a lift pit under a crane
+        const box = [x - 18, top - 32, 40, 34];
+        S.rect(x - 15, top - 2, 30, 12, M.black, 2);
+        fortStripes(S, M, x - 17, top - 4, 34, 2);
+        if (wreck) { fortRubble(S, M, x - 18, 40, top - 3); return { slot: [x, top - 2], box }; }
+        S.rect(x + 14, top - 30, 3, 28, M.metal, 4); S.rect(x - 12, top - 30, 32, 3, M.metal, 4);
+        S.rect(x - 11, top - 27, 1, 8, M.dark, 4);
+        return { slot: [x, top - 2], box };
+      }
+      if (kind === 'radar') {
+        const box = [x - 10, top - 40, 21, 42];
+        if (wreck) fortRubble(S, M, x - 10, 21, top + 1); else fortMast(S, M, x, top, 36);
+        return { slot: [x, top - 40], box };
+      }
+      // core: the reactor hall and its cooling tower
+      const box = [x - 36, top - 52, 92, 54];
+      if (wreck) { fortRubble(S, M, x - 36, 92, top + 1); return { slot: [x, top - 18], box }; }
+      S.rect(x - 32, top - 36, 64, 38, M.wallL, 4);
+      S.poly([[x - 34, top - 36], [x, top - 46], [x + 34, top - 36]], M.armor, 4);
+      S.disc(x, top - 18, 14, M.armor, 5); S.disc(x, top - 18, 12, M.black);
+      YARD.windows(S, x - 30, top - 32, 60, 6, M.lamp, 2, 1);
+      const cx = x + 44, pts = [];                                                           // the cooling tower
+      for (let k = 0; k <= 10; k++) { const y = top - k * 5; pts.push([cx - 12 + 4 * Math.sin(k / 10 * Math.PI), y]); }
+      S.poly([...pts, ...pts.slice().reverse().map(([px, py]) => [2 * cx - px, py])], M.wallL, 3);
+      S.rect(cx - 9, top - 50, 18, 2, M.trim);
+      stacks.push([cx, top - 52]);
+      return { slot: [x, top - 18], box };
+    });
+    for (let i = 0; i + 1 < bays.length; i += 3) {                                          // smokestacks between bays
+      const x = Math.round((bx(i) + bx(i + 1)) / 2), h = 46 + Math.floor(R() * 3) * 6;
+      if (wreck) continue;
+      S.rect(x - 3, top - h, 7, h, M.wallL, 3);
+      for (let y = top - h + 4; y < top - 6; y += 10) S.rect(x - 3, y, 7, 2, M.trim);
+      stacks.push([x, top - h]);
+    }
+    for (let x = x0 + 30; x < x1; x += 50 + Math.floor(R() * 40)) S.disc(x, top + 8 + R() * 10, 1 + R() * 1.5, M.scorch);
+    return { out, stacks };
+  },
+
+  // NEST: hangar domes dug into a long hillside, armored cupolas for the turrets, launch rails for the
+  // launchers, elevators inside domes with blast doors, and the reactor dome buried in the hill.
+  nest(S, M, L, bays, bx, R, wreck) {
+    const G = FORT_H, x0 = FORT_BERM - 20, x1 = L - FORT_BERM + 20;
+    const edge = x => Math.min(1, (x - x0) / 70, (x1 - x) / 70);
+    const hill = x => Math.round(Math.max(0, edge(x)) * (34 + 10 * Math.sin(x * 0.011) + 6 * Math.sin(x * 0.037)));
+    S.rect(0, G, L, FORT_DEEP, M.dark, 1);
+    for (let x = x0; x < x1; x++) { const h = hill(x); if (h > 0) S.rect(x, G - h, 1, h, M.dirt, 2); }   // the hill
+    for (let x = x0; x < x1; x += 3) S.px(x, G - hill(x) + 3 + ((x >> 2) % 3), M.dirtD);    // strata
+    for (let x = x0; x < x1; x += 5) S.px(x, G - hill(x) + 9 + ((x >> 3) % 4), M.dirtD);
+    for (let x = x0 + 100; x < x1 - 100; x += 140) {                                        // concrete revetments in the slope
+      const h = hill(x) - 10;
+      S.rect(x - 14, G - h, 28, h, M.wall, 3); S.rect(x - 10, G - h + 6, 20, 6, M.black);
+    }
+    const out = bays.map((kind, i) => {
+      const x = bx(i), g = G - hill(x);
+      if (kind === 'turret') {   // an armored cupola on a concrete collar
+        const box = [x - 15, g - 22, 30, 24];
+        if (wreck) { fortRubble(S, M, x - 15, 30, g + 1); return { slot: [x, g - 16], box }; }
+        S.rect(x - 14, g - 6, 28, 8, M.wall, 3);
+        fortDome(S, x, g - 6, 11, 10, M.armor, 4); S.rect(x - 11, g - 6, 23, 1, M.trim);
+        return { slot: [x, g - 16], box };
+      }
+      if (kind === 'launcher') {   // a launch rail on a pad
+        const box = [x - 19, g - 30, 40, 32];
+        if (wreck) { fortRubble(S, M, x - 19, 40, g + 1); return { slot: [x, g - 10], box }; }
+        S.rect(x - 18, g - 6, 36, 8, M.wall, 3);
+        for (const d of [0, 4]) S.poly([[x - 10, g - 6 - d], [x - 8, g - 6 - d], [x + 18, g - 28 - d], [x + 16, g - 28 - d]], M.metal, 4);
+        fortStripes(S, M, x - 18, g - 6, 36, 2);
+        return { slot: [x, g - 10], box };
+      }
+      if (kind === 'elevator') {   // a hangar dome with blast doors, its lift on the roof
+        const box = [x - 24, g - 30, 48, 32];
+        if (wreck) { fortRubble(S, M, x - 24, 48, g + 1); S.rect(x - 10, g - 8, 20, 8, M.black, 4); return { slot: [x, g - 26], box }; }
+        fortDome(S, x, g, 23, 26, M.wall, 3);
+        S.rect(x - 10, g - 14, 20, 14, M.black, 3);
+        for (let k = -8; k <= 6; k += 4) S.rect(x + k, g - 14, 1, 14, M.dark, 3);            // the blast door's ribs
+        fortStripes(S, M, x - 12, g - 16, 24, 2);
+        S.rect(x - 14, g - 26, 28, 2, M.black, 3);
+        return { slot: [x, g - 26], box };
+      }
+      if (kind === 'radar') {
+        const box = [x - 10, g - 40, 21, 42];
+        if (wreck) fortRubble(S, M, x - 10, 21, g + 1); else fortMast(S, M, x, g, 36);
+        return { slot: [x, g - 40], box };
+      }
+      // core: the reactor dome, half buried in the hill
+      const box = [x - 42, g - 42, 84, 44];
+      if (wreck) { fortRubble(S, M, x - 42, 84, g + 1); S.disc(x, g - 4, 10, M.black, 4); return { slot: [x, g - 20], box }; }
+      fortDome(S, x, g, 40, 40, M.armor, 3);
+      fortDome(S, x, g, 34, 34, M.wallL, 4);
+      for (let k = -30; k <= 30; k += 10) S.rect(x + k, g - Math.round(Math.sqrt(Math.max(0, 34 * 34 - k * k))), 1, 6, M.trim);
+      S.disc(x, g - 20, 14, M.armor, 5); S.disc(x, g - 20, 12, M.black);
+      return { slot: [x, g - 20], box };
+    });
+    for (let x = x0 + 40; x < x1 - 40; x += 40 + Math.floor(R() * 40)) S.disc(x, G - hill(x) + 6 + R() * 8, 1 + R(), M.scorch);
+    return { out, stacks: [] };
   },
 };
 
@@ -172,29 +339,35 @@ Object.assign(Game, {
       armor: S.mat(pal.metal), metal: S.mat(SNES.mix(pal.metal, '#808080', 0.35)), trim: S.mat(pal.trim),
       dark: S.mat(SNES.mix(pal.deck, '#000000', 0.4)), dirt: S.mat(dirt),
       black: S.mat('#080810', { flat: true }), lamp: S.mat('#f8e070', { flat: true }),
-      yellow: S.mat('#e8b820', { flat: true }), scorch: S.mat('#201810', { flat: true }),
+      yellow: S.mat('#e8b820', { flat: true }), scorch: S.mat('#201810', { flat: true }), dirtD: S.mat(SNES.mix(dirt, '#000000', 0.3)),
     };
     M.mod = { metal: S.mat(SNES.mix(pal.metal, concrete, 0.5)), light: S.mat(pal.metal), dark: M.dark, black: M.black };
-    const seed = [...id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7), R = YARD.rng(seed);
-    R.seed = seed % 97;
+    const seed = [...id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
     const gap = (L - 2 * FORT_BERM - 40) / bays.length, bx = i => Math.round(FORT_BERM + 20 + (i + 0.5) * gap);
-    const slots = (BASE_STYLES[def.style] || BASE_STYLES.citadel)(S, M, L, bays, bx, R);
-    const hull = S.bake({ shadow: 3 });
+    const paint = (sheet, wreck) => {   // the same seed twice: the wreck differs only inside the bays
+      const R = YARD.rng(seed); R.seed = seed % 97;
+      return (BASE_STYLES[def.style] || BASE_STYLES.citadel)(sheet, M, L, bays, bx, R, wreck);
+    };
+    const { out, stacks } = paint(S, false), hull = S.bake({ shadow: 3 });
+    const S2 = YARD.sheet(L, FORT_H + FORT_DEEP);
+    S2.mats.push(...S.mats.slice(1));   // same materials, same ids
+    paint(S2, true);
+    const wreck = S2.bake({ shadow: 3 });
     // live parts: a gun housing, its barrels (pivoting on the image center, pointing left)
     const T = YARD.sheet(20, 10), tm = T.mat(pal.metal), td = T.mat(SNES.mix(pal.deck, '#000000', 0.3));
     T.poly([[2, 9], [4, 3], [8, 1], [14, 1], [18, 4], [19, 9]], tm, 1); T.rect(6, 4, 9, 1, td);
     const Bs = YARD.sheet(31, 5), bm = Bs.mat(SNES.mix(pal.deck, '#000000', 0.2));
     Bs.rect(1, 0, 15, 2, bm, 1); Bs.rect(3, 3, 13, 2, bm, 1);
-    return (baseArt[key] = { hull, len: L, bays, slots, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
+    return (baseArt[key] = { hull, wreck, len: L, bays, out, stacks, housing: T.bake({ shadow: 1 }), barrels: Bs.bake({ shadow: 0 }) });
   },
 
   makeBoss(id) {
     const def = BOSSES[id], art = this.bossArt(id);
     const m = def.hp * (1 + Math.max(0, this.stage - 3) * 0.05) * this.hpMul();   // gentle growth with progress
     const parts = art.bays.map((kind, i) => {
-      const [x, y] = art.slots[i], P = BASE_PART[kind], hp = Math.max(1, Math.round(P.hp * m));
-      return { kind, sx: x, sy: y - FORT_H, id: kind + i, r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0,
-        cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI, lift: 0 };
+      const [x, y] = art.out[i].slot, P = BASE_PART[kind], hp = Math.max(1, Math.round(P.hp * m));
+      return { kind, sx: x, sy: y - FORT_H, box: art.out[i].box, id: kind + i, r: P.r, hp, max: hp, dead: false, x: W + 99, y: 0,
+        cd: randi(60, 140), flash: 0, shielded: false, aim: Math.PI, lift: 0, fallT: 0, fallDir: 1 };
     });
     this.lastBossName = def.name;
     return {
@@ -252,6 +425,7 @@ Object.assign(Game, {
     B.x = Math.round(B.wx - this.scroll);
     for (const pt of B.parts) {
       if (pt.flash > 0) pt.flash--;
+      if (pt.fallT > 0) pt.fallT--;
       pt.x = B.x + pt.sx; pt.y = SIDE_GROUND + pt.sy;
       if (pt.kind === 'turret' && p.alive) pt.aim += clamp(angDiff(pt.aim, Math.atan2(p.y - pt.y, p.x - pt.x)), -0.04, 0.04);
     }
@@ -284,7 +458,7 @@ Object.assign(Game, {
     // DNMT1 copies the pattern back: the first lost turret grows back once.
     if (B.regrow && --B.regrow.t <= 0) {
       const q = B.regrow.part;
-      q.dead = false; q.hp = Math.round(q.max * 0.6); q.flash = 8;
+      q.dead = false; q.hp = Math.round(q.max * 0.6); q.flash = 8; q.fallT = 0;
       B.regrow = null;
       this.spark(q.x, q.y, C.cyan, 12);
       this.say('PATTERN RESTORED. THANK YOU, DNMT1.');
@@ -411,7 +585,9 @@ Object.assign(Game, {
     const B = this.boss;
     if (pt.dead) return;
     pt.dead = true; pt.lift = 0;
+    pt.fallT = 36; pt.fallDir = Math.random() < 0.5 ? -1 : 1;   // its tower topples and slumps into the rubble
     this.explode(pt.x, pt.y, pt.kind === 'core' ? 24 : 16);
+    this.dust(B.x + pt.box[0], SIDE_GROUND - FORT_H + pt.box[1] + pt.box[3], pt.box[2]);
     this.punch(pt.kind === 'core' ? 3 : 2, pt.x, pt.y);
     Sound.sfx('boom');
     if (pt.kind === 'turret' && B.def.regrow && !B.regrew) { B.regrew = true; B.regrow = { part: pt, t: 300 }; }
@@ -422,6 +598,14 @@ Object.assign(Game, {
       B.dying = 120;
       B.beamT = 0;
       this.eBul = [];
+    }
+  },
+
+  // Concrete dust rising from a fallen bay, drifting with the ground.
+  dust(x, y, w) {
+    for (let i = 0; i < w / 3; i++) {
+      this.parts.push({ x: x + rand(0, w), y: y - rand(0, 6), vx: -this.scrollSpeed() + rand(-0.3, 0.3), vy: -rand(0.2, 0.7),
+        life: randi(30, 60), max: 60, cols: [C.lgray, C.gray, C.lgray], sz: randi(2, 3) });
     }
   },
 
@@ -448,15 +632,29 @@ Object.assign(Game, {
   drawBoss(ctx) {
     const B = this.boss, A = B.art, bx = B.x, gy = SIDE_GROUND;
     if (B.phase !== 'pass' || bx >= W || bx + B.len <= 0) return;
-    const s0 = Math.max(0, -bx), s1 = Math.min(B.len, W - bx), h = A.hull.height;   // only the slice on screen
-    ctx.drawImage(A.hull, s0, 0, s1 - s0, h, bx + s0, gy - FORT_H, s1 - s0, h);
+    const s0 = Math.max(0, -bx), s1 = Math.min(B.len, W - bx), h = A.hull.height, top = gy - FORT_H;   // only the slice on screen
+    const fallen = B.parts.filter(q => q.dead && bx + q.box[0] < W && bx + q.box[0] + q.box[2] > 0);
+    ctx.save();   // the intact works, with the fallen bays cut out...
+    ctx.beginPath(); ctx.rect(bx + s0, top, s1 - s0, h);
+    for (const q of fallen) ctx.rect(bx + q.box[0], top + q.box[1], q.box[2], q.box[3]);
+    ctx.clip('evenodd');
+    ctx.drawImage(A.hull, s0, 0, s1 - s0, h, bx + s0, top, s1 - s0, h);
+    ctx.restore();
+    for (const q of fallen) {   // ...and the rubble in them, under anything still toppling
+      const [x0, y0, w, bh] = q.box;
+      ctx.drawImage(A.wreck, x0, y0, w, bh, bx + x0, top + y0, w, bh);
+      if (q.fallT > 0) this.drawTopple(ctx, A, q, bx, top);
+    }
+    if (this.t % 9 === 0) for (const [x, y] of A.stacks) {   // chimney smoke
+      if (bx + x > -10 && bx + x < W + 10) this.parts.push({ x: bx + x + rand(-1, 1), y: top + y, vx: -this.scrollSpeed() - 0.2, vy: -0.4, life: 50, max: 50, cols: [C.lgray, C.gray], sz: 3 });
+    }
     for (const q of B.parts) {
       if (!this.onScreen(q, 24)) continue;
       const x = Math.round(q.x), y = Math.round(q.y);
-      if (q.dead) {
-        NES.disc(ctx, x, y, q.kind === 'core' ? 8 : 5, C.black);
-        if ((this.t >> 2) & 1) { ctx.fillStyle = C.red; ctx.fillRect(x - 1, y, 2, 1); }
-        if (this.t % 12 === 0) this.parts.push({ x: x + rand(-3, 3), y, vx: -1, vy: -0.4, life: 20, max: 20, cols: [C.gray, C.lgray], sz: 2 });
+      if (q.dead) {   // embers in the rubble, and a wisp of smoke
+        const ey = top + q.box[1] + q.box[3] - 6;
+        if ((this.t >> 2) & 1) { ctx.fillStyle = C.red; ctx.fillRect(x - 2, ey, 2, 1); ctx.fillRect(x + 4, ey + 2, 1, 1); }
+        if (this.t % 14 === 0) this.parts.push({ x: x + rand(-4, 4), y: ey, vx: -this.scrollSpeed(), vy: -0.4, life: 24, max: 24, cols: [C.gray, C.lgray], sz: 2 });
         continue;
       }
       const white = q.flash > 0;
@@ -477,9 +675,8 @@ Object.assign(Game, {
         const up = q.lift > 0 ? Math.round((1 - q.lift / 40) * 14) : 0;
         ctx.fillStyle = C.gray; ctx.fillRect(x - 13, y - up, 26, 3);
         ctx.fillStyle = C.lgray; ctx.fillRect(x - 13, y - up, 26, 1);
-        ctx.fillStyle = (this.t >> 3) & 1 ? C.yellow : C.orange;
-        for (let k = -12; k <= 12; k += 6) ctx.fillRect(x + k, y - 23, 1, 1);
-        if (q.lift > 0 && (this.t >> 2) & 1) { ctx.fillStyle = C.red; ctx.fillRect(x - 17, y - 29, 2, 2); ctx.fillRect(x + 16, y - 29, 2, 2); }
+        ctx.fillStyle = q.lift > 0 ? ((this.t >> 2) & 1 ? C.red : C.darkred) : (this.t >> 3) & 1 ? C.yellow : C.orange;
+        ctx.fillRect(x - 16, y - 1, 2, 2); ctx.fillRect(x + 15, y - 1, 2, 2);   // the pit's warning lamps
         if (white) SNES.half(ctx, () => { ctx.fillStyle = C.white; ctx.fillRect(x - 14, y - 10, 28, 14); }, 0.6);
       } else if (q.kind === 'radar') {
         const w = Math.round(Math.abs(Math.cos(this.t * 0.05)) * 7) + 1;   // spinning dish
@@ -499,6 +696,17 @@ Object.assign(Game, {
         ctx.fillRect(Math.round(px) - 2, Math.round(py) - 2, 5, 5);
       }
     }
+  },
+
+  // A fallen bay's structure tipping over and sinking into its rubble (clipped at the rubble line).
+  drawTopple(ctx, A, q, bx, top) {
+    const [x0, y0, w, h] = q.box, k = 1 - q.fallT / 36, sx = bx + x0, sy = top + y0;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(sx - w, sy - h, w * 3, h * 2 - 5); ctx.clip();
+    ctx.translate(Math.round(sx + w / 2), Math.round(sy + h + k * h * 0.6));
+    ctx.rotate(q.fallDir * k * k * 0.9);
+    ctx.drawImage(A.hull, x0, y0, w, h, -Math.round(w / 2), -h, w, h);
+    ctx.restore();
   },
 
   // COMING ABOUT banner while the ship loops around (drawn in the centered panel).

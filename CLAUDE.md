@@ -41,7 +41,7 @@ nes.js → snes.js → shipyard.js → faces.js → sprites.js → audio.js → 
 | `NES` | `js/nes.js` | 424×240 widescreen size (`NES.W/H`), base palette `NES.C`, shaded 5×7 bitmap font (`NES.text`), `NES.sprite`, draw helpers (`draw`, `drawRot`, `drawFlip`, `disc`, `box` (SNES window), `hilite`, `wrap`) |
 | `SNES` | `js/snes.js` | 15-bit color and 5-shade `ramp`s, `bake` (shaded ASCII sprites), `glow`/`sphere`/`globe`, smooth `drawRot` with scaling, color math (`add`, `half`), HDMA-style `bands`, parallax `layer`/`scrollX`/`scrollY`, Mode 7 `texture`/`mode7` |
 | `FACES` | `js/faces.js` | Character portraits (56×64), painted like SNES fighting-game select screens: shapes drawn in 40×48 units on a 4× canvas (materials with form lighting plus shadow/highlight shapes), reduced to pixels with hand-picked ramps and a silhouette outline, then eyes and glints stamped pixel by pixel. The pilots (`pilot()`) are front views in full flight gear with the mirror visor down over the eyes (helmet, visor, oxygen mask and hose); Mira and Voss are painted front-view faces (`frontNeck`/`frontHead`). `drawFace` frames them at 60×68; dialogue puts the frame in the widescreen margin left of the text box. |
-| `YARD` | `js/shipyard.js` | Painter for the big pre-rendered machines (carrier, capital ships, boss warships): `sheet(w, h)` lays down materials at height levels (`rect`, `poly`, `ellipse`, `mirrorX`, `recolor`), `bake()` bevels, drop-shadows and outlines them; detail helpers `modules`, `plates`, `greebles`, `vent`, `turret`, `windows` |
+| `YARD` | `js/shipyard.js` | Painter for the big pre-rendered machines (carrier, capital ships, ground fortresses): `sheet(w, h)` lays down materials at height levels (`rect`, `poly`, `ellipse`, `mirrorX`, `recolor`), `bake()` bevels, drop-shadows and outlines them; detail helpers `modules`, `plates`, `greebles`, `vent`, `turret`, `windows` |
 | `SPR` | `js/sprites.js` | All pixel art as ASCII rows + color maps, baked at load time. Top-down sprites point **up** and the game rotates them. Side-mission sprites are **side profiles**, drawn unrotated. Each hull has its own Fighter; its Guardian and Battloid are the shared bodies with its head, shoulder armor and backpack stamped on (`hullParts`, `HULL_PARTS`). |
 | `Sound` | `js/audio.js` | SNES-style (SPC700) sound: instruments are samples synthesized at start-up and BRR-encoded (`buildSamples`), played with ADSR, pan and one shared echo. `Sound.sfx(name)` (names in the `SFX` table), `Sound.playSong(Sound.SONGS.x)`. Sequencer notes are `"NOTE:LEN"` tokens in sixteenths, `A4+C5:2` chords, `inst@NOTE` to borrow an instrument; drum tracks use the kit letters. Songs are built bar by bar with `arrange(bpm, echo, sections, parts)`. The music takes its tempo, keys and harmony from Acen's 1992 records ("Trip II The Moon", "Obsessed II"), with our own melodies. |
 | `Input` | `js/input.js` | Keyboard, gamepad and touch merged into abstract actions: `Input.pressed(a)`, `Input.just(a)`. Actions: `left right up down fire special transform prevForm start back form1-3`. Per-pad remaps live in `localStorage['chimera.padmap']`. Touch feeds `Input.setVirtual(a, on)` (held) and `Input.pulse(a)` (one frame). |
@@ -119,7 +119,7 @@ base: STAR MAP → map (zoom levels) → travel → base      gameover / ABORT M
 
 Each leg has an explicit type, set by `setupStage(type)`. A stronghold's planet `order` picks its pair:
 `'vs'` = vertical approach (`normal`, or the planet's `approach`), then a `side` assault ending at a
-boss base; `'sv'` = `side` approach (no boss), then a `capital` flyover. Other missions are a single
+ground fortress; `'sv'` = `side` approach (no boss), then a `capital` flyover. Other missions are a single
 leg (`MISSION_KINDS`). `Game.legBoss` is true on a boss leg (side.js only adds the boss event then).
 `Game.isSide` is a getter on `stageType`. `this.stage` is a difficulty number from `difficulty(boss)`:
 it grows with the system's `tier` (its place in the galaxy chain) and the planet's place in its system,
@@ -156,19 +156,25 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   `armoredPair`, `boss`). Each enemy's `beh` field picks its movement in `updateSideEnemy`. Everything
   in a side mission is drawn in **side profile**: `drawShip(..., side)` uses `SPR.hulls[h].side`,
   `drawSideEnemy` uses `SPR.enemy[type].side` (facing left, flipped with `NES.drawFlip` when flying right),
-  and the boss is a grounded warship drawn side-on.
+  and the boss is a ground fortress drawn side-on.
 - **Systems:** each system in `GALAXIES` (`world.js`) gives its planets, links, boss, capital, enemy
   `swap`s (`mixType`), extra `sideKinds`, `acetyl` bonus and securing `bonus`. Planets carry their
   side-mission colors (`sky`), map colors (`disc`), `terrain`, `missions`, `market` (upgrade keys) and
   `hulls` (their shipyard). Generated planets are `[name, terrain code]`; `seededRand(P.id)` fills in
   the rest, so they never change between runs (don't reorder them: saves key missions by planet id).
-- **Boss warships** (`bosses.js`, side missions): grounded warships on landing legs, bow left.
-  `BOSSES[id]` picks a hull `style` (`BASE_STYLES`: battleship, destroyer, carrier), a palette, how many
-  targets of each kind it mounts (`BASE_LAYOUTS`: turrets, launchers, hangars, radars, cores) and a
-  `shield` rule (`turrets`, `launch`, `swapCore`, `swapTurret`). The style paints the hull (`bossArt`)
-  and returns the target slots, so targets sit on painted features (`sx/sy` from the hull's left edge
-  at ground level). The ship rolls in with the ground, then sets `scrollLock`. Win = every target dead.
-  The hull is scenery: shots pass through it and the ship can fly over the whole screen.
+- **Ground fortresses** (`bosses.js`, side missions): built into the ground, never navy ships, and several
+  screens long (`FORT_SIZE` by galaxy, a row of its own for the finale). `BOSSES[id]` picks a `style`
+  (`BASE_STYLES`: citadel, foundry, nest; helix for Voss's Citadel), a palette, a `layout` flavor that
+  reshapes the galaxy's target counts (`BASE_LAYOUTS`: turrets, launchers, elevators, radars, cores) and a
+  `shield` rule (`turrets`, `launch`, `swapCore`, `swapTurret`). `fortBays` spreads the kinds along the
+  length; the style paints each bay and returns its target `slot` and structure `box`, and is painted a
+  second time with `wreck` set (rubble in every bay) for `A.wreck`, which shows through a bay once its
+  target falls (`drawTopple` tips the old structure into it). The fortress lives in scroll coordinates
+  (`B.wx`; the scroll slows to `scrollSpeed()` 1 over it), so it stays on the terrain. When its far end
+  passes with targets left, the ship flies a loop (`startLoop`/`updateLoop`, `p.loopT`) and it comes
+  round again (`B.pass`). Only on-screen parts fire or can be hit (`bossLive()`). Elevators lift planes
+  (`q.lift`, then `bossLaunch`). Win = every target dead. The fortress is scenery: shots pass through it
+  and the ship can fly over the whole screen.
 - **Homing missiles** re-check `targetable()` every frame, so they drop targets that die, leave the
   screen, get shielded or are removed. New target kinds must be added to `findTarget`/`targetable`.
 - **Capital ships** (`capital.js`, vertical boss): a `capital` leg starts as a `normal` leg with `capLeg` set (two
@@ -273,7 +279,8 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
   and color math (`SNES.add`, `SNES.half`) are fine, as on the SNES.
 - **Art direction:** Robotech is the reference for portraits (anime cel style) and for our ships and the
   enemies; Truxton for the mechanical detail of ships, turrets and tanks; Space Battleship Yamato and Star
-  Destroyers for the bosses. Every enemy is a machine (no animals, fish or bugs).
+  Destroyers for the capital ships; side bosses are ground fortresses (walls, bunkers, domes dug into
+  hills), never ships. Every enemy is a machine (no animals, fish or bugs).
 - **All timing counts frames at 60 Hz** (e.g. `300` = 5 seconds). Don't use `Date`/`performance.now()` for game logic.
 - **The font is uppercase only** and has a limited character set (see `FONT` in `nes.js`). A character
   that isn't in it is silently skipped (so no `&`, `;` or `*`). Wrap long lines with `NES.wrap(str, n)`.
@@ -338,8 +345,9 @@ like open-world zones. `hpMul()` makes enemies and bosses tougher in later galax
 - **New galaxy:** add it to `GALAXIES` with `x/y` on the universe map, `col` and `arms` colors.
 - **Text length:** briefing pages wrap at 25 characters, 6 lines; radio lines and boss intros 3 lines.
   Mission lines are built from planet and boss names, so check long names against `MISSION_LINES`.
-- **New boss warship:** add an entry to `BOSSES` (name, `style`, `pal`, `layout`, `shield`, `launch`, `hp`,
-  intro), plus a layout to `BASE_LAYOUTS`, a hull to `BASE_STYLES` or a rule to `updateBossShields` if needed.
+- **New fortress:** add an entry to `BOSSES` (name, `style`, `pal`, `layout`, `shield`, `launch`, `hp`,
+  intro), plus a layout to `BASE_LAYOUTS`, a style to `BASE_STYLES` (with its `wreck` rubble) or a rule to
+  `updateBossShields` if needed.
 - **New capital ship:** add an entry to `CAPITALS` (name, `style`, size, palette, target counts, `launch`
   type, intro). A new `CAP_STYLES` hull must return at least as many slots as the ship mounts.
 - **New hull:** add it to `HULLS` at the end (`pilots.js`, with `rung`, `fit`, `sp` and `form`; saves store

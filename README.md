@@ -39,7 +39,7 @@ B zooms back out. You can also click or tap galaxies, systems and planets.
   - **GROUND RAID**: a side-scrolling stage full of tank columns and missile sites.
   - **CONTROL GROUP**: a bonus stage. The planes only take the odd shot; hit all 64.
   - **STRONGHOLD**: two legs and a boss. Either a vertical approach and a side-scrolling assault on a
-    grounded **boss warship**, or a side-scrolling approach and a vertical **capital-ship flyover**.
+    **ground fortress**, or a side-scrolling approach and a vertical **capital-ship flyover**.
   - **SUPPLY RAID**: a contract on every *cleared* planet, for players short of credits. A 30-second
     side-scrolling run at Voss's convoys hauling SAM (S-adenosylmethionine, the methyl donor her DNMT
     enzymes use). Every unarmed cargo tank you destroy pays (40 CR, plus 15 per system tier). It pays
@@ -56,7 +56,7 @@ B zooms back out. You can also click or tap galaxies, systems and planets.
 - The game **saves** every time the carrier docks. Pick **CONTINUE** on the title screen. Saves from the
   older six-sector version are converted.
 
-Each system has its own boss warship and capital ship, and its own mix of enemies (Splitters in Alpha
+Each system has its own ground fortress and capital ship, and its own mix of enemies (Splitters in Alpha
 Centauri, drone swarms at Barnard's Star, armored planes and tanks further out).
 
 ### Money, experience and upgrades
@@ -322,9 +322,11 @@ or tap) to go on. Held fire doesn't skip it.
     carrying your gene, that form stays silenced for the rest of the leg.
   - Tank columns rolling along the ground, and each system's own enemies
 
-  A side-scrolling assault ends at the system's **boss warship**, a battleship, destroyer or carrier
-  grounded on its landing legs. It rolls in along the ground and the scroll stops. Destroy every
-  turret, missile launcher, fighter hangar, radar mast and reactor core on it to win. The core stays shielded while the turrets stand (each system's base has its
+  A side-scrolling assault ends at the system's **ground fortress**, three to six screens long: a
+  walled citadel, a half-buried foundry or hangar domes dug into a hillside. It rolls in with the
+  ground and the scroll slows. Destroy every gun turret, missile launcher, ship elevator (they lift
+  planes up to take off), radar mast and reactor core on it to win; towers topple as they fall. Reach
+  its far end with targets left and you loop around for another pass, as over a capital ship. The core stays shielded while the turrets stand (each system's base has its
   own twist on this).
 
 ## Special weapons
@@ -363,13 +365,13 @@ U.N. Squadron (falling bombs), DoDonPachi (hyper mode) and Macross's missile swa
 index.html        page + canvas
 js/nes.js         palette, bitmap font, sprite baking, SNES windows, draw helpers
 js/snes.js        SNES rendering: color ramps, shading, glows, color math, Mode 7, parallax
-js/shipyard.js    painter for the carrier, capital ships and boss warships
+js/shipyard.js    painter for the carrier, capital ships and fortresses
 js/faces.js       character portraits, painted and pixelized in the SNES fighting-game style
 js/sprites.js     sprite art (hulls top-down + side profile, aircraft, anime portraits, icons)
 js/audio.js       SNES-style sampled instruments (BRR, ADSR, echo) + music sequencer + sound effects
 js/input.js       keyboard + gamepad (standard, generic, hat-switch) + remapping
 js/game.js        game states, Galaga stages, player, enemies, rendering
-js/bosses.js      side-mission boss warships (turrets, hardpoints, cores, shields, beams)
+js/bosses.js      side-mission ground fortresses (passes, turrets, elevators, cores, shields, beams)
 js/capital.js     vertical boss fights: capital-ship flyovers
 js/side.js        side-scrolling assaults: enemy script, behaviors
 js/traffic.js     vertical-stage traffic, the heavy mini-boss, red squadrons, rear attacks, intermissions
