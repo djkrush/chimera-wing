@@ -17,7 +17,8 @@ import instruments
 import render
 
 SYNTH = ("kick_synth", "sub_pure", "sub_round", "bass_pluck", "bass_fm", "bass_square", "lead_saw", "lead_soft", "pad_saw",
-         "pad_warm", "stab_major", "stab_minor")
+         "pad_warm", "stab_major", "stab_minor", "snare_edm", "clap_edm", "hh_edm", "hh_edm_open", "sweep_saw", "sweep_soft",
+         "pluck_saw")
 HAVE_REJECTED = (hifi.CACHE / hifi.DRUMS / "Snare Drum, Modern 3/Snare4_rimshot_v2_rr1_Mid.wav").is_file()
 
 
@@ -32,7 +33,7 @@ class Instruments(unittest.TestCase):
         self.assertEqual(len(hifi.NAMES), len(set(hifi.NAMES)))
 
     def test_every_kit_letter_names_an_instrument(self) -> None:
-        self.assertEqual(len(hifi.KITS), 12)
+        self.assertEqual(len(hifi.KITS), 15)
         for kit, letters in hifi.KITS.items():
             for letter, (name, vol, rate, pan) in letters.items():
                 self.assertIn(name, hifi.NAMES, f"{kit} {letter}")
@@ -82,7 +83,7 @@ class Instruments(unittest.TestCase):
         self.assertEqual(hifi.APPROVED["Snare drum"], ["snare_crisp", "snare_fat", "snare_clap"])
         self.assertEqual(hifi.APPROVED["Deep sub bass"], ["sub_round"])
         self.assertEqual(hifi.APPROVED["Moving bass"], ["bass_pluck", "bass_fm", "bass_square"])
-        self.assertEqual(hifi.APPROVED["Melody"], ["grand", "piano_fm", "vibes", "glock", "lead_saw", "lead_soft"])
+        self.assertEqual(hifi.APPROVED["Melody"], ["grand", "vibes", "glock", "lead_saw", "lead_soft"])
         self.assertEqual(hifi.APPROVED["Chords"], ["grand", "pad_saw", "pad_warm"])
         for role, names in hifi.APPROVED.items():
             self.assertTrue(set(names) <= set(hifi.ROLES.get(role, hifi.EXTRAS)), role)
@@ -105,7 +106,7 @@ class Instruments(unittest.TestCase):
         self.assertLess(sum(f.stat().st_size for f in files), 6e6)
 
     def test_a_recording_starts_at_its_sound_and_ends_faded(self) -> None:
-        for name in ("kick_real", "kick_deep", "snare_fat", "hh", "grand", "vibes", "glock", "piano_fm"):
+        for name in ("kick_real", "kick_deep", "snare_fat", "hh", "grand", "vibes", "glock"):
             for inst in hifi.get(name).zones:
                 self.assertFalse(inst.loop)
                 self.assertGreater(float(np.abs(inst.data[:480]).max()), 0.02, name)
@@ -186,6 +187,21 @@ class CleanChain(unittest.TestCase):
         ducked, plain = bass_alone(0.8), bass_alone(0.0)
         self.assertLess(float(np.abs(ducked[:, at_kick]).max()), float(np.abs(plain[:, at_kick]).max()) * 0.45)
         self.assertAlmostEqual(float(np.abs(ducked[:, before]).max()), float(np.abs(plain[:, before]).max()), places=6)
+
+    def test_a_kit_track_can_be_played_lower_and_slower(self) -> None:
+        def kick(pitch: float) -> np.ndarray:
+            track = {"inst": "kit_deep_crisp", "vol": 0.8, "notes": ["K:16"], **({"pitch": pitch} if pitch else {})}
+            return render.render_song(song([track]), keep_tail=True)[0]
+        plain, low = kick(0), kick(-12)
+        def centre(x: np.ndarray) -> float:
+            spec = np.abs(np.fft.rfft(x[:48000], 48000))[20:400]
+            return float((spec * np.arange(20, 400)).sum() / spec.sum())
+        self.assertLess(centre(low), centre(plain) * 0.75)
+        loud = lambda x: int(np.nonzero(np.abs(x) > 0.01)[0][-1])
+        self.assertGreater(loud(low), loud(plain) * 1.4)
+        bad = song([{"inst": "sub_round", "pitch": -5, "notes": ["A1:16"]}])
+        self.assertTrue(any("pitch" in p for p in render.song_problems(bad)))
+        self.assertTrue(any("pitch" in p for p in render.song_problems(song([{"inst": "kit_deep_crisp", "pitch": 20, "notes": ["K:16"]}]))))
 
     def test_a_clean_loop_is_seamless(self) -> None:
         x = render.render_song(song([{"inst": "pad_saw", "verb": 0.5, "echo": 0.3, "gate": 1, "notes": ["A3+C4+E4:16", "F3+A3+C4:16"]}], loop=True))

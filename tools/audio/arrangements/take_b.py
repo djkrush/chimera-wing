@@ -11,9 +11,9 @@ IDEA = Idea(
             "B4:2 D5:2 G5:2 B5:2 A5:4 G5:2 D5:2", "B5:4 G5:4 E5:8"),
     bass=("LLHLLLHLLHLLLHLH", "LHLLHLLLHLLHLLHL"),
     riff="..x..x....x..x..",
-    beat=(dict(K="x......x..x.....", S="....x.......x...", G="..x......x.....x"),
-          dict(K="x.x....x..x..x..", S="....x.......x...", G=".........x....x.")),
-    sounds={"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_saw"})
+    beat=(dict(K="x......x..x.....", S="....x.......x..."),
+          dict(K="x......x..x..x..", S="....x.......x...")),
+    sounds={"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_soft"})
 
 
 def songs() -> list[dict]:

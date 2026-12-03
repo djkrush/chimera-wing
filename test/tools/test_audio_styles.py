@@ -23,10 +23,9 @@ IDEA = Idea(
     motif=("E5:4 G5:4 B5:4 A5:4", "E5:4 G5:4 C6:8", "D5:4 F#5:4 A5:4 G5:4", "F#5:8 D5:4 B4:4"),
     answer=("B5:4 A5:4 G5:4 E5:4", "C6:8 G5:4 E5:4", "A5:4 F#5:4 D5:4 F#5:4", "B4:16"),
     bass=("LLHLL.HLLHLL.HLH", "L.HLLFHLLHLLSHLH"), riff="..x..x....x..x..",
-    beat=(dict(K="x.....x...x.....", S="....x.......x...", G=".......x........"),
-          dict(K="x..x......x.....", S="....x.......x...", G=".........x.....x")))
+    beat=(dict(K="x.....x...x.....", S="....x.......x..."), dict(K="x..x......x.....", S="....x.......x...")))
 BASSES = set(hifi.APPROVED["Deep sub bass"] + hifi.APPROVED["Moving bass"])
-DRUM_STYLES = ("breakbeat", "downtempo", "progressive", "dnb")
+DRUM_STYLES = ("breakbeat", "downtempo", "progressive", "trance", "dnb")
 
 
 def repository_ideas() -> list[Idea]:
@@ -53,6 +52,9 @@ class Ideas(unittest.TestCase):
                 (dict(bass=(".LHLLLHLLHLLLHLH", "LLHLLLHLLHLLLHLH")), "bass must be"), (dict(riff="x..............."), "riff must be"),
                 (dict(beat=(IDEA.beat[0],)), "beat must be two bars"),
                 (dict(beat=(dict(K="x...............", S="..x.........x..."), IDEA.beat[1])), "snare on steps 5 and 13"),
+                (dict(beat=(dict(K="x.x.x.x.x.......", S="....x.......x..."), IDEA.beat[1])), "minimal"),
+                (dict(beat=(dict(K="x...............", S="....x.......x...", G="..x............."), IDEA.beat[1])), "beat must be two bars"),
+                (dict(sounds={"melody": "piano_fm"}), "sounds['melody']"),
                 (dict(sounds={"kick": "kick_synth"}), "sounds['kick']"), (dict(sounds={"melody": "pad_saw"}), "sounds['melody']"),
                 (dict(sounds={"tuba": "grand"}), "sounds['tuba']")):
             bad = dataclasses.replace(IDEA, **change).problems()
@@ -92,7 +94,7 @@ class Styles(unittest.TestCase):
 
     def test_the_tempos_are_the_styles(self) -> None:
         bpm = {name: song["bpm"] for name, song in self.songs.items()}
-        self.assertEqual((bpm["breakbeat"], bpm["downtempo"], bpm["ambient"], bpm["dnb"]), (110, 88, 73, 172))
+        self.assertEqual((bpm["breakbeat"], bpm["downtempo"], bpm["ambient"], bpm["trance"], bpm["dnb"]), (110, 88, 73, 128, 160))
         self.assertTrue(122 <= bpm["progressive"] <= 126)
 
     def test_nothing_is_driven_and_every_bass_ducks_under_the_kick(self) -> None:
@@ -103,13 +105,42 @@ class Styles(unittest.TestCase):
                     self.assertTrue(0.5 <= tr.get("duck", 0) <= 0.7, f"{name} {tr['inst']}")
                     self.assertNotIn("echo", tr, name)
 
-    def test_drums_are_layered_on_three_tracks_or_more(self) -> None:
+    def test_each_drum_track_is_minimal_and_together_they_are_the_beat(self) -> None:
         for name in DRUM_STYLES:
             drum_tracks = [tr for tr in self.songs[name]["tracks"] if tr["inst"] in render.KITS]
-            self.assertGreaterEqual(len(drum_tracks), 3, name)
+            self.assertGreaterEqual(len(drum_tracks), 4, name)
             self.assertEqual(len({tr["inst"] for tr in drum_tracks}), 1, name)
+            for tr in drum_tracks:
+                letters = {n for tok in render.tokens(tr) for n in tok.split(":")[0].split("+")} - {"R"}
+                self.assertLessEqual(len(letters), 2, f"{name}: one track plays {sorted(letters)}")
         self.assertFalse(any(tok.startswith(("K", "S")) for tr in self.songs["ambient"]["tracks"] if tr["inst"] in render.KITS
                              for tok in render.tokens(tr)), "ambient has no kick or snare")
+
+    def test_a_song_starts_on_a_solid_beat_and_its_bridge_has_no_drums(self) -> None:
+        for name in DRUM_STYLES:
+            song = self.songs[name]
+            first = [tr["notes"][0] for tr in song["tracks"] if tr["inst"] in render.KITS]
+            self.assertTrue(any(bar.startswith("K:1") for bar in first), f"{name}: no kick on the first step")
+            quiet = [i for i in range(len(song["tracks"][0]["notes"]))
+                     if all(tr["notes"][i] == "R:16" for tr in song["tracks"] if tr["inst"] in render.KITS)]
+            self.assertGreaterEqual(len(quiet), 6, f"{name}: a bridge without drums")
+            self.assertGreater(min(quiet), 15, name)
+
+    def test_the_breaks_drums_are_played_low_and_nothing_is_a_fill(self) -> None:
+        for tr in self.songs["breakbeat"]["tracks"]:
+            if tr["inst"] in render.KITS:
+                self.assertEqual(tr["pitch"], styles.BREAK_PITCH)
+        for name in DRUM_STYLES:
+            for tr in self.songs[name]["tracks"]:
+                if tr["inst"] in render.KITS:
+                    for bar in tr["notes"]:
+                        self.assertNotRegex(bar, r"S:1(:\d+)? S:1", f"{name}: a snare roll")
+
+    def test_chords_are_never_piano_stabs(self) -> None:
+        for name, song in self.songs.items():
+            for tr in song["tracks"]:
+                if tr["inst"] == "grand":
+                    self.assertFalse(any("+" in bar for bar in tr["notes"]), f"{name}: piano chords")
 
     def test_the_idea_is_in_every_version(self) -> None:
         for name, song in self.songs.items():
@@ -131,7 +162,7 @@ class Styles(unittest.TestCase):
 
     def test_versions_are_the_breakbeat_song_and_the_styles_asked_for(self) -> None:
         self.assertEqual([s["id"] for s in styles.versions(IDEA, ["ambient"])], ["probe", "probe_ambient"])
-        self.assertEqual(len(styles.versions(IDEA)), 5)
+        self.assertEqual(len(styles.versions(IDEA)), 6)
 
 
 class Repository(unittest.TestCase):

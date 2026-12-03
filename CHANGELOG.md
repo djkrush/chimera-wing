@@ -4,6 +4,13 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-03: Phase B, sound (under way)
 
+- **The first-stage sound effects are chosen** (`docs/decisions.md`): every one kept as the browser game's, with
+  the new `laser` for the Battloid and the new `bomb` for the special.
+- **Matt's verdict on the first songs:** right direction, none chosen. Built in answer: every song starts on a
+  solid beat with a simple tune, chords come later on a sweeping synth (no piano chords), the bridge has no
+  drums; each drum track does one small thing and there are no fills; the break can be pitched down
+  (a kit track's `pitch`); drum and bass at 160 BPM; a sixth style, trance at 128 BPM.
+- **With Matt:** "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt).
 - **Matt approved the instruments** (`docs/decisions.md`): two kicks, three snares, the round sub, three moving
   basses, six melody instruments, three for chords. The list is enforced in code; the approved recordings are
   in the repository (`tools/audio/samples/`, 3.3 MB).

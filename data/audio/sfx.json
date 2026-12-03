@@ -98,15 +98,7 @@
     "laser": { "voices": [
       { "inst": "saw", "hz": 2600, "dur": 0.14, "slide": 900, "vol": 0.2 },
       { "inst": "sine", "hz": 1300, "dur": 0.16, "slide": 450, "vol": 0.22 } ] },
-    "laserThin": { "voices": [
-      { "inst": "sq12", "hz": 3200, "dur": 0.1, "slide": 1400, "vol": 0.24, "vib": 0.02 } ] },
     "bomb": { "voices": [
-      { "inst": "saw", "hz": 160, "dur": 0.35, "slide": 1400, "vol": 0.2, "vib": 0.02 },
-      { "inst": "noise", "hz": 300, "dur": 0.35, "slide": 2400, "vol": 0.14, "swell": true },
-      { "inst": "boom", "hz": 420, "dur": 1.6, "slide": 150, "delay": 0.35, "vol": 1, "echo": 0.4 },
-      { "inst": "timp", "hz": 50, "dur": 1.4, "delay": 0.35, "vol": 0.8 },
-      { "inst": "noise", "hz": 4000, "dur": 0.5, "slide": 400, "delay": 0.35, "vol": 0.25 } ] },
-    "bombFlat": { "voices": [
       { "inst": "boom", "hz": 300, "dur": 1.8, "slide": 110, "vol": 1, "echo": 0.5 },
       { "inst": "timp", "hz": 44, "dur": 1.6, "vol": 0.9 },
       { "inst": "sine", "hz": 90, "dur": 0.9, "slide": 30, "vol": 0.5 } ] }

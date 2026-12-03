@@ -214,6 +214,53 @@ def build(name: str) -> Zones:
         n = min(len(a), len(b))
         return Zones([Inst(norm(a[:n] + 0.6 * b[:n]), 440.0, False, {"a": 0.0005, "r": 0.03}, SR)],
                      "recordings: the crisp snare with a hand clap on top")
+    # --- drum-machine drums, synthesized: tight and dry, for the owner's "closer to an EDM song than a live drummer"
+    if name in ("snare_edm", "clap_edm", "hh_edm", "hh_edm_open"):
+        def band(x: np.ndarray, lo: float, hi: float) -> np.ndarray:
+            spec = np.fft.rfft(x)
+            f = np.fft.rfftfreq(len(x), 1 / SR)
+            return np.fft.irfft(spec / (1 + (lo / np.maximum(f, 1)) ** 6) / (1 + (f / hi) ** 6), len(x))
+        if name == "snare_edm":
+            t = np.arange(int(0.26 * SR)) / SR
+            body = (np.sin(TAU * np.cumsum(185 + 90 * exp(-t / 0.012)) / SR) + 0.6 * np.sin(TAU * np.cumsum(330 + 120 * exp(-t / 0.01)) / SR)) * exp(-t / 0.045)
+            d, about = 0.8 * body + 1.1 * band(noise(0.26), 1200, 9000) * exp(-t / 0.07), "synthesized: a drum-machine snare, short and tight"
+        elif name == "clap_edm":
+            t = np.arange(int(0.3 * SR)) / SR
+            env = sum(exp(-np.maximum(t - at, 0) / 0.006) * (t >= at) for at in (0.0, 0.011, 0.022)) * 0.6 + exp(-np.maximum(t - 0.03, 0) / 0.06) * (t >= 0.03)
+            d, about = band(noise(0.3), 900, 3800) * env, "synthesized: a drum-machine clap"
+        elif name == "hh_edm":
+            t = np.arange(int(0.07 * SR)) / SR
+            d, about = band(noise(0.07), 7000, 16000) * exp(-t / 0.014), "synthesized: a drum-machine closed hat, very short"
+        else:
+            t = np.arange(int(0.32 * SR)) / SR
+            d, about = band(noise(0.32), 6500, 15000) * exp(-t / 0.09), "synthesized: a drum-machine open hat, short"
+        d = d * np.minimum(1, t / 0.0005)
+        d[-480:] *= np.linspace(1, 0, 480)
+        return Zones([Inst(norm(d), 440.0, False, {"a": 0.0005, "r": 0.03}, SR)], about)
+    # --- chord synths that sweep: no sharp attack
+    if name in ("sweep_saw", "sweep_soft", "pluck_saw"):
+        zones = []
+        for f0 in (131, 262):
+            seconds = 1.2 if name == "pluck_saw" else 5.0
+            t = np.arange(int(round(seconds * SR))) / SR
+            if name == "sweep_saw":
+                cut, about = 500 + 4200 * np.sin(np.pi * np.minimum(t / 3.2, 1)) ** 2 * exp(-t / 6), "synthesized: seven saws whose filter opens slowly and closes again; a sweeping chord synth"
+            elif name == "sweep_soft":
+                cut, about = 350 + 1900 * (1 - exp(-t / 1.2)), "synthesized: a darker sweep that opens and stays open"
+            else:
+                cut, about = 300 + 5200 * exp(-t / 0.11), "synthesized: seven saws with a filter that closes fast; the plucked chord sound of trance"
+            d = np.zeros(len(t))
+            for off in (-0.9, -0.55, -0.2, 0.0, 0.25, 0.6, 0.95):
+                d += partials(f0 * 2 ** (off * 0.012), seconds, lambda k: 1 / k, cut, 9000)
+            if name == "pluck_saw":
+                d *= np.minimum(1, t / 0.003) * (exp(-t / 0.35) + 0.05)
+                env = {"a": 0.002, "r": 0.15}
+            else:
+                d *= np.minimum(1, t / (0.5 if name == "sweep_saw" else 0.8))
+                env = {"a": 0.05, "r": 0.9}
+            d[-4800:] *= np.linspace(1, 0, 4800)
+            zones.append(Inst(norm(d), float(f0), False, env, SR))
+        return Zones(zones, about)
     # --- basses: clean, nothing driven
     if name == "sub_pure":
         return Zones([sustained(looped(55, [(0, 1)], lambda k: (1, 0.06)[k - 1] if k < 3 else 0, 2000, 0.2), 55, {"a": 0.006, "r": 0.06})],
@@ -293,17 +340,19 @@ ROLES = {
     "Melody": ["grand", "piano_fm", "epiano_fm", "vibes", "glock", "lead_saw", "lead_soft"],
     "Chords": ["grand", "piano_fm", "stab_major", "pad_saw", "pad_warm"],
 }
-EXTRAS = ["ghost", "hh", "hh_soft", "hh_open", "cym_crash", "cym_ride", "handclap", "tamb", "shaker", "conga", "cowbell", "tom_real", "stab_minor"]
+EXTRAS = ["ghost", "hh", "hh_soft", "hh_open", "cym_crash", "cym_ride", "handclap", "tamb", "shaker", "conga", "cowbell", "tom_real", "stab_minor",
+          "snare_edm", "clap_edm", "hh_edm", "hh_edm_open", "sweep_saw", "sweep_soft", "pluck_saw"]
 NAMES = tuple(dict.fromkeys([n for group in ROLES.values() for n in group] + EXTRAS))
 assert not set(NAMES) & set(__import__("instruments").NAMES), "a clean instrument shares a name with the first bank"
 # Kits: letter: (instrument, volume, rate, pan). K S G H O C Y P T L as in the other kits; M tambourine,
-# A shaker, N conga, B cowbell, h a soft hat.
+# A shaker, N conga, B cowbell, h a soft hat; the drum-machine sounds: E closed hat, U open hat, Q clap.
 PERC = {"G": ("ghost", 0.5, 1.0, 0.0), "H": ("hh", 0.5, 1.0, 0.3), "h": ("hh_soft", 0.45, 1.0, 0.3), "O": ("hh_open", 0.4, 1.0, 0.3),
         "C": ("cym_crash", 0.5, 1.0, -0.35), "Y": ("cym_ride", 0.35, 1.0, 0.35), "P": ("handclap", 0.6, 1.0, -0.15), "T": ("tom_real", 0.7, 1.0, 0.2),
         "L": ("tom_real", 0.7, 0.75, -0.2), "M": ("tamb", 0.4, 1.0, -0.3), "A": ("shaker", 0.4, 1.0, 0.4), "N": ("conga", 0.5, 1.0, -0.25),
-        "B": ("cowbell", 0.3, 1.0, 0.25)}
+        "B": ("cowbell", 0.3, 1.0, 0.25), "E": ("hh_edm", 0.4, 1.0, 0.25), "U": ("hh_edm_open", 0.35, 1.0, 0.25),
+        "Q": ("clap_edm", 0.7, 1.0, 0.0)}
 KITS = {f"kit_{k}_{s}": {"K": (f"kick_{k}", 1.0, 1.0, 0.0), "S": (f"snare_{s}", 0.85, 1.0, 0.0), **PERC}
-        for k in ("real", "deep", "synth") for s in ("crisp", "fat", "rim", "clap")}
+        for k in ("real", "deep", "synth") for s in ("crisp", "fat", "rim", "clap", "edm")}
 
 _BUILT: dict[str, Zones] = {}
 
@@ -325,13 +374,17 @@ APPROVED = {
     "Snare drum": ["snare_crisp", "snare_fat", "snare_clap"],
     "Deep sub bass": ["sub_round"],
     "Moving bass": ["bass_pluck", "bass_fm", "bass_square"],
-    "Melody": ["grand", "piano_fm", "vibes", "glock", "lead_saw", "lead_soft"],
+    # piano_fm was in his first picks; on hearing it carry take C he said it "was definitely not approved": out.
+    "Melody": ["grand", "vibes", "glock", "lead_saw", "lead_soft"],
     "Chords": ["grand", "pad_saw", "pad_warm"],
     # He heard these only inside "Several together" and the snare card, and said of it "This is the quality I want".
     "Percussion": ["ghost", "hh", "hh_soft", "hh_open", "shaker", "tamb", "conga", "handclap"],
 }
-WAITING = ["cym_crash", "cym_ride", "tom_real", "cowbell"]       # not heard by him yet: on the next page
+# On trial: offered on the page that is with him now, and used in that page's takes beside their own audition
+# cards, so he hears them in a song. Never installed; each moves to APPROVED on his yes or is taken out.
+WAITING = ["snare_edm", "clap_edm", "hh_edm", "hh_edm_open", "sweep_saw", "sweep_soft", "pluck_saw"]
 OK = frozenset(n for group in APPROVED.values() for n in group)
+USABLE = OK | frozenset(WAITING)
 
 
 def kit_name(kick: str, snare: str) -> str:

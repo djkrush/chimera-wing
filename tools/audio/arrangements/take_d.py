@@ -11,8 +11,8 @@ IDEA = Idea(
             "F5:2 A5:2 D6:4 C6:2 A5:2 F5:4", "A5:8 E5:4 C5:4"),
     bass=("L.LHL.LLH.LHL.LL", "L.LHL.LFH.LHLFLH"),
     riff="x.....x..x....x.",
-    beat=(dict(K="x.........xx....", S="....x.......x...", G=".......x.x......"),
-          dict(K="x..x......x...x.", S="....x.......x...", G="......x..x......")),
+    beat=(dict(K="x.........xx....", S="....x.......x..."),
+          dict(K="x..x......x.....", S="....x.......x...")),
     sounds={"kick": "kick_deep", "snare": "snare_clap", "bass": "bass_square", "melody": "lead_soft"})
 
 

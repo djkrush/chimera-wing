@@ -57,7 +57,7 @@ DEFAULT_GATE = 0.92
 DEFAULT_TRACK_VOL = 0.3
 SILENCE_DB = -70.0
 ECHO_LIMITS = {"delay": (0.016, 0.24), "fb": (0.0, 0.9), "mix": (0.0, 1.0), "tone": (200.0, 20000.0)}
-TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "drive", "duck", "verb", "notes"}
+TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "drive", "duck", "verb", "pitch", "notes"}
 VOICE_KEYS = {"inst", "hz", "dur", "vol", "pan", "echo", "delay", "slide", "bend", "bend_t", "vib", "swell", "env"}
 
 
@@ -148,6 +148,8 @@ def song_problems(song: dict, name: str | None = None) -> list[str]:
         for key in ("duck", "verb"):
             if key in tr and not (isinstance(tr[key], (int, float)) and 0 <= tr[key] <= 1):
                 out.append(f"{where}: {key} must be from 0 to 1")
+        if "pitch" in tr and not (kit and isinstance(tr["pitch"], (int, float)) and -12 <= tr["pitch"] <= 12):
+            out.append(f"{where}: pitch (semitones, -12 to 12) is for kit tracks: it plays the drums slower and lower, or faster and higher")
         if "drive" in tr and not (isinstance(tr["drive"], (int, float)) and 0 < tr["drive"] <= 10):
             out.append(f"{where}: drive must be above 0 and at most 10")
         if not isinstance(tr.get("notes"), list) or not all(isinstance(s, str) for s in tr.get("notes", [])):
@@ -193,6 +195,7 @@ def song_voices(song: dict, offset: float = 0.0) -> list[dict]:
     for index, tr in enumerate(song["tracks"]):
         kit = KITS.get(tr["inst"], False)
         gate = tr.get("gate") or DEFAULT_GATE
+        speed = 2 ** (tr.get("pitch", 0) / 12)          # a kit track's drums, played slower (and so lower) or faster
         base = {"track": index, "track_vol": tr.get("vol", DEFAULT_TRACK_VOL), "track_pan": tr.get("pan", 0.0),
                 "track_echo": tr.get("echo", 0.0), "track_verb": tr.get("verb", 0.0), "duck": tr.get("duck", 0.0)}
         time = offset
@@ -211,7 +214,7 @@ def song_voices(song: dict, offset: float = 0.0) -> list[dict]:
                 else:
                     sample, vol, rate, pan = kit[n]
                     inst = resolve(sample, 440.0)
-                    out.append({**base, "inst": sample, "hz": inst.f0 * rate, "dur": inst.dur, "t": t,
+                    out.append({**base, "inst": sample, "hz": inst.f0 * rate * speed, "dur": inst.dur / speed, "t": t,
                                 "vol": vol * loud, "pan": pan, "kick": n == "K"})
             time += dur
             at_step += steps

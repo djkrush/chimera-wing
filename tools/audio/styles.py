@@ -9,8 +9,14 @@ every place (a new idea) with one feel (the same styles), and any song in anothe
                   break, a rolling sub, a breakdown and a return (docs/research/acen-study.md)
     downtempo     the same idea slow and loose, about four fifths of its tempo
     ambient       no drums: pads, the tune at half speed on mallets, a soft sub
-    progressive   a steady four-to-the-bar kick near 124 BPM, long builds, one long breakdown
-    dnb           drum and bass at 172 BPM: a two-step break, the tune at half speed over it
+    progressive   a steady four-to-the-bar kick near 124 BPM, long builds, one long bridge
+    trance        128 BPM melodic trance: steady kick, offbeat bass, plucked and sweeping chords that pump
+    dnb           drum and bass at 160 BPM: a two-step beat, the tune at half speed over it
+
+What the owner asked of every style with drums (docs/decisions.md, 2026-12-03): a solid beat from the first bar;
+a simple melody first, chords and harmony later; each drum track minimal, the depth coming from the tracks
+together, closer to a dance record than a live drummer (no fills, no rolls: a section ends by the drums
+stopping for half a bar); no drums in the bridge; chords on a sweeping synth, never piano stabs.
 
     from styles import *
     IDEA = Idea(id="my_song", title="My song", home="A", minor=True, bpm=108, ...)
@@ -33,7 +39,7 @@ import compose
 import hifi
 from compose import *
 
-__all__ = ["Idea", "versions", "breakbeat", "downtempo", "ambient", "progressive", "dnb", "STYLES"]
+__all__ = ["Idea", "versions", "breakbeat", "downtempo", "ambient", "progressive", "trance", "dnb", "STYLES"]
 
 REFERENCE_HOMES = ("F#", "F", "A#")       # the training tracks' home notes: a new song uses another
 CHORD = re.compile(r"^([A-G]#?)(maj7|sus4|sus2|m7|m|7|)$")
@@ -54,8 +60,8 @@ class Idea:
     motif: tuple                 # the tune: four bars of tokens, between A3 and D6
     answer: tuple                # four bars that answer it
     bass: tuple                  # two bars of bass shape (compose.roll): ("LLHLLLHLLHLLLHLH", "LHLLHLLLHLLHLLHL")
-    riff: str                    # the chords' rhythm, one bar (compose.pat): "..x..x....x..x.."
-    beat: tuple                  # its break, two bars: (dict(K=..., S=..., G=...), dict(...))
+    riff: str                    # a chord rhythm, one bar (compose.pat), for plucked chords: "..x..x....x..x.."
+    beat: tuple                  # its beat, two bars of kick and snare: (dict(K=..., S=...), dict(...))
     sounds: dict = field(default_factory=dict)      # for the breakbeat song: kick, snare, bass, melody
 
     def problems(self) -> list[str]:
@@ -89,11 +95,12 @@ class Idea:
             out.append("bass must be two shapes of 16 from L H T F S l h t f s . that start on L or H")
         if not re.fullmatch(r"[xXo.\-]{16}", self.riff) or sum(c in "xXo" for c in self.riff) < 2:
             out.append("riff must be 16 of x X o - . with two hits or more")
-        if len(self.beat) != 2 or not all(set(b) <= set("KSG") and {"K", "S"} <= set(b) and all(re.fullmatch(r"[x.]{16}", v) for v in b.values())
-                                          for b in self.beat):
-            out.append("beat must be two bars, each a dict of K and S (and G) lanes of 16 x or .")
+        if len(self.beat) != 2 or not all(set(b) == {"K", "S"} and all(re.fullmatch(r"[x.]{16}", v) for v in b.values()) for b in self.beat):
+            out.append("beat must be two bars, each a dict of a K and an S lane of 16 x or .")
         elif not all(b["S"][4] == "x" and b["S"][12] == "x" and b["K"][0] == "x" for b in self.beat):
-            out.append("a break has its kick on step 1 and its snare on steps 5 and 13")
+            out.append("a beat has its kick on step 1 and its snare on steps 5 and 13")
+        elif any(b["K"].count("x") > 4 or b["S"].count("x") > 3 for b in self.beat):
+            out.append("a beat is minimal: four kicks and three snares a bar at most")
         for key, value in self.sounds.items():
             if key not in SOUNDS or value not in hifi.APPROVED[SOUNDS[key]]:
                 out.append(f"sounds['{key}'] = '{value}': choose from {hifi.APPROVED.get(SOUNDS.get(key, ''), sorted(SOUNDS))}")
@@ -152,14 +159,12 @@ def held(chords: tuple, hold: int, times: int = 1) -> list[str]:
     return [c for c in chords for _ in range(hold)] * times
 
 
-FILLS = ["K:1 R:1 G:1 R:1 S:1 R:1 G:1 G:1 K:1 R:1 S:1:70 S:1:80 S:1:90 S:1:100 S:1:115 S:1:130",
-         "K:1 R:2 K:1 S:1 R:1 G:1 R:1 S:1:80 G:1 S:1:90 G:1 S:1:100 S:1:110 S:1:120 S:1:130",
-         "K:1 R:1 G:1 K:1 S:1 R:2 G:1 K:1 G:1 S:1 R:1 S:1:90 S:1:105 S:1:120 R:1"]
-ROLLS = ["R:8 G:1:50 G:1:60 G:1:70 G:1:80 G:1:90 G:1:100 S:1:70 S:1:100",
-         "R:4 G:1:40 R:1 G:1:50 R:1 G:1:60 G:1:70 G:1:80 G:1:90 S:1:60 S:1:80 S:1:100 S:1:120"]
-SHAKES = [dict(A="..x...x...x...x.", M="............x...", N=".......x......x."),
-          dict(A="x.x.x.x.x.x.x.x.", M="....x.......x...", N=".........x....x."),
-          dict(A="..x...x...x...x.", M="..........x.....", N="...x..x......x..")]
+SHAKES = [dict(A="..x...x...x...x.", N=".......x......x."),
+          dict(A="x.x.x.x.x.x.x.x.", N=".........x....x."),
+          dict(A="..x...x...x...x.", N="...x.........x..")]
+BACKBEAT = "....x.......x..."
+OFFBEAT = "..x...x...x...x."
+BREAK_PITCH = -5       # semitones: a break recorded fast and played slow, which is what makes it dark and deep
 
 
 def start(idea: Idea, style: str, title: str, bpm: float, swing: float, level: float, echo: dict) -> Arrangement:
@@ -171,105 +176,113 @@ def start(idea: Idea, style: str, title: str, bpm: float, swing: float, level: f
                        bpm=bpm, echo=echo, swing=swing, level=level)
 
 
+def half(lane: str) -> str:
+    """A drum lane that stops halfway through the bar: how a section's last bar makes room for the next."""
+    return lane[:8] + "." * 8
+
+
+def arpeggio(symbol: str, b: Bar) -> str:
+    t = tones(chord_of(symbol)[0] + "4", chord_of(symbol)[1])[:3]
+    return seq([t[0], t[2], up(t[0]), t[1], t[2], up(t[1]), up(t[0]), t[2]] if b.i % 2 == 0 else [t[1], t[2], up(t[1]), t[0], t[2], up(t[0]), up(t[1]), t[2]], 2)
+
+
 # ---- breakbeat: the game's main style ----------------------------------------------------------------------------
 def breakbeat(idea: Idea) -> dict:
-    """64 bars: an opening on the chords' rhythm, the break and a long sub, the main section on the rolling sub
-    with the tune, bass and drums alone, a breakdown in the other mood, and the main section again with more."""
-    use = {"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_saw", **idea.sounds}
+    """64 bars. The beat, the sub and the tune said simply from the first bar; the rolling sub; the main
+    section with the whole tune and then the chords; a bridge with no drums; the beat and bass back alone; the
+    main section again with the answer. The drums are played five semitones down, each on a track of its own
+    that does one small thing: kick, snare, hat, shaker, conga, clap."""
+    use = {"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_soft", **idea.sounds}
     kit = hifi.kit_name(use["kick"], use["snare"])
     a = start(idea, "breakbeat", "", idea.bpm, 0.06, 1.0, echo_at(idea.bpm))
-    home = idea.chords[0]
-    a.section("intro", [home] * 8)
-    a.section("groove", list(idea.chords) * 2)
+    a.section("start", list(idea.chords) * 2)
+    a.section("roll", list(idea.chords) * 2)
     a.section("main", list(idea.chords) * 4)
-    a.section("alone", list(idea.chords) * 2)
-    a.section("down", list(idea.turn) * 2)
+    a.section("bridge", list(idea.turn) * 2)
+    a.section("back", list(idea.chords) * 2)
     a.section("main2", list(idea.chords) * 4)
-    fill, rise, shake = pick(idea, "fill", FILLS), pick(idea, "rise", ROLLS), pick(idea, "shake", SHAKES)
+    shake = pick(idea, "shake", SHAKES)
 
-    def drums(b: Bar):
-        if b.in_("down"):
-            return rise if b.last else None
-        if b.in_("intro"):
-            return None if b.i < 4 else fill if b.last else lanes(K=idea.beat[b.i % 2]["K"])
-        return fill if b.last else lanes(**idea.beat[b.i % 2])
+    def leaving(b: Bar) -> bool:              # the bar before the bridge, and the loop's last
+        return b.last and b.in_("main", "main2")
+
+    def kick(b: Bar):
+        if not b.in_("bridge"):
+            k = idea.beat[b.i % 2]["K"]
+            return lanes(K=half(k) if leaving(b) else k)
+
+    def snare(b: Bar):
+        if not b.in_("bridge"):
+            s = idea.beat[b.i % 2]["S"]
+            return lanes(S=half(s) if leaving(b) else s)
 
     def hats(b: Bar):
-        if b.in_("intro"):
-            return lanes(h="..x...x...x...x.")
-        if b.in_("down"):
-            return None if b.last else lanes(h="x...x...x...x...")
-        if b.in_("groove"):
-            return lanes(H="X.x.X.x.X.x.X.x.") if b.i % 2 == 0 else lanes(H="X.x.X.x.X.x.X...", O="..............X.")
-        if b.in_("main2"):
-            return lanes(H="XoxoXoxoXoxoXoxo") if b.i % 2 == 0 else lanes(H="XoxoXoxoXoxoXo..", O="..............X.")
-        return lanes(H="X.xoX.xoX.xoX.xo") if b.i % 2 == 0 else lanes(H="X.xoX.xoX.xoX...", O="..............X.")
+        if b.in_("bridge"):
+            return None
+        if b.in_("start", "roll"):
+            return lanes(H=OFFBEAT)
+        if b.in_("main2") and b.i % 4 == 3:
+            return lanes(H="X.x.X.x.X.x.X...", O="..............x.")
+        return lanes(H="X.x.X.x.X.x.X.x.")
 
     def shakes(b: Bar):
-        if b.in_("main", "alone", "main2") or (b.in_("groove") and b.i >= 4):
-            return lanes(A=shake["A"]) if b.in_("groove") else lanes(**shake)
+        if b.in_("main", "main2", "back"):
+            return lanes(A=shake["A"])
+
+    def congas(b: Bar):
+        if b.in_("main2") or (b.in_("main") and b.i >= 8):
+            return lanes(N=shake["N"])
 
     def claps(b: Bar):
-        if b.in_("main2", "alone") and not b.last:
-            return lanes(P="....x.......x...")
+        if b.in_("main2", "back") and not leaving(b):
+            return lanes(P=BACKBEAT)
 
     def sub(b: Bar):
         note = low(b.chord)
-        if b.in_("intro"):
-            return f"{note}:16:60" if b.i >= 4 else None
-        if b.in_("groove"):
-            return f"{note}:8 R:2 {note}:2 R:4" if b.i % 2 == 0 else f"{note}:6 R:2 {note}:4 R:2 {up(note, 7 if midi(note) < midi('A1') else -5)}:2"
-        if b.in_("down"):
+        if b.in_("start"):
+            return f"{note}:8 R:2 {note}:2 R:4" if b.i % 2 == 0 else f"{note}:6 R:2 {note}:4 R:4"
+        if b.in_("bridge"):
             return f"{note}:16:70"
         return roll(note, idea.bass[b.i % 2])
 
     def bass(b: Bar):
-        if b.in_("main", "alone", "main2"):       # the sub's line an octave up, so small speakers hear it
+        if b.in_("roll", "main", "back", "main2"):       # the sub's line an octave up, so small speakers hear it
             return roll(up(low(b.chord)), idea.bass[b.i % 2])
-        if b.in_("groove") and b.i >= 4:
-            return roll(up(low(b.chord)), without(idea.bass[b.i % 2], tuple(range(1, 16, 2))))
-
-    def keys(b: Bar):
-        if b.in_("intro", "groove") or (b.in_("main") and b.i >= 8):
-            return pat(idea.riff, voicing(b.chord))
-        if b.in_("main2"):
-            return pat(idea.riff, voicing(b.chord, 1))
-
-    def pad(b: Bar):
-        if b.in_("main2", "down") or (b.in_("main") and b.i >= 8) or (b.in_("intro") and b.i >= 4):
-            return voicing(b.chord) + ":16"
-
-    def warm(b: Bar):
-        if b.in_("down", "intro"):
-            return voicing(b.chord, 1) + ":16"
 
     def tune(b: Bar):
-        if b.in_("main") and b.i >= 8:
+        if b.in_("start", "roll"):
+            return thin(line(idea.motif, b))
+        if b.in_("main"):
             return line(idea.motif, b)
         if b.in_("main2"):
             return line(idea.answer if b.i < 8 else idea.motif, b)
 
+    def chords(b: Bar):
+        if b.in_("main2", "bridge") or (b.in_("main") and b.i >= 8):
+            return voicing(b.chord) + ":16"
+
+    def warm(b: Bar):
+        if b.in_("bridge", "back"):
+            return voicing(b.chord, 1) + ":16"
+
     def bells(b: Bar):
-        if b.in_("down"):
+        if b.in_("bridge"):
             return thin(line(idea.motif if b.i < 4 else idea.answer, b))
         if b.in_("main2") and b.i >= 8:
             return thin(line(idea.motif, b), 8)
 
     def mallets(b: Bar):
-        if b.in_("alone") or (b.in_("down") and not b.last) or (b.in_("main2") and b.i >= 8):
-            t = tones(chord_of(b.chord)[0] + "4", chord_of(b.chord)[1])[:3]
-            return seq([t[0], t[2], up(t[0]), t[1], t[2], up(t[1]), up(t[0]), t[2]], 2)
+        if b.in_("back") or (b.in_("bridge") and b.i >= 4) or (b.in_("main2") and b.i >= 8):
+            return arpeggio(b.chord, b)
 
-    a.track(kit, drums, vol=0.8)
-    a.track(kit, hats, vol=0.6)
-    a.track(kit, shakes, vol=0.45)
-    a.track(kit, claps, vol=0.3, verb=0.2)
+    for fn, vol in ((kick, 0.8), (snare, 0.7), (hats, 0.5), (shakes, 0.4), (congas, 0.4)):
+        a.track(kit, fn, vol=vol, pitch=BREAK_PITCH)
+    a.track(kit, claps, vol=0.3, verb=0.2, pitch=BREAK_PITCH)
     a.track("sub_round", sub, vol=0.6, duck=0.6, gate=0.98)
     a.track(use["bass"], bass, vol=0.3, duck=0.5)
-    a.track("grand", keys, vol=0.3, pan=0.3, echo=0.3, verb=0.3)
-    a.track("pad_saw", pad, vol=0.13, pan=-0.3, verb=0.4, gate=1)
+    a.track(use["melody"], tune, vol=0.24, echo=0.3, verb=0.3)
+    a.track("sweep_saw", chords, vol=0.22, pan=-0.2, verb=0.4, gate=1)
     a.track("pad_warm", warm, vol=0.16, pan=0.2, verb=0.4, gate=1)
-    a.track(use["melody"], tune, vol=0.22, echo=0.3, verb=0.3)
     a.track("glock", bells, vol=0.16, pan=-0.4, echo=0.5, verb=0.4)
     a.track("vibes", mallets, vol=0.2, pan=0.35, echo=0.4, verb=0.4)
     return a.build()
@@ -277,87 +290,75 @@ def breakbeat(idea: Idea) -> dict:
 
 # ---- downtempo ---------------------------------------------------------------------------------------------------
 def downtempo(idea: Idea) -> dict:
-    """56 bars at about four fifths of the idea's tempo, swung: pads and the tune thinned on vibes, a lazy beat
-    and a long sub, the tune whole over a slow bass, a breakdown, and the main section with the answer."""
+    """56 bars at about four fifths of the idea's tempo, swung. A slow beat, the sub and the tune thinned on
+    vibes from the first bar; the bass and a dark sweeping chord; the whole tune; a bridge with no drums; the
+    main section with the answer; eight bars of beat and bass to turn."""
     bpm = round(min(96, max(84, idea.bpm * 0.8)))
     a = start(idea, "downtempo", "Downtempo", bpm, 0.14, 1.0, echo_at(bpm, 3, fb=0.4, mix=0.3, tone=3200))
-    a.section("intro", list(idea.chords) * 2)
-    a.section("groove", list(idea.chords) * 2)
+    a.section("start", list(idea.chords) * 2)
     a.section("main", list(idea.chords) * 4)
-    a.section("down", list(idea.turn) * 2)
+    a.section("bridge", list(idea.turn) * 2)
     a.section("main2", list(idea.chords) * 4)
-    beat = pick(idea, "slow beat", [
-        (dict(K="x.........x.....", S="....x.......x...", G=".......x........"), dict(K="x......x..x.....", S="....x.......x...", G="...............x")),
-        (dict(K="x.....x.........", S="....x.......x...", G=".........x......"), dict(K="x.....x...x.....", S="....x.......x...", G=".......x.......x")),
-        (dict(K="x..x......x.....", S="....x.......x...", G="..............x."), dict(K="x.........x..x..", S="....x.......x...", G=".......x........"))])
-    fill, shake = pick(idea, "fill", FILLS), pick(idea, "shake", SHAKES)
+    a.section("out", list(idea.chords) * 2)
+    kicks = pick(idea, "slow beat", [("x.........x.....", "x......x..x....."), ("x.....x.........", "x.....x...x....."), ("x..x......x.....", "x.........x..x..")])
+    shake = pick(idea, "shake", SHAKES)
 
-    def drums(b: Bar):
-        if b.in_("intro"):
-            return fill if b.last else None
-        if b.in_("down"):
-            return pick(idea, "rise", ROLLS) if b.last else None
-        return fill if b.last and b.in_("main", "main2") else lanes(**beat[b.i % 2])
+    def kick(b: Bar):
+        if not b.in_("bridge"):
+            return lanes(K=half(kicks[b.i % 2]) if b.last and b.in_("main") else kicks[b.i % 2])
+
+    def snare(b: Bar):
+        if not b.in_("bridge"):
+            return lanes(S=half(BACKBEAT) if b.last and b.in_("main") else BACKBEAT)
 
     def hats(b: Bar):
-        if b.in_("intro"):
-            return lanes(h="....x.......x...") if b.i >= 4 else None
-        if b.in_("down"):
+        if b.in_("bridge"):
             return None
-        return lanes(H="X.o.x.o.X.o.x.o.") if b.i % 2 == 0 else lanes(H="X.o.x.o.X.o.x...", O="..............x.")
+        return lanes(H=OFFBEAT) if b.in_("start", "out") else lanes(H="X.o.x.o.X.o.x.o.")
 
     def shakes(b: Bar):
-        if b.in_("main", "main2"):
-            return lanes(**shake)
-        if b.in_("down") and not b.last:
-            return lanes(A="..x...x...x...x.")
+        if b.in_("main2") or (b.in_("main") and b.i >= 8):
+            return lanes(A=shake["A"])
 
     def sub(b: Bar):
         note = low(b.chord)
-        if b.in_("intro"):
-            return None
-        if b.in_("down"):
+        if b.in_("bridge"):
             return f"{note}:16:70"
         return f"{note}:10 R:2 {note}:2 R:2" if b.i % 2 == 0 else f"{note}:6 R:2 {note}:6 R:2"
 
     def bass(b: Bar):
-        if b.in_("main", "main2"):
+        if b.in_("main", "main2", "out"):
             return shaped(up(low(b.chord)), halve(idea.bass[b.i % 2]))
 
-    def keys(b: Bar):
-        if b.in_("groove", "main2") or (b.in_("main") and b.i >= 8):
-            return pat(idea.riff, voicing(b.chord, 1))
+    def chords(b: Bar):
+        if b.in_("main", "bridge", "main2"):
+            return voicing(b.chord) + ":16"
 
     def warm(b: Bar):
-        return voicing(b.chord) + ":16"
-
-    def strings(b: Bar):
-        if b.in_("down", "main2"):
-            return voicing(b.chord, 2) + ":16"
+        if b.in_("bridge", "out") or (b.in_("main2") and b.i >= 8):
+            return voicing(b.chord, 1) + ":16"
 
     def tune(b: Bar):
-        if b.in_("intro"):
-            return thin(line(idea.motif, b)) if b.i >= 4 else None
+        if b.in_("start"):
+            return thin(line(idea.motif, b))
         if b.in_("main"):
-            return line(idea.motif, b) if b.i >= 4 else None
+            return thin(line(idea.motif, b)) if b.i < 8 else line(idea.motif, b)
         if b.in_("main2"):
             return line(idea.answer if b.i < 8 else idea.motif, b)
-
-    def bells(b: Bar):
-        if b.in_("down"):
-            return thin(line(idea.answer, b))
-        if b.in_("groove") and b.i >= 4:
+        if b.in_("out"):
             return thin(line(idea.motif, b), 8)
 
+    def bells(b: Bar):
+        if b.in_("bridge"):
+            return thin(line(idea.answer, b))
+
     kit = "kit_real_fat"
-    a.track(kit, drums, vol=0.75)
-    a.track(kit, hats, vol=0.5)
-    a.track(kit, shakes, vol=0.4)
+    for fn, vol in ((kick, 0.75), (snare, 0.65), (hats, 0.45), (shakes, 0.35)):
+        a.track(kit, fn, vol=vol, pitch=-3)
     a.track("sub_round", sub, vol=0.6, duck=0.6, gate=0.98)
     a.track("bass_square", bass, vol=0.3, duck=0.5, gate=0.8)
-    a.track("grand", keys, vol=0.26, pan=0.3, echo=0.35, verb=0.4)
-    a.track("pad_warm", warm, vol=0.2, pan=-0.2, verb=0.5, gate=1)
-    a.track("pad_saw", strings, vol=0.1, pan=0.3, verb=0.5, gate=1)
+    a.track("sweep_soft", chords, vol=0.2, pan=-0.2, verb=0.5, gate=1)
+    a.track("pad_warm", warm, vol=0.16, pan=0.3, verb=0.5, gate=1)
     a.track("vibes", tune, vol=0.3, echo=0.4, verb=0.4)
     a.track("glock", bells, vol=0.16, pan=-0.4, echo=0.5, verb=0.5)
     return a.build()
@@ -419,71 +420,73 @@ def ambient(idea: Idea) -> dict:
     return a.build()
 
 
-# ---- progressive -------------------------------------------------------------------------------------------------
+# ---- the two steady-kick styles ----------------------------------------------------------------------------------
+FOUR = "x...x...x...x..."
+
+
+def offbeat_bass(shape: str) -> str:
+    """The idea's bass shape with the kick's steps left out and its rests filled: three notes after every kick."""
+    return "".join("." if i % 4 == 0 else ("L" if ch == "." else ch) for i, ch in enumerate(shape))
+
+
 def progressive(idea: Idea) -> dict:
-    """72 bars near 124 BPM on a steady kick: drums alone, the bass, the chords and an arpeggio, a 16-bar
-    breakdown where the tune is first heard whole on the piano, the return with the tune on the lead, and eight
-    bars of kick and bass that lead back to the start."""
+    """72 bars near 124 BPM on a steady kick: kick and a tight hat, the bass, the clap and an arpeggio, a
+    sweeping chord, a 16-bar bridge where the tune is first heard whole on the piano, the return with the tune
+    on the soft lead, and eight bars of kick and bass that lead back to the start."""
     bpm = 122 + zlib.crc32(idea.id.encode()) % 5
     a = start(idea, "progressive", "Progressive", bpm, 0.0, 1.1, echo_at(bpm, 3, fb=0.4))
-    a.section("intro", [idea.chords[0]] * 8)
+    a.section("start", [idea.chords[0]] * 8)
     a.section("build", list(idea.chords) * 2)
     a.section("main", list(idea.chords) * 4)
-    a.section("down", list(idea.turn) * 2 + list(idea.chords) * 2)
+    a.section("bridge", list(idea.turn) * 2 + list(idea.chords) * 2)
     a.section("main2", list(idea.chords) * 4)
     a.section("out", list(idea.chords) * 2)
     shake = pick(idea, "shake", SHAKES)
 
-    def drums(b: Bar):
-        if b.in_("down"):
-            return "R:8 S:1:40 S:1:50 S:1:60 S:1:70 S:1:80 S:1:95 S:1:110 S:1:125" if b.last else None
-        four = "x...x...x...x..."
-        if b.in_("intro", "out"):
-            return lanes(K=four)
-        return lanes(K="x...x...x...x.x.", S="....x.......x...") if b.last else lanes(K=four, S="....x.......x...")
+    def kick(b: Bar):
+        if not b.in_("bridge"):
+            return lanes(K=half(FOUR) if b.last and b.in_("main") else FOUR)
 
-    def hats(b: Bar):
-        if b.in_("intro"):
-            return lanes(h="..x...x...x...x.") if b.i >= 4 else None
-        if b.in_("down"):
-            return lanes(h="x.x.x.x.x.x.x.x.") if b.i >= 8 else None
-        if b.in_("main2") and b.i >= 8:
-            return lanes(O="..x...x...x...x.", H="x..xx..xx..xx..x")
-        return lanes(O="..x...x...x...x.") if b.in_("build", "out") else lanes(O="..x...x...x...x.", h="x...x...x...x...")
+    def clap(b: Bar):
+        if b.in_("main", "main2") or (b.in_("build") and b.i >= 4):
+            return lanes(Q=BACKBEAT)
+
+    def hats(b: Bar):                       # one tight closed hat between the kicks; an open one only to end a phrase
+        if b.in_("bridge"):
+            return lanes(E="x.x.x.x.x.x.x.x.") if b.i >= 12 else None
+        if b.in_("main", "main2") and b.i % 8 == 7:
+            return lanes(E="..x...x...x.....", U="..............x.")
+        return lanes(E=OFFBEAT)
 
     def shakes(b: Bar):
-        if b.in_("main", "main2", "out") or (b.in_("build") and b.i >= 4) or (b.in_("down") and b.i >= 12):
-            return lanes(A="x.x.x.x.x.x.x.x.") if b.in_("down", "build") else lanes(**shake)
+        if b.in_("main2", "out") or (b.in_("main") and b.i >= 8):
+            return lanes(A=shake["A"])
 
     def sub(b: Bar):
         note = low(b.chord)
-        if b.in_("intro"):
-            return None
-        if b.in_("down"):
+        if b.in_("bridge"):
             return f"{note}:16:70" if b.i >= 4 else None
-        return pat("..x-..x-..x-..x-", note)              # between the kicks
+        return pat("..x-..x-..x-..x-", note) if not (b.in_("start") and b.i < 4) else None
 
     def bass(b: Bar):
-        if b.in_("down") or (b.in_("intro") and b.i < 4):
+        if b.in_("bridge") or (b.in_("start") and b.i < 4):
             return None
         return roll(up(low(b.chord)), without(idea.bass[b.i % 2], (0, 4, 8, 12)))
 
-    def keys(b: Bar):
-        if b.in_("main2") or (b.in_("main") and b.i >= 8):
-            return pat(idea.riff, voicing(b.chord, 1))
-        if b.in_("down"):
-            return line(idea.motif if b.i % 8 < 4 else idea.answer, b) if b.i >= 4 else None
+    def piano(b: Bar):
+        if b.in_("bridge") and b.i >= 4:
+            return line(idea.motif if b.i % 8 < 4 else idea.answer, b)
 
-    def pad(b: Bar):
-        if b.in_("build", "main", "down", "main2"):
+    def chords(b: Bar):
+        if b.in_("main2", "bridge") or (b.in_("main") and b.i >= 8):
             return voicing(b.chord) + ":16"
 
     def warm(b: Bar):
-        if b.in_("down", "out", "intro"):
+        if b.in_("bridge", "out", "build"):
             return voicing(b.chord, 1) + ":16"
 
     def arp(b: Bar):
-        if b.in_("main", "main2") or (b.in_("down") and b.i >= 8):
+        if b.in_("main", "main2") or (b.in_("bridge") and b.i >= 8):
             t = tones(chord_of(b.chord)[0] + "4", chord_of(b.chord)[1])[:3]
             order = pick(idea, "arp", [[0, 1, 2, 3, 2, 1], [0, 2, 1, 3, 1, 2], [3, 2, 1, 0, 1, 2]])
             ring = t + [up(t[0])]
@@ -494,66 +497,156 @@ def progressive(idea: Idea) -> dict:
             return line(idea.motif if b.i < 8 else idea.answer, b)
 
     def bells(b: Bar):
-        if (b.in_("main") and b.i >= 8) or (b.in_("main2") and b.i >= 8):
+        if b.in_("build") or (b.in_("main") and b.i >= 8) or (b.in_("main2") and b.i >= 8):
             return thin(line(idea.motif, b))
-        if b.in_("down") and b.i < 8:
+        if b.in_("bridge") and b.i < 8:
             return thin(line(idea.answer, b), 8)
 
-    kit = "kit_deep_clap"
-    a.track(kit, drums, vol=0.8)
-    a.track(kit, hats, vol=0.45)
-    a.track(kit, shakes, vol=0.4)
+    kit = "kit_deep_crisp"
+    a.track(kit, kick, vol=0.8)
+    a.track(kit, clap, vol=0.5, verb=0.15)
+    a.track(kit, hats, vol=0.4)
+    a.track(kit, shakes, vol=0.35)
     a.track("sub_round", sub, vol=0.55, duck=0.7, gate=0.98)
     a.track("bass_pluck", bass, vol=0.34, duck=0.6)
-    a.track("grand", keys, vol=0.28, pan=0.3, echo=0.35, verb=0.35)
-    a.track("pad_saw", pad, vol=0.13, pan=-0.3, verb=0.5, gate=1)
+    a.track("grand", piano, vol=0.28, pan=0.2, echo=0.35, verb=0.4)
+    a.track("sweep_saw", chords, vol=0.15, pan=-0.3, verb=0.5, gate=1, duck=0.3)
     a.track("pad_warm", warm, vol=0.18, pan=0.2, verb=0.5, gate=1)
     a.track("lead_soft", arp, vol=0.09, pan=-0.35, echo=0.5, verb=0.3, gate=0.6)
-    a.track("lead_saw", tune, vol=0.2, echo=0.35, verb=0.3)
+    a.track("lead_soft", tune, vol=0.24, echo=0.35, verb=0.3)
     a.track("glock", bells, vol=0.15, pan=0.4, echo=0.5, verb=0.4)
+    return a.build()
+
+
+def trance(idea: Idea) -> dict:
+    """80 bars at 128 BPM, after the melodic trance the owner named: a steady kick, a hat between the kicks
+    and a bass of three notes after every kick from the first bar; a clap and plucked chords on the idea's
+    rhythm; wide sweeping chords that dip with each kick; a 16-bar bridge with no drums where the tune is heard
+    whole; the return with the tune on top; eight bars of kick and bass to turn."""
+    bpm = 128
+    a = start(idea, "trance", "Trance", bpm, 0.0, 1.05, echo_at(bpm, 3, fb=0.45, mix=0.3))
+    a.section("start", [idea.chords[0]] * 8)
+    a.section("build", list(idea.chords) * 2)
+    a.section("main", list(idea.chords) * 4)
+    a.section("bridge", list(idea.turn) * 2 + list(idea.chords) * 2)
+    a.section("main2", list(idea.chords) * 6)
+    a.section("out", list(idea.chords) * 2)
+
+    def kick(b: Bar):
+        if not b.in_("bridge"):
+            return lanes(K=half(FOUR) if b.last and b.in_("main") else FOUR)
+
+    def clap(b: Bar):
+        if b.in_("build", "main", "main2"):
+            return lanes(Q=BACKBEAT)
+
+    def hats(b: Bar):
+        if b.in_("bridge"):
+            return " ".join(f"E:1:{40 + 6 * i}" for i in range(BAR)) if b.i >= 14 else None
+        if b.in_("main2") and b.i % 8 == 7:
+            return lanes(E="..x...x...x.....", U="..............x.")
+        return lanes(E=OFFBEAT)
+
+    def shakes(b: Bar):
+        if b.in_("main2") or (b.in_("main") and b.i >= 8):
+            return lanes(A="x.x.x.x.x.x.x.x.")
+
+    def sub(b: Bar):
+        note = low(b.chord)
+        if b.in_("bridge"):
+            return f"{note}:16:70" if b.i >= 8 else None
+        return pat("..x-..x-..x-..x-", note)
+
+    def bass(b: Bar):
+        if not b.in_("bridge"):
+            return roll(up(low(b.chord)), offbeat_bass(idea.bass[b.i % 2]))
+
+    def plucks(b: Bar):
+        if b.in_("build", "main", "main2") or (b.in_("bridge") and b.i >= 12):
+            return pat(idea.riff, voicing(b.chord, 1))
+
+    def chords(b: Bar):
+        if b.in_("main", "main2") or (b.in_("bridge") and b.i >= 8):
+            return voicing(b.chord) + ":16"
+
+    def warm(b: Bar):
+        if b.in_("bridge", "out"):
+            return voicing(b.chord, 1) + ":16"
+
+    def mallets(b: Bar):
+        if b.in_("bridge"):
+            return line(idea.motif, b) if b.i < 8 else None
+        if b.in_("main") and b.i >= 8:
+            return thin(line(idea.motif, b))
+
+    def tune(b: Bar):
+        if b.in_("bridge") and b.i >= 8:
+            return line(idea.answer, b)
+        if b.in_("main2"):
+            return line(idea.answer if 8 <= b.i < 16 else idea.motif, b)
+
+    def bells(b: Bar):
+        if b.in_("main2") and b.i >= 16:
+            return thin(line(idea.motif, b), 8)
+        if b.in_("bridge") and b.i < 8:
+            return arpeggio(b.chord, b)
+
+    kit = "kit_deep_crisp"
+    a.track(kit, kick, vol=0.85)
+    a.track(kit, clap, vol=0.5, verb=0.2)
+    a.track(kit, hats, vol=0.4)
+    a.track(kit, shakes, vol=0.3)
+    a.track("sub_round", sub, vol=0.5, duck=0.7, gate=0.98)
+    a.track("bass_pluck", bass, vol=0.36, duck=0.6)
+    a.track("pluck_saw", plucks, vol=0.16, pan=0.25, echo=0.5, verb=0.3)
+    a.track("sweep_saw", chords, vol=0.17, pan=-0.2, verb=0.5, gate=1, duck=0.5)
+    a.track("pad_warm", warm, vol=0.18, pan=0.2, verb=0.5, gate=1)
+    a.track("vibes", mallets, vol=0.28, echo=0.4, verb=0.5)
+    a.track("lead_soft", tune, vol=0.26, echo=0.4, verb=0.35)
+    a.track("glock", bells, vol=0.14, pan=-0.4, echo=0.5, verb=0.5)
     return a.build()
 
 
 # ---- drum and bass -----------------------------------------------------------------------------------------------
 def dnb(idea: Idea) -> dict:
-    """96 bars at 172 BPM; every chord lasts two bars and the tune is at half speed, so it is sung at the
-    speed of the breakbeat song while the drums run twice as fast. Pads and the tune, the drop on a two-step
-    break with a long moving sub, a breakdown, and the drop again with the answer on the lead."""
-    bpm = 172
+    """96 bars at 160 BPM (80 at half time); every chord lasts two bars and the tune is at half speed, so it
+    is sung at about the breakbeat song's pace while the drums run fast. A two-step beat, a long sub and the
+    tune thinned from the first bar; the moving sub and the whole tune; a bridge with no drums; the drop again
+    with the answer."""
+    bpm = 160
     a = start(idea, "dnb", "Drum and bass", bpm, 0.0, 1.05, echo_at(bpm, 3))
-    a.section("intro", held(idea.chords, 2, 2))
+    a.section("start", held(idea.chords, 2, 2))
     a.section("drop", held(idea.chords, 2, 4))
-    a.section("down", held(idea.turn, 2, 2))
+    a.section("bridge", held(idea.turn, 2, 2))
     a.section("drop2", held(idea.chords, 2, 4))
-    beat = pick(idea, "fast beat", [
-        (dict(K="x.........x.....", S="....x.......x...", G=".......x.x......"), dict(K="x.........x.....", S="....x.......x...", G=".......x.....x.x")),
-        (dict(K="x.....x...x.....", S="....x.......x...", G=".........x......"), dict(K="x.........xx....", S="....x.......x...", G="......x........x")),
-        (dict(K="x.........x.....", S="....x.......x...", G="..x....x.x......"), dict(K="x..x......x.....", S="....x.......x...", G=".........x.....x"))])
-    fill, rise, shake = pick(idea, "fill", FILLS), pick(idea, "rise", ROLLS), pick(idea, "shake", SHAKES)
+    kicks = pick(idea, "fast beat", [("x.........x.....", "x.........x....."), ("x.........x.....", "x.....x...x....."), ("x.........x.....", "x.........xx....")])
+    shake = pick(idea, "shake", SHAKES)
 
-    def drums(b: Bar):
-        if b.in_("intro", "down"):
-            return rise if b.last else None
-        return fill if b.i % 16 == 15 else lanes(**beat[b.i % 2])
+    def leaving(b: Bar) -> bool:
+        return b.last and b.in_("drop", "drop2")
+
+    def kick(b: Bar):
+        if not b.in_("bridge"):
+            return lanes(K=half(kicks[b.i % 2]) if leaving(b) else kicks[b.i % 2])
+
+    def snare(b: Bar):
+        if not b.in_("bridge"):
+            return lanes(S=half(BACKBEAT) if leaving(b) else BACKBEAT)
 
     def hats(b: Bar):
-        if b.in_("intro"):
-            return lanes(h="x.x.x.x.x.x.x.x.") if b.i >= 8 else None
-        if b.in_("down"):
-            return lanes(h="x...x...x...x...")
-        return lanes(H="X.x.X.x.X.x.X.x.") if b.i % 4 != 3 else lanes(H="X.x.X.x.X.x.X...", O="..............X.")
+        if b.in_("bridge"):
+            return None
+        return lanes(H=OFFBEAT) if b.in_("start") and b.i < 8 else lanes(H="X.x.X.x.X.x.X.x.")
 
     def shakes(b: Bar):
-        if b.in_("drop", "drop2"):
-            return lanes(A="x.xxx.xxx.xxx.xx") if b.in_("drop") and b.i < 16 else lanes(A="x.x.x.x.x.x.x.x.", M=shake["M"], N=shake["N"])
-        if b.in_("down") and b.i >= 8:
-            return lanes(A="x.x.x.x.x.x.x.x.")
+        if b.in_("drop2") or (b.in_("drop") and b.i >= 16):
+            return lanes(A="x.x.x.x.x.x.x.x.") if b.in_("drop") else lanes(A="x.x.x.x.x.x.x.x.", N=shake["N"])
 
     def sub(b: Bar):
         note = low(b.chord)
-        if b.in_("intro"):
-            return f"{note}:16:60" if b.i >= 8 else None
-        if b.in_("down"):
+        if b.in_("start"):
+            return f"{note}:12 R:4" if b.i % 2 == 0 else f"{note}:6 R:2 {note}:6 R:2"
+        if b.in_("bridge"):
             return f"{note}:16:70"
         return shaped(note, halve(idea.bass[b.i % 2]))
 
@@ -561,54 +654,49 @@ def dnb(idea: Idea) -> dict:
         if b.in_("drop2") or (b.in_("drop") and b.i >= 16):
             return shaped(up(low(b.chord)), halve(idea.bass[b.i % 2]))
 
-    def keys(b: Bar):
-        if b.in_("drop", "drop2"):
-            return pat(idea.riff, voicing(b.chord, 1)) if b.i % 2 == 0 else None
-        if b.in_("intro"):
-            return line(idea.motif, b, 2)
-
-    def pad(b: Bar):
-        return voicing(b.chord) + ":16"
+    def chords(b: Bar):
+        if b.in_("drop", "bridge", "drop2") or (b.in_("start") and b.i >= 8):
+            return voicing(b.chord) + ":16"
 
     def warm(b: Bar):
-        if b.in_("intro", "down"):
+        if b.in_("bridge"):
             return voicing(b.chord, 1) + ":16"
 
     def tune(b: Bar):
-        if b.in_("drop") and b.i >= 16:
+        if b.in_("start"):
+            return thin(line(idea.motif, b, 2), 8)
+        if b.in_("drop"):
             return line(idea.motif, b, 2)
         if b.in_("drop2"):
             return line(idea.answer if b.i < 16 else idea.motif, b, 2)
 
     def bells(b: Bar):
-        if b.in_("down"):
+        if b.in_("bridge"):
             return thin(line(idea.answer, b, 2))
         if b.in_("drop2") and b.i >= 16:
             return thin(line(idea.motif, b, 2), 8)
 
     def mallets(b: Bar):
-        if b.in_("drop2") and b.i >= 16:
+        if (b.in_("drop", "drop2") and b.i >= 16) or (b.in_("bridge") and b.i >= 8):
             t = tones(chord_of(b.chord)[0] + "4", chord_of(b.chord)[1])[:3]
             return seq([t[0], t[2], up(t[0]), t[1]] if b.i % 2 == 0 else [t[2], up(t[1]), up(t[0]), t[2]], 4)
 
     kit = "kit_real_crisp"
-    a.track(kit, drums, vol=0.8)
-    a.track(kit, hats, vol=0.5)
-    a.track(kit, shakes, vol=0.36)
+    for fn, vol in ((kick, 0.8), (snare, 0.7), (hats, 0.45), (shakes, 0.32)):
+        a.track(kit, fn, vol=vol)
     a.track("sub_round", sub, vol=0.6, duck=0.6, gate=0.98)
-    a.track("bass_fm", bass, vol=0.22, duck=0.5, gate=0.8)
-    a.track("grand", keys, vol=0.28, pan=0.3, echo=0.3, verb=0.35)
-    a.track("pad_saw", pad, vol=0.12, pan=-0.3, verb=0.5, gate=1)
+    a.track("bass_fm", bass, vol=0.28, duck=0.5, gate=0.8)
+    a.track("sweep_saw", chords, vol=0.14, pan=-0.3, verb=0.5, gate=1)
     a.track("pad_warm", warm, vol=0.18, pan=0.2, verb=0.5, gate=1)
-    a.track("lead_saw", tune, vol=0.2, echo=0.3, verb=0.3)
+    a.track("lead_soft", tune, vol=0.24, echo=0.3, verb=0.3)
     a.track("glock", bells, vol=0.15, pan=-0.4, echo=0.5, verb=0.4)
     a.track("vibes", mallets, vol=0.2, pan=0.35, echo=0.4, verb=0.4)
     return a.build()
 
 
-STYLES = {"breakbeat": breakbeat, "downtempo": downtempo, "ambient": ambient, "progressive": progressive, "dnb": dnb}
+STYLES = {"breakbeat": breakbeat, "downtempo": downtempo, "ambient": ambient, "progressive": progressive, "trance": trance, "dnb": dnb}
 
 
 def versions(idea: Idea, styles: list[str] | None = None) -> list[dict]:
-    """The idea's breakbeat song, then the versions asked for (all four when none is named)."""
+    """The idea's breakbeat song, then the versions asked for (all five when none is named)."""
     return [breakbeat(idea)] + [STYLES[s](idea) for s in (styles or list(STYLES)[1:])]

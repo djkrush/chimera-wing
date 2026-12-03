@@ -126,7 +126,8 @@ class Arranging(unittest.TestCase):
     def test_an_instrument_the_owner_has_not_approved_is_refused(self) -> None:
         for inst, notes, name in (("sub_pure", "E1:16", "sub_pure"), ("lead", "E4:16", "lead"), ("kit_synth_crisp", "K:16", "kick_synth"),
                                   ("kit_deep_crisp", "C:16", "cym_crash"), ("kit_deep_rim", "S:16", "snare_rim"),
-                                  ("grand", "stab_major@C3:16", "stab_major"), ("kit_deep_crisp", "Z:16", "riser")):
+                                  ("grand", "stab_major@C3:16", "stab_major"), ("kit_deep_crisp", "Z:16", "riser"), ("piano_fm", "C4:16", "piano_fm"),
+                                  ("kit_deep_crisp", "T:16", "tom_real")):
             a = Arrangement("x", "X", 104, compose.ECHO_104)
             a.section("one", ["E"])
             a.track(inst, lambda b, notes=notes: notes)
@@ -140,6 +141,12 @@ class Arranging(unittest.TestCase):
         song = a.build()
         self.assertEqual(song["chain"], "clean")
         self.assertEqual(compose.unapproved(song), [])
+
+    def test_an_instrument_on_trial_may_be_used_in_a_take(self) -> None:
+        a = Arrangement("x", "X", 104, compose.ECHO_104)
+        a.section("one", ["E"])
+        a.track("kit_deep_crisp", lambda b: "K+Q:4 E:4 U:8", pitch=-5)
+        self.assertEqual(compose.unapproved(a.build()), [])
 
 
 class Command(unittest.TestCase):

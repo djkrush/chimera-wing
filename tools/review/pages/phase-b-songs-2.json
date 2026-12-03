@@ -1,0 +1,713 @@
+{
+ "title": "Chimera Wing music: darker drums, sweeping chords, six styles",
+ "intro": "What I changed from your notes:\n\n1. Every song now starts on a solid beat in bar one, with the tune said simply. Chords and harmony come later. The bridge has no drums.\n2. Drums: each drum track now does one small thing (kick; snare; hat; shaker; conga; clap) and the beat is the tracks together. No fills, no snare rolls, no ghost notes: a section ends by the drums stopping for half a bar. That should take it away from a live drummer.\n3. The pitched-down break: the tool can now play the drums slower and lower, as a break recorded fast and slowed to the song's tempo would be. The first card lets you choose how far down. The breakbeat songs below use 5 semitones.\n4. No piano chords anywhere. Chords are on a new sweeping synth.\n5. Drum and bass is at 160. There is a 128 BPM trance style. Progressive has one tight hat between the kicks and a softer lead.\n6. Removed: the synth piano that carried take C's tune (you had listed piano_fm for melody; it is out now), and the four percussion sounds.\n\nRead this before the songs: they use new sounds you have not approved, each on the first three cards: the drum-machine clap and hats (progressive and trance), the two sweeping chord synths (every song with chords) and the plucked chord synth (trance). I put them into the songs so you can judge them in a song rather than alone. Nothing is installed in the game; any you turn down comes out.\n\nI cannot hear. These were checked by numbers only. Nobody has listened to them.\n\nAmbient is not here: you said it works and it is unchanged. Nothing costs money.",
+ "cards": [
+  {
+   "id": "PITCH",
+   "heading": "How far down should the break be pitched?",
+   "text": "The same four bars each time on the deep kick, crisp snare, real hat and shaker you approved: only the playing speed changes. Lower is darker, deeper and looser, because every drum also lasts longer. Pick one, or name a number between.",
+   "takes": [
+    {
+     "song_data": {
+      "version": 1,
+      "id": "beat_0",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2",
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "as recorded"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "beat_3",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2",
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ],
+        "pitch": -3
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "3 semitones down"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "beat_5",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2",
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2"
+        ],
+        "pitch": -5
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ],
+        "pitch": -5
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ],
+        "pitch": -5
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ],
+        "pitch": -5
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "5 semitones down (what the songs below use)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "beat_7",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2",
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2"
+        ],
+        "pitch": -7
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ],
+        "pitch": -7
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ],
+        "pitch": -7
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ],
+        "pitch": -7
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "7 semitones down"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "beat_9",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2",
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2"
+        ],
+        "pitch": -9
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ],
+        "pitch": -9
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ],
+        "pitch": -9
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ],
+        "pitch": -9
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "9 semitones down"
+    }
+   ],
+   "choices": [
+    "As recorded",
+    "3 down",
+    "5 down",
+    "7 down",
+    "9 down",
+    "None is the sound: say what is missing"
+   ]
+  },
+  {
+   "id": "EDM",
+   "heading": "Drum-machine sounds",
+   "text": "Synthesized, short and dry, for the steady-kick styles. Each is heard alone, then over a kick. Write the names you approve in the notes.",
+   "takes": [
+    {
+     "song_data": {
+      "version": 1,
+      "id": "edm_snare_edm",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_edm",
+        "vol": 0.8,
+        "notes": [
+         "R:16",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_edm",
+        "vol": 0.7,
+        "notes": [
+         "S:4 S:4 S:8",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "snare_edm: a drum-machine snare (alone, then with a kick)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "edm_clap_edm",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "R:16",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "Q:4 Q:4 Q:8",
+         "R:4 Q:1 R:7 Q:1 R:3",
+         "R:4 Q:1 R:7 Q:1 R:3"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "clap_edm: a drum-machine clap (alone, then with a kick)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "edm_hh_edm",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "R:16",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "E:2 E:2 E:2 E:2 E:8",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "hh_edm: a very short closed hat (alone, then with a kick)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "edm_hh_edm_open",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "R:16",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.7,
+        "notes": [
+         "U:8 U:8",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 U:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 U:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "hh_edm_open: a short open hat, once at the end of the bar (alone, then with a kick)"
+    }
+   ],
+   "choices": [
+    "I have marked the ones I approve in the notes",
+    "None of these: say what is wrong"
+   ]
+  },
+  {
+   "id": "SWEEP",
+   "heading": "Chord synths in place of the piano",
+   "text": "Four chords on each. The first two have no sharp attack: the sound opens up after the note starts. The third is the plucked chord of trance, which does have an attack; it is only used in the trance style. Write the names you approve in the notes.",
+   "takes": [
+    {
+     "song_data": {
+      "version": 1,
+      "id": "chords_sweep_saw",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "sweep_saw",
+        "vol": 0.3,
+        "verb": 0.4,
+        "echo": 0.0,
+        "gate": 1,
+        "notes": [
+         "A3+C4+E4:16",
+         "F3+A3+C4:16",
+         "G3+B3+D4:16",
+         "E3+G3+B3:16"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "sweep_saw: bright; opens over the bar and closes again"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "chords_sweep_soft",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "sweep_soft",
+        "vol": 0.3,
+        "verb": 0.4,
+        "echo": 0.0,
+        "gate": 1,
+        "notes": [
+         "A3+C4+E4:16",
+         "F3+A3+C4:16",
+         "G3+B3+D4:16",
+         "E3+G3+B3:16"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "sweep_soft: darker; opens and stays open"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "chords_pluck_saw",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "pluck_saw",
+        "vol": 0.3,
+        "verb": 0.4,
+        "echo": 0.3,
+        "gate": 0.92,
+        "notes": [
+         "R:2 C4+E4+A4:1 R:2 C4+E4+A4:1 R:4 C4+E4+A4:1 R:2 C4+E4+A4:1 R:2",
+         "R:2 C4+F4+A4:1 R:2 C4+F4+A4:1 R:4 C4+F4+A4:1 R:2 C4+F4+A4:1 R:2",
+         "R:2 B3+D4+G4:1 R:2 B3+D4+G4:1 R:4 B3+D4+G4:1 R:2 B3+D4+G4:1 R:2",
+         "R:2 B3+E4+G4:1 R:2 B3+E4+G4:1 R:4 B3+E4+G4:1 R:2 B3+E4+G4:1 R:2"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "pluck_saw: plucked chords, with echo"
+    }
+   ],
+   "choices": [
+    "I have marked the ones I approve in the notes",
+    "None of these: say what is wrong"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "Take B: 108 BPM, A minor",
+   "text": "Beat, sub and a simple tune from bar one. The rolling sub at 0:18. The whole tune at 0:36, the sweeping chords at 0:53. Bridge without drums at 1:11. Beat and bass return at 1:29, everything at 1:47.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b.json",
+     "caption": "Take B, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "C",
+   "heading": "Take C: 120 BPM, G major",
+   "text": "The one-note bass riff. Real kick and deep snare, pitched down. The tune is on vibraphone now. Riff at 0:16, whole tune at 0:32, chords at 0:48, bridge at 1:04, return at 1:20 and 1:36.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_c.json",
+     "caption": "Take C, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "D",
+   "heading": "Take D: 114 BPM, D minor",
+   "text": "The falling tune on the soft lead; snare with a clap, pitched down. Bass at 0:17, whole tune at 0:34, chords at 0:51, bridge at 1:07, return at 1:24 and 1:41.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_d.json",
+     "caption": "Take D, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V1",
+   "heading": "Take B as down-tempo (86 BPM)",
+   "text": "The beat starts in bar one, pitched 3 semitones down. The piano chords are gone: a dark sweeping chord instead. Tune on vibraphone.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_downtempo.json",
+     "caption": "Take B, down-tempo"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V3",
+   "heading": "Take B as progressive (123 BPM)",
+   "text": "You called this almost perfect. Changed: one tight closed hat between the kicks, an open hat only once every 8 bars; a drum-machine clap; the tune at the end on the soft lead, not the saw; sweeping chords in place of the piano chords. The piano still plays the tune in the bridge.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_progressive.json",
+     "caption": "Take B, progressive"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V5",
+   "heading": "Take B as trance (128 BPM, new)",
+   "text": "After the melodic trance you named. Steady kick, a hat between the kicks, three bass notes after every kick; a clap and plucked chords at 0:15; wide chords that dip with each kick at 0:30; a bridge without drums at 1:00 where the tune is heard whole; the return at 1:30.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_trance.json",
+     "caption": "Take B, trance"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V4",
+   "heading": "Take B as drum and bass (160 BPM)",
+   "text": "Now at 160 (80 at half time). A two-step beat from bar one with the tune at half speed. The moving sub at 0:24, bridge at 1:12, second drop at 1:36.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_dnb.json",
+     "caption": "Take B, drum and bass"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  }
+ ]
+}

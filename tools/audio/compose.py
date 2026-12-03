@@ -149,7 +149,8 @@ def thin(text: str, keep: int = 4) -> str:
 
 
 def unapproved(song: dict) -> list[str]:
-    """Every instrument the song uses that the owner has not approved (hifi.APPROVED), sorted."""
+    """Every instrument the song uses that the owner has neither approved (hifi.APPROVED) nor has on trial on
+    the page now with him (hifi.WAITING), sorted."""
     used = set()
     for tr in song["tracks"]:
         kit = render.KITS.get(tr["inst"])
@@ -159,7 +160,7 @@ def unapproved(song: dict) -> list[str]:
                 used.add(borrowed or tr["inst"])
             else:
                 used |= {kit[n][0] if n in kit else "riser (Z)" for n in names}
-    return sorted(used - hifi.OK)
+    return sorted(used - hifi.USABLE)
 
 
 def pat(pattern: str, head: str) -> str:

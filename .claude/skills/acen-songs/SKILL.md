@@ -24,7 +24,17 @@ Read first, every time:
   audition page first.
 - **Not the old game's sound.** Clean instruments and the clean chain only. Nothing driven, nothing clipped.
 - **The bass ducks under the kick**, and neither is distorted.
-- **Drums are real, full and layered** on three or more tracks, like the training tracks.
+- **Drums sound like an EDM record, not a live drummer.** Each drum track is minimal and does one job (kick;
+  snare; hat; shaker; conga; clap); the depth is the tracks together. No fills, no snare rolls, no ghost notes
+  (a fill made take D sound "more like U2 Bloody Sunday than an EDM song"). A section ends by the kick and
+  snare stopping for half a bar.
+- **The break is pitched down:** in the training tracks the drums are a fast break played slow, "dark and deep
+  and sloshy". A kit track's `pitch` (semitones below zero) does it; `styles.BREAK_PITCH` holds his choice.
+- **A song starts on a solid beat**, never on a cymbal or a hat alone, with a simple melody. Chords and harmony
+  come later, to add depth. The bridge may drop to an ambient section with no drums.
+- **No piano chords** ("the sharp piano attack"): chords are on a sweeping synth or a pad. The piano may play a tune.
+- **A sound he approved alone can fail in a song** (`piano_fm` did). Put a new sound on a page both alone and
+  inside a take, as `hifi.WAITING` allows, and say on the page that it is not approved.
 - The rolling sub (the sub itself playing the moving line) was "very good". The quality of the instrument
   page's "Several together" clip is "the quality I want": the styles keep its balance.
 - **Copy nothing.** Learn from the training tracks how songs are built; never take a tune, riff, bass line or
@@ -68,19 +78,19 @@ for all): home note, major or minor, tempo, bass shape, chord rhythm, chords.
   a *roll* (constant sixteenths, about six octave jumps, on the same steps in both bars but for one or two) or
   a *riff* (six to nine notes a bar with rests, one colour note, the second bar a small variation). Start
   both bars on `L`.
-- **riff:** the rhythm of the chord stabs, one bar, off the beat: three to five hits, none where the snare is
-  (steps 5 and 13).
-- **beat:** the break, two bars: snare (`S`) on steps 5 and 13 always; kick (`K`) on step 1 and two or three
-  syncopated places (never both of steps 5 and 13); one to three ghost snares (`G`) a bar on weak sixteenths.
-  The second bar varies the first. Write a new one for every song.
+- **riff:** a chord rhythm, one bar, off the beat: three to five hits, none where the snare is (steps 5 and
+  13). Only styles with plucked chords use it (trance); the breakbeat style holds its chords.
+- **beat:** two bars of kick (`K`) and snare (`S`) lanes, minimal: snare on steps 5 and 13; kick on step 1 and
+  one to three syncopated places, four a bar at most. The second bar varies the first by one kick. Write a new
+  one for every song.
 - **sounds:** kick, snare, moving bass and melody instrument for this song, from the approved list. Vary them
-  between songs. `piano_fm` is approved for melody only.
+  between songs. He found the saw lead "too edgy" at the top of a full mix: prefer `lead_soft`, vibes or glock.
 
-What the breakbeat style does with it (64 bars, about two and a quarter minutes, a seamless loop): an opening
-on the chord rhythm with a soft sub; the break with a long sub and hats; the main section on the rolling sub
-with shaker, tambourine and conga, the pad, then the tune; eight bars of bass and drums alone with claps; a
-breakdown on the turn with pads, bells and a snare roll; the main section again with the answer, then the tune
-with everything. Something arrives or leaves every eight bars.
+What the breakbeat style does with it (64 bars, about two and a quarter minutes, a seamless loop): the beat,
+a long sub and the tune thinned to its main notes from bar one; the rolling sub; the main section with the
+whole tune, then the sweeping chords and conga; a bridge on the turn with no drums (pads, bells, mallets); the
+beat and bass back with claps; the main section again with the answer, then the tune with everything.
+Something arrives or leaves every eight bars. The drums are pitched down.
 
 ## When the style itself must change
 
@@ -89,8 +99,9 @@ function to `tools/audio/styles.py` beside the others rather than writing one so
 that kind then costs twenty lines too. Rules for any style:
 
 - Approved instruments, no `drive`, every bass track `duck` 0.5 to 0.7 and no echo on bass or kick.
-- Three drum tracks or more from one kit `hifi.kit_name(kick, snare)`: kick, snare and ghosts; hats; shaker,
-  tambourine, conga; claps in the fullest sections. Hats carry dynamics (`X` accents, `o` soft hits).
+- Four drum tracks or more from one kit `hifi.kit_name(kick, snare)`, one job each, two letters at most on a
+  track. The kick is on bar one, step one. A bridge of 8 bars or more has no drums. No fills or rolls.
+- Chords held on a sweep or pad, never struck on the piano.
 - The sub stays between E1 and D sharp 2 (`styles.low`); nothing else below C3.
 - Something arrives or leaves every 8 bars; `measure.py` says when it does not.
 - A looping song's last bar leads into its first (a fill, or a held note that resolves).

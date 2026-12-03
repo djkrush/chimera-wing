@@ -198,13 +198,91 @@ Claude's readings, not his words:
   `piano_fm` for chords (he named it for melody only).
 - Not heard by him yet, so not used: `cym_crash`, `cym_ride`, `tom_real`, `cowbell`. They are on the songs page.
 
-## 2026-12-03: Phase B, three songs with versions, and the effects (waiting)
+## 2026-12-03: Phase B, three songs with versions
 
-Two pages are with him; his answers go here.
+Page: "Chimera Wing music: three songs and four versions" (https://claude.ai/artifact/Gt6NyD6cZWfGzDGrtnP8GQ;
+description `tools/review/pages/phase-b-songs.json`). No song was chosen. His answers, as pasted:
 
-- "Chimera Wing music: three songs and four versions" (https://claude.ai/artifact/Gt6NyD6cZWfGzDGrtnP8GQ; description
-  `tools/review/pages/phase-b-songs.json`): takes B, C and D as breakbeat songs, take B as down-tempo, ambient,
-  progressive and drum and bass, four percussion sounds, and whether the four styles are the set he meant.
-- "Chimera Wing: the sound effects the first stages need" (https://claude.ai/artifact/1ud593hGrc3txjumQLDjz6; description
-  `tools/review/pages/phase-b-effects.json`): for each effect keep, remake cleaner or wrong sound; two new
-  effects (Battloid laser, the bomb) with two takes each.
+| Card | His answer |
+|---|---|
+| B | "Right direction, needs work \| The song takes too long to get to the beats. The drums are also a little busy. I want the drums to sound closer to an EDM song than a live drummer. The different drum tracks should each be minimal but when they are played together make up the depth of all the beats. Not a fan of the chords that start the song either. A simple melody should be first and chords and harmony should come later to add depth." |
+| C | The same words as B, and: "The instrument used in this melody was definitely not approved." |
+| D | "Right direction, needs work \| Same issues as before. The drum sounds are good but also the same as all the other drums in the earlier songs. It sounds more like U2 Bloody Sunday than an EDM song." |
+| V1 down-tempo | "Right direction, needs work \| The more I listen the more I don't like the \"chords\" sections with the piano. It would be better with a sweeping synth for chords instead of the sharp piano attack." |
+| V2 ambient | "This style works" |
+| V3 progressive | "This style works \| This is almost perfect. The drums are over-using the symbol and it clutters the track. It should be tighter. Also the snare and/or other drum sounds would be better if they were more EDM style. The saw at the end of the song is too edgy." |
+| V4 drum and bass | "Wrong direction \| This is too fast for a drum and bass song. Drum and bass songs are usually 80 beats per minute at half time making it around 160 beats per minute at full tempo." |
+| PERC | "None of these" |
+| SKILL | "Add a style (say which in the notes) \| 128 bpm trance style like Above and Beyond, Ilan Bluestone, and other artists on Anjunabeats." |
+
+And in the chat with it: "All the songs have an issue when the song starts where it starts with a symbol or
+hi-hat. Songs should start with a solid beat and then can break down to an ambient section without drums for
+the bridge section. In Acen songs the drums are always pitched down from the speed they would be at in a drum
+and bass tempo of the same song. This makes the drum sound dark and deep and sloshy. We need to figure out how
+to re-create that style. The more I listen the more I don't like the \"chords\" sections with the piano. It
+would be better with a sweeping synth for chords instead of the sharp piano attack."
+
+What follows from it, now rules of the styles (`tools/audio/styles.py`, both skills):
+
+| His rule | Where it is kept |
+|---|---|
+| A song starts on a solid beat; never on a cymbal or hat alone | Every style with drums has its kick on bar one; a test checks it |
+| A simple melody first; chords and harmony later | Every style |
+| The bridge may have no drums | Every style with drums has a bridge of 8 or 16 bars without them |
+| Drums closer to an EDM song than a live drummer; each track minimal, the depth from the tracks together | One job a track (kick, snare, hat, shaker, conga, clap); no fills, rolls or ghost notes |
+| The break's drums pitched down, "dark and deep and sloshy" | A kit track's `pitch` (semitones); how far is his to choose on the next page |
+| No piano chords; a sweeping synth for chords | `sweep_saw` and `sweep_soft`, on trial; a test refuses chords on the piano |
+| Drum and bass is 160 BPM (80 at half time) | `dnb` |
+| A 128 BPM trance style after Above and Beyond, Ilan Bluestone and the Anjunabeats artists | `trance` (written from the style's known traits; none of their music was copied or sampled) |
+| The saw lead is too edgy at the end of progressive | The soft lead plays the tune in progressive, trance and drum and bass |
+| The open hat ("symbol") clutters progressive | One closed hat between the kicks; an open hat once in 8 bars |
+
+Changes to the approved list:
+
+- `piano_fm` is no longer approved. He had written "grand, piano_fm, vibes, glock, lead_saw, and lead_soft are
+  all approved" on the instrument page; on hearing it carry take C's tune he said it "was definitely not
+  approved". His later word stands. (Claude's note: this is why a new sound is now also played inside a song
+  before it is relied on.)
+- `cym_crash`, `cym_ride`, `tom_real`, `cowbell`: "None of these". Removed from the kept recordings.
+
+**Approved instruments** as they stand: `kick_real`, `kick_deep`; `snare_crisp`, `snare_fat`, `snare_clap`;
+`sub_round`; `bass_pluck`, `bass_fm`, `bass_square`; melody `grand`, `vibes`, `glock`, `lead_saw`, `lead_soft`;
+chords `pad_saw`, `pad_warm` (and `grand`, which he approved for chords and then asked not to hear as chords);
+percussion `ghost`, `hh`, `hh_soft`, `hh_open`, `shaker`, `tamb`, `conga`, `handclap`.
+
+Not asked back yet: whether "snare_flat" was `snare_fat`. He heard the fat snare in take C and the down-tempo
+version and said of take D's drums "The drum sounds are good", so it stays unless he says otherwise.
+
+## 2026-12-03: Phase B, the sound effects of the first stages
+
+Page: "Chimera Wing: the sound effects the first stages need" (https://claude.ai/artifact/1ud593hGrc3txjumQLDjz6;
+description `tools/review/pages/phase-b-effects.json`). His answers, as pasted: E1, E2, E4 to E11 and E13 to E16
+"Keep it"; E3 "Use laser"; E12 "Use bombFlat"; ALL "Mixed: see my answers above".
+
+| Sound | Effect chosen |
+|---|---|
+| Fighter twin cannon | `shoot` |
+| Guardian spread shot | `spread` |
+| Battloid laser | `laser` (new) |
+| A shot hits an enemy | `hit` |
+| A shot bounces off a protected part | `tink` |
+| A boss part is hit | `bossHit` |
+| An enemy is destroyed | `explode` |
+| A heavy enemy or a boss part is destroyed | `boom` |
+| The ship is hit and loses a shield | `armor` |
+| The ship is destroyed | `die` |
+| Form change | `transform` |
+| The special, a bomb | `bomb` (the take the page called `bombFlat`; renamed, the other take deleted) |
+| No special left; menu refused | `denied` |
+| An enemy starts its attack run | `dive` |
+| Near miss | `whoosh` |
+| Menu: move, choose | `move`, `select` |
+
+The effects stay the browser game's; none is to be remade. They are installed with the songs at the end of the phase.
+
+## 2026-12-03: Phase B, darker drums, sweeping chords, six styles (waiting)
+
+Page: "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt; description
+`tools/review/pages/phase-b-songs-2.json`). It asks how far down the break is pitched, offers four drum-machine
+sounds and three chord synths, and brings takes B, C and D and take B as down-tempo, progressive, trance and
+drum and bass. The songs use the sounds on trial (`hifi.WAITING`), which the page says. His answers go here.

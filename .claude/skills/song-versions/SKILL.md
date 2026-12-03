@@ -1,6 +1,6 @@
 ---
 name: song-versions
-description: Make a down-tempo, ambient, progressive or drum and bass version of any Chimera Wing song idea, or add a new style of version. Use when asked for a version, remix, calmer or faster or darker mood of a song, music for a menu, briefing, hangar, map or ending made from a stage's song, or a new style.
+description: Make a down-tempo, ambient, progressive, trance or drum and bass version of any Chimera Wing song idea, or add a new style of version. Use when asked for a version, remix, calmer or faster or darker mood of a song, music for a menu, briefing, hangar, map or ending made from a stage's song, or a new style.
 ---
 
 # Versions of a song
@@ -17,7 +17,7 @@ In the idea's file `tools/audio/arrangements/<id>.py`:
 
 ```python
 def songs() -> list[dict]:
-    return versions(IDEA)                           # the song and all four versions
+    return versions(IDEA)                           # the song and all five versions
     # return versions(IDEA, ["ambient", "dnb"])     # or only some
 ```
 
@@ -29,11 +29,16 @@ the idea is rewritten by hand for a version; if a version needs a different tune
 
 | Style | Tempo | Drums | The tune | The bass | For |
 |---|---|---|---|---|---|
-| `breakbeat` | the idea's, 104 to 121 | the idea's own break, layered | on the idea's melody instrument | the idea's shape on the sub, doubled above | stages |
-| `downtempo` | four fifths of it, 84 to 96, swung | a lazy break, real kick, deep snare | vibes; thinned at first | long sub; the shape at half density on a soft square bass | briefings, the carrier, a calm stretch |
+| `breakbeat` | the idea's, 104 to 121 | the idea's own beat, pitched down | on the idea's melody instrument | the idea's shape on the sub, doubled above | stages |
+| `downtempo` | four fifths of it, 84 to 96, swung | a slow beat, real kick, deep snare, pitched down a little | vibes; thinned at first | long sub; the shape at half density on a soft square bass | briefings, the carrier, a calm stretch |
 | `ambient` | two thirds of it, 68 to 80 | none: a soft shaker and hat in the middle | half speed on vibes, bells answering | one held sub note a bar | the map, story screens, an ending |
-| `progressive` | 122 to 126 | a kick on every beat, clap, open hat between | first whole in the breakdown on piano, then on the lead | sub between the kicks; the shape with the kick's steps left out | long flights, a boss approach |
-| `dnb` | 172 | a two-step break, sixteenth shaker | half speed, so it is sung at the breakbeat song's pace | the shape at half density on the sub | bosses, escapes, a timed run |
+| `progressive` | 122 to 126 | a kick on every beat, a clap, one tight hat between | first whole in the bridge on piano, then on the soft lead | sub between the kicks; the shape with the kick's steps left out | long flights, a boss approach |
+| `trance` | 128 | a kick on every beat, a clap, a hat between | whole in the bridge on vibes, then on the soft lead | three notes after every kick, from the shape | a launch, a victory run, a wide-open stage |
+| `dnb` | 160 (80 at half time) | a two-step beat | half speed, so it is sung near the breakbeat song's pace | the shape at half density on the sub | bosses, escapes, a timed run |
+
+His verdicts so far (`docs/decisions.md`, 2026-12-03): ambient "works"; progressive "works", "almost perfect";
+down-tempo right direction; drum and bass was wrong at 172 and is now 160; trance was his request, after Above
+and Beyond, Ilan Bluestone and the Anjunabeats artists (learn the genre's traits from them; copy nothing).
 
 What every version keeps from the idea: home note and chords (ambient and dnb hold each chord two bars), the
 tune and its answer, the bass shape, the chord rhythm, and the breakdown's turn. What it changes: tempo, beat,
@@ -53,8 +58,10 @@ Write a function beside the others in `tools/audio/styles.py` and add it to `STY
 3. One small function per track, from a `Bar` to its tokens. Use the idea through `line(idea.motif, b)`,
    `roll(low(b.chord), idea.bass[b.i % 2])`, `pat(idea.riff, voicing(b.chord))`, `idea.beat`; never write notes
    that ignore the idea.
-4. The rules of `acen-songs` "When the style itself must change" hold: approved instruments, three drum tracks
-   where there are drums, ducked undriven bass, a change every 8 bars (16 above 150 BPM), a loop that turns.
+4. The rules of `acen-songs` hold ("His verdicts" and "When the style itself must change"): approved
+   instruments, the kick on bar one and a simple tune first, one job a drum track with no fills, a bridge
+   without drums, chords on a sweep or pad, ducked undriven bass, a change every 8 bars (16 above 150 BPM), a
+   loop that turns.
 5. Set `level` so `measure.py` shows a peak of 0.6 to 0.9 and no PROBLEM line for at least two ideas.
 6. Add the style to the table above and to the tempo test in `test/tools/test_audio_styles.py`; the other
    tests there cover every style in `STYLES` without change.

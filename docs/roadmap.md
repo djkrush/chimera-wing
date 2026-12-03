@@ -20,20 +20,21 @@ What is done, what is waiting on the owner, and what is next. A new session read
   want". Built on them the same day: the approved list in code, the kept recordings, song ideas and five styles
   (`tools/audio/styles.py`), the measuring tool, the two skills (`acen-songs`, `song-versions`), takes B, C and
   D, and take B in four other styles.
-- **Waiting on the owner**, two pages:
-  1. "Chimera Wing music: three songs and four versions" (https://claude.ai/artifact/Gt6NyD6cZWfGzDGrtnP8GQ): one song each for the top-down and
-     side-view stages; a verdict on each version style; four percussion sounds (crash, ride bell, tom,
-     cowbell); whether the four styles are the set he meant. Also to confirm: "snare_flat" in his picks was read
-     as `snare_fat`.
-  2. "Chimera Wing: the sound effects the first stages need" (https://claude.ai/artifact/1ud593hGrc3txjumQLDjz6): keep, remake cleaner or wrong sound
-     for each effect; a take each for the Battloid laser and the bomb.
+- **His answers to the first songs page and the effects page** (2026-12-03, `docs/decisions.md`): no song
+  chosen. Songs must start on a solid beat with a simple melody, chords later, a bridge without drums; drums like
+  an EDM record, each track minimal, the break pitched down; no piano chords, a sweeping synth instead; drum and
+  bass at 160; a 128 BPM trance style; ambient and progressive work. Every first-stage effect is kept; `laser`
+  and `bomb` chosen. All of that is built.
+- **Waiting on the owner:** "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt): how far
+  down the break is pitched; four drum-machine sounds and three chord synths on trial; takes B, C and D; take B as
+  down-tempo, progressive, trance and drum and bass. One song each is needed for the top-down and side-view stages.
 - **Then, in Phase B, in this order:**
-  1. Record his answers in `docs/decisions.md`. Act on them: more takes if neither song is chosen (a new idea
-     with the `acen-songs` skill); approved percussion into `hifi.APPROVED`, then crashes and tom fills in the
-     styles; effects he wants cleaner remade on clean sources and brought on a page.
+  1. Record his answers in `docs/decisions.md`. Move the sounds he approves from `hifi.WAITING` to `APPROVED`
+     and take the others out of the styles; set `styles.BREAK_PITCH` to his choice; more takes if no song is
+     chosen (a new idea with the `acen-songs` skill).
   2. Stage start, clear and fail jingles in the chosen songs' keys (a one-shot style in `styles.py`), on a page.
-  3. `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he chose into
-     `assets/audio/`, mark it `approved` in the registry.
+  3. `tools/audio/install.py` (approved instruments only) and `test/unit/test_audio_assets.gd`; install the
+     chosen songs and the chosen effects into `assets/audio/`, mark them `approved` in the registry.
   4. Clean-up once songs are chosen (decision B27): remove the second instrument group, `drive`, and the
      turned-down clean instruments with their tests; delete the takes he did not pick.
   5. Walk the exit check item by item; stop. Do not start Phase C.

@@ -517,3 +517,19 @@ list). Section 11's last paragraph is now built:
 One correction to section 6: it says the owner chooses each effect "on the effects page" from the browser
 game's effect. The effects page now also asks, per effect, whether it should be remade cleaner, since the
 music left the old game's sound behind and the effects have not.
+
+## 13. After the first songs page (2026-12-03)
+
+No song was chosen; the effects were (`docs/decisions.md` has both, in his words). Changed in answer:
+
+*   Song format: a kit track's `pitch`, semitones from -12 to 12, plays its drums slower and lower.
+*   `styles.py`: every style with drums starts on its beat, says the tune simply first, brings chords later, has
+    a bridge without drums, and gives each drum track one job. Fills, rolls and ghost notes are gone, and an
+    idea's `beat` is a kick lane and a snare lane. `dnb` is at 160 BPM. A sixth style, `trance`, at 128 BPM.
+    `ambient` is unchanged ("This style works").
+*   On trial (`hifi.WAITING`): `snare_edm`, `clap_edm`, `hh_edm`, `hh_edm_open` (kit letters `E` closed hat, `U`
+    open hat, `Q` clap; kits `kit_<kick>_edm`), `sweep_saw`, `sweep_soft`, `pluck_saw`.
+*   Out of the approved list: `piano_fm`. Out of the kept recordings: the four percussion sounds he turned down.
+*   Effects: `laser` and `bomb` chosen (the bomb is the take that was called `bombFlat`); every other first-stage
+    effect kept as the browser game's. Section 6's table is settled but for the second guns (Phase E).
+*   Page with him: "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt).
