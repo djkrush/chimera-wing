@@ -20,18 +20,17 @@ What is done, what is waiting on the owner, and what is next. A new session read
   want". Built on them the same day: the approved list in code, the kept recordings, song ideas and five styles
   (`tools/audio/styles.py`), the measuring tool, the two skills (`acen-songs`, `song-versions`), takes B, C and
   D, and take B in four other styles.
-- **His answers to the first songs page and the effects page** (2026-12-03, `docs/decisions.md`): no song
-  chosen. Songs must start on a solid beat with a simple melody, chords later, a bridge without drums; drums like
-  an EDM record, each track minimal, the break pitched down; no piano chords, a sweeping synth instead; drum and
-  bass at 160; a 128 BPM trance style; ambient and progressive work. Every first-stage effect is kept; `laser`
-  and `bomb` chosen. All of that is built.
-- **Waiting on the owner:** "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt): how far
-  down the break is pitched; four drum-machine sounds and three chord synths on trial; takes B, C and D; take B as
-  down-tempo, progressive, trance and drum and bass. One song each is needed for the top-down and side-view stages.
+- **His answers so far to the song pages** (2026-12-03, `docs/decisions.md`): no song chosen yet; take B "could
+  work for the game" once the drums are fixed. Settled: songs start on a solid beat with a simple melody,
+  chords later on the dark sweep, a bridge without drums; each drum track minimal; the break 3 semitones down;
+  ambient and down-tempo work; drum and bass at 160; trance and techno styles added. The first-stage effects are
+  all chosen.
+- **Waiting on the owner:** "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH): five
+  drum kits on trial, the hat for progressive and trance, takes B, E and F, and take B as progressive, trance,
+  techno and drum and bass. One song each is needed for the top-down and side-view stages.
 - **Then, in Phase B, in this order:**
-  1. Record his answers in `docs/decisions.md`. Move the sounds he approves from `hifi.WAITING` to `APPROVED`
-     and take the others out of the styles; set `styles.BREAK_PITCH` to his choice; more takes if no song is
-     chosen (a new idea with the `acen-songs` skill).
+  1. Record his answers in `docs/decisions.md`. Move the kits he approves from `hifi.WAITING` to `APPROVED`
+     and take the others out; set the hat he picks; more takes if no song is chosen (`acen-songs` skill).
   2. Stage start, clear and fail jingles in the chosen songs' keys (a one-shot style in `styles.py`), on a page.
   3. `tools/audio/install.py` (approved instruments only) and `test/unit/test_audio_assets.gd`; install the
      chosen songs and the chosen effects into `assets/audio/`, mark them `approved` in the registry.

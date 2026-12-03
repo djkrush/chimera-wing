@@ -145,7 +145,7 @@ class Arranging(unittest.TestCase):
     def test_an_instrument_on_trial_may_be_used_in_a_take(self) -> None:
         a = Arrangement("x", "X", 104, compose.ECHO_104)
         a.section("one", ["E"])
-        a.track("kit_deep_crisp", lambda b: "K+Q:4 E:4 U:8", pitch=-5)
+        a.track("kit_techno", lambda b: "K+S:4 H:4 O:8", pitch=-5)
         self.assertEqual(compose.unapproved(a.build()), [])
 
 

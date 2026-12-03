@@ -1,0 +1,748 @@
+{
+ "title": "Chimera Wing music: the Shogunate drum kits, Techno, new songs",
+ "intro": "What I did with your notes:\n\n1. Drums. I read how The Last Shogunate built its kits and built five here the same way, in new code: a synthesized body under or in place of the recording, claps and hats shaped from noise, and a gentle saturation that glues the layers together. That last part is the one thing that goes against your earlier rule of nothing driven: it is how those kits got their sound, so I kept it, lightly. If you hear distortion, say so and I take it out. The first card plays each kit alone.\n2. The songs below already use these kits, though you have not approved them, so you can judge them in a song: the boom-bap and dusty kits for the breakbeat songs (pitched 3 down, your choice), the house kit for progressive and trance, the techno kit for techno, the break kit for drum and bass.\n3. Hats. The second card puts five hats in the same progressive beat, some pitched down.\n4. Techno is new. I measured 14 tracks from your folders: 129 to 136 BPM, mostly 130; the kick from the first bars; a bass note on every sixteenth between the kicks; the hat on the offbeat; one bridge of 16 to 32 bars near the middle. The style is built on that. Nothing is sampled or copied.\n5. Takes C and D are deleted. Two new songs, E and F, stand beside take B; both are minor with a heavy bass, like B.\n6. Out: the drum-machine snare and clap, the bright sweep and the plucked chord synth. In: the two drum-machine hats and the dark sweep, which now plays every chord.\n\nDown-tempo and ambient are not here: you said both work and they are unchanged.\n\nI cannot hear. All of this was checked by numbers only. Nothing costs money.",
+ "cards": [
+  {
+   "id": "KITS",
+   "heading": "Five drum kits, made the way The Last Shogunate's were",
+   "text": "Each plays four bars of its own kind of beat: kick, snare or clap, hat and shaker on four tracks. Write the names of the kits you approve in the notes.",
+   "takes": [
+    {
+     "song_data": {
+      "version": 1,
+      "id": "kit_boom_beat",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_boom",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2",
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_boom",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_boom",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_boom",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ],
+        "pitch": -3
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "kit_boom: boom-bap, pitched 3 down (takes B and F)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "kit_dust_beat",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_dust",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2",
+         "K:1 R:6 K:1 R:2 K:1 R:5",
+         "K:1 R:6 K:1 R:2 K:1 R:2 K:1 R:2"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_dust",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_dust",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ],
+        "pitch": -3
+       },
+       {
+        "inst": "kit_dust",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ],
+        "pitch": -3
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "kit_dust: the same kit darker and dustier, pitched 3 down (take E)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "kit_house_beat",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_house",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.5,
+        "notes": [
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "kit_house: tight kick, layered clap, short hat (progressive, trance)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "kit_techno_beat",
+      "bpm": 130,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1154,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_techno",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_techno",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_techno",
+        "vol": 0.5,
+        "notes": [
+         "R:2 O:1 R:3 O:1 R:3 O:1 R:3 O:1 R:1",
+         "R:2 O:1 R:3 O:1 R:3 O:1 R:3 O:1 R:1",
+         "R:2 O:1 R:3 O:1 R:3 O:1 R:3 O:1 R:1",
+         "R:2 O:1 R:3 O:1 R:3 O:1 R:3 O:1 R:1"
+        ]
+       },
+       {
+        "inst": "kit_techno",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "kit_techno: long heavy kick, wide clap, metallic hat (techno)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "kit_dnb_beat",
+      "bpm": 160,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.0938,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_dnb",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:9 K:1 R:5",
+         "K:1 R:5 K:1 R:3 K:1 R:5",
+         "K:1 R:9 K:1 R:5",
+         "K:1 R:5 K:1 R:3 K:1 R:5"
+        ]
+       },
+       {
+        "inst": "kit_dnb",
+        "vol": 0.7,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_dnb",
+        "vol": 0.5,
+        "notes": [
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
+         "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
+        ]
+       },
+       {
+        "inst": "kit_dnb",
+        "vol": 0.4,
+        "notes": [
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1",
+         "R:2 A:1 R:3 A:1 R:3 A:1 R:3 A:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "kit_dnb: short kick, ringing snare, tight hat (drum and bass)"
+    }
+   ],
+   "choices": [
+    "I have marked the kits I approve in the notes",
+    "None of these: say what is wrong"
+   ]
+  },
+  {
+   "id": "HATS",
+   "heading": "The hat between the kicks",
+   "text": "You said the hat in progressive and trance was not the right sound and might be better pitched down. The same beat with five hats.",
+   "takes": [
+    {
+     "song_data": {
+      "version": 1,
+      "id": "hat_house",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_house",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.5,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.45,
+        "notes": [
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "the house kit's hat (what progressive and trance use below)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "hat_edm",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_house",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.5,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.45,
+        "notes": [
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "hh_edm as you approved it (what they used last time)"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "hat_edm5",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_house",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.5,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.45,
+        "notes": [
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1"
+        ],
+        "pitch": -5
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "hh_edm, 5 semitones down"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "hat_edm9",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_house",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.5,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.45,
+        "notes": [
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1",
+         "R:2 E:1 R:3 E:1 R:3 E:1 R:3 E:1 R:1"
+        ],
+        "pitch": -9
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "hh_edm, 9 semitones down"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "hat_metal",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_house",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.5,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_techno",
+        "vol": 0.45,
+        "notes": [
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "the techno kit's metallic hat"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "hat_metal5",
+      "bpm": 124,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.121,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_house",
+        "vol": 0.8,
+        "notes": [
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3",
+         "K:1 R:3 K:1 R:3 K:1 R:3 K:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_house",
+        "vol": 0.5,
+        "notes": [
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3",
+         "R:4 S:1 R:7 S:1 R:3"
+        ]
+       },
+       {
+        "inst": "kit_techno",
+        "vol": 0.45,
+        "notes": [
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1",
+         "R:2 H:1 R:3 H:1 R:3 H:1 R:3 H:1 R:1"
+        ],
+        "pitch": -5
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "the metallic hat, 5 semitones down"
+    }
+   ],
+   "choices": [
+    "House hat",
+    "hh_edm as it is",
+    "hh_edm 5 down",
+    "hh_edm 9 down",
+    "Metallic hat",
+    "Metallic hat 5 down",
+    "None: say what it should be"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "Take B: 108 BPM, A minor",
+   "text": "The same song on the boom-bap kit, pitched 3 down. You said: once the drums are fixed this could work for the game. Rolling sub at 0:18, whole tune at 0:36, chords at 0:53, bridge at 1:11, return at 1:29 and 1:47.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b.json",
+     "caption": "Take B, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "E",
+   "heading": "Take E: 112 BPM, E minor (new)",
+   "text": "A tune that falls bar by bar and lifts at the end, on vibraphone, over a rolling sub. The dusty kit. Rolling sub at 0:17, whole tune at 0:34, chords at 0:51, bridge at 1:09, return at 1:26 and 1:43.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_e.json",
+     "caption": "Take E, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "F",
+   "heading": "Take F: 106 BPM, C minor (new)",
+   "text": "The slowest and heaviest. Long held notes on the soft lead; a bass riff with gaps. The boom-bap kit. Riff at 0:18, whole tune at 0:36, chords at 0:54, bridge at 1:13, return at 1:31 and 1:49.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_f.json",
+     "caption": "Take F, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V3",
+   "heading": "Take B as progressive (123 BPM)",
+   "text": "Now on the house kit: its clap and its hat. The dark sweep plays the chords.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_progressive.json",
+     "caption": "Take B, progressive"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V5",
+   "heading": "Take B as trance (128 BPM)",
+   "text": "The house kit. The plucked chords are gone; a vibraphone figure plays the same rhythm. The dark sweep plays the chords and dips with each kick.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_trance.json",
+     "caption": "Take B, trance"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V6",
+   "heading": "Take B as techno (130 BPM, new)",
+   "text": "A long heavy kick and a rolling bass from bar one. The hat at 0:15. A clap and a repeating figure made of the tune's own notes at 0:30; the dark pad at 0:44. A bridge without drums at 0:59 where the tune is heard whole. The return at 1:29, the tune on top at 1:43.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_techno.json",
+     "caption": "Take B, techno"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V4",
+   "heading": "Take B as drum and bass (160 BPM)",
+   "text": "You said the drums did not fit the style. Now on the break kit: a short kick, a snare tuned up so it rings, a tight hat.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_dnb.json",
+     "caption": "Take B, drum and bass"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  }
+ ]
+}

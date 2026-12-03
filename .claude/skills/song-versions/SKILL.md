@@ -1,6 +1,6 @@
 ---
 name: song-versions
-description: Make a down-tempo, ambient, progressive, trance or drum and bass version of any Chimera Wing song idea, or add a new style of version. Use when asked for a version, remix, calmer or faster or darker mood of a song, music for a menu, briefing, hangar, map or ending made from a stage's song, or a new style.
+description: Make a down-tempo, ambient, progressive, trance, techno or drum and bass version of any Chimera Wing song idea, or add a new style of version. Use when asked for a version, remix, calmer or faster or darker mood of a song, music for a menu, briefing, hangar, map or ending made from a stage's song, or a new style.
 ---
 
 # Versions of a song
@@ -17,7 +17,7 @@ In the idea's file `tools/audio/arrangements/<id>.py`:
 
 ```python
 def songs() -> list[dict]:
-    return versions(IDEA)                           # the song and all five versions
+    return versions(IDEA)                           # the song and all six versions
     # return versions(IDEA, ["ambient", "dnb"])     # or only some
 ```
 
@@ -34,10 +34,13 @@ the idea is rewritten by hand for a version; if a version needs a different tune
 | `ambient` | two thirds of it, 68 to 80 | none: a soft shaker and hat in the middle | half speed on vibes, bells answering | one held sub note a bar | the map, story screens, an ending |
 | `progressive` | 122 to 126 | a kick on every beat, a clap, one tight hat between | first whole in the bridge on piano, then on the soft lead | sub between the kicks; the shape with the kick's steps left out | long flights, a boss approach |
 | `trance` | 128 | a kick on every beat, a clap, a hat between | whole in the bridge on vibes, then on the soft lead | three notes after every kick, from the shape | a launch, a victory run, a wide-open stage |
+| `techno` | 130 | a long heavy kick on every beat, a wide clap, a metallic hat on the offbeat | whole in the bridge, then on top; a repeating figure made of its notes runs through | a note on every sixteenth between the kicks | a fortress, a boss, machinery |
 | `dnb` | 160 (80 at half time) | a two-step beat | half speed, so it is sung near the breakbeat song's pace | the shape at half density on the sub | bosses, escapes, a timed run |
 
 His verdicts so far (`docs/decisions.md`, 2026-12-03): ambient "works"; progressive "works", "almost perfect";
-down-tempo right direction; drum and bass was wrong at 172 and is now 160; trance was his request, after Above
+down-tempo "works"; drum and bass was wrong at 172 and is now 160, and its drums "don't fit the style" on a
+recorded kit; techno was his request, after Umek, Genix, Horisone, Stiv Hey, Joyhauser and Shadym and the Techno
+folders under `G:\My Music\Matt 2022.*` (measure many tracks for a style's traits; copy none); trance was his request, after Above
 and Beyond, Ilan Bluestone and the Anjunabeats artists (learn the genre's traits from them; copy nothing).
 
 What every version keeps from the idea: home note and chords (ambient and dnb hold each chord two bars), the

@@ -4,6 +4,10 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-03: Phase B, sound (under way)
 
+- **Matt's verdict on the second songs page:** take B "could work for the game" once the drums are fixed; C and
+  D wrong direction; the break 3 semitones down; the dark sweep and two drum-machine hats approved. Built in
+  answer: five drum kits made the way The Last Shogunate's were, a Techno style measured from his own folders,
+  two new songs (E and F). With Matt: "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH).
 - **The first-stage sound effects are chosen** (`docs/decisions.md`): every one kept as the browser game's, with
   the new `laser` for the Battloid and the new `bomb` for the special.
 - **Matt's verdict on the first songs:** right direction, none chosen. Built in answer: every song starts on a

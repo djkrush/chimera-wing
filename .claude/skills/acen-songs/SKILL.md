@@ -28,6 +28,12 @@ Read first, every time:
   snare; hat; shaker; conga; clap); the depth is the tracks together. No fills, no snare rolls, no ghost notes
   (a fill made take D sound "more like U2 Bloody Sunday than an EDM song"). A section ends by the kick and
   snare stopping for half a bar.
+- **Recorded drums alone "sound too much like a live drummer".** The kits he liked are The Last Shogunate's:
+  a synthesized body under the recording, claps and hats shaped from noise, light saturation. The kits built
+  that way here are `hifi.KIT_PARTS`; check `docs/decisions.md` for which he has approved.
+- He turned takes C and D down as "wrong direction" without saying why. What they shared and take B lacks: a
+  major or riff-led idea with gaps in the bass (C), a tune in short equal notes (D). Take B, which "could work
+  for the game", is minor, on a constant rolling sub, with a tune of long and short notes. Start from that.
 - **The break is pitched down:** in the training tracks the drums are a fast break played slow, "dark and deep
   and sloshy". A kit track's `pitch` (semitones below zero) does it; `styles.BREAK_PITCH` holds his choice.
 - **A song starts on a solid beat**, never on a cymbal or a hat alone, with a simple melody. Chords and harmony
@@ -83,7 +89,8 @@ for all): home note, major or minor, tempo, bass shape, chord rhythm, chords.
 - **beat:** two bars of kick (`K`) and snare (`S`) lanes, minimal: snare on steps 5 and 13; kick on step 1 and
   one to three syncopated places, four a bar at most. The second bar varies the first by one kick. Write a new
   one for every song.
-- **sounds:** kick, snare, moving bass and melody instrument for this song, from the approved list. Vary them
+- **sounds:** the drum kit (`"kit": "kit_boom"` or `"kit_dust"`, while those are approved or on trial; else a
+  `kick` and a `snare`), the moving bass and the melody instrument for this song, from the approved list. Vary them
   between songs. He found the saw lead "too edgy" at the top of a full mix: prefer `lead_soft`, vibes or glock.
 
 What the breakbeat style does with it (64 bars, about two and a quarter minutes, a seamless loop): the beat,

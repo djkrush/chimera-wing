@@ -280,9 +280,53 @@ description `tools/review/pages/phase-b-effects.json`). His answers, as pasted: 
 
 The effects stay the browser game's; none is to be remade. They are installed with the songs at the end of the phase.
 
-## 2026-12-03: Phase B, darker drums, sweeping chords, six styles (waiting)
+## 2026-12-03: Phase B, darker drums, sweeping chords, six styles
 
-Page: "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt; description
-`tools/review/pages/phase-b-songs-2.json`). It asks how far down the break is pitched, offers four drum-machine
-sounds and three chord synths, and brings takes B, C and D and take B as down-tempo, progressive, trance and
-drum and bass. The songs use the sounds on trial (`hifi.WAITING`), which the page says. His answers go here.
+Page: "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt;
+description `tools/review/pages/phase-b-songs-2.json`). No song chosen. His answers, as pasted:
+
+| Card | His answer |
+|---|---|
+| PITCH | "3 down" |
+| EDM | "I have marked the ones I approve in the notes \| hh_edm and hh_edm_open are approved. The two new snare and clap sounds are not approved." |
+| SWEEP | "I have marked the ones I approve in the notes \| sweep_soft" |
+| B | "Right direction, needs work \| Once we fix the drums this song could work for the game" |
+| C | "Wrong direction" |
+| D | "Wrong direction" |
+| V1 down-tempo | "This style works" |
+| V3 progressive | "Right direction, needs work \| The hat is not the right sound. It may sound better pitched down." |
+| V5 trance | "Right direction, needs work \| Same issue with the hats as the last song." |
+| V4 drum and bass | "Right direction, needs work \| Drums don't fit the style" |
+
+And in the chat with it: "The drum kits used for the drum sounds in The Last Shogunate were actually very good
+an may translate to this game. These drums sound to much like a \"live drummer\". Also add another style called
+Techno that is based on Melodic Progressive Techno similar to: Umek, Genix, Horisone, Stiv Hey, Joyhauser, and
+Shadym. I have many techno songs of this style in these folders:" followed by seven folders under
+`G:\My Music\` named `Matt 2022.01.28` to `Matt 2022.07.28`.
+
+What was done with it:
+
+| His word | Result |
+|---|---|
+| The break is pitched 3 down | `styles.BREAK_PITCH = -3` |
+| `hh_edm`, `hh_edm_open`, `sweep_soft` approved | In `hifi.APPROVED`; the dark sweep plays every chord |
+| The drum-machine snare and clap not approved; `sweep_saw` and `pluck_saw` not named | Removed from the tool |
+| Takes C and D wrong direction | Deleted. Takes E and F written new |
+| Down-tempo and ambient work | Unchanged |
+| The Shogunate's kits were very good | Five kits built here by its method, on trial: `kit_boom`, `kit_dust`, `kit_house`, `kit_techno`, `kit_dnb` |
+| A Techno style after the artists and folders he named | `techno`, 130 BPM, from measurements of 14 tracks in four of those folders (three hold no Techno folder) |
+
+Claude's note, not his words: the Shogunate kits are gently saturated, which is how they got their sound, and
+his earlier rule was that nothing is driven. The kits keep a light saturation and the page says so and asks.
+
+**Approved instruments** as they stand: `kick_real`, `kick_deep`; `snare_crisp`, `snare_fat`, `snare_clap`;
+`sub_round`; `bass_pluck`, `bass_fm`, `bass_square`; melody `grand`, `vibes`, `glock`, `lead_saw`, `lead_soft`;
+chords `sweep_soft`, `pad_saw`, `pad_warm` (and `grand`, never as struck chords); percussion `ghost`, `hh`,
+`hh_soft`, `hh_open`, `shaker`, `tamb`, `conga`, `handclap`, `hh_edm`, `hh_edm_open`.
+
+## 2026-12-03: Phase B, the Shogunate kits, Techno, new songs (waiting)
+
+Page: "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH; description
+`tools/review/pages/phase-b-songs-3.json`): five kits, six hats in one beat, takes B, E and F, and take B as
+progressive, trance, techno and drum and bass. The songs use the kits on trial, which the page says. His
+answers go here.

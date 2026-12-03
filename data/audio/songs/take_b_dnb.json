@@ -1,5 +1,5 @@
 {"version": 1, "id": "take_b_dnb", "title": "Take B (Drum and bass)", "bpm": 160, "loop": true, "chain": "clean", "echo": {"delay": 0.1406, "fb": 0.3, "mix": 0.25, "tone": 4000}, "tracks": [
-  {"inst": "kit_real_crisp", "vol": 0.84, "notes": [
+  {"inst": "kit_dnb", "vol": 0.84, "notes": [
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1",
@@ -97,7 +97,7 @@
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1"
   ]},
-  {"inst": "kit_real_crisp", "vol": 0.735, "notes": [
+  {"inst": "kit_dnb", "vol": 0.735, "notes": [
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
@@ -195,7 +195,7 @@
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1"
   ]},
-  {"inst": "kit_real_crisp", "vol": 0.4725, "notes": [
+  {"inst": "kit_dnb", "vol": 0.4725, "notes": [
     "R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1",
     "R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1",
     "R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1",
@@ -293,7 +293,7 @@
     "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
     "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1"
   ]},
-  {"inst": "kit_real_crisp", "vol": 0.336, "notes": [
+  {"inst": "kit_dnb", "vol": 0.336, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -358,38 +358,38 @@
     "R:16",
     "R:16",
     "R:16",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1",
-    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 N:1 A:1 R:1 A:1 R:1 A+N:1 R:1"
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
+    "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1"
   ]},
   {"inst": "sub_round", "vol": 0.63, "duck": 0.6, "gate": 0.98, "notes": [
     "A1:12 R:4",
@@ -587,7 +587,7 @@
     "E2:2 E3:2 E2:2 E3:2 E2:2 E2:2 E2:2 E2:2",
     "E2:2 E2:2 E3:2 E2:2 E3:2 E2:2 E2:2 E3:2"
   ]},
-  {"inst": "sweep_saw", "vol": 0.147, "pan": -0.3, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "sweep_soft", "vol": 0.147, "pan": -0.3, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",

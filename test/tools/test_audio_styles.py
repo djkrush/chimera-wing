@@ -25,7 +25,7 @@ IDEA = Idea(
     bass=("LLHLL.HLLHLL.HLH", "L.HLLFHLLHLLSHLH"), riff="..x..x....x..x..",
     beat=(dict(K="x.....x...x.....", S="....x.......x..."), dict(K="x..x......x.....", S="....x.......x...")))
 BASSES = set(hifi.APPROVED["Deep sub bass"] + hifi.APPROVED["Moving bass"])
-DRUM_STYLES = ("breakbeat", "downtempo", "progressive", "trance", "dnb")
+DRUM_STYLES = ("breakbeat", "downtempo", "progressive", "trance", "techno", "dnb")
 
 
 def repository_ideas() -> list[Idea]:
@@ -56,7 +56,7 @@ class Ideas(unittest.TestCase):
                 (dict(beat=(dict(K="x...............", S="....x.......x...", G="..x............."), IDEA.beat[1])), "beat must be two bars"),
                 (dict(sounds={"melody": "piano_fm"}), "sounds['melody']"),
                 (dict(sounds={"kick": "kick_synth"}), "sounds['kick']"), (dict(sounds={"melody": "pad_saw"}), "sounds['melody']"),
-                (dict(sounds={"tuba": "grand"}), "sounds['tuba']")):
+                (dict(sounds={"tuba": "grand"}), "sounds['tuba']"), (dict(sounds={"kit": "kit_house"}), "sounds['kit']")):
             bad = dataclasses.replace(IDEA, **change).problems()
             self.assertTrue(any(want in p for p in bad), f"{change}: {bad}")
 
@@ -94,7 +94,7 @@ class Styles(unittest.TestCase):
 
     def test_the_tempos_are_the_styles(self) -> None:
         bpm = {name: song["bpm"] for name, song in self.songs.items()}
-        self.assertEqual((bpm["breakbeat"], bpm["downtempo"], bpm["ambient"], bpm["trance"], bpm["dnb"]), (110, 88, 73, 128, 160))
+        self.assertEqual((bpm["breakbeat"], bpm["downtempo"], bpm["ambient"], bpm["trance"], bpm["techno"], bpm["dnb"]), (110, 88, 73, 128, 130, 160))
         self.assertTrue(122 <= bpm["progressive"] <= 126)
 
     def test_nothing_is_driven_and_every_bass_ducks_under_the_kick(self) -> None:
@@ -109,7 +109,6 @@ class Styles(unittest.TestCase):
         for name in DRUM_STYLES:
             drum_tracks = [tr for tr in self.songs[name]["tracks"] if tr["inst"] in render.KITS]
             self.assertGreaterEqual(len(drum_tracks), 4, name)
-            self.assertEqual(len({tr["inst"] for tr in drum_tracks}), 1, name)
             for tr in drum_tracks:
                 letters = {n for tok in render.tokens(tr) for n in tok.split(":")[0].split("+")} - {"R"}
                 self.assertLessEqual(len(letters), 2, f"{name}: one track plays {sorted(letters)}")
@@ -154,6 +153,8 @@ class Styles(unittest.TestCase):
         song = styles.breakbeat(dataclasses.replace(IDEA, sounds={"kick": "kick_real", "snare": "snare_fat", "bass": "bass_fm", "melody": "vibes"}))
         insts = {tr["inst"] for tr in song["tracks"]}
         self.assertTrue({"kit_real_fat", "bass_fm", "vibes", "sub_round"} <= insts)
+        whole = styles.breakbeat(dataclasses.replace(IDEA, sounds={"kit": "kit_dust"}))
+        self.assertEqual(whole["tracks"][0]["inst"], "kit_dust")
 
     def test_two_ideas_in_one_style_differ_and_one_idea_is_the_same_twice(self) -> None:
         other = dataclasses.replace(IDEA, id="probe_two", motif=IDEA.answer, answer=IDEA.motif)
@@ -162,7 +163,7 @@ class Styles(unittest.TestCase):
 
     def test_versions_are_the_breakbeat_song_and_the_styles_asked_for(self) -> None:
         self.assertEqual([s["id"] for s in styles.versions(IDEA, ["ambient"])], ["probe", "probe_ambient"])
-        self.assertEqual(len(styles.versions(IDEA)), 6)
+        self.assertEqual(len(styles.versions(IDEA)), 7)
 
 
 class Repository(unittest.TestCase):

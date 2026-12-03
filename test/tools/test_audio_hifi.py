@@ -17,8 +17,7 @@ import instruments
 import render
 
 SYNTH = ("kick_synth", "sub_pure", "sub_round", "bass_pluck", "bass_fm", "bass_square", "lead_saw", "lead_soft", "pad_saw",
-         "pad_warm", "stab_major", "stab_minor", "snare_edm", "clap_edm", "hh_edm", "hh_edm_open", "sweep_saw", "sweep_soft",
-         "pluck_saw")
+         "pad_warm", "stab_major", "stab_minor", "hh_edm", "hh_edm_open", "sweep_soft", "kick_house", "kick_techno", "hat_metal")
 HAVE_REJECTED = (hifi.CACHE / hifi.DRUMS / "Snare Drum, Modern 3/Snare4_rimshot_v2_rr1_Mid.wav").is_file()
 
 
@@ -33,7 +32,7 @@ class Instruments(unittest.TestCase):
         self.assertEqual(len(hifi.NAMES), len(set(hifi.NAMES)))
 
     def test_every_kit_letter_names_an_instrument(self) -> None:
-        self.assertEqual(len(hifi.KITS), 15)
+        self.assertEqual(len(hifi.KITS), 17)
         for kit, letters in hifi.KITS.items():
             for letter, (name, vol, rate, pan) in letters.items():
                 self.assertIn(name, hifi.NAMES, f"{kit} {letter}")
@@ -84,9 +83,9 @@ class Instruments(unittest.TestCase):
         self.assertEqual(hifi.APPROVED["Deep sub bass"], ["sub_round"])
         self.assertEqual(hifi.APPROVED["Moving bass"], ["bass_pluck", "bass_fm", "bass_square"])
         self.assertEqual(hifi.APPROVED["Melody"], ["grand", "vibes", "glock", "lead_saw", "lead_soft"])
-        self.assertEqual(hifi.APPROVED["Chords"], ["grand", "pad_saw", "pad_warm"])
+        self.assertEqual(hifi.APPROVED["Chords"], ["grand", "pad_saw", "pad_warm", "sweep_soft"])
         for role, names in hifi.APPROVED.items():
-            self.assertTrue(set(names) <= set(hifi.ROLES.get(role, hifi.EXTRAS)), role)
+            self.assertTrue(set(names) <= set(hifi.ROLES.get(role, [])) | set(hifi.EXTRAS), role)
         self.assertEqual(set(hifi.WAITING) & hifi.OK, set())
         self.assertTrue(set(hifi.WAITING) <= set(hifi.EXTRAS))
         self.assertEqual(hifi.kit_name("kick_deep", "snare_clap"), "kit_deep_clap")

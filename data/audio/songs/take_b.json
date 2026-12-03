@@ -1,5 +1,5 @@
 {"version": 1, "id": "take_b", "title": "Take B", "bpm": 108, "loop": true, "chain": "clean", "echo": {"delay": 0.2083, "fb": 0.3, "mix": 0.25, "tone": 4000}, "swing": 0.06, "tracks": [
-  {"inst": "kit_deep_crisp", "vol": 0.8, "pitch": -5, "notes": [
+  {"inst": "kit_boom", "vol": 0.68, "pitch": -3, "notes": [
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 K:1 R:1 R:1 K:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1",
@@ -65,7 +65,7 @@
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "vol": 0.7, "pitch": -5, "notes": [
+  {"inst": "kit_boom", "vol": 0.595, "pitch": -3, "notes": [
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
@@ -131,7 +131,7 @@
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1",
     "R:1 R:1 R:1 R:1 S:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "vol": 0.5, "pitch": -5, "notes": [
+  {"inst": "kit_boom", "vol": 0.425, "pitch": -3, "notes": [
     "R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1",
     "R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1",
     "R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1 R:1 R:1 H:1 R:1",
@@ -197,7 +197,7 @@
     "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1",
     "H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 H:1 R:1 H:1:130 R:1 O:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "vol": 0.4, "pitch": -5, "notes": [
+  {"inst": "kit_boom", "vol": 0.34, "pitch": -3, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -263,7 +263,7 @@
     "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1",
     "A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1 A:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "vol": 0.4, "pitch": -5, "notes": [
+  {"inst": "kit_deep_crisp", "vol": 0.34, "pitch": -3, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -329,7 +329,7 @@
     "R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 N:1 R:1 R:1 R:1 R:1 N:1 R:1",
     "R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 N:1 R:1 R:1 R:1 R:1 N:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "vol": 0.3, "verb": 0.2, "pitch": -5, "notes": [
+  {"inst": "kit_deep_crisp", "vol": 0.255, "verb": 0.2, "pitch": -3, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -395,7 +395,7 @@
     "R:1 R:1 R:1 R:1 P:1 R:1 R:1 R:1 R:1 R:1 R:1 R:1 P:1 R:1 R:1 R:1",
     "R:16"
   ]},
-  {"inst": "sub_round", "vol": 0.6, "duck": 0.6, "gate": 0.98, "notes": [
+  {"inst": "sub_round", "vol": 0.51, "duck": 0.6, "gate": 0.98, "notes": [
     "A1:8 R:2 A1:2 R:4",
     "F1:6 R:2 F1:4 R:4",
     "G1:8 R:2 G1:2 R:4",
@@ -461,7 +461,7 @@
     "G1:1 G1:1 G2:1 G1:1 G1:1 G1:1 G2:1 G1:1 G1:1 G2:1 G1:1 G1:1 G1:1 G2:1 G1:1 G2:1",
     "E1:1 E2:1 E1:1 E1:1 E2:1 E1:1 E1:1 E1:1 E2:1 E1:1 E1:1 E2:1 E1:1 E1:1 E2:1 E1:1"
   ]},
-  {"inst": "bass_pluck", "vol": 0.3, "duck": 0.5, "notes": [
+  {"inst": "bass_pluck", "vol": 0.255, "duck": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -527,7 +527,7 @@
     "G2:1 G2:1 G3:1 G2:1 G2:1 G2:1 G3:1 G2:1 G2:1 G3:1 G2:1 G2:1 G2:1 G3:1 G2:1 G3:1",
     "E2:1 E3:1 E2:1 E2:1 E3:1 E2:1 E2:1 E2:1 E3:1 E2:1 E2:1 E3:1 E2:1 E2:1 E3:1 E2:1"
   ]},
-  {"inst": "lead_soft", "vol": 0.24, "echo": 0.3, "verb": 0.3, "notes": [
+  {"inst": "lead_soft", "vol": 0.204, "echo": 0.3, "verb": 0.3, "notes": [
     "A4:4 E5:8 E5:4",
     "F5:4 F5:8 F5:4",
     "D5:4 D5:8 D5:4",
@@ -593,7 +593,7 @@
     "D5:3 B4:1 D5:2 G5:4 F5:2 D5:4",
     "E5:6 D5:2 B4:8"
   ]},
-  {"inst": "sweep_saw", "vol": 0.22, "pan": -0.2, "verb": 0.4, "gate": 1, "notes": [
+  {"inst": "sweep_soft", "vol": 0.289, "pan": -0.2, "verb": 0.4, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -659,7 +659,7 @@
     "G3+B3+D4:16",
     "E3+G3+B3:16"
   ]},
-  {"inst": "pad_warm", "vol": 0.16, "pan": 0.2, "verb": 0.4, "gate": 1, "notes": [
+  {"inst": "pad_warm", "vol": 0.136, "pan": 0.2, "verb": 0.4, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -725,7 +725,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "vol": 0.16, "pan": -0.4, "echo": 0.5, "verb": 0.4, "notes": [
+  {"inst": "glock", "vol": 0.136, "pan": -0.4, "echo": 0.5, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -791,7 +791,7 @@
     "D5:16",
     "E5:8 B4:8"
   ]},
-  {"inst": "vibes", "vol": 0.2, "pan": 0.35, "echo": 0.4, "verb": 0.4, "notes": [
+  {"inst": "vibes", "vol": 0.17, "pan": 0.35, "echo": 0.4, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",

@@ -533,3 +533,16 @@ No song was chosen; the effects were (`docs/decisions.md` has both, in his words
 *   Effects: `laser` and `bomb` chosen (the bomb is the take that was called `bombFlat`); every other first-stage
     effect kept as the browser game's. Section 6's table is settled but for the second guns (Phase E).
 *   Page with him: "Chimera Wing music: darker drums, sweeping chords, six styles" (https://claude.ai/artifact/9QeAjkc3drs6jaLXeUdwjt).
+
+## 14. After the second songs page (2026-12-03)
+
+Still no song; take B "could work for the game" once the drums are fixed (`docs/decisions.md`). Changed in answer:
+
+*   The break is pitched 3 semitones down. `hh_edm`, `hh_edm_open` and `sweep_soft` are approved; `snare_edm`,
+    `clap_edm`, `sweep_saw` and `pluck_saw` are removed.
+*   Five kits by The Last Shogunate's method, on trial: `kit_boom`, `kit_dust`, `kit_house`, `kit_techno`,
+    `kit_dnb` (letters `K S H O A`). Breakbeat songs name `kit_boom` or `kit_dust`; progressive and trance use
+    `kit_house`, drum and bass `kit_dnb`.
+*   A seventh style, `techno`, 130 BPM, from measurements of his reference folders.
+*   Takes C and D deleted; takes E (E minor, 112) and F (C minor, 106) written.
+*   Page with him: "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH).

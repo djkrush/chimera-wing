@@ -1,5 +1,5 @@
 """Take B, redone on the approved instruments: A minor at 108 BPM, the rolling sub the owner called "very good"
-under Am F G Em, a breakdown that turns to A major. Its four versions show the styles."""
+under Am F G Em, a breakdown that turns to A major. Its versions show the styles."""
 from styles import *
 
 IDEA = Idea(
@@ -13,7 +13,7 @@ IDEA = Idea(
     riff="..x..x....x..x..",
     beat=(dict(K="x......x..x.....", S="....x.......x..."),
           dict(K="x......x..x..x..", S="....x.......x...")),
-    sounds={"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_soft"})
+    sounds={"kit": "kit_boom", "bass": "bass_pluck", "melody": "lead_soft"})
 
 
 def songs() -> list[dict]:
