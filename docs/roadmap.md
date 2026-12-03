@@ -4,7 +4,7 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 ## Now
 
-- **Phase A is built** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the
+- **Phase A is done** (2026-12-03; the owner confirmed the idea placement the same day): the browser game is closed out at `js-final` and moved to `legacy/`; the
   Godot project, the test command, the build, the approval-page builder and the documents exist.
 - **Next: Phase B, sound.** It starts with a phase plan, `docs/designs/phase-b.md`, written after reading
   `legacy/js/audio.js` whole. Do not start it before the owner says so.
@@ -15,7 +15,6 @@ Waiting on the owner:
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
-| O1 | Where every old idea stands: the proposal under "Ideas" below | The approval page "Chimera Wing Idea Placement": https://claude.ai/artifact/MnZScMKzwdWTzsmbA7oVTT | Before Phase B's plan is final |
 | O2 | The first songs, and the first sound effects | Phase B pages | Before Phase F's sign-off |
 | O3 | The art route (Blender, the existing sprites, Retro Diffusion), and the font | Phase C page | Before Phase F's art |
 | O4 | The second gun for each form; the special's details and uses | Phase E page | Phase E |
@@ -31,13 +30,13 @@ Claude's, not yet done:
 | C1 | Research 1943 and add it to `docs/research/shooters.md` | Before Phase F's plan |
 | C2 | Research Gyruss and Afterburner | Before Phase H's plans |
 | C3 | Decide which approach mode comes first, ring or behind-the-ship | After Phase G |
-| C4 | A memory check on the Godot build (playtest note 24) | Phase K, if O1 confirms it |
+| C4 | A memory check on the Godot build (playtest note 24) | Phase K, and at each later sign-off |
 
 ## Phases
 
 | Phase | What | Status |
 |---|---|---|
-| A | Foundations: close out the browser game, project, documents, approval pages | **Built 2026-12-03**; O1 open |
+| A | Foundations: close out the browser game, project, documents, approval pages | **Done 2026-12-03** |
 | B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | Next |
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | |
@@ -55,8 +54,9 @@ Each phase's goal and exit check are in the design. Sign-off outcomes are record
 ## Ideas
 
 Every idea in `legacy/FUTURE.md` (F) and in the playtest notes of September and October 2026 (P), with where it
-stands. **Status: proposed by Claude on 2026-12-03, waiting for the owner (O1).** Rows marked "decided" repeat
-a decision he has already made (`docs/decisions.md`); the rest are proposals. P numbers are the notes' own.
+stands. **Status: confirmed by the owner on 2026-12-03, every row as written** (`docs/decisions.md`). Rows marked
+"Decided" were his before that day; rows marked "Proposal" were Claude's and are now his too. A proposal that
+says "offered on a plan page" is still his to take or leave on that page. P numbers are the notes' own.
 
 Three places: **a phase** (A to K, the road to the Planet 1 milestone), **Phase L** (the pause right after
 it), **after the milestone, unscheduled** (a candidate, with no date), or **dropped**.

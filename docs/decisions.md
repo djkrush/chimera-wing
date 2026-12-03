@@ -90,6 +90,7 @@ third story mission) were replaced the next day: see below.
 | Phase A's instructions: engineering, tooling, tests and structure are Claude's calls, made and reported; creative, style, spending, sign-offs and `main` are his. | "Work under the first tenet from the start: engineering, tooling, tests and structure are your calls, so make them and report them. Creative, style, spending, sign-offs and the main branch are mine, so bring those to me." |
 | Gaps in the design. | "If the design is wrong or silent on something, do not guess silently. Engineering gaps: decide, write the decision into docs/tech-design.md, and tell me. Anything creative or about money: ask me." |
 | Go-ahead to merge `major-gameplay-improvement` into `main`, push both, tag `js-final`, push the tag and create `develop`. | Chose "Run them all" when shown the six commands. |
+| Where every idea from `legacy/FUTURE.md` and the playtest notes stands: the whole proposal in `docs/roadmap.md` "Ideas" is confirmed, all four groups unchanged. That includes the four drops Claude proposed: hazards (F37), checkpoints inside a stage (F30), cloud saves (F73), and the browser game's tuning notes as reference only (F74). | On the page "Chimera Wing Idea Placement" (https://claude.ai/artifact/MnZScMKzwdWTzsmbA7oVTT): "K1: Agree with all of these / K2: Agree with all of these / K3: Agree with all of these / K4: Agree with all of these" |
 
 ## Waiting on the owner
 

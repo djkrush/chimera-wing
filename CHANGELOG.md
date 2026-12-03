@@ -20,6 +20,7 @@ The restart in Godot 4.7 begins. Nothing is playable yet.
   `docs/decisions.md`, `docs/rules.md`, `docs/tech-design.md`, `docs/GDD.md`, `docs/art-audio.md`,
   `docs/research/shooters.md`, `Playtest Notes.md`.
 - **The design documents and the two reviews** are in `docs/designs/`.
-- **Waiting on Matt:** where every idea from `legacy/FUTURE.md` and the playtest notes stands (`docs/roadmap.md`
-  "Ideas"), on the approval page "Chimera Wing Idea Placement": https://claude.ai/artifact/MnZScMKzwdWTzsmbA7oVTT
+- **Idea placement confirmed by Matt** the same day: where every idea from `legacy/FUTURE.md` and the playtest
+  notes stands (`docs/roadmap.md` "Ideas"), agreed as proposed on the page "Chimera Wing Idea Placement" (https://claude.ai/artifact/MnZScMKzwdWTzsmbA7oVTT).
+  Phase A's exit check is complete.
 - Engineering decisions made on the way: `docs/tech-design.md` section 16.
