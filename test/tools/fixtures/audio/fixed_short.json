@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "fixed_short",
+  "title": "A fixed short song",
+  "bpm": 104,
+  "loop": true,
+  "echo": { "delay": 0.144, "fb": 0.35, "mix": 0.3, "tone": 3000 },
+  "tracks": [
+    { "inst": "kit", "vol": 0.9,
+      "notes": ["K+H:1 R:1 H:1 R:1 S+H:1 R:1 H:1 G:1 K+H:1 R:1 H:1 R:1 S+H:1 R:1 O:1 R:1",
+                "K+C:1 R:1 H:1 Y:1 S+H:1 R:1 P:1 R:1 Z:4 S:1 S:1 S:1 S:1"] },
+    { "inst": "sub", "vol": 0.5, "notes": ["D2:12 D3:4", "C#2:12 C#3:4"] },
+    { "inst": "piano", "vol": 0.28, "pan": 0.3, "echo": 0.3,
+      "notes": ["R:1 D5:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1 D4+F#4+A4:4 R:4", "epiano@C#5:2 epiano@F5:2 R:12"] },
+    { "inst": "hoover", "vol": 0.24, "bend": -12, "bend_t": 0.12, "echo": 0.2,
+      "notes": ["orch@D3:4 R:12", "C#3:8 R:8"] },
+    { "inst": "strings", "vol": 0.15, "pan": -0.3, "echo": 0.2, "gate": 1,
+      "notes": ["D3+A3+D4+F#4:16", "C#3+G#3+C#4+F4:16"] },
+    { "inst": "lead", "vol": 0.24, "echo": 0.35, "vib": 0.006,
+      "notes": ["A5:3 F#5:1 A5:4 D6:8", "G#5:6 F5:2 C#5:8"] }
+  ]
+}

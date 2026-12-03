@@ -3,9 +3,10 @@
 A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for Windows. You fly the CHIMERA
 (Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
 
-**Where it stands:** Phase A (foundations) is built. There is no game to play yet: the project opens to a blank
-screen. The first thing to look at comes at the end of Phase D, a ship flying on screen. The plan is in
-`docs/roadmap.md`.
+**Where it stands:** Phase A (foundations) is built and Phase B (sound) is under way: the sound tool exists and
+matches the browser game's sound; songs and sound effects are being chosen on pages. There is no game to play
+yet: the project opens to a blank screen. The first thing to look at comes at the end of Phase D, a ship flying
+on screen. The plan is in `docs/roadmap.md`.
 
 The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is
 `legacy/README.md`.
@@ -57,6 +58,11 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/godot_path.py` | Where Godot is and which version, for the Python tools. Claude | `python tools\godot_path.py` |
 | `tools/review/build_page.py` | Builds an approval page (pictures at x1 and x4, sounds, tables, choices) from a short description. Claude publishes it and sends you the link | `python tools\review\build_page.py <description.json>` |
 | `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved | `python tools\art\registry.py` |
+| `tools/audio/render.py` | The sound tool: turns a song file or a sound effect into an audio file under `tools\out\audio\`. `check` tests every sound data file against the rules. Claude | `python tools\audio\render.py song <song.json>`, `python tools\audio\render.py sfx shoot`, `python tools\audio\render.py check` |
+| `tools/audio/instruments.py` | The 27 instruments the sound tool plays, rebuilt from the browser game's; run it to list them. Claude | `python tools\audio\instruments.py` |
+| `tools/audio/engine.py` | The sound tool's voice, echo, filter and compressor (no command of its own). Claude | |
+| `tools/audio/legacy_capture.py` | Captures the browser game's own sound in a hidden Chrome, with no speakers involved, and measures the sound tool against it. Claude | `python tools\audio\legacy_capture.py`, then `python tools\audio\legacy_capture.py --compare` |
+| `tools/review/build_audio_page.py` | Builds an approval page of sounds: renders each song and effect named in a description, then builds the page. Claude publishes it and sends you the link | `python tools\review\build_audio_page.py <description.json>` |
 
 ## Folders
 
@@ -64,7 +70,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 |---|---|
 | `legacy\` | The browser game, unchanged |
 | `docs\` | The design, roadmap, decisions, rules, research |
-| `scenes\`, `scripts\`, `data\` | The Godot game |
+| `scenes\`, `scripts\`, `data\` | The Godot game. `data\audio\` holds the songs and sound effects as note data, which the sound tool turns into audio |
 | `test\` | Tests: `unit`, `integration`, `replays`, `bots` (Godot) and `tools` (Python) |
 | `tools\` | The tools above; `tools\out\` is their output and is not in git |
 | `export\`, `play\build\` | Builds; not in git |
@@ -73,7 +79,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 ## What this PC needs
 
 Godot 4.7.2 with its Windows export templates, Python 3 with numpy and Pillow, ffmpeg, Blender. All were
-present on 2026-12-03.
+present on 2026-12-03. Capturing the browser game's sound also uses Chrome or Edge.
 
 ## Branches
 

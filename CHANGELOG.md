@@ -2,6 +2,24 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
+## 2026-12-03: Phase B, sound (under way)
+
+- **The phase plan**, `docs/designs/phase-b.md`: what the browser game's sound engine is, what the tool must
+  reproduce, the song and effect formats, the tests, and what the code proved wrong in the design's notes.
+- **The sound tool** (`tools/audio/`): the browser game's 27 instruments, its voice (slide, bend, vibrato, swell,
+  envelope), its echo and its output chain, rebuilt offline. `python tools/audio/render.py` turns a song file or
+  an effect into audio; the same data always gives the same samples.
+- **Measured against the browser game** (`tools/audio/legacy_capture.py`, which captures its sound in a hidden
+  Chrome): every instrument and every fixed-pitch effect matches sample for sample (1.0000), the seven songs at
+  0.999 or better.
+- **The data:** the browser game's 26 effects in `data/audio/sfx.json`; its seven songs as a test fixture.
+- **Pages of sounds:** `tools/review/build_audio_page.py`. The first one, six effects and the mission song each
+  beside the browser game's own sound, is with Matt: "Chimera Wing sound tool: first listen"
+  (https://claude.ai/artifact/5pfpFhBYXxKuqE7fUNdRSX).
+- Still to come in this phase: the Acen song skill, the song takes, the effects for the first stages, and
+  installing what Matt chooses.
+- Engineering decisions: `docs/tech-design.md` section 16, B1 to B12.
+
 ## 2026-12-03: Phase A, foundations
 
 The restart in Godot 4.7 begins. Nothing is playable yet.

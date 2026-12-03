@@ -2,7 +2,7 @@
 
 The technical plan of `docs/designs/chimera-wing-godot-foundations.md`, kept current as the code changes. Where
 this file and the design differ, this file describes what is built and "Decisions made while building" says why.
-Nothing below Phase A exists yet: sections 3 to 11 describe what Phases D to G build.
+Phase A and the sound tool of Phase B exist; sections 3 to 11 describe what Phases D to G build.
 
 Engineering structure is Claude's to decide and report under the first tenet. Where an alternative was
 weighed, the Alternatives section says why it was not taken; the owner can overrule any of them.
@@ -256,10 +256,10 @@ list directly and write their results under `tools/out/`.
     and sam. Shots, explosions, engine flames and bosses are drawn by the browser game as it runs and cannot
     be written out; they are made new. The font is a table of dots, not a picture: the script draws its
     characters onto a sheet, and the owner approves the font on the Phase C page.
-*   **Sound.** An offline tool turns song and effect data into audio files. Its target is the browser game's
-    sound: the same instruments, and voices that can slide, bend, waver and swell as they do there, through
-    the same echo. What exactly it must reproduce is listed in the Phase B plan from a reading of
-    `legacy/js/audio.js`; this design does not restate that engine. Looping songs loop from their start;
+*   **Sound.** An offline tool (`tools/audio/`) turns song and effect data into audio files. Its target is the
+    browser game's sound: the same instruments, and voices that can slide, bend, waver and swell as they do
+    there, through the same echo. What it reproduces, and the data formats, are in `docs/designs/phase-b.md`;
+    measured against a capture of the browser game it matches sample for sample (section 16, Phase B). Looping songs loop from their start;
     short pieces such as the clear and fail jingles play once. Any limit on voices is a new rule for the Acen
     skill to follow, not something the browser game has. The Acen skill writes new songs in that style (1992
     breakbeat hardcore tempo and harmony, original melodies) and builds a page of takes for the owner to
@@ -280,7 +280,7 @@ list directly and write their results under `tools/out/`.
 | `docs/art-audio.md` | The owner's standing art and sound direction: Robotech for ships and portraits, Truxton for mechanical detail, Space Battleship Yamato and Star Destroyers for capital ships, ground fortresses for side-view bosses, machines only; the Acen-derived music style; SNES limits. |
 | `CHANGELOG.md`, `README.md` | What changed; the owner's map of tools and shortcuts. |
 
-## 15. What exists today (Phase A)
+## 15. What exists today (Phase A, and Phase B's tool)
 
 | Path | What it is |
 |---|---|
@@ -297,6 +297,13 @@ list directly and write their results under `tools/out/`.
 | `tools/build_stamp.py`, `tools/export_build.py` | The build stamp and the Windows build |
 | `tools/review/build_page.py`, `tools/review/page.html` | The approval-page builder and its template |
 | `tools/art/registry.py` | Lists the art registry |
+| `tools/audio/instruments.py` | The sound tool's bank: 27 instruments synthesized at 32 kHz and passed through BRR, from one seeded source |
+| `tools/audio/engine.py` | The voice (pitch, envelope), panning, the echo, the low-pass, the compressor, and the seamless-loop chain |
+| `tools/audio/render.py` | The song and effect formats, their rules, rendering, and WAV and Ogg writing |
+| `tools/audio/legacy_capture.py` | The browser game's sound captured in headless Chrome, and the comparison |
+| `tools/review/build_audio_page.py`, `tools/review/pages/` | Approval pages of sounds, and the descriptions of the pages sent |
+| `data/audio/sfx.json`, `data/audio/songs/` | The sound effects and songs as data |
+| `test/tools/test_audio_*.py`, `test/tools/fixtures/audio/` | The sound tool's tests; the fixed short song; the browser game's seven songs as data |
 | `legacy/` | The browser game, unchanged, hidden from Godot by `.gdignore` |
 
 ## 16. Decisions made while building
@@ -322,3 +329,22 @@ Engineering calls made where the design was silent or wrong. Newest phase last.
 | A13 | `project.godot` also sets a black default clear color and the `4.7` feature tag; `test_pack_settings.gd` also asserts the main scene, the texture import defaults, GUT's plugin and the three autoloads | "A blank screen" should be black, not Godot's grey; the extra assertions are the rest of the design's `project.godot` row |
 | A14 | `play.cmd <stage id>` passes `-- --stage <id>` to the game | The design fixes the command, not how the id arrives; user arguments after `--` are Godot's own way. Phase D reads it |
 | A15 | Two tool tests beyond the table: `test_build_stamp.py`, `test_test_fast.py` | The design's coverage rule: every tool the owner runs has a tool test |
+
+### Phase B (2026-12-03)
+
+The plan is `docs/designs/phase-b.md`; its section 3 lists what in the design's starting notes the code proved wrong.
+
+| # | Decision | Why |
+|---|---|---|
+| B1 | The tool renders at 48 kHz with straight-line interpolation of the 32 kHz samples, not at 32 kHz with the SNES's Gaussian filter | The target is the browser game's sound as the owner heard it, and that is what the browser did. `audio.js` calls itself S-DSP-like in its header; its code is not |
+| B2 | The browser's own behaviour is copied where it is audible or measurable: pitch worked out once per 128 samples; a rate of 1 until a note's first block boundary; a glide re-anchored to that boundary; notes starting between samples; the echo's feedback one block late; the low-pass node's Q in decibels; Chrome's compressor | Each was found by measuring against a capture, not assumed. Without them the match was 0.95 to 0.99; with them 1.0000 for every instrument and effect and 0.999 for songs |
+| B3 | The compressor's 6 ms look-ahead delay is taken back out of every file | In the browser every sound was 6 ms late; in the game an effect should start on its first sample |
+| B4 | Each effect and song is rendered alone, through the full chain, with no per-file normalizing. Effects are rendered through one echo, the mission song's | Godot mixes files; the browser's shared compressor only ducked by a fraction of a decibel. Keeping the chain's own levels keeps the browser game's balance between effects and music. An effect was only ever heard through the current song's echo, and in play that was the mission's |
+| B5 | A looping song is one file: what runs past the end is folded into the start, and the echo, filter and compressor are run over two passes with the second kept | That is what the browser's loop sounds like from the second pass on, and the file's last sample leads into its first with no crossfade |
+| B6 | The tool has its own xorshift32 source (seed 1992). The bank is always built whole, in the browser's order. An effect with a random pitch is rendered as numbered variants from a seed made from its name | A render repeats; and with the same source put into the browser, the two banks can be compared sample by sample. The game picks a variant with its looks source (Phase D) |
+| B7 | A song file is what `arrange` leaves: tempo, loop flag, echo, and tracks of options and note tokens, the tokens as a list of strings (a bar a line by convention). Sources are in `data/audio/` | The design's starting note, confirmed by the code. The page that captures the browser game writes its seven songs out in this form, so none was retyped. `data/audio/songs/` is two folders deep, so the export preset's filter leaves song sources out of the game; `sfx.json` is packed and is small |
+| B8 | Songs are Ogg Vorbis and effects are 16-bit WAV, both at 48 kHz; an effect is mono when its two sides are the same. Long takes on a page are MP3 | Godot's usual pairing. The Ogg is written with ffmpeg's bit-exact flags so the same samples give the same file. Safari does not play Ogg, and the owner may open a page on a phone |
+| B9 | The browser game's sound is captured by serving `legacy/js/audio.js` unchanged to headless Chrome, with the page's sound output replaced by an offline one and `Math.random` by the seeded source | No speakers, no microphone, the same result every run, and nothing under `legacy/` is edited. It is a tool, not a test: the suite must not need a browser |
+| B10 | No limit on the number of voices in a song | The design leaves any limit as a new rule; the browser game had none (its mission song sounds dozens at once), and the files are rendered offline, so a limit would buy nothing but a thinner sound. If the owner wants a stricter SNES sound it becomes a rule in the Acen skill |
+| B11 | Three modules (`instruments.py`, `engine.py`, `render.py`) in place of the design's two; the page tool is `build_audio_page.py`, not `build_songs.py`; the tests are five files, not one | The bank, the chain and the formats change for different reasons; the page tool serves effects as well as songs |
+| B12 | Only numpy: the filters and the BRR encoder are plain Python loops, and the bank is cached under `tools/out/audio/` by a hash of `instruments.py` | No new dependency on the owner's PC. The whole bank builds in under two seconds, so the cache is a convenience; the exit-check test builds it afresh in two processes |

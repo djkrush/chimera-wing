@@ -66,6 +66,22 @@ agrees. Retro Diffusion: RD Lite first; RD Core or RD Pro only where a picture f
 `approved`. `python tools/art/registry.py` lists it. A sign-off build fails its check if the stage loads a
 placeholder (the `--stage` check arrives in Phase D).
 
+## Sound
+
+Songs and sound effects are note data (`data/audio/songs/<id>.json`, `data/audio/sfx.json`; the formats are in
+`docs/designs/phase-b.md` section 4). `tools/audio/render.py` turns them into audio with the browser game's
+instruments, echo and output chain; the same data always gives the same samples.
+
+1. Write or change the data, then `python tools/audio/render.py check`.
+2. Bring it to the owner on a page: a description with `takes` (`tools/review/build_audio_page.py`; its header
+   has the format), published like any approval page. Page descriptions are kept in `tools/review/pages/`.
+3. Only what he chooses is rendered into `assets/audio/` and marked `approved` in the registry.
+
+`python tools/audio/legacy_capture.py` captures the browser game's own sound in headless Chrome (to
+`tools/out/audio/legacy/`), and `--compare` prints how closely the tool matches it. Run both after any change to
+`tools/audio/engine.py` or `tools/audio/instruments.py`: every instrument and every fixed-pitch effect should
+stay at 1.0000, every song at 0.998 or better. The capture needs Chrome or Edge and is not part of the test suite.
+
 ## Sign-off of a mode's stage
 
 Before building: the stage's plan page (waves in order, the boss, which ideas from which shooters).

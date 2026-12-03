@@ -6,8 +6,16 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 - **Phase A is done** (2026-12-03; the owner confirmed the idea placement the same day): the browser game is closed out at `js-final` and moved to `legacy/`; the
   Godot project, the test command, the build, the approval-page builder and the documents exist.
-- **Next: Phase B, sound.** It starts with a phase plan, `docs/designs/phase-b.md`, written after reading
-  `legacy/js/audio.js` whole. Do not start it before the owner says so.
+- **Phase B, sound, is under way** (started 2026-12-03; plan `docs/designs/phase-b.md`). Built: the sound tool
+  (`tools/audio/`), its tests, the capture of the browser game's sound, and the page tool. The tool matches the
+  browser game sample for sample.
+- **Waiting on the owner:** his answer to the first page, "Chimera Wing sound tool: first listen"
+  (https://claude.ai/artifact/5pfpFhBYXxKuqE7fUNdRSX; description `tools/review/pages/phase-b-first-listen.json`).
+- **Then, in Phase B:** the Acen song skill (`.claude/skills/acen-songs/SKILL.md`); a page of song takes (he
+  picks one for the top-down stage and one for the side-view stage); a page of the effects the first stages
+  need (plan section 6); `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he
+  chooses into `assets/audio/`, mark it approved, record his words in `docs/decisions.md`; walk the exit check;
+  stop. Do not start Phase C.
 
 ## Open
 
@@ -15,7 +23,8 @@ Waiting on the owner:
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
-| O2 | The first songs, and the first sound effects | Phase B pages | Before Phase F's sign-off |
+| O1 | Whether the sound tool sounds like the browser game | The page "Chimera Wing sound tool: first listen" | Now: Phase B waits on it |
+| O2 | The first songs, and the first sound effects | Phase B pages, after O1 | Before Phase F's sign-off |
 | O3 | The art route (Blender, the existing sprites, Retro Diffusion), and the font | Phase C page | Before Phase F's art |
 | O4 | The second gun for each form; the special's details and uses | Phase E page | Phase E |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
@@ -37,7 +46,7 @@ Claude's, not yet done:
 | Phase | What | Status |
 |---|---|---|
 | A | Foundations: close out the browser game, project, documents, approval pages | **Done 2026-12-03** |
-| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | Next |
+| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Under way**: tool built, first page with the owner |
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | |
 | E | The ship: three forms, a second gun per form chosen, one special | |

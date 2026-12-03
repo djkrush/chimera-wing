@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "echo": { "delay": 0.144, "fb": 0.35, "mix": 0.3, "tone": 3000 },
+  "sfx": {
+    "shoot": { "voices": [
+      { "inst": "sq12", "hz": 1800, "dur": 0.07, "slide": 520, "vol": 0.3 } ] },
+    "spread": { "voices": [
+      { "inst": "saw", "hz": 1100, "dur": 0.09, "slide": 320, "vol": 0.25 } ] },
+    "missile": { "voices": [
+      { "inst": "noise", "hz": 500, "dur": 0.3, "slide": 1400, "vol": 0.2 },
+      { "inst": "sq25", "hz": 160, "dur": 0.2, "slide": 640, "vol": 0.3 } ] },
+    "hit": { "voices": [
+      { "inst": "sq25", "hz": 2000, "dur": 0.05, "slide": 800, "vol": 0.25 } ] },
+    "tink": { "voices": [
+      { "inst": "bell", "hz": 2600, "dur": 0.08, "vol": 0.25 } ] },
+    "explode": { "voices": [
+      { "inst": "boom", "hz": 570, "dur": 0.45, "slide": 300, "vol": 0.8 },
+      { "inst": "kick", "hz": 440, "dur": 0.2, "vol": 0.4 } ] },
+    "boom": { "voices": [
+      { "inst": "boom", "hz": 350, "dur": 1.4, "slide": 170, "vol": 1, "echo": 0.4 },
+      { "inst": "timp", "hz": 58, "dur": 1.2, "vol": 0.7 } ] },
+    "die": { "voices": [
+      { "inst": "boom", "hz": 300, "dur": 1.8, "slide": 150, "vol": 1, "echo": 0.5 },
+      { "inst": "lead", "hz": 660, "dur": 0.14, "delay": 0.0, "vol": 0.35, "echo": 0.5 },
+      { "inst": "lead", "hz": 520, "dur": 0.14, "delay": 0.1, "vol": 0.35, "echo": 0.5 },
+      { "inst": "lead", "hz": 400, "dur": 0.14, "delay": 0.2, "vol": 0.35, "echo": 0.5 },
+      { "inst": "lead", "hz": 300, "dur": 0.14, "delay": 0.3, "vol": 0.35, "echo": 0.5 },
+      { "inst": "lead", "hz": 220, "dur": 0.14, "delay": 0.4, "vol": 0.35, "echo": 0.5 } ] },
+    "transform": { "voices": [
+      { "inst": "noise", "hz": 1600, "dur": 0.05, "vol": 0.3 },
+      { "inst": "saw", "hz": 330, "dur": 0.06, "delay": 0.03, "vol": 0.22, "echo": 0.3 },
+      { "inst": "saw", "hz": 494, "dur": 0.06, "delay": 0.075, "vol": 0.22, "echo": 0.3 },
+      { "inst": "saw", "hz": 659, "dur": 0.06, "delay": 0.12, "vol": 0.22, "echo": 0.3 },
+      { "inst": "saw", "hz": 988, "dur": 0.06, "delay": 0.165, "vol": 0.22, "echo": 0.3 },
+      { "inst": "noise", "hz": 900, "dur": 0.05, "delay": 0.22, "vol": 0.25 } ] },
+    "denied": { "voices": [
+      { "inst": "sq50", "hz": 150, "dur": 0.07, "vol": 0.25 },
+      { "inst": "sq50", "hz": 110, "dur": 0.1, "delay": 0.07, "vol": 0.25 } ] },
+    "armor": { "voices": [
+      { "inst": "noise", "hz": 1200, "dur": 0.15, "vol": 0.3 },
+      { "inst": "bell", "hz": 900, "dur": 0.3, "slide": 300, "vol": 0.35 } ] },
+    "beam": { "variants": 4, "voices": [
+      { "inst": "saw", "hz": [420, 620], "dur": 0.12, "slide": 900, "vol": 0.2, "vib": 0.03 } ] },
+    "charge": { "voices": [
+      { "inst": "saw", "hz": 200, "dur": 0.6, "slide": 1200, "vol": 0.2, "vib": 0.02 },
+      { "inst": "noise", "hz": 300, "dur": 0.6, "slide": 2000, "vol": 0.12, "swell": true } ] },
+    "silence": { "voices": [
+      { "inst": "sq25", "hz": 880, "dur": 0.7, "slide": 110, "vol": 0.25, "echo": 0.5 },
+      { "inst": "sine", "hz": 440, "dur": 0.7, "slide": 55, "vol": 0.4 } ] },
+    "restore": { "voices": [
+      { "inst": "bell", "hz": 523, "dur": 0.3, "delay": 0.0, "vol": 0.35, "echo": 0.5 },
+      { "inst": "bell", "hz": 659, "dur": 0.3, "delay": 0.06, "vol": 0.35, "echo": 0.5 },
+      { "inst": "bell", "hz": 784, "dur": 0.3, "delay": 0.12, "vol": 0.35, "echo": 0.5 },
+      { "inst": "bell", "hz": 1047, "dur": 0.3, "delay": 0.18, "vol": 0.35, "echo": 0.5 } ] },
+    "oneup": { "voices": [
+      { "inst": "bell", "hz": 784, "dur": 0.2, "delay": 0.0, "vol": 0.3, "echo": 0.4 },
+      { "inst": "bell", "hz": 988, "dur": 0.2, "delay": 0.07, "vol": 0.3, "echo": 0.4 },
+      { "inst": "bell", "hz": 1175, "dur": 0.2, "delay": 0.14, "vol": 0.3, "echo": 0.4 },
+      { "inst": "bell", "hz": 1568, "dur": 0.2, "delay": 0.21, "vol": 0.3, "echo": 0.4 },
+      { "inst": "bell", "hz": 1175, "dur": 0.2, "delay": 0.28, "vol": 0.3, "echo": 0.4 },
+      { "inst": "bell", "hz": 1568, "dur": 0.2, "delay": 0.35, "vol": 0.3, "echo": 0.4 } ] },
+    "dive": { "voices": [
+      { "inst": "sine", "hz": 300, "dur": 0.35, "slide": 900, "vol": 0.25 } ] },
+    "whoosh": { "voices": [
+      { "inst": "noise", "hz": 600, "dur": 0.12, "slide": 2400, "vol": 0.2, "swell": true },
+      { "inst": "noise", "hz": 2400, "dur": 0.2, "delay": 0.12, "slide": 500, "vol": 0.16 } ] },
+    "select": { "voices": [
+      { "inst": "bell", "hz": 988, "dur": 0.15, "vol": 0.3 },
+      { "inst": "sq25", "hz": 988, "dur": 0.05, "vol": 0.12 } ] },
+    "move": { "voices": [
+      { "inst": "sq12", "hz": 660, "dur": 0.035, "vol": 0.22 } ] },
+    "blip": { "voices": [
+      { "inst": "sq12", "hz": 1200, "dur": 0.025, "vol": 0.1 } ] },
+    "bossHit": { "voices": [
+      { "inst": "sq50", "hz": 220, "dur": 0.04, "vol": 0.2 },
+      { "inst": "noise", "hz": 3000, "dur": 0.03, "vol": 0.1 } ] },
+    "takeoff": { "voices": [
+      { "inst": "noise", "hz": 300, "dur": 1, "slide": 1600, "vol": 0.25 },
+      { "inst": "saw", "hz": 120, "dur": 0.9, "slide": 480, "vol": 0.2 } ] },
+    "land": { "voices": [
+      { "inst": "kick", "hz": 440, "dur": 0.3, "vol": 0.7 },
+      { "inst": "noise", "hz": 400, "dur": 0.15, "vol": 0.25 } ] },
+    "cash": { "voices": [
+      { "inst": "bell", "hz": 1319, "dur": 0.15, "delay": 0.0, "vol": 0.3 },
+      { "inst": "bell", "hz": 1568, "dur": 0.15, "delay": 0.05, "vol": 0.3 },
+      { "inst": "bell", "hz": 2093, "dur": 0.15, "delay": 0.1, "vol": 0.3 } ] },
+    "levelup": { "voices": [
+      { "inst": "bell", "hz": 523, "dur": 0.25, "delay": 0.0, "vol": 0.3, "echo": 0.5 },
+      { "inst": "bell", "hz": 659, "dur": 0.25, "delay": 0.08, "vol": 0.3, "echo": 0.5 },
+      { "inst": "bell", "hz": 784, "dur": 0.25, "delay": 0.16, "vol": 0.3, "echo": 0.5 },
+      { "inst": "bell", "hz": 1047, "dur": 0.25, "delay": 0.24, "vol": 0.3, "echo": 0.5 },
+      { "inst": "bell", "hz": 784, "dur": 0.25, "delay": 0.32, "vol": 0.3, "echo": 0.5 },
+      { "inst": "bell", "hz": 1047, "dur": 0.25, "delay": 0.4, "vol": 0.3, "echo": 0.5 },
+      { "inst": "bell", "hz": 1319, "dur": 0.25, "delay": 0.48, "vol": 0.3, "echo": 0.5 },
+      { "inst": "strings", "hz": 262, "dur": 0.9, "vol": 0.12, "echo": 0.3 },
+      { "inst": "strings", "hz": 330, "dur": 0.9, "vol": 0.12, "echo": 0.3 },
+      { "inst": "strings", "hz": 392, "dur": 0.9, "vol": 0.12, "echo": 0.3 } ] }
+  }
+}

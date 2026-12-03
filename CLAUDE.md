@@ -83,13 +83,17 @@ A planet is four missions (`docs/GDD.md`).
   `Play Chimera Wing.cmd` runs that build. `python tools/build_stamp.py --print` shows the stamp.
 - Approval page: `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`.
 - Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`).
+- Sound: `python tools/audio/render.py song <song.json>` / `sfx <name>` / `check` (output in `tools/out/audio/`);
+  a page of sounds `python tools/review/build_audio_page.py <description.json>`; the browser game's own sound
+  `python tools/audio/legacy_capture.py` (`--compare` measures the tool against it).
 - The browser game: open `legacy/index.html` (its own notes: `legacy/CLAUDE.md`, `legacy/README.md`).
 
 ## Layout (full map: `docs/tech-design.md`)
 `project.godot` at the root. `scripts/autoload/` (Settings, InputSetup, PlayJournal: stubs until Phase D),
 `scripts/run/`, `scenes/`; from Phase D `scripts/sim/` (the simulation: no nodes), `scripts/view/` (drawing),
 `scripts/bot/`. `data/` is JSON the game loads (`data/play/journal_version.json` is the one place the journal's
-version lives; `data/play/build.json` is the build stamp, not in git). Tests: `test/unit/`, `test/integration/`,
+version lives; `data/play/build.json` is the build stamp, not in git); `data/audio/` is the sound tool's source
+(`sfx.json`, `songs/<id>.json`: `docs/designs/phase-b.md`), rendered into `assets/audio/` only once chosen. Tests: `test/unit/`, `test/integration/`,
 `test/replays/`, `test/bots/` (GUT) and `test/tools/` (Python `unittest`). `tools/out/` is tool output, never in
 git. `legacy/`, `export/`, `play/build/` and `tools/out/` each hold a `.gdignore`.
 
