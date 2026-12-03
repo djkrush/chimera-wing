@@ -26,6 +26,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine
+import hifi
 import instruments
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,13 +44,20 @@ KIT2 = {"K": ("bkick", 1.0, 1.0, 0.0), "S": ("bsnare", 0.85, 1.0, 0.0), "G": ("b
         "H": ("bhat", 0.3, 1.0, 0.3), "O": ("bohat", 0.3, 1.0, 0.3), "C": ("crash", 0.5, 1.0, -0.35),
         "Y": ("ride", 0.3, 1.0, 0.35), "P": ("clap", 0.5, 1.0, -0.15), "T": ("tom", 0.7, 1.0, 0.2),
         "L": ("tom", 0.7, 0.75, -0.2)}
-KITS = {"kit": KIT, "kit2": KIT2}
+KITS = {"kit": KIT, "kit2": KIT2, **hifi.KITS}
+ALL_NAMES = instruments.NAMES + hifi.NAMES
+CHAINS = ("legacy", "clean")
+
+
+def resolve(name: str, hz: float) -> instruments.Inst:
+    """The sample that plays a note: an instrument of the first bank, or the right zone of a clean one."""
+    return hifi.get(name).pick(hz) if name in hifi.NAMES else instruments.bank()[name]
 RISER = "Z"
 DEFAULT_GATE = 0.92
 DEFAULT_TRACK_VOL = 0.3
 SILENCE_DB = -70.0
 ECHO_LIMITS = {"delay": (0.016, 0.24), "fb": (0.0, 0.9), "mix": (0.0, 1.0), "tone": (200.0, 20000.0)}
-TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "drive", "notes"}
+TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "drive", "duck", "verb", "notes"}
 VOICE_KEYS = {"inst", "hz", "dur", "vol", "pan", "echo", "delay", "slide", "bend", "bend_t", "vib", "swell", "env"}
 
 
@@ -80,7 +88,7 @@ def parse_token(tok: str, kit: dict | bool) -> tuple[str | None, list[str], int,
     inst = None
     if "@" in head:
         inst, head = head.split("@", 1)
-        if inst not in instruments.NAMES:
+        if inst not in ALL_NAMES:
             return f"'{tok}' borrows an instrument that does not exist"
     names = head.split("+")
     if names == ["R"]:
@@ -122,6 +130,8 @@ def song_problems(song: dict, name: str | None = None) -> list[str]:
         out.append("loop must be true or false")
     if "echo" in song:
         out += echo_problems(song["echo"], "the song")
+    if song.get("chain", "legacy") not in CHAINS:
+        out.append("chain must be 'legacy' (the browser game's output chain) or 'clean'")
     if "swing" in song and not (isinstance(song["swing"], (int, float)) and 0 <= song["swing"] <= 0.5):
         out.append("swing must be from 0 to 0.5 (of a step)")
     tracks = song.get("tracks")
@@ -133,8 +143,11 @@ def song_problems(song: dict, name: str | None = None) -> list[str]:
         for k in sorted(set(tr) - TRACK_KEYS):
             out.append(f"{where}: unknown field '{k}'")
         kit = KITS.get(tr.get("inst"), False)
-        if not kit and tr.get("inst") not in instruments.NAMES:
+        if not kit and tr.get("inst") not in ALL_NAMES:
             out.append(f"{where}: no such instrument")
+        for key in ("duck", "verb"):
+            if key in tr and not (isinstance(tr[key], (int, float)) and 0 <= tr[key] <= 1):
+                out.append(f"{where}: {key} must be from 0 to 1")
         if "drive" in tr and not (isinstance(tr["drive"], (int, float)) and 0 < tr["drive"] <= 10):
             out.append(f"{where}: drive must be above 0 and at most 10")
         if not isinstance(tr.get("notes"), list) or not all(isinstance(s, str) for s in tr.get("notes", [])):
@@ -176,13 +189,12 @@ def song_voices(song: dict, offset: float = 0.0) -> list[dict]:
     and track settings. `offset` is silence before the first note."""
     step = step_of(song)
     swing = song.get("swing", 0.0) * step
-    bank = instruments.bank()
     out = []
     for index, tr in enumerate(song["tracks"]):
         kit = KITS.get(tr["inst"], False)
         gate = tr.get("gate") or DEFAULT_GATE
         base = {"track": index, "track_vol": tr.get("vol", DEFAULT_TRACK_VOL), "track_pan": tr.get("pan", 0.0),
-                "track_echo": tr.get("echo", 0.0)}
+                "track_echo": tr.get("echo", 0.0), "track_verb": tr.get("verb", 0.0), "duck": tr.get("duck", 0.0)}
         time = offset
         at_step = 0
         for tok in tokens(tr):
@@ -198,17 +210,19 @@ def song_voices(song: dict, offset: float = 0.0) -> list[dict]:
                     out.append({**base, "inst": "noise", "hz": 300.0, "dur": dur, "t": t, "vol": 0.35 * loud, "slide": 3000.0, "swell": True})
                 else:
                     sample, vol, rate, pan = kit[n]
-                    out.append({**base, "inst": sample, "hz": bank[sample].f0 * rate, "dur": bank[sample].dur, "t": t,
-                                "vol": vol * loud, "pan": pan})
+                    inst = resolve(sample, 440.0)
+                    out.append({**base, "inst": sample, "hz": inst.f0 * rate, "dur": inst.dur, "t": t,
+                                "vol": vol * loud, "pan": pan, "kick": n == "K"})
             time += dur
             at_step += steps
     return out
 
 
-def add_voices(mix: engine.Mix, voices: list[dict], song: bool, drives: dict[int, float] | None = None) -> None:
+def add_voices(mix: engine.Mix, voices: list[dict], song: bool, drives: dict[int, float] | None = None,
+               ducking: np.ndarray | None = None) -> None:
     """Adds voices to the mix. `drives` is track number: saturation amount; such a track's voices are first
-    summed on a bus of their own, saturated, and then given the track's volume, pan and echo send."""
-    bank = instruments.bank()
+    summed on a bus of their own, saturated, and then given the track's volume, pan and echo send. `ducking` is
+    the kick's curve (engine.duck_curve): a voice of a track with `duck` is pushed down by it."""
     buses: dict[int, np.ndarray] = {}
     for v in voices:
         if song and drives and v["track"] in drives:
@@ -216,18 +230,22 @@ def add_voices(mix: engine.Mix, voices: list[dict], song: bool, drives: dict[int
                 buses[v["track"]] = np.zeros_like(mix.dry)
                 buses[-v["track"] - 1] = np.array([v["track_vol"], v["track_pan"], v["track_echo"]])
             bus = buses[v["track"]]
-            y, start = engine.voice(bank[v["inst"]], v["hz"], v["dur"], v["t"] * engine.SR, v.get("vol", 1.0), v.get("bend"),
+            y, start = engine.voice(resolve(v["inst"], v["hz"]), v["hz"], v["dur"], v["t"] * engine.SR, v.get("vol", 1.0), v.get("bend"),
                                     v.get("bend_t"), v.get("slide"), v.get("vib", 0.0), bool(v.get("swell")), v.get("env"))
             end = min(start + len(y), bus.shape[1])
             left, right = engine.pan_gains(v.get("pan", 0.0))
             bus[0, start:end] += y[:end - start] * left
             bus[1, start:end] += y[:end - start] * right
             continue
-        y, start = engine.voice(bank[v["inst"]], v["hz"], v["dur"], (v["t"] + v.get("delay", 0.0)) * engine.SR, v.get("vol", 1.0), v.get("bend"), v.get("bend_t"),
+        y, start = engine.voice(resolve(v["inst"], v["hz"]), v["hz"], v["dur"], (v["t"] + v.get("delay", 0.0)) * engine.SR, v.get("vol", 1.0), v.get("bend"), v.get("bend_t"),
                          v.get("slide"), v.get("vib", 0.0), bool(v.get("swell")), v.get("env"))
         if song:
+            if ducking is not None and v.get("duck"):
+                end = min(len(ducking), start + len(y))
+                y = y[:end - start] * (1 - v["duck"] * ducking[start:end])
             gains = engine.pan_gains(v.get("pan", 0.0), v["track_pan"])
-            mix.add(y, start, gains, v["track_vol"] * engine.SONG_BUS, v["track_vol"] * v["track_echo"] * engine.SONG_BUS)
+            mix.add(y, start, gains, v["track_vol"] * engine.SONG_BUS, v["track_vol"] * v["track_echo"] * engine.SONG_BUS,
+                    v["track_vol"] * v.get("track_verb", 0.0) * engine.SONG_BUS)
         else:
             mix.add(y, start, engine.pan_gains(v.get("pan", 0.0)), engine.SFX_BUS, v.get("echo", 0.0))
     for track, amount in (drives or {}).items():
@@ -241,10 +259,9 @@ def add_voices(mix: engine.Mix, voices: list[dict], song: bool, drives: dict[int
 
 def voices_end(voices: list[dict]) -> float:
     """Seconds until the last voice has finished its release."""
-    bank = instruments.bank()
     end = 0.0
     for v in voices:
-        rel = 0.03 if v.get("swell") else {**bank[v["inst"]].env, **(v.get("env") or {})}["r"]
+        rel = 0.03 if v.get("swell") else {**resolve(v["inst"], v["hz"]).env, **(v.get("env") or {})}["r"]
         end = max(end, v["t"] + v.get("delay", 0.0) + v["dur"] + rel)
     return end
 
@@ -269,11 +286,25 @@ def render_song(song: dict, once: bool = False, keep_tail: bool = False, offset:
     looped = song["loop"] and not once
     voices = song_voices(song, 0.0 if looped else offset)
     length = song_steps(song) * step_of(song) + (0.0 if looped else offset)
-    tail = engine.echo_tail(cfg) + 0.1
+    tail = engine.echo_tail(cfg) + 0.1 + (engine.HALL_SECONDS if song.get("chain") == "clean" else 0.0)
     mix = engine.Mix(int(math.ceil((max(length, voices_end(voices)) + tail) * engine.SR)))
-    add_voices(mix, voices, True, {i: tr["drive"] for i, tr in enumerate(song["tracks"]) if tr.get("drive")})
+    clean = song.get("chain") == "clean"
+    frames = int(round(length * engine.SR))
+    ducking = None
+    if any(v.get("duck") for v in voices):
+        kicks = [v["t"] for v in voices if v.get("kick")]
+        ducking = engine.duck_curve(mix.dry.shape[1], kicks + ([k + length for k in kicks] if looped else []))
+        if looped:           # a kick near the loop's end still ducks the start
+            tail = ducking[frames:]
+            ducking[:len(tail)] = np.maximum(ducking[:len(tail)], tail[:frames])
+    add_voices(mix, voices, True, {i: tr["drive"] for i, tr in enumerate(song["tracks"]) if tr.get("drive")}, ducking)
+    if clean:
+        out = engine.chain_clean(mix.dry, mix.send, mix.verb, cfg, frames if looped else None)
+        peak = float(np.abs(out).max())
+        out = out * (0.95 / peak) if peak > 0.95 else out      # never clip: turn the whole song down instead
+        return out if looped or keep_tail else trim(out)
     if looped:
-        return engine.chain_loop(mix.dry, mix.send, int(round(length * engine.SR)), cfg)
+        return engine.chain_loop(mix.dry, mix.send, frames, cfg)
     out = engine.chain(mix.dry, mix.send, cfg)
     return out if keep_tail else trim(out)
 

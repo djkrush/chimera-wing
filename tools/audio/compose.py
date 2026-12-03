@@ -12,7 +12,7 @@ skill `.claude/skills/acen-songs/SKILL.md`.
 
     from compose import *
     def song():
-        a = Arrangement("acen_a", "Take A", bpm=104, echo=ECHO_104, swing=0.08)
+        a = Arrangement("my_song", "My song", bpm=104, echo=ECHO_104, swing=0.08)
         a.section("groove", ["E", "E", "E", "E"])
         a.track("kit2", lambda b: lanes(K="x.....x...x.....", S="....x.......x..."), vol=0.9, drive=2)
         a.track("subdeep", lambda b: f"{b.chord}1:12 R:4", vol=0.7)

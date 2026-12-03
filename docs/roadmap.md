@@ -10,16 +10,28 @@ What is done, what is waiting on the owner, and what is next. A new session read
   changed after the first page). Built: the sound tool (`tools/audio/`), which matches the browser game sample
   for sample; the study of the owner's five reference songs (`docs/research/acen-study.md`); the Acen song skill
   (`.claude/skills/acen-songs/SKILL.md`); ten new instruments; arrangements (`tools/audio/compose.py`).
-- **The owner's answer to the first page** (`docs/decisions.md`): effects and playback sound the same as the
-  browser game; the old music is "not good enough".
-- **Waiting on the owner:** his answer to "Chimera Wing music: three new takes"
-  (https://claude.ai/artifact/RBDn8xpAKuhuPVJSmjUMQy; description `tools/review/pages/phase-b-new-takes.json`):
-  takes A, B and C, and three questions (bass, drums, whether the instruments are good enough).
-- **Then, in Phase B:** revise or write more takes with the skill until he has picked one song for the top-down
-  stage and one for the side-view stage; a page of the effects the first stages need (plan section 6);
-  `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he chooses into
-  `assets/audio/`, mark it approved, record his words in `docs/decisions.md`; delete the takes he turned down;
-  walk the exit check; stop. Do not start Phase C.
+- **The owner's answers so far** (`docs/decisions.md`): the tool plays effects and songs as the browser game
+  did; the old music is "not good enough"; the first three new takes had the wrong sound (distorted bass and
+  kick, poor thin drums, a bad melody instrument). He approves every instrument, wants nothing of the old
+  game's sound quality in the music, liked take B's rolling sub, and wants the bass to duck under the kick and
+  the drums layered.
+- **Waiting on the owner:** his picks on "Chimera Wing music: choose the instruments"
+  (https://claude.ai/artifact/ExBbymjqkGuJyA1wtbowhT; made by `python tools/audio/hifi.py --audition`).
+- **Then, in Phase B, in this order:**
+  1. Record his approved instruments in `docs/decisions.md` under "Approved instruments"; copy the approved
+     recordings into `tools/audio/samples/` and commit them (decision B19), so no test skips.
+  2. Redo takes B and C on approved instruments only, clean chain, bass ducking, three or more drum tracks,
+     better break patterns (`tools/audio/arrangements/acen_b.py`, `acen_c.py` still use the old ones).
+  3. Build what he asked for on 2026-12-03: a skill or set of skills that writes a new song on the spot (so no
+     song is reused, with one feel through the game) and makes down-tempo, ambient, progressive and drum and
+     bass versions of any song idea. Plan: keep an idea (home note, chords, motif, bass shape) apart from a
+     style (tempo, beat, layers, form) in `tools/audio/compose.py`, one skill per style or one with a section
+     each. The Last Shogunate's `melodic-progressive` skill is the guide for how versions were described.
+  4. A page of takes; he picks one song for the top-down stage and one for the side-view stage.
+  5. A page of the effects the first stages need (plan section 6). Ask whether the effects, which he judged
+     "the same" as the old game, should also be remade cleaner.
+  6. `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he chooses; walk the exit
+     check; stop. Do not start Phase C.
 
 ## Open
 
@@ -27,7 +39,7 @@ Waiting on the owner:
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
-| O1 | Whether the new song takes are good enough, and which two he picks | The page "Chimera Wing music: three new takes" | Now: Phase B waits on it |
+| O1 | Which instruments the music may use | The page "Chimera Wing music: choose the instruments" | Now: Phase B waits on it |
 | O2 | The first songs, and the first sound effects | Phase B pages, after O1 | Before Phase F's sign-off |
 | O3 | The art route (Blender, the existing sprites, Retro Diffusion), and the font | Phase C page | Before Phase F's art |
 | O4 | The second gun for each form; the special's details and uses | Phase E page | Phase E |
@@ -50,7 +62,7 @@ Claude's, not yet done:
 | Phase | What | Status |
 |---|---|---|
 | A | Foundations: close out the browser game, project, documents, approval pages | **Done 2026-12-03** |
-| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Under way**: tool, study and skill built; three song takes with the owner |
+| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Under way**: tool, study and skill built; instruments with the owner for approval |
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | |
 | E | The ship: three forms, a second gun per form chosen, one special | |

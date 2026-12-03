@@ -115,7 +115,7 @@ class AudioPage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for take, want in (({"sfx": "nope"}, "no effect named"), ({"legacy": "sfx/none.wav"}, "not captured yet"),
                                ({"song": "legacy:nope"}, "no song named"), ({"song": "data/none.json"}, "none.json"),
-                               ({"file": "x"}, "one of sfx, song or legacy")):
+                               ({"file": "x"}, "one of sfx, song")):
                 with self.assertRaisesRegex(build_page.PageError, want):
                     build_audio_page.expand({"title": "T", "cards": [{"id": "A", "heading": "h", "takes": [take]}]},
                                             Path(tmp) / "media", Path(tmp))

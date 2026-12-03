@@ -127,3 +127,36 @@ What follows from it:
 | The browser game's songs are not the standard for the new game's music. New songs must be better. | Changes the design's section 13 for music; recorded in `docs/designs/phase-b.md` section 10 |
 | The song skill learns from the five files he named, the bass above all, and is to supply the songs for the whole game. | Done as `docs/research/acen-study.md` and `.claude/skills/acen-songs/SKILL.md` |
 | (Claude's reading, not his words) "Now that we are using Godot" means the music need not keep to the browser game's instruments. | Ten instruments were added on that reading; the page of new takes asks him to confirm it |
+
+## 2026-12-03: Phase B, the three new takes
+
+Page: "Chimera Wing music: three new takes" (https://claude.ai/artifact/RBDn8xpAKuhuPVJSmjUMQy; description
+`tools/review/pages/phase-b-new-takes.json`). His answers, as pasted:
+
+| Card | His answer |
+|---|---|
+| A (104 BPM, bright) | "Wrong direction \| I need to approve the instruments that are used because the melody in this song is not ok. The bass is also distorted and that is not the sound I am looking to use. The drum instruments are also very poor. I am not trying to reproduce the sound quality of the original game. See if you can learn anything from The Last Shogunate around how that game found quality instruments." |
+| B (108 BPM, dark) | "Right direction, needs work \| I need to approve the instruments that are used because the melody in this song is not ok. The rolling sub is very good. There is still a lot of distortion on the bass kicks. The bass is also distorted and that is not the sound I am looking to use. The drum instruments are also very poor. I am not trying to reproduce the sound quality of the original game. See if you can learn anything from The Last Shogunate around how that game found quality instruments." |
+| C (120 BPM, one bass note) | "Right direction, needs work \| Bass is distorted and drums are all wrong. The instrument for the melody is not ok." |
+| Q1, the bass | "Loud enough, but the sound of it is wrong \| The bass gets distorted. It needs to duck under the kick drum and the kick drum should also not be distorted." |
+| Q2, the drums | "Too thin or too clean \| Too thin and patterns need improvement. Drum instruments used need to be reconsidered. Also the songs should layer drum tracks like the songs used for training." |
+| Q3, the instruments | "New instruments are not fine. Don't try to create the old game sound and instead focus on making different versions of the songs that you were trained on at similar tempos with similar breaks/progressions" |
+
+With the answers: "Train with these instead of the originals. They shouldn't be tagged with anything.
+\"C:\Users\matth\Downloads\Training Music\" . remember that we don't want to copy these songs or melodies but want
+to learn how to make songs that sound like them in the important ways. The skill needs to be able to create a new
+song on the spot so the game doesn't have to re-use any songs but also has the same feel to it as the player
+progresses. The Last Shogunate also was able to make down-tempo, ambient, progressive, and drum and bass versions
+of any song idea. This game will need a skill or set of skills that can do the same."
+
+| Decision | Note |
+|---|---|
+| He approves every instrument before it is used in a song. | The page "Chimera Wing music: choose the instruments" |
+| The music is not to have the old game's sound quality. No distortion on the bass or the kick; the bass ducks under the kick; drums are fuller, real, and layered in several tracks. | Take A is dropped (its files are deleted); B and C are to be redone on approved instruments |
+| Take B's rolling sub is "very good". | Kept as an idea |
+| The training material is the five untagged files in `C:\Users\matth\Downloads\Training Music`. Learn how they are built; copy no song or melody. | They are the same five recordings already studied (same lengths and tempos); `docs/research/acen-study.md` now names them Track 01 to 05 |
+| New songs keep to the training tracks' tempos, breaks and progressions. | Q3 |
+| The game needs a new song for each place, written on the spot, with one feel throughout; and down-tempo, ambient, progressive and drum and bass versions of any song idea, from a skill or a set of skills. | Not built yet: `docs/roadmap.md` "Now" |
+| (Claude's reading) "See if you can learn anything from The Last Shogunate" is leave to use its method, not its files: recordings from the public-domain VCSL library layered with clean synthesis, a hall reverb, ducking under the kick. | Written new in `tools/audio/hifi.py` and `tools/audio/engine.py` |
+
+**Approved instruments:** none yet. His picks from the instrument page are recorded here when he gives them.

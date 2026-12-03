@@ -1,13 +1,11 @@
-# Study of the five reference songs
+# Study of the five training tracks
 
-The owner's direction, 2026-12-03: the song skill is to learn from files on his PC. First two,
-`G:\My Music\Acen\Trip II the Moon\01 Trip II the Moon.mp3` (9:15) and `02 Obsessed.mp3` (9:05); then three
-more from `G:\My Music\Acen\Window In The Sky\`: "Kingdom of Light" (8:14), "Krystal Fairground" (7:04) and
-"Monolythikmaniak" (6:40), with "Train on these and the Trip II the Moon tracks and you will have the diversity
-to make enough songs for the entire game." He asked for a study of
-"the different sections of each song, the different beats and how they continue to come in and layer on each
-other, the melodies and harmonies and chords and chord progressions", and "the bass lines very closely as the
-bass is critical to get right" (`docs/decisions.md`).
+The owner's direction, 2026-12-03 (`docs/decisions.md`): the song skills learn from the five untagged files in
+`C:\Users\matth\Downloads\Training Music` (`Track 01.mp3` to `Track 05.mp3`), and from nothing else. He asked
+for a study of "the different sections of each song, the different beats and how they continue to come in and
+layer on each other, the melodies and harmonies and chords and chord progressions", and "the bass lines very
+closely as the bass is critical to get right"; and later: "we don't want to copy these songs or melodies but want
+to learn how to make songs that sound like them in the important ways."
 
 What is taken from them is how they are built: tempo, form, layering, the kind of bass and where it sits, the
 harmonic moves. Nothing of theirs is copied: no audio is sampled, and our melodies, riffs, bass lines and drum
@@ -23,9 +21,9 @@ long-window spectrum below 140 Hz; the strongest pitch classes per half bar from
 **How far to trust it.** Tempo, form, band levels and the bass notes of sections where the bass is loud are
 solid. Chord names are good where few instruments play and rough in full sections. Drum patterns could not be
 read reliably under the bass and are not claimed here. Both files sit about a tenth of a semitone flat, and
-"Obsessed" reads between semitones in places, so its note names are approximate.
+Track 02 reads between semitones in places, so its note names are approximate.
 
-## "Trip II the Moon": 104 BPM, centred on F sharp
+## Track 01: 104 BPM, centred on F sharp
 
 A bar is 2.31 s; the track is 240 bars. The sixteenth is 144 ms.
 
@@ -47,7 +45,7 @@ A bar is 2.31 s; the track is 240 bars. The sixteenth is 144 ms.
 | 208 to 223 | 8:00 | Full, then the deep sub |
 | 224 to 239 | 8:37 | The bass alone, then out |
 
-## "Obsessed": 107.7 BPM, minor, darker
+## Track 02: 107.7 BPM, minor, darker
 
 A bar is 2.23 s; 244 bars.
 
@@ -63,7 +61,7 @@ A bar is 2.23 s; 244 bars.
 | 200 to 231 | 7:25 | Full again, the bass now a broken, syncopated variant |
 | 232 to 243 | 8:37 | Out |
 
-## "Kingdom of Light": 119 BPM, major, the brightest of the five
+## Track 03: 119 BPM, major, the brightest of the five
 
 A bar is 2.01 s; 245 bars. Home is a major chord; whole sections move to other major areas (a minor third up,
 then a major third down) and come home.
@@ -81,7 +79,7 @@ then a major third down) and come home.
 | 176 to 195 | 5:54 | A breakdown, then layers return one at a time |
 | 196 to 244 | 6:34 | Full, and a long run-out on the bass |
 
-## "Krystal Fairground": 121 BPM, dark, with bright breakdowns
+## Track 04: 121 BPM, dark, with bright breakdowns
 
 A bar is 1.99 s; 213 bars. The darkest low end of the five: the sub riff sits around 30 to 35 Hz, and the hats
 are quiet throughout.
@@ -98,7 +96,7 @@ are quiet throughout.
 | 152 to 167 | 5:02 | A 16-bar breakdown on bright major chords, the opposite of the groove's mood |
 | 168 to 212 | 5:34 | Full, then a long thinning out |
 
-## "Monolythikmaniak": 121 BPM, one bass note for the whole track
+## Track 05: 121 BPM, one bass note for the whole track
 
 A bar is 1.99 s; 201 bars.
 

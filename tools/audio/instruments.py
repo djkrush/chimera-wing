@@ -71,12 +71,13 @@ class Rng:
 class Inst:
     """One instrument: the decoded sample, the pitch it plays at rate 1, whether it loops, and its envelope."""
 
-    def __init__(self, data: np.ndarray, f0: float, loop: bool, env: dict) -> None:
+    def __init__(self, data: np.ndarray, f0: float, loop: bool, env: dict, sr: int = SR) -> None:
         self.data = data
         self.f0 = f0
         self.loop = loop
         self.env = {**DEFAULT_ENV, **env}
-        self.dur = len(data) / SR
+        self.sr = sr                      # the sample's own rate: 32 kHz for the bank here, 48 kHz for the clean set
+        self.dur = len(data) / sr
 
 
 # ---- synthesis helpers (audio.js lines 13 to 68) -------------------------------------------------------------

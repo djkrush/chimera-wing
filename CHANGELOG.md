@@ -29,8 +29,17 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 - **Three new takes**, A (104 BPM, bright, rolling bass), B (108 BPM, dark, rolling sub) and C (120 BPM, one-note
   bass riff), are with Matt on the page "Chimera Wing music: three new takes"
   (https://claude.ai/artifact/RBDn8xpAKuhuPVJSmjUMQy).
-- Still to come in this phase: his choice of songs, the effects for the first stages, and installing what he
-  chooses.
+- **Matt's answer to the takes:** A wrong direction, B and C the right direction but the sound wrong: distorted
+  bass and kick, poor thin drums, a melody instrument that is "not ok". He approves instruments himself, and the
+  music is not to have the old game's sound quality. Take B's rolling sub is "very good". Take A is deleted.
+- **Clean instruments** (`tools/audio/hifi.py`): real recorded drums, pianos, vibraphone and glockenspiel from
+  the public-domain VCSL library, and undistorted synth basses, leads and pads; a clean output chain with a
+  hall reverb and no compressor; the bass ducks under the kick; drums in layered tracks.
+- **The instrument page** is with Matt: "Chimera Wing music: choose the instruments"
+  (https://claude.ai/artifact/ExBbymjqkGuJyA1wtbowhT). Songs wait on his picks.
+- Still to come in this phase: his instruments; the takes redone on them; the skills that write a new song on
+  the spot and make down-tempo, ambient, progressive and drum and bass versions of an idea; his choice of
+  songs; the effects for the first stages; installing what he chooses.
 - Engineering decisions: `docs/tech-design.md` section 16, B1 to B16.
 
 ## 2026-12-03: Phase A, foundations

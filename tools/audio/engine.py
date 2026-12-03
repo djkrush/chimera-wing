@@ -104,7 +104,7 @@ def voice(inst: Inst, hz: float, dur: float, start: float = 0.0, vol: float = 1.
     boundary = math.ceil(start / QUANTUM) * QUANTUM
     block_t = (frame // QUANTUM * QUANTUM - start) / SR
     rate = rate_at(block_t, hz / inst.f0, dur, inst.f0, bend, bend_t or 0.08, slide, vib, (boundary - start) / SR)
-    rate = rate * (instruments.SR / SR)
+    rate = rate * (inst.sr / SR)
     pos = (first_frame - start) * rate[0] + np.concatenate([[0.0], np.cumsum(rate)[:-1]])
     data, size = inst.data, len(inst.data)
     k = np.floor(pos).astype(np.int64)
@@ -166,8 +166,9 @@ class Mix:
     def __init__(self, frames: int) -> None:
         self.dry = np.zeros((2, frames))
         self.send = np.zeros((2, frames))
+        self.verb = np.zeros((2, frames))      # what goes to the hall reverb (the clean chain only)
 
-    def add(self, y: np.ndarray, start: int, gains: tuple[float, float], dry: float, send: float) -> None:
+    def add(self, y: np.ndarray, start: int, gains: tuple[float, float], dry: float, send: float, verb: float = 0.0) -> None:
         end = min(start + len(y), self.dry.shape[1])
         if end <= start:
             return
@@ -177,6 +178,8 @@ class Mix:
                 self.dry[c, start:end] += y * (gains[c] * dry)
             if send:
                 self.send[c, start:end] += y * (gains[c] * send)
+            if verb:
+                self.verb[c, start:end] += y * (gains[c] * verb)
 
 
 # ---- filters ---------------------------------------------------------------------------------------------------------
@@ -377,3 +380,83 @@ def echo_tail(cfg: dict) -> float:
     """Seconds the echo takes to fall 80 dB after its input stops."""
     fb = max(1e-6, min(0.95, cfg["fb"]))
     return (math.log(1e-4) / math.log(fb) + 2) * min(0.24, cfg["delay"]) if fb > 1e-5 else 2 * cfg["delay"]
+
+
+# ---- the clean chain: for the game's new music, nothing of the browser's ----------------------------------------
+CLEAN_MASTER = 0.9
+HALL_SECONDS = 1.6
+_HALL: np.ndarray | None = None
+
+
+def hall() -> np.ndarray:
+    """The hall's impulse response, left and right: decaying noise from a seeded source, darkening as it dies."""
+    global _HALL
+    if _HALL is None:
+        n = int(HALL_SECONDS * SR)
+        t = np.arange(n) / SR
+        sides = []
+        for seed in (4101, 4102):
+            x = instruments.Rng(seed).white(n) * np.exp(-t / 0.33)
+            x[:int(0.012 * SR)] = 0.0                                   # a short gap before the first reflection
+            spec = np.fft.rfft(x)
+            f = np.fft.rfftfreq(n, 1 / SR)
+            x = np.fft.irfft(spec / (1 + (f / 4500) ** 2) * (f / (f + 180)), n)   # no rumble, soft top
+            sides.append(x / np.sqrt((x ** 2).sum()))
+        _HALL = np.stack(sides)
+    return _HALL
+
+
+def reverb(x: np.ndarray, loop: bool = False) -> np.ndarray:
+    """The hall applied to a stereo bus. With `loop` the bus is one pass of a loop and the result is what the hall
+    sounds like once the loop has been round: its tail wraps into its start."""
+    h = hall()
+    n = x.shape[1]
+    if not np.any(x):
+        return np.zeros_like(x)
+    out = []
+    for c in (0, 1):
+        if loop:
+            wrapped = np.zeros(n)
+            for b in range(0, h.shape[1], n):
+                part = h[c, b:b + n]
+                wrapped[:len(part)] += part
+            out.append(np.fft.irfft(np.fft.rfft(x[c]) * np.fft.rfft(wrapped), n))
+        else:
+            size = 1 << int(math.ceil(math.log2(n + h.shape[1])))
+            out.append(np.fft.irfft(np.fft.rfft(x[c], size) * np.fft.rfft(h[c], size), size)[:n])
+    return np.stack(out)
+
+
+def duck_curve(frames: int, kicks: list[float], release: float = 0.12, attack: float = 0.006) -> np.ndarray:
+    """How far a ducked track is pushed down at each sample, 0 (not at all) to 1 (fully): it drops as each kick
+    lands and comes back over `release` seconds."""
+    span = int((attack + release * 6) * SR)
+    t = np.arange(span) / SR
+    shape = np.where(t < attack, t / attack, np.exp(-(t - attack) / release))
+    out = np.zeros(frames)
+    for k in kicks:
+        a = int(round(k * SR))
+        if 0 <= a < frames:
+            e = min(frames, a + span)
+            out[a:e] = np.maximum(out[a:e], shape[:e - a])
+    return out
+
+
+def chain_clean(dry: np.ndarray, send: np.ndarray, verb: np.ndarray, echo_cfg: dict | None = None,
+                loop_frames: int | None = None) -> np.ndarray:
+    """Buses to finished stereo with no filter and no compressor: the echo, the hall, a master volume. With
+    `loop_frames` the result is one seamless loop of that length."""
+    cfg = {**DEFAULT_ECHO, **(echo_cfg or {})}
+    if loop_frames is None:
+        return (dry + echo(send, cfg) + reverb(verb)) * CLEAN_MASTER
+
+    def fold(x: np.ndarray) -> np.ndarray:
+        out = np.zeros((2, loop_frames))
+        for b in range(0, x.shape[1], loop_frames):
+            part = x[:, b:b + loop_frames]
+            out[:, :part.shape[1]] += part
+        return out
+
+    d, s, v = fold(dry), fold(send), fold(verb)
+    wet = echo(np.concatenate([s, s], axis=1), cfg)[:, loop_frames:]
+    return (d + wet + reverb(v, loop=True)) * CLEAN_MASTER

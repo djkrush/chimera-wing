@@ -1,6 +1,6 @@
 ---
 name: acen-songs
-description: Write a new song for Chimera Wing in the style the owner chose (early-1990s breakbeat hardcore after five Acen records he supplied), as an arrangement file the sound tool renders, and bring takes to him on a page. Use when asked for a song, a song take, stage or boss music, a jingle, or a change to one.
+description: Write a new song for Chimera Wing in the style the owner chose (early-1990s breakbeat hardcore after five training tracks he supplied), as an arrangement file the sound tool renders, and bring takes to him on a page. Use when asked for a song, a song take, stage or boss music, a jingle, or a change to one.
 ---
 
 # Writing a song for Chimera Wing
@@ -8,10 +8,27 @@ description: Write a new song for Chimera Wing in the style the owner chose (ear
 Songs are the owner's call: you write takes, he chooses on a page. Never install a song he has not picked.
 
 Read first, every time:
-- `docs/research/acen-study.md`: what the five reference songs do. It is the source of every rule below.
+- `docs/research/acen-study.md`: what the five training tracks do. It is the source of every rule below.
 - `docs/designs/phase-b.md` section 4.1: the song file format. `tools/audio/compose.py` (its header): the
-  vocabulary for arrangements. `tools/audio/arrangements/acen_a.py`: a worked example.
+  vocabulary for arrangements. `tools/audio/arrangements/acen_b.py`: a worked example of the form (its instruments are the old
+  ones he turned down; do not copy those).
 - `docs/decisions.md`, grep "song" and "music": what he has said about earlier takes. His words outrank this file.
+
+## His verdicts on sound (2026-12-03): these outrank every rule below
+
+- **He approves every instrument before a song uses it.** The approved list is in `docs/decisions.md` (grep
+  "approved instruments"). Use nothing else. A new instrument goes to him on an audition page first
+  (`python tools/audio/hifi.py --audition` is the model).
+- **Not the old game's sound.** New songs use the clean instruments (`tools/audio/hifi.py`: recordings of real
+  drums, pianos and mallets, and undistorted synth basses, leads and pads) and `"chain": "clean"`. Never the
+  first bank (`tools/audio/instruments.py`) and never the browser game's compressor.
+- **Nothing distorted.** No `drive` on anything. The bass and the kick above all must be clean.
+- **The bass ducks under the kick.** Every bass track has `duck` 0.5 to 0.7.
+- **Drums are layered**, as in the training tracks: at least three drum tracks (the break; the hats; a
+  percussion track of shaker, tambourine, conga), each with its own dynamics, and more layers in fuller
+  sections. Thin, clean drum-machine drums were turned down.
+- The rolling sub of take B was "very good": keep that idea.
+- The melody instrument of the first takes (the old `lead`) was "not ok".
 
 ## The one rule that is not about sound
 
@@ -67,13 +84,13 @@ been heard by anyone yet.
 - Keep the sub's notes between E1 and D2 (41 to 73 Hz). Below that most speakers have nothing.
 - One root a bar at most; a song may keep one root throughout. A bass loop is 1, 2 or 4 bars long and holds
   for at least 16 bars.
-- Under a rolling bass, add `subdeep` on the root for 14 steps of the bar. Give bass tracks `drive` 1.5.
+- Under a rolling bass, add a sub on the root for 14 steps of the bar. Bass tracks duck under the kick and are never driven.
 - Never put a second low instrument (strings, piano left hand) below C3: it muddies the bass.
 
 ## Drums
 
-- Use `kit2` on two tracks: kick, snare, ghosts, toms and crash on one (`drive` 2), hats and ride on the other
-  (`drive` 1.5), so each has its own dynamics.
+- Use an approved clean kit (`kit_<kick>_<snare>`, `tools/audio/hifi.py`) on three or more tracks: kick, snare,
+  ghosts, toms and crash on one; hats and ride on another; shaker, tambourine and conga on a third.
 - A break is a two-bar pattern: snare on steps 5 and 13 (counting from 1), kicks syncopated around them, two or
   three ghost snares (`G`) a bar on the weak sixteenths. Write a new pattern for each song.
 - Hats carry dynamics: accents (`X`) on the beat, soft hits (`o`) between. A busier section doubles the hats
@@ -109,11 +126,17 @@ been heard by anyone yet.
 
 ## Instruments
 
-The first 27 are the browser game's (`python tools/audio/instruments.py` lists all). The second group was made
-for these songs: `subdeep`, `bassroll`, `stabmaj`, `stabmin`, `pianobright`, and the break kit `kit2` (letters
-K S G H O C Y P, toms T and L, riser Z). A new instrument is added to `build_rave()` in
-`tools/audio/instruments.py`, after the existing ones so their random numbers do not move, with a row in
-`test/tools/test_audio_instruments.py`.
+`python tools/audio/hifi.py` lists the clean instruments and where each comes from; `hifi.ROLES` groups them by
+job. Only the approved ones may be used. To offer a new one: add it to `build()` in `tools/audio/hifi.py` under
+a name the first bank does not use, add it to `ROLES` or `EXTRAS`, give it a test, and put it on an audition
+page. Recordings come from VCSL (public domain); approved recordings are copied into `tools/audio/samples/`.
+
+## Other versions of a song (not built yet)
+
+The owner wants any song idea made as down-tempo, ambient, progressive and drum and bass versions as well, and
+a new song written on the spot so the game never repeats one (`docs/roadmap.md` "Now"). That is the next piece
+of this skill once the instruments are approved: an idea (home note, chords, a motif, a bass shape) kept apart
+from a style (tempo, beat, which layers, form), so one idea renders in every style.
 
 ## Jingles
 

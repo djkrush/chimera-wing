@@ -79,6 +79,10 @@ instruments, echo and output chain; the same data always gives the same samples.
    has the format), published like any approval page. Page descriptions are kept in `tools/review/pages/`.
 3. Only what he chooses is rendered into `assets/audio/` and marked `approved` in the registry.
 
+New music uses only instruments the owner has approved (`docs/decisions.md`, "approved instruments"), from the
+clean set (`tools/audio/hifi.py`), with `"chain": "clean"`, nothing driven, and the bass ducking under the kick.
+A new instrument goes to him on an audition page before any song uses it.
+
 `python tools/audio/legacy_capture.py` captures the browser game's own sound in headless Chrome (to
 `tools/out/audio/legacy/`), and `--compare` prints how closely the tool matches it. Run both after any change to
 `tools/audio/engine.py` or `tools/audio/instruments.py`: every instrument and every fixed-pitch effect should

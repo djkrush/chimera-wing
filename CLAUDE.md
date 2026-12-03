@@ -83,6 +83,7 @@ A planet is four missions (`docs/GDD.md`).
   `Play Chimera Wing.cmd` runs that build. `python tools/build_stamp.py --print` shows the stamp.
 - Approval page: `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`.
 - Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`).
+- New music uses only instruments the owner approved (`docs/decisions.md`), from `tools/audio/hifi.py`, clean chain.
 - Songs are written with the `acen-songs` skill: an arrangement in `tools/audio/arrangements/<id>.py`, then
   `python tools/audio/compose.py --all` writes `data/audio/songs/<id>.json` (never edit that file by hand).
 - Sound: `python tools/audio/render.py song <song.json>` / `sfx <name>` / `check` (output in `tools/out/audio/`);

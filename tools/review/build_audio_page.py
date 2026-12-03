@@ -10,8 +10,10 @@ The description is build_page.py's, except that a card may have "takes" in place
              { "song": "...", "once": true },                          ... or a single pass from silence, with its tail
              { "song": "...", "repeat": 2 },                           ... or the loop played through twice
              { "song": "legacy:mission", "seconds": 60 },              one of the browser game's songs, cut and faded
-             { "legacy": "sfx/shoot.wav" } ]                           the browser game's own sound, as captured by
+             { "legacy": "sfx/shoot.wav" },                            the browser game's own sound, as captured by
                                                                        tools/audio/legacy_capture.py
+             { "song_data": { a whole song }, "normalize": 0.7 } ]     a song written into the description itself
+                                                                       (instrument auditions); normalize sets its peak
 Song paths are from the repository root. Cards without takes pass through unchanged.
 
 Output: tools/out/pages/<name>/index.html, with the rendered sounds and the description it was built from in
@@ -62,6 +64,11 @@ def take_sound(take: dict, sfx_doc: dict | None, legacy_dir: Path) -> np.ndarray
         if sfx_doc is None or take["sfx"] not in sfx_doc["sfx"]:
             raise build_page.PageError(f"no effect named {take['sfx']} in data/audio/sfx.json")
         x = render.render_sfx(sfx_doc, take["sfx"], int(take.get("variant", 1)) - 1)
+    elif "song_data" in take:
+        bad = render.song_problems(take["song_data"])
+        if bad:
+            raise build_page.PageError(f"{take['song_data'].get('id')}: " + "; ".join(bad))
+        x = render.render_song(take["song_data"], once=bool(take.get("once")))
     elif "song" in take:
         ref = take["song"]
         if ref.startswith("legacy:"):
@@ -86,12 +93,14 @@ def take_sound(take: dict, sfx_doc: dict | None, legacy_dir: Path) -> np.ndarray
             raise build_page.PageError(f"{path}: {rate} Hz, not {engine.SR}")
         x = render.trim(x if x.shape[0] == 2 else np.repeat(x, 2, axis=0))
     else:
-        raise build_page.PageError(f"a take needs one of sfx, song or legacy: {take}")
+        raise build_page.PageError(f"a take needs one of sfx, song, song_data or legacy: {take}")
+    if take.get("normalize"):          # bring a solo clip up to a set peak so candidates are equally loud
+        x = x * (float(take["normalize"]) / (float(np.abs(x).max()) or 1.0))
     return cut(x, float(take["seconds"])) if take.get("seconds") else x
 
 
 def take_label(take: dict) -> str:
-    return take.get("caption") or take.get("sfx") or take.get("song") or take.get("legacy")
+    return take.get("caption") or take.get("sfx") or take.get("song") or take.get("legacy") or take["song_data"]["id"]
 
 
 def expand(desc: dict, media: Path, legacy_dir: Path = legacy_capture.OUT) -> dict:

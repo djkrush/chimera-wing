@@ -452,3 +452,31 @@ What was added in answer:
 *   The skill, `.claude/skills/acen-songs/SKILL.md`.
 *   Tests: `test/tools/test_audio_compose.py`; loudness, swing, drive and the second group in the existing files;
     every stage song renders with a peak between 0.4 and 0.8.
+
+## 11. After the page of new takes (2026-12-03)
+
+The owner turned the sound of all three takes down (`docs/decisions.md`): distorted bass and kick, poor thin
+drums, an unacceptable melody instrument; he approves instruments himself; the music is not to have the old
+game's sound quality. Section 10's second group of instruments and `drive` remain in the tool but are not used
+for new songs. Added in answer:
+
+*   `tools/audio/hifi.py`, the clean instruments, at 48 kHz with no BRR: recordings of real drums, pianos,
+    vibraphone and glockenspiel from VCSL (public domain, CC0; downloaded once to `tools/out/vcsl/`) and
+    undistorted synth subs, basses, leads, pads and stabs. An instrument is a list of zones by pitch. Twelve
+    kits `kit_<kick>_<snare>` share one set of letters: `K S G H h O C Y P T L` and `M` tambourine, `A` shaker,
+    `N` conga, `B` cowbell.
+*   Song format additions:
+
+| Field | Meaning | Default |
+|---|---|---|
+| `chain` (song) | `legacy`: the browser game's low-pass, compressor and master. `clean`: echo, hall reverb and a master volume only; if the result would clip, the whole song is turned down | `legacy` |
+| `tracks[].verb` | How much of the track goes to the hall reverb (clean chain), 0 to 1 | 0 |
+| `tracks[].duck` | How far the track is pushed down as each kick (`K` on any kit track) lands, 0 to 1; it recovers in about a tenth of a second | 0 |
+
+*   The page tool takes a whole song inside a description (`song_data`) and can set a clip's peak (`normalize`),
+    for instrument auditions.
+*   Tests: `test/tools/test_audio_hifi.py`.
+*   The page "Chimera Wing music: choose the instruments". Songs wait on his picks.
+
+Still to build, in his words a "skill or set of skills" that can "create a new song on the spot" and make
+"down-tempo, ambient, progressive, and drum and bass versions of any song idea": after the instruments.
