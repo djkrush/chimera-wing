@@ -38,7 +38,9 @@ figure { margin: 0; display: flex; flex-direction: column; gap: .35rem; }
 .px { display: flex; align-items: flex-end; gap: .75rem; background: var(--stage); padding: .75rem; border-radius: 4px; overflow-x: auto; max-width: 100%; }
 .px img { image-rendering: pixelated; display: block; }
 figcaption { font-size: .85rem; color: var(--muted); }
-audio { width: min(100%, 24rem); }
+.sounds { flex-direction: column; flex-wrap: nowrap; }
+.sounds figure { width: 100%; }
+audio { width: 100%; display: block; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; vertical-align: top; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); }

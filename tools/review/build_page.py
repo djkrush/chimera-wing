@@ -83,7 +83,7 @@ def images_html(entries: list, base: Path) -> str:
 def audio_html(entries: list, base: Path) -> str:
     figs = [f'<figure><audio controls preload="metadata" src="{data_uri(path)}"></audio>'
             f"<figcaption>{esc(caption)}</figcaption></figure>" for path, caption in items(entries, base)]
-    return '<div class="takes">' + "\n".join(figs) + "</div>"
+    return '<div class="takes sounds">' + "\n".join(figs) + "</div>"
 
 
 def table_html(table: dict) -> str:
