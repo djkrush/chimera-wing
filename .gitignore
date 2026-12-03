@@ -2,3 +2,15 @@ node_modules/
 .DS_Store
 Thumbs.db
 .claude/worktrees/
+
+# Godot
+.godot/
+export/*
+!export/.gdignore
+play/build/*
+!play/build/.gdignore
+/metrics/
+tools/out/*
+!tools/out/.gdignore
+__pycache__/
+data/play/build.json

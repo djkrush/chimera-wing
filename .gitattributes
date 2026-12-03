@@ -1,0 +1,8 @@
+# LF for scripts and data (Godot writes LF; scripted edits keep it). CRLF only where Windows needs it.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary

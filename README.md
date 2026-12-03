@@ -1,0 +1,81 @@
+# Chimera Wing
+
+A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for Windows. You fly the CHIMERA
+(Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
+
+**Where it stands:** Phase A (foundations) is built. There is no game to play yet: the project opens to a blank
+screen. The first thing to look at comes at the end of Phase D, a ship flying on screen. The plan is in
+`docs/roadmap.md`.
+
+The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is
+`legacy/README.md`.
+
+## Matt's map
+
+Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimera Wing`.
+
+### Play
+
+| What | How |
+|---|---|
+| Run the game from source | `.\play.cmd` |
+| Run one stage (from Phase D) | `.\play.cmd <stage id>` |
+| Run the last build | Double-click `Play Chimera Wing.cmd` |
+| Make a build | `python tools\export_build.py` (add `--check` to have it start the build for two seconds) |
+| Play the browser game | Open `legacy\index.html` |
+
+### Tell Claude what you saw
+
+| What | Where |
+|---|---|
+| Notes on a build | `Playtest Notes.md` (any form; press F in the game to flag a moment, from Phase D) |
+| Choices on a page Claude sends | Pick on the page, press "Copy my answers", paste into the chat |
+
+### Read
+
+| What | Where |
+|---|---|
+| What is done, what is waiting on you, what is next | `docs\roadmap.md` |
+| What changed | `CHANGELOG.md` |
+| What you have decided | `docs\decisions.md` |
+| The game | `docs\GDD.md` |
+| The design this is built from | `docs\designs\chimera-wing-godot-foundations.md` |
+
+## Every tool
+
+Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude".
+
+| Tool | What it does | PowerShell |
+|---|---|---|
+| `play.cmd` | Runs the game from source; with a stage id, starts that stage (from Phase D) | `.\play.cmd` |
+| `Play Chimera Wing.cmd` | Runs the last exported build in `play\build\` | double-click |
+| `tools/export_build.py` | Writes the build stamp, exports the Windows build to `export\windows\`, copies it to `play\build\`. Stops with a message if the export templates are missing or the game is running | `python tools\export_build.py` |
+| `tools/build_stamp.py` | Writes `data\play\build.json`: commit, date, branch, journal version, a hash of the data files. Claude | `python tools\build_stamp.py --print` |
+| `tools/test_fast.py` | The test command. `--changed` runs the tests that guard what changed; `--full` runs everything. The last line is `RESULT: PASS`, `FAIL` or `HUNG`. Claude | `python tools\test_fast.py --changed` |
+| `tools/test.sh`, `tools/test.cmd` | The full suite (they call `test_fast.py --full`). `develop` is pushed only when this passes. Claude | `.\tools\test.cmd` |
+| `tools/godot.sh`, `tools/godot.cmd` | Find and run Godot 4.7 with any arguments. Claude | `.\tools\godot.cmd --path .` (add `-e` for the editor) |
+| `tools/godot_path.py` | Where Godot is and which version, for the Python tools. Claude | `python tools\godot_path.py` |
+| `tools/review/build_page.py` | Builds an approval page (pictures at x1 and x4, sounds, tables, choices) from a short description. Claude publishes it and sends you the link | `python tools\review\build_page.py <description.json>` |
+| `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved | `python tools\art\registry.py` |
+
+## Folders
+
+| Folder | Holds |
+|---|---|
+| `legacy\` | The browser game, unchanged |
+| `docs\` | The design, roadmap, decisions, rules, research |
+| `scenes\`, `scripts\`, `data\` | The Godot game |
+| `test\` | Tests: `unit`, `integration`, `replays`, `bots` (Godot) and `tools` (Python) |
+| `tools\` | The tools above; `tools\out\` is their output and is not in git |
+| `export\`, `play\build\` | Builds; not in git |
+| `addons\gut\` | GUT 9.7.1, the test runner |
+
+## What this PC needs
+
+Godot 4.7.2 with its Windows export templates, Python 3 with numpy and Pillow, ffmpeg, Blender. All were
+present on 2026-12-03.
+
+## Branches
+
+`main` is the browser game (tag `js-final`). `develop` is the Godot game; Claude pushes it when the full suite
+passes. `develop` goes into `main` only when Matt says so.

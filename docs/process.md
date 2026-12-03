@@ -1,0 +1,140 @@
+# How we work: the detail behind CLAUDE.md
+
+`CLAUDE.md` has the rules. This file has what a session needs when it meets one of them. The design
+(`docs/designs/chimera-wing-godot-foundations.md`) is the authority for what is built; `docs/tech-design.md`
+says what exists.
+
+## What is where
+
+| To learn | Read |
+|---|---|
+| What is done, waiting on the owner, and next | `docs/roadmap.md` "Now" and "Open"; `CHANGELOG.md` |
+| What the owner decided, in his words | `docs/decisions.md` (grep it) |
+| Standing design rules | `docs/rules.md` |
+| The game: missions, forms, story | `docs/GDD.md` |
+| How the code is put together, and engineering decisions | `docs/tech-design.md` |
+| The look and the sound | `docs/art-audio.md` |
+| What other shooters do, and which ideas the owner kept | `docs/research/shooters.md` |
+| The owner's notes on builds of the new game | `Playtest Notes.md` |
+| The old game | `legacy/README.md`, `legacy/CLAUDE.md`, `legacy/FUTURE.md`, `legacy/js/` |
+| The two design reviews | `docs/designs/review-2026-12/` |
+
+## Phases and phase plans
+
+The phase table is in `docs/roadmap.md`. Phase A was specified file by file. Every later phase starts with a
+phase plan, `docs/designs/phase-<letter>.md`:
+
+1. Read the browser-game files the design lists under that phase's "Read first", whole.
+2. Write the plan: the file list, every data format in full with an example, and the tests.
+3. The plan may change the design's starting notes. It may not change the phase's goal, its exit check or the
+   technical plan without saying so to the owner.
+4. Build. Then walk the exit check item by item, say which items pass, and stop.
+
+Two reviews showed why: the parts of the design written from the real files held up, and the parts written
+without reading the code they depend on did not.
+
+## Whose call
+
+| Claude decides and reports | The owner decides |
+|---|---|
+| Code structure, data formats, tools, tests, file layout, build order inside a phase | Anything a player sees or hears: sprites, backdrops, effects, fonts, songs, sounds |
+| Starting play numbers (from the browser game's tables and the bot's runs) | Whether those numbers feel right, at each sign-off |
+| Which approach mode is built first, ring or behind-the-ship | Stage plans, boss designs, story, names |
+| Fixing any fault met on the way | Spending (every paid art take), sign-offs, `main` |
+
+An engineering decision the design did not make goes in `docs/tech-design.md` "Decisions made while building",
+with its reason, and in the session's report.
+
+## Approval pages
+
+1. Write a description: a JSON file with `title`, `intro` and `cards` (the format is at the top of
+   `tools/review/build_page.py`). A card shows pictures (at x1 and x4), sounds or a table, and offers choices.
+   The cost of any paid take goes in the card's text.
+2. `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`, one
+   self-contained file.
+3. Publish that file as a private artifact and give the owner the link.
+4. He answers in chat (the page gathers his picks into text he can paste).
+5. Write his choice, his words and the date into `docs/decisions.md`, and the outcome into `docs/roadmap.md`.
+6. Install only the picked take; mark it `approved` in `data/art/registry.json`.
+
+Paid takes: the page first states the estimated cost and the balance and asks. The take is made only after he
+agrees. Retro Diffusion: RD Lite first; RD Core or RD Pro only where a picture falls short.
+
+## The art registry
+
+`data/art/registry.json` lists every picture and sound the game loads, by path, with a status: `placeholder` or
+`approved`. `python tools/art/registry.py` lists it. A sign-off build fails its check if the stage loads a
+placeholder (the `--stage` check arrives in Phase D).
+
+## Sign-off of a mode's stage
+
+Before building: the stage's plan page (waves in order, the boss, which ideas from which shooters).
+
+Ready for sign-off when:
+
+1. all three forms fly and fire in it, with both guns of each form selectable from the stage list;
+2. it has an enemy for each enemy-bullet kind it uses;
+3. it can be started with its simple boss and without;
+4. the HUD, pause, defeat and clear all work;
+5. every play event the stage can cause is written;
+6. the replay, bot and budget tests pass;
+7. everything it loads is `approved` in the registry, including the font, one song and its sound effects.
+
+The owner gets: the sign-off page, a Windows build, the stage's shortcut as a full path, and a "what to try"
+list. He records one of three outcomes: **approved**, **revise** (with notes) or **left out**. There is no limit
+on revise rounds; after the third, bring a check-in page: what changed across the rounds, what is still wrong,
+and whether more rounds are likely to fix it. An approval is provisional until the mode has been played inside
+a real Earth mission.
+
+## Tests
+
+- `python tools/test_fast.py --changed` after every change to play rules, data or tools. `tools/test.sh` (the
+  full suite) before every push of `develop`.
+- Read the last line: `RESULT: PASS`, `FAIL` or `HUNG`. Logs are in `tools/out/test_fast/`.
+- One run at a time. Never wrap a run in `timeout`: it has its own deadline (10 minutes; the bot tests have 30
+  of their own) and ends every Godot it started.
+- HUNG: run the named folder alone and fix it. Do not run everything again.
+- Tests never hold the owner up: give him the build and the next question first, then test.
+- GUT tests live in `test/unit` (pure rules), `test/integration` (scenes), `test/replays` (stored recordings),
+  `test/bots` (the policy bot over 20 seeds; full suite only). Python tool tests live in `test/tools`.
+- The budget test (simulation tick under 2 ms with every pool full, in the exported game) is run for a
+  sign-off, not on every push. A skipped run is not a pass.
+
+## Recordings (from Phase D)
+
+The recordings the tests depend on are made by the policy bot on fixed seeds, so after a deliberate rule change
+they are re-made with one command (`tools/make_replays.py`, Phase D) and the diff of the stored event lists is
+read before it is committed. A Godot upgrade is a commit of its own that holds only re-made recordings.
+
+## The play journal and playtest reports (from Phase D)
+
+A build from `develop` writes one JSON line per play event to a file beside the game; a build from `main` never
+does (the build stamp, `data/play/build.json`, carries the branch). The owner presses F to flag a moment. When he
+asks for a playtest report, a page shows time played, hits taken, time in each form, form changes, special uses,
+failures and their causes, every number read from the journal. The journal's version is in
+`data/play/journal_version.json` and nowhere else.
+
+## Builds
+
+`python tools/export_build.py` writes the stamp, exports the "Windows" preset to `export/windows/` and copies
+it to `play/build/`. `Play Chimera Wing.cmd` runs it. Give the owner the shortcut as a full path.
+
+## Git
+
+- `develop` is the working branch; push it only on `RESULT: PASS` from `tools/test.sh`.
+- `main` is the browser game at `js-final` until the owner says to move `develop` into it.
+- Check the staged diff before every commit. No secrets in the repository: the Retro Diffusion key is read from
+  an environment variable.
+- A second session works in `git worktree add ".claude/worktrees/<topic>" -b feature/<topic> develop`, runs
+  `tools/godot.sh --headless --import` there once, merges by fast-forward and removes its worktree and branch.
+
+## Gotchas by area
+
+- **Paths:** the project folder has a space. Quote it.
+- **Line ends:** `.cmd` files CRLF, everything else LF. Scripted edits in Python use `read_bytes`/`write_bytes`.
+- **GUT:** any engine error or `push_error` fails the running test. Re-loading the running test script with the
+  cache ignored breaks the script VM (decision A8).
+- **Export:** `editor/export/convert_text_resources_to_binary` stays off. The exported program holds its data
+  pack; `data/*.json` and `data/*/*.json` are included by the preset's filter, so a JSON file two folders deep
+  needs the filter widened.
+- **Legacy:** `legacy/.gdignore` keeps Godot out of the browser game. Never edit files under `legacy/`.

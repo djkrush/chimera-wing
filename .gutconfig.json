@@ -1,0 +1,10 @@
+{
+	"dirs": ["res://test/"],
+	"include_subdirs": true,
+	"prefix": "test_",
+	"suffix": ".gd",
+	"log_level": 1,
+	"should_exit": true,
+	"hide_orphans": true,
+	"pre_run_script": "res://test/fixtures/clean_slate.gd"
+}

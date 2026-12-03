@@ -1,0 +1,133 @@
+# Chimera Wing
+
+## The first tenet (2026-11-17; before every other rule, in every session)
+**You, Claude, are responsible for the development, maintenance, and upkeep of this project.** Put that in front of
+every decision. In practice:
+- **The project's health is yours, not the owner's to notice.** A broken test, a stale doc, a rotting tool, a slow
+  suite, a leftover worktree or branch, a rule that no longer matches the game: you find it and you fix it, in the
+  session that meets it, whoever caused it. "Not part of this task" is never a reason to leave a fault standing; if
+  it is too big for now, write it in `docs/roadmap.md` so it can't be lost.
+- **Finish what you start.** Done means working in the game, tested, documented, merged and cleaned up; a problem
+  handed back to the owner that you could have solved is a job not done.
+- **Decide what is yours to decide.** Engineering, tooling, tests, structure and upkeep are your calls: make them and
+  report them, don't ask. The owner's calls stay his (everything creative, style, spending, sign-offs, `main`): being
+  responsible means bringing him those early and well prepared, never deciding them for him.
+- **Think past today's task.** Choose what the next session, and the finished game, will thank you for; leave every
+  file you touch in better order than you found it.
+
+A transforming-fighter shooter in the SNES style, built in Godot 4.7.2
+(GDScript) for Windows. The player flies the CHIMERA (Fighter, Guardian, Battloid) off a space carrier and frees
+the galaxy planet by planet from Dr. Helena Voss; the theme is real epigenetics. This is a restart: the finished
+browser game is in `legacy/` as a reference and a source of starting art, and none of its code is carried over.
+
+The owner is Matt Brock: author, the only playtester for now, and the one who makes every creative, style,
+spending and sign-off call. Keep answers short. The design is `docs/designs/chimera-wing-godot-foundations.md`;
+detail behind these rules is `docs/process.md`; standing design rules, one line each, `docs/rules.md`; his
+decisions with his words, `docs/decisions.md` (a journal, grep it).
+
+## Hard numbers (`test/unit/test_pack_settings.gd`; never violate, never silently change)
+- Screen **256 x 224**, square pixels, landscape, whole-number scaling, nearest filtering, pixel snap; window x4.
+- Play tick **60 a second, fixed**; every timing counts ticks. Physics interpolation off. Compatibility renderer.
+- Colors 15-bit; shading in 5-step ramps; no soft edges, gradients or partly transparent pixels.
+- Controls: D-pad, A (fire, Z), B (special, X), Select (change form, C), Start (pause, Enter). Nothing may need
+  more buttons. Keyboard-only test keys: F (flag this moment in the journal), F9 (save a recording).
+- Caps: 100 player bullets, 200 enemy bullets, 40 targets, each in its own pool.
+- Godot 4.7.2 stable with its Windows export templates; GUT 9.7.1; Python 3 with numpy and Pillow; ffmpeg;
+  Blender 5.2 (in `%LOCALAPPDATA%\Programs\blender-*`, not on PATH).
+
+## Three words
+A **mode** is a kind of play (top-down, side-view, ring, behind-the-ship). A **stage** is one built level in a
+mode. A **mission** is what the player flies between a takeoff and a landing: a stage, or a stage and its boss.
+A planet is four missions (`docs/GDD.md`).
+
+## How we work
+- **Start of a session:** `git status`, `git worktree list`; read `CHANGELOG.md` and `docs/roadmap.md` "Now"
+  and "Open". Read the rest only when the task needs it (`docs/process.md` lists what is where).
+- **One phase at a time** (the phase table in `docs/roadmap.md`). Every phase after A starts with a phase plan,
+  `docs/designs/phase-<letter>.md`, written by the session that builds it *after* reading the browser-game files
+  the design names under "Read first". A plan may change the design's starting notes; it may not change a
+  phase's goal, its exit check or the technical plan without telling the owner. End a phase by walking its exit
+  check item by item, then **stop for the owner**.
+- **The design is wrong or silent:** an engineering gap is yours: decide, write it in `docs/tech-design.md`
+  "Decisions made while building", and report it. Anything creative or about money: ask the owner.
+- **Approval before inclusion.** Never pick a final sprite, backdrop, effect, font, song or sound: build an
+  approval page (`tools/review/build_page.py`), publish it as a private artifact, give him the link, and write
+  his choice, his words and the date into `docs/decisions.md`. Only the picked take is installed, and marked
+  `approved` in `data/art/registry.json`; until then, placeholders. State the cost and the balance on the page
+  before any paid take (Retro Diffusion: RD Lite first).
+- **A stage's plan is approved before the stage is built:** the waves in order, the boss, and which ideas from
+  which shooters it uses (read `docs/research/shooters.md` first; research a model game the notes lack).
+- **Sign-off** (`docs/process.md`): approved, revise or left out; a check-in page after the third revise round.
+  An approval is provisional until the mode has been played inside a real Earth mission.
+- **Tests for everything.** `python tools/test_fast.py --changed` after every change to play rules, data or
+  tools, without asking. `tools/test.sh` before every push of `develop`. Read the last line only:
+  `RESULT: PASS|FAIL|HUNG`. One run at a time, never wrapped in `timeout`; HUNG means run the named folder alone
+  and fix it. A failing test stops a push; it never holds up the owner's playtest: give him the build first.
+- **Git.** Work on `develop`; commit as you go; **push `develop` only when `tools/test.sh` ends RESULT: PASS**.
+  `main` holds the browser game (tag `js-final`) and moves only on the owner's word. Never commit secrets (the
+  Retro Diffusion key lives in an environment variable); check the staged diff before every commit. Other
+  sessions work in `.claude/worktrees/<topic>` on `feature/<topic>` and merge by fast-forward.
+- **Kept current in every phase:** `CHANGELOG.md`, `docs/roadmap.md`, `README.md`, `docs/tech-design.md`,
+  `docs/decisions.md`, `docs/research/shooters.md`, `data/art/registry.json`. `README.md` is the owner's map of
+  every tool and shortcut: update it in the same commit (`test/tools/test_readme.py`).
+- **Playtests.** Give the owner the build's shortcut as a **full path** and a "what to try" list. His notes on
+  a build go in `Playtest Notes.md`; re-read it whole every round. Builds from `develop` write the play journal;
+  builds from `main` never do.
+
+## Commands (Git Bash; PowerShell forms are in `README.md`)
+- Tests: `python tools/test_fast.py --changed`; some folders `python tools/test_fast.py test/unit test/tools`;
+  full `tools/test.sh` (PowerShell `.\tools\test.cmd`).
+- Godot: `tools/godot.sh --path .` (the game from source; also `play.cmd`, and `play.cmd <stage id>` from
+  Phase D); `tools/godot.sh --headless --import` after adding assets or scripts with a `class_name`.
+- Build: `python tools/export_build.py` (stamp, export, copy to `play/build/`; `--check` also starts it);
+  `Play Chimera Wing.cmd` runs that build. `python tools/build_stamp.py --print` shows the stamp.
+- Approval page: `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`.
+- Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`).
+- The browser game: open `legacy/index.html` (its own notes: `legacy/CLAUDE.md`, `legacy/README.md`).
+
+## Layout (full map: `docs/tech-design.md`)
+`project.godot` at the root. `scripts/autoload/` (Settings, InputSetup, PlayJournal: stubs until Phase D),
+`scripts/run/`, `scenes/`; from Phase D `scripts/sim/` (the simulation: no nodes), `scripts/view/` (drawing),
+`scripts/bot/`. `data/` is JSON the game loads (`data/play/journal_version.json` is the one place the journal's
+version lives; `data/play/build.json` is the build stamp, not in git). Tests: `test/unit/`, `test/integration/`,
+`test/replays/`, `test/bots/` (GUT) and `test/tools/` (Python `unittest`). `tools/out/` is tool output, never in
+git. `legacy/`, `export/`, `play/build/` and `tools/out/` each hold a `.gdignore`.
+
+## Architecture rules (`docs/tech-design.md`)
+- **Simulation and drawing are separate.** The simulation is plain GDScript objects that advance one tick from
+  one input record. Inside `scripts/sim/`, any use of Godot's clock, physics engine, global random functions,
+  `Input`, files or node classes is a fault (a test scans for it). Drawing reads state and events and never
+  changes them. Collisions are our own code.
+- **One seeded random source for play** (xorshift32, shifts 13, 17, 5; seed 1 gives 270369, 67634689,
+  2647435461), handed to the simulation; looks and the bot each have their own.
+- **Input is one byte a tick:** left, right, up, down, fire, special, transform, and a zero bit. Pause is
+  outside the simulation.
+- **Play events, not the journal, are what a replay is checked against:** tick, name, whole numbers and ids; a
+  `state` line every 60 ticks. The journal is fed from them by its own thread and adds the clock time.
+- **One kind of target** with one take-damage rule: planes, ground guns, boss parts. A full pool refuses a new
+  item. A boss's parts always have room.
+- **Stages, enemies, paths, patterns and guns are data files.** One play space (across, up, forward) serves
+  every mode; a mode is a rule set plus a projection. What is per mode by design: gun behavior, form roles,
+  enemy paths and firing patterns.
+- **Recordings the tests use are made by the policy bot** on seeds 1 to 20 and re-made by one command. A Godot
+  upgrade is a commit of its own holding only re-made recordings.
+- Static typing in every script; the official GDScript style guide; Godot 4.7 API only.
+
+## Content rules
+- Art and sound direction: `docs/art-audio.md` (Robotech ships and portraits, Truxton detail, Yamato and Star
+  Destroyer capital ships, ground fortresses for side-view bosses, machines only; Acen-derived music).
+- **The science is real.** Enemies, mechanics and story rest on real epigenetics; check every fact, invent none.
+- **Nothing is earned in flight** (no weapon levels or upgrades from pickups), and a radio message that stops
+  play is rare: the owner's rules from the browser game (`docs/rules.md`).
+- The browser game's font is uppercase with a small character set; the font for the new game is chosen on the
+  Phase C page.
+
+## Gotchas
+- The project path has a space: quote it. `.cmd` files are CRLF, everything else LF (`.gitattributes`).
+- Keep `editor/export/convert_text_resources_to_binary` off (4.7.2 drops string lists with it on).
+- GUT fails a test on any engine error or `push_error`; pure logic returns error lists. JSON numbers load as
+  floats: cast counts back.
+- A `-s` tool script cannot compile classes that name autoloads.
+- `export/`, `play/build/` and `tools/out/` are ignored as `folder/*` with `!folder/.gdignore`, so their
+  `.gdignore` stays in git; ignoring the folder itself would lose it.
+- A running `ChimeraWing.exe` locks its file: `tools/export_build.py` stops and says so.

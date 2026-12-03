@@ -1,0 +1,98 @@
+# Chimera Wing: the game
+
+What the game is. The design (`docs/designs/chimera-wing-godot-foundations.md`) is the authority; this file
+grows as phases are approved. Anything marked *open* is the owner's to decide and has a row in
+`docs/roadmap.md`.
+
+## The idea
+
+A transforming fighter, the CHIMERA, flies off a space carrier to free the galaxy from Dr. Helena Voss, a rogue
+epigeneticist who controls the galaxy's pilots by switching their genes on and off. The player liberates the
+galaxy system by system and planet by planet. The game ends when the player controls every planet in every
+system that exists in the build, so after every approved system there is a finished game of a known size.
+
+## A planet: four missions
+
+Each mission has its own briefing, hangar loadout, carrier takeoff and carrier landing.
+
+| Mission | Objective | Kind | Mode | Target length |
+|---|---|---|---|---|
+| 1 | Destroy the enemy fighters in space | Action, no boss | Ring or behind-the-ship | 2 to 3 minutes |
+| 2 | Fight through to the space boss and defeat it | Boss | Top-down or side-view | 4 to 5 minutes |
+| 3 | Destroy the defending forces in the atmosphere | Action, no boss | Ring or behind-the-ship | 2 to 3 minutes |
+| 4 | Fight through to the enemy base and defeat it | Boss | Top-down or side-view | 4 to 5 minutes |
+
+- Every takeoff is with full shields and weapons. Every landing saves the game.
+- A failed mission restarts at that mission's briefing on the carrier.
+- A taken planet offers repeatable missions (patrol, repel a counter-attack) for earning money. The mode is
+  picked at random on each visit, sometimes with a boss.
+- Earth's bosses: a battleship in orbit (mission 2) and the HISTONE BUNKER, a ground fortress (mission 4).
+
+## The four modes
+
+| Mode | Model | The ship | Status |
+|---|---|---|---|
+| Top-down | 1942, 1943 | Moves across and forward; enemies come from ahead | Phase F |
+| Side-view | U.N. Squadron, Carrier Air Wing | Moves forward and up over a ground line; open sky, no terrain to hit | Phase G |
+| Ring | Gyruss | Flies a circle and fires toward the center of the screen | Phase H |
+| Behind-the-ship | Afterburner | Seen from behind, enemies at depth | Phase H |
+
+## The ship
+
+The CHIMERA has three forms, changed at any time with Select: Fighter, Guardian, Battloid, then Fighter again.
+
+| Form | Top-down | Side-view |
+|---|---|---|
+| Fighter | Fast, small target, strong forward-only gun: for dodging and single targets ahead | Fast, strong forward-only gun: for air targets and getting past heavy fire |
+| Guardian | A wide spread, much weaker per hit: for clearing groups | Fires forward and down at the ground, much weaker per hit: for turrets, tanks and base parts |
+| Battloid | Slow, armored, very strong focused fire: for boss parts | Slow, armored, very strong focused fire: for boss parts |
+
+- **Guns.** The CHIMERA's own three: twin cannon (Fighter), spread shot (Guardian), laser (Battloid). A second
+  gun per form is chosen by the owner in Phase E (*open*), so the hangar offers two per form, all owned from the
+  start.
+- **Special.** One, refilled at takeoff. Proposed: a bomb that clears enemy bullets on screen and damages every
+  target in view (*open*, Phase E).
+- **Shields.** A hit costs one shield and gives a short spell of invulnerability; a hit at zero shields fails
+  the mission.
+- **Controls.** D-pad moves; A fires (held down fires continuously); B uses the special; Select changes form;
+  Start pauses.
+- Nothing is earned in flight: no weapon levels or upgrades from pickups.
+
+## Silencing (*open*, Phase L)
+
+In the browser game an enemy beam locked out the form the ship was in until a TET capsule restored it. It is to
+be redesigned after the Planet 1 milestone, once the new ship has been flown. What the redesign must satisfy is
+in the brief (`docs/designs/chimera-wing-godot-restart.md`, B6): seen coming in every mode, a way to restore a
+form in every mode, never left with no usable form, every form still worth having.
+
+## Story outline
+
+Carried from the browser game (`legacy/README.md`, `legacy/js/story.js`); to be widened with new characters and
+fresh research when briefings are built (Phase J). The text below is the starting point, not approved script.
+
+- **Dr. Helena Voss** never changed a letter of anyone's DNA. She changed which genes are *used*, and so took
+  over the galaxy's pilots.
+- **Dr. Mira Kato** was her lab partner. She built the CHIMERA to stop her, and briefs the pilot before each
+  mission on a real piece of epigenetics (Waddington's landscape, the Dutch Hunger Winter, agouti mice, queen
+  bees, X-inactivation, imprinting, Yamanaka's reprogramming), why the planet matters and what its boss is. Voss
+  answers.
+- Voss's own story is told in order as systems are secured, whichever route is flown.
+- The enemies carry the theme: methylators silence, acetylated (gold) machines are faster and fire more, TET
+  enzymes restore. Boss names come from the machinery of the epigenome (HISTONE BUNKER, DNMT1 COPIER, HDAC
+  FORTRESS, CTCF BARRIER).
+- The browser game ended at Voss's Citadel in Andromeda, a base with double-helix towers, and then looped as
+  the Echo campaign. Where the restart ends is set by how many systems are built.
+
+## The first milestone: Planet 1
+
+Earth's four missions played by the owner, with briefing and the Voss and Mira story, the hangar (two guns per
+form), carrier takeoff and landing with save, and a title screen with pilot choice. Not in it: the shop, the
+star map, repeatable missions, silencing and TET capsules, more than one special, more hulls and guns, Hard
+mode.
+
+## After the milestone
+
+One planet at a time, then one system at a time, each approved; hulls and guns grow per system; the economy
+follows a rule per system (*open*: things to buy worth 70 to 80 percent of that system's pay). The game is
+ready for another player when the owner has played it from start to finish on Normal and judges its length and
+difficulty about right.
