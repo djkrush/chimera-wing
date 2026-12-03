@@ -29,6 +29,12 @@ TABLE = {
 }
 
 
+# The second group, made for the new songs: name: (f0, loop, seconds).
+RAVE = {"subdeep": (54, True, 0.5), "bassroll": (55, False, 0.7), "stabmaj": (131, False, 0.9), "stabmin": (131, False, 0.9),
+        "bkick": (440, False, 0.36), "bsnare": (440, False, 0.34), "bhat": (440, False, 0.08), "bohat": (440, False, 0.4),
+        "tom": (110, False, 0.45), "pianobright": (262, False, 1.6)}
+
+
 class Source(unittest.TestCase):
     def test_seed_one_gives_the_documented_numbers(self) -> None:
         r = ins.Rng(1)
@@ -112,12 +118,24 @@ class Bank(unittest.TestCase):
 
     def test_the_27_instruments_match_the_plan(self) -> None:
         self.assertEqual(tuple(self.bank), ins.NAMES)
-        self.assertEqual(len(self.bank), 27)
-        self.assertEqual(set(TABLE), set(ins.NAMES))
+        self.assertEqual(len(ins.LEGACY), 27)
+        self.assertEqual(set(TABLE), set(ins.LEGACY))
         for name, (f0, loop, seconds, env) in TABLE.items():
             inst = self.bank[name]
             self.assertEqual((inst.f0, inst.loop, len(inst.data)), (f0, loop, ins.length(seconds)), name)
             self.assertEqual(inst.env, {**ins.DEFAULT_ENV, **env}, name)
+
+    def test_the_second_group_matches_its_table_and_repeats(self) -> None:
+        self.assertEqual(ins.NAMES, ins.LEGACY + ins.RAVE)
+        self.assertEqual(set(RAVE), set(ins.RAVE))
+        again = ins.build_rave()
+        for name, (f0, loop, seconds) in RAVE.items():
+            inst = self.bank[name]
+            self.assertEqual((inst.f0, inst.loop, len(inst.data)), (f0, loop, ins.length(seconds)), name)
+            self.assertTrue(np.array_equal(inst.data, again[name].data), name)
+
+    def test_the_stabs_differ_only_in_their_third(self) -> None:
+        self.assertFalse(np.array_equal(self.bank["stabmaj"].data, self.bank["stabmin"].data))
 
     def test_every_sample_is_loud_but_not_clipped(self) -> None:
         for name, inst in self.bank.items():

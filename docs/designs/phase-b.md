@@ -421,3 +421,34 @@ All in `test/tools/` (Python `unittest`), run by `python tools/test_fast.py --ch
     owner.
 4.  The Acen skill; pages of song takes and of the effects in section 6.
 5.  Install what he chooses; registry; decisions; the exit check.
+
+## 10. After the first page (2026-12-03)
+
+The owner judged every effect and the song to sound the same as the browser game, and the loop's join clean.
+He did not accept the music: "The quality of that music is not good enough", and directed that the skill learn
+from reference songs on his PC, two and later three more (`docs/decisions.md`). This changes one sentence of the design's section 13
+for music: the tool's target for songs is no longer the browser game's songs but better ones. It is his change,
+made by him. The tool, the formats and the exit check stand.
+
+What was added in answer:
+
+*   `docs/research/acen-study.md`: the five songs measured bar by bar.
+*   A second group of instruments (section 2.2 lists the first): `subdeep` (a driven sine sub, looped),
+    `bassroll` (a saw and square whose filter snaps shut, one-shot), `stabmaj` and `stabmin` (a sampled chord of
+    detuned saws), `pianobright`, and the break kit `kit2`: `bkick`, `bsnare`, `bhat`, `bohat`, `tom`.
+*   The break kit's letters (`"inst": "kit2"`): `K` bkick, `S` bsnare, `G` ghost bsnare (0.3, rate 1.05), `H`
+    bhat, `O` bohat, `C` crash, `Y` ride, `P` clap, `T` tom, `L` low tom (rate 0.75), `Z` riser.
+*   Song format additions, all optional:
+
+| Field | Meaning | Default |
+|---|---|---|
+| A token's third field, `NAME:LEN:LOUD` | The note's loudness as a percent of its usual volume, 1 to 200 | 100 |
+| `swing` (song) | Every second step is played this much of a step late, 0 to 0.5 | 0 |
+| `tracks[].drive` | Soft saturation of the track's own bus before its volume, pan and echo send, above 0 to 10 | none |
+
+*   Arrangements: `tools/audio/arrangements/<id>.py` and `tools/audio/compose.py` (its header has the
+    vocabulary). `python tools/audio/compose.py --all` writes every song file; `--check` and a test fail if a song
+    file is not what its arrangement gives.
+*   The skill, `.claude/skills/acen-songs/SKILL.md`.
+*   Tests: `test/tools/test_audio_compose.py`; loudness, swing, drive and the second group in the existing files;
+    every stage song renders with a peak between 0.4 and 0.8.

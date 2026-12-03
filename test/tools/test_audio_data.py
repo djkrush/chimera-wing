@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/audio"))
+import compose
 import render
 
 LEGACY_SFX = ("shoot", "spread", "missile", "hit", "tink", "explode", "boom", "die", "transform", "denied", "armor", "beam",
@@ -40,6 +41,18 @@ class Data(unittest.TestCase):
             self.assertEqual(render.song_problems(song, name), [], name)
             self.assertEqual(song["loop"], name in ("title", "boss", "mission", "base"), name)
             self.assertGreater(len(render.song_voices(song)), 20, name)
+
+    def test_every_song_file_is_what_its_arrangement_gives(self) -> None:
+        self.assertEqual(compose.stale(), [], "run python tools/audio/compose.py --all")
+
+    def test_every_song_file_has_an_arrangement(self) -> None:
+        songs = {p.stem for p in render.SONG_DIR.glob("*.json")} if render.SONG_DIR.is_dir() else set()
+        self.assertEqual(songs - {p.stem for p in compose.ARRANGEMENTS.glob("*.py")}, set())
+
+    def test_stage_songs_are_loud_enough_and_not_clipped(self) -> None:
+        for path in sorted(render.SONG_DIR.glob("*.json")) if render.SONG_DIR.is_dir() else []:
+            x = render.render_song(render.load_song(path))
+            self.assertTrue(0.4 < abs(x).max() < 0.8, f"{path.stem}: peak {abs(x).max():.2f}")
 
     def test_song_ids_are_their_file_names(self) -> None:
         for path in sorted(render.SONG_DIR.glob("*.json")) if render.SONG_DIR.is_dir() else []:

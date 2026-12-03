@@ -142,6 +142,24 @@ def pan_gains(voice_pan: float = 0.0, track_pan: float = 0.0) -> tuple[float, fl
     return left, right
 
 
+def pan_bus(bus: np.ndarray, pan: float) -> np.ndarray:
+    """A stereo bus through the browser's panner (its rule for stereo input)."""
+    if not pan:
+        return bus
+    p = max(-1.0, min(1.0, pan))
+    left, right = bus
+    if p <= 0:
+        x = (p + 1) * math.pi / 2
+        return np.stack([left + right * math.cos(x), right * math.sin(x)])
+    x = p * math.pi / 2
+    return np.stack([left * math.cos(x), right + left * math.sin(x)])
+
+
+def drive(bus: np.ndarray, amount: float) -> np.ndarray:
+    """Soft saturation of a track's bus: quiet detail comes up, peaks round off. Full level stays full level."""
+    return np.tanh(amount * bus) / math.tanh(amount)
+
+
 class Mix:
     """The two buses voices are added to: what goes straight to the output chain, and what goes to the echo."""
 

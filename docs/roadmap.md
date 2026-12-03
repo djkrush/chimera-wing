@@ -6,16 +6,20 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 - **Phase A is done** (2026-12-03; the owner confirmed the idea placement the same day): the browser game is closed out at `js-final` and moved to `legacy/`; the
   Godot project, the test command, the build, the approval-page builder and the documents exist.
-- **Phase B, sound, is under way** (started 2026-12-03; plan `docs/designs/phase-b.md`). Built: the sound tool
-  (`tools/audio/`), its tests, the capture of the browser game's sound, and the page tool. The tool matches the
-  browser game sample for sample.
-- **Waiting on the owner:** his answer to the first page, "Chimera Wing sound tool: first listen"
-  (https://claude.ai/artifact/5pfpFhBYXxKuqE7fUNdRSX; description `tools/review/pages/phase-b-first-listen.json`).
-- **Then, in Phase B:** the Acen song skill (`.claude/skills/acen-songs/SKILL.md`); a page of song takes (he
-  picks one for the top-down stage and one for the side-view stage); a page of the effects the first stages
-  need (plan section 6); `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he
-  chooses into `assets/audio/`, mark it approved, record his words in `docs/decisions.md`; walk the exit check;
-  stop. Do not start Phase C.
+- **Phase B, sound, is under way** (started 2026-12-03; plan `docs/designs/phase-b.md`, section 10 for what
+  changed after the first page). Built: the sound tool (`tools/audio/`), which matches the browser game sample
+  for sample; the study of the owner's five reference songs (`docs/research/acen-study.md`); the Acen song skill
+  (`.claude/skills/acen-songs/SKILL.md`); ten new instruments; arrangements (`tools/audio/compose.py`).
+- **The owner's answer to the first page** (`docs/decisions.md`): effects and playback sound the same as the
+  browser game; the old music is "not good enough".
+- **Waiting on the owner:** his answer to "Chimera Wing music: three new takes"
+  (https://claude.ai/artifact/RBDn8xpAKuhuPVJSmjUMQy; description `tools/review/pages/phase-b-new-takes.json`):
+  takes A, B and C, and three questions (bass, drums, whether the instruments are good enough).
+- **Then, in Phase B:** revise or write more takes with the skill until he has picked one song for the top-down
+  stage and one for the side-view stage; a page of the effects the first stages need (plan section 6);
+  `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he chooses into
+  `assets/audio/`, mark it approved, record his words in `docs/decisions.md`; delete the takes he turned down;
+  walk the exit check; stop. Do not start Phase C.
 
 ## Open
 
@@ -23,7 +27,7 @@ Waiting on the owner:
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
-| O1 | Whether the sound tool sounds like the browser game | The page "Chimera Wing sound tool: first listen" | Now: Phase B waits on it |
+| O1 | Whether the new song takes are good enough, and which two he picks | The page "Chimera Wing music: three new takes" | Now: Phase B waits on it |
 | O2 | The first songs, and the first sound effects | Phase B pages, after O1 | Before Phase F's sign-off |
 | O3 | The art route (Blender, the existing sprites, Retro Diffusion), and the font | Phase C page | Before Phase F's art |
 | O4 | The second gun for each form; the special's details and uses | Phase E page | Phase E |
@@ -46,7 +50,7 @@ Claude's, not yet done:
 | Phase | What | Status |
 |---|---|---|
 | A | Foundations: close out the browser game, project, documents, approval pages | **Done 2026-12-03** |
-| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Under way**: tool built, first page with the owner |
+| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Under way**: tool, study and skill built; three song takes with the owner |
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | |
 | E | The ship: three forms, a second gun per form chosen, one special | |

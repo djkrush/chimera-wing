@@ -72,7 +72,9 @@ Songs and sound effects are note data (`data/audio/songs/<id>.json`, `data/audio
 `docs/designs/phase-b.md` section 4). `tools/audio/render.py` turns them into audio with the browser game's
 instruments, echo and output chain; the same data always gives the same samples.
 
-1. Write or change the data, then `python tools/audio/render.py check`.
+1. Write or change the data, then `python tools/audio/render.py check`. A song is written as an arrangement
+   (`tools/audio/arrangements/<id>.py`) with the `acen-songs` skill, and `python tools/audio/compose.py --all`
+   writes its song file; the song file is never edited by hand (a test compares the two).
 2. Bring it to the owner on a page: a description with `takes` (`tools/review/build_audio_page.py`; its header
    has the format), published like any approval page. Page descriptions are kept in `tools/review/pages/`.
 3. Only what he chooses is rendered into `assets/audio/` and marked `approved` in the registry.

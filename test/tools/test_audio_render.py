@@ -35,13 +35,23 @@ def sfx_doc(**effects: dict) -> dict:
 
 class Tokens(unittest.TestCase):
     def test_notes_rests_chords_and_borrowed_instruments(self) -> None:
-        self.assertEqual(render.parse_token("A4:2", False), (None, ["A4"], 2))
-        self.assertEqual(render.parse_token("R:16", False), (None, [], 16))
-        self.assertEqual(render.parse_token("A4+C#5+E5:4", False), (None, ["A4", "C#5", "E5"], 4))
-        self.assertEqual(render.parse_token("orch@F#3:4", False), ("orch", ["F#3"], 4))
-        self.assertEqual(render.parse_token("K+H:1", True), (None, ["K", "H"], 1))
-        self.assertEqual(render.parse_token("Z:12", True), (None, ["Z"], 12))
-        self.assertEqual(render.parse_token("reese@D2:2", True), ("reese", ["D2"], 2))
+        self.assertEqual(render.parse_token("A4:2", False), (None, ["A4"], 2, 1.0))
+        self.assertEqual(render.parse_token("R:16", False), (None, [], 16, 1.0))
+        self.assertEqual(render.parse_token("A4+C#5+E5:4", False), (None, ["A4", "C#5", "E5"], 4, 1.0))
+        self.assertEqual(render.parse_token("orch@F#3:4", False), ("orch", ["F#3"], 4, 1.0))
+        self.assertEqual(render.parse_token("K+H:1", True), (None, ["K", "H"], 1, 1.0))
+        self.assertEqual(render.parse_token("Z:12", True), (None, ["Z"], 12, 1.0))
+        self.assertEqual(render.parse_token("reese@D2:2", True), ("reese", ["D2"], 2, 1.0))
+
+    def test_a_third_field_is_loudness_in_percent(self) -> None:
+        self.assertEqual(render.parse_token("H:1:55", True), (None, ["H"], 1, 0.55))
+        self.assertEqual(render.parse_token("A4+C5:2:130", False), (None, ["A4", "C5"], 2, 1.3))
+        for tok in ("A4:1:0", "A4:1:201", "A4:1:loud", "A4:1:50:2"):
+            self.assertIsInstance(render.parse_token(tok, False), str, tok)
+
+    def test_the_break_kit_has_its_own_letters(self) -> None:
+        self.assertEqual(render.parse_token("T+L:1", render.KIT2), (None, ["T", "L"], 1, 1.0))
+        self.assertIsInstance(render.parse_token("T:1", render.KIT), str)
 
     def test_bad_tokens_are_reported_as_sentences(self) -> None:
         for tok, kit in (("A4", False), ("A4:0", False), ("A4:x", False), ("H4:1", False), ("Bb3:1", False), ("A9:1", False),
@@ -79,6 +89,8 @@ class SongRules(unittest.TestCase):
             "not a note": lambda s: s["tracks"][1].update(notes=["Q2:16", "D2:16"]),
             "not a kit letter": lambda s: s["tracks"][0]["notes"].__setitem__(0, "W:16"),
             "same length": lambda s: s["tracks"][1].update(notes=["D2:16"]),
+            "swing must be": lambda s: s.update(swing=0.8),
+            "drive must be": lambda s: s["tracks"][0].update(drive=0),
         }
         for want, change in cases.items():
             got = broken(change)
@@ -138,6 +150,33 @@ class SongVoices(unittest.TestCase):
         self.assertEqual((strings["track_pan"], strings["track_vol"]), (-0.3, 0.15))
         sub = [v for v in self.voices if v["inst"] == "sub"][0]
         self.assertEqual((sub["track_pan"], sub["track_echo"], sub["vib"]), (0.0, 0.0, 0.0))
+
+    def test_loudness_scales_a_note_and_a_kit_hit(self) -> None:
+        song = {"version": 1, "id": "x", "bpm": 120, "loop": False, "tracks": [
+            {"inst": "kit2", "notes": ["K:1 H:1:50 T:1 L:1"]}, {"inst": "sub", "notes": ["D2:2:50 D2+A2:2:200"]}]}
+        self.assertEqual(render.song_problems(song), [])
+        v = render.song_voices(song)
+        self.assertEqual([(x["inst"], x["vol"]) for x in v[:2]], [("bkick", 1.0), ("bhat", 0.15)])
+        self.assertEqual([round(x["hz"], 1) for x in v[2:4]], [110.0, 82.5])
+        self.assertAlmostEqual(v[4]["vol"], 0.5)
+        self.assertAlmostEqual(v[5]["vol"], 2 / 2 ** 0.5)
+
+    def test_swing_delays_every_second_step(self) -> None:
+        song = {"version": 1, "id": "x", "step": 0.1, "loop": False, "swing": 0.25,
+                "tracks": [{"inst": "sub", "notes": ["D2:1 D2:1 D2:2 R:1 D2:1"]}]}
+        self.assertTrue(all(abs(a - b) < 1e-9 for a, b in zip([v["t"] for v in render.song_voices(song)], [0.0, 0.125, 0.2, 0.525])))
+
+    def test_drive_saturates_a_tracks_own_bus(self) -> None:
+        song = {"version": 1, "id": "x", "bpm": 120, "loop": False,
+                "tracks": [{"inst": "sub", "vol": 0.5, "pan": 0.4, "notes": ["D2:2:20 R:2 D2+A2+D3:4:150"]}]}
+        clean = render.render_song(song, keep_tail=True)
+        song["tracks"][0]["drive"] = 3.0
+        driven = render.render_song(song, keep_tail=True)
+        self.assertEqual(clean.shape, driven.shape)
+        quiet, loud = slice(2400, 9600), slice(30000, 40000)
+        self.assertGreater(float(np.abs(driven[:, quiet]).max()), float(np.abs(clean[:, quiet]).max()) * 2)   # detail comes up
+        self.assertLess(float(np.abs(driven[:, loud]).max()), float(np.abs(clean[:, loud]).max()) * 1.6)     # peaks round off
+        self.assertGreater(float(np.abs(driven[1]).max()), float(np.abs(driven[0]).max()))                   # still panned right
 
     def test_an_offset_moves_every_note(self) -> None:
         late = render.song_voices(self.song, 0.05)

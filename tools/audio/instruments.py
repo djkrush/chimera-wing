@@ -26,9 +26,14 @@ SEED = 1992           # the bank's random seed (the year of the two Acen records
 TAU = math.pi * 2
 MASK = 0xFFFFFFFF
 DEFAULT_ENV = {"a": 0.002, "d": 0.0, "s": 1.0, "sr": 0.0, "r": 0.03}
-NAMES = ("sq12", "sq25", "sq50", "saw", "sine", "noise", "lead", "brass", "strings", "choir", "hoover", "reese",
-         "sub", "organ", "piano", "epiano", "bell", "orch", "timp", "kick", "snare", "hat", "ohat", "crash", "ride",
-         "clap", "boom")
+LEGACY = ("sq12", "sq25", "sq50", "saw", "sine", "noise", "lead", "brass", "strings", "choir", "hoover", "reese",
+          "sub", "organ", "piano", "epiano", "bell", "orch", "timp", "kick", "snare", "hat", "ohat", "crash", "ride",
+          "clap", "boom")
+# The second group is ours, not the browser game's: made after the study of the owner's reference songs
+# (docs/research/acen-study.md), for the bass and the breakbeat the old bank could not give.
+RAVE = ("subdeep", "bassroll", "stabmaj", "stabmin", "bkick", "bsnare", "bhat", "bohat", "tom", "pianobright")
+RAVE_SEED = 1993
+NAMES = LEGACY + RAVE
 
 
 class Rng:
@@ -367,7 +372,83 @@ def build(seed: int = SEED, upto: str | None = None) -> dict[str, Inst]:
     for name, inst in steps():
         out[name] = inst
         if name == upto:
-            break
+            return out
+    out.update(build_rave())
+    return out
+
+
+def swept(f0: float, seconds: float, cut0: float, cut1: float, tau: float, shape_of=lambda k: 1 / k, top: float = 12000) -> np.ndarray:
+    """A harmonic tone whose low-pass closes from cut0 to cut1 Hz with time constant tau, drawn partial by
+    partial so nothing aliases: the pluck of a synth bass or a stab."""
+    t = np.arange(length(seconds)) / SR
+    cut = cut1 + (cut0 - cut1) * np.exp(-t / tau)
+    d = np.zeros(len(t))
+    k = 1
+    while f0 * k < top:
+        amp = shape_of(k)
+        if amp:
+            d += amp / (1 + (f0 * k / cut) ** 4) * np.sin(TAU * f0 * k * t + 0.7 * k)
+        k += 1
+    return d
+
+
+def build_rave(seed: int = RAVE_SEED) -> dict[str, Inst]:
+    """The second group of instruments. Its own random source, so the first 27 never change."""
+    rng = Rng(seed)
+    exp, tanh = np.exp, np.tanh
+    out: dict[str, Inst] = {}
+
+    # Deep sub: a sine with a little second and third harmonic, gently driven so small speakers still hear it.
+    d = add_osc(buf(0.5), cycle([1, 0.22, 0.08, 0.02]), 54, 1)
+    out["subdeep"] = finish(tanh(1.6 * d) / math.tanh(1.6), 54, True, {"a": 0.004, "r": 0.07})
+
+    # Rolling bass: a saw and a hollow square whose filter snaps shut on each note, over its own sine.
+    t = np.arange(length(0.7)) / SR
+    d = swept(55, 0.7, 2600, 240, 0.06, lambda k: 1 / k + (0.6 / k if k % 2 else 0))
+    d = d / np.abs(d).max() * 0.8 + 0.9 * np.sin(TAU * 55 * t)
+    out["bassroll"] = finish(tanh(1.8 * d * (0.25 + 0.75 * exp(-t / 0.45))), 55, False, {"a": 0.002, "r": 0.03})
+
+    # Rave stabs: one sampled chord (major or minor), three detuned saws a note, the filter closing fast.
+    for name, third in (("stabmaj", 4), ("stabmin", 3)):
+        d = np.zeros(length(0.9))
+        for semi in (0, third, 7, 12):
+            for det in (-0.6, 0.0, 0.7):
+                d += swept(131 * 2 ** (semi / 12) + det, 0.9, 7000, 1100, 0.09, top=10000)
+        t = np.arange(len(d)) / SR
+        d *= np.minimum(1, t / 0.002) * (exp(-t / 0.28) + 0.12 * exp(-t / 0.9))
+        out[name] = finish(d, 131, False, {"a": 0.002, "r": 0.12})
+
+    # Break kit: punchier and grittier than the first kit.
+    d = buf(0.36)
+    add_partial(d, 47, 1, 0.15, 2.6, 0.022)
+    mix_in(d, shape(biquad(rng.white(length(0.02)), "hp", 2500), lambda t: exp(-t / 0.0025)), 0.5)
+    out["bkick"] = finish(tanh(2.4 * d), 440, False)
+    d = buf(0.34)
+    add_partial(d, 196, 0.7, 0.045, 0.5, 0.012)
+    add_partial(d, 331, 0.35, 0.03, 0.4, 0.01)
+    mix_in(d, shape(biquad(rng.white(len(d)), "bp", 2400, 0.5), lambda t: exp(-t / 0.085)), 1.0)
+    mix_in(d, shape(biquad(rng.white(len(d)), "hp", 5000), lambda t: exp(-t / 0.035)), 0.7)
+    mix_in(d, shape(biquad(rng.white(len(d)), "bp", 900, 0.7), lambda t: 0.25 * exp(-t / 0.16)), 1.0)   # the room
+    out["bsnare"] = finish(tanh(2.2 * d), 440, False)
+    for name, seconds, tau in (("bhat", 0.08, 0.016), ("bohat", 0.4, 0.11)):
+        t = np.arange(length(seconds)) / SR
+        metal = sum(np.sign(np.sin(TAU * hz * t + i)) for i, hz in enumerate((3417, 4721, 5633, 6803, 8141, 9377)))
+        d = biquad(metal / 6 + 0.8 * rng.white(len(t)), "hp", 7000)
+        out[name] = finish(d * exp(-t / tau), 440, False)
+    d = buf(0.45)
+    add_partial(d, 110, 1, 0.16, 0.9, 0.03)
+    mix_in(d, shape(biquad(rng.white(length(0.02)), "bp", 1200, 0.8), lambda t: exp(-t / 0.004)), 0.3)
+    out["tom"] = finish(tanh(1.5 * d), 110, False, {"r": 0.05})
+
+    # Bright rave piano: the first piano's strings with a harder hammer and more top.
+    d = buf(1.6)
+    for k in range(1, 22):
+        for det in (-0.5, 0.6):
+            hz = k * (262 + det) * math.sqrt(1 + 0.00035 * k * k)
+            if hz < 11000:
+                add_partial(d, hz, 0.5 / k ** 0.85, 1.3 / (1 + 0.35 * k))
+    mix_in(d, shape(biquad(rng.white(length(0.03)), "bp", 3500, 0.7), lambda t: exp(-t / 0.003)), 0.45)
+    out["pianobright"] = finish(d, 262, False, {"r": 0.18})
     return out
 
 
@@ -408,10 +489,10 @@ def bank() -> dict[str, Inst]:
 
 
 def main() -> int:
-    print(f"{'name':<9}{'f0':>6}  {'loop':<5}{'seconds':>8}  envelope (a d s sr r)")
+    print(f"{'name':<12}{'f0':>6}  {'loop':<5}{'seconds':>8}  envelope (a d s sr r)")
     for name, inst in bank().items():
         e = inst.env
-        print(f"{name:<9}{inst.f0:>6g}  {'yes' if inst.loop else 'no':<5}{inst.dur:>8.3f}  "
+        print(f"{name:<12}{inst.f0:>6g}  {'yes' if inst.loop else 'no':<5}{inst.dur:>8.3f}  "
               f"{e['a']:g} {e['d']:g} {e['s']:g} {e['sr']:g} {e['r']:g}")
     return 0
 

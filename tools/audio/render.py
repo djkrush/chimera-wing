@@ -38,12 +38,18 @@ NOTE = re.compile(r"^([A-G]#?)([0-8])$")
 KIT = {"K": ("kick", 1.0, 1.0, 0.0), "S": ("snare", 0.8, 1.0, 0.0), "G": ("snare", 0.28, 1.06, 0.0),
        "H": ("hat", 0.3, 1.0, 0.3), "O": ("ohat", 0.3, 1.0, 0.3), "C": ("crash", 0.5, 1.0, -0.35),
        "Y": ("ride", 0.3, 1.0, 0.35), "P": ("clap", 0.5, 1.0, -0.15)}
+# The break kit (inst "kit2"): the second group's drums, with two toms.
+KIT2 = {"K": ("bkick", 1.0, 1.0, 0.0), "S": ("bsnare", 0.85, 1.0, 0.0), "G": ("bsnare", 0.3, 1.05, 0.0),
+        "H": ("bhat", 0.3, 1.0, 0.3), "O": ("bohat", 0.3, 1.0, 0.3), "C": ("crash", 0.5, 1.0, -0.35),
+        "Y": ("ride", 0.3, 1.0, 0.35), "P": ("clap", 0.5, 1.0, -0.15), "T": ("tom", 0.7, 1.0, 0.2),
+        "L": ("tom", 0.7, 0.75, -0.2)}
+KITS = {"kit": KIT, "kit2": KIT2}
 RISER = "Z"
 DEFAULT_GATE = 0.92
 DEFAULT_TRACK_VOL = 0.3
 SILENCE_DB = -70.0
 ECHO_LIMITS = {"delay": (0.016, 0.24), "fb": (0.0, 0.9), "mix": (0.0, 1.0), "tone": (200.0, 20000.0)}
-TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "notes"}
+TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "drive", "notes"}
 VOICE_KEYS = {"inst", "hz", "dur", "vol", "pan", "echo", "delay", "slide", "bend", "bend_t", "vib", "swell", "env"}
 
 
@@ -59,11 +65,18 @@ def tokens(track: dict) -> list[str]:
     return (" ".join(notes) if isinstance(notes, list) else str(notes)).split()
 
 
-def parse_token(tok: str, kit: bool) -> tuple[str | None, list[str], int] | str:
-    """(borrowed instrument or None, note names, length in steps), or a sentence saying what is wrong."""
-    head, sep, tail = tok.rpartition(":")
-    if not sep or not tail.isdigit() or int(tail) < 1:
+def parse_token(tok: str, kit: dict | bool) -> tuple[str | None, list[str], int, float] | str:
+    """(borrowed instrument or None, note names, length in steps, loudness), or a sentence saying what is wrong.
+    `kit` is the track's kit table (or True for the first kit), or False on a pitched track. A token is
+    NAME:LEN or NAME:LEN:LOUD, LOUD a percent of the note's usual volume (1 to 200)."""
+    if kit is True:
+        kit = KIT
+    parts = tok.split(":")
+    if len(parts) not in (2, 3) or not parts[1].isdigit() or int(parts[1]) < 1:
         return f"'{tok}' needs a length of 1 or more after a colon"
+    if len(parts) == 3 and not (parts[2].isdigit() and 1 <= int(parts[2]) <= 200):
+        return f"'{tok}': loudness is a percent from 1 to 200"
+    head, tail, loud = parts[0], parts[1], (int(parts[2]) / 100 if len(parts) == 3 else 1.0)
     inst = None
     if "@" in head:
         inst, head = head.split("@", 1)
@@ -71,14 +84,14 @@ def parse_token(tok: str, kit: bool) -> tuple[str | None, list[str], int] | str:
             return f"'{tok}' borrows an instrument that does not exist"
     names = head.split("+")
     if names == ["R"]:
-        return None, [], int(tail)
+        return None, [], int(tail), loud
     for n in names:
         if kit and inst is None:
-            if n not in KIT and n != RISER:
-                return f"'{tok}': '{n}' is not a kit letter ({' '.join(KIT)} {RISER})"
+            if n not in kit and n != RISER:
+                return f"'{tok}': '{n}' is not a kit letter ({' '.join(kit)} {RISER})"
         elif not NOTE.match(n):
             return f"'{tok}': '{n}' is not a note (C0 to B8, sharps only)"
-    return inst, names, int(tail)
+    return inst, names, int(tail), loud
 
 
 def echo_problems(cfg: object, where: str) -> list[str]:
@@ -109,6 +122,8 @@ def song_problems(song: dict, name: str | None = None) -> list[str]:
         out.append("loop must be true or false")
     if "echo" in song:
         out += echo_problems(song["echo"], "the song")
+    if "swing" in song and not (isinstance(song["swing"], (int, float)) and 0 <= song["swing"] <= 0.5):
+        out.append("swing must be from 0 to 0.5 (of a step)")
     tracks = song.get("tracks")
     if not isinstance(tracks, list) or not tracks:
         return out + ["the song has no tracks"]
@@ -117,9 +132,11 @@ def song_problems(song: dict, name: str | None = None) -> list[str]:
         where = f"track {i + 1} ({tr.get('inst', '?')})"
         for k in sorted(set(tr) - TRACK_KEYS):
             out.append(f"{where}: unknown field '{k}'")
-        kit = tr.get("inst") == "kit"
+        kit = KITS.get(tr.get("inst"), False)
         if not kit and tr.get("inst") not in instruments.NAMES:
             out.append(f"{where}: no such instrument")
+        if "drive" in tr and not (isinstance(tr["drive"], (int, float)) and 0 < tr["drive"] <= 10):
+            out.append(f"{where}: drive must be above 0 and at most 10")
         if not isinstance(tr.get("notes"), list) or not all(isinstance(s, str) for s in tr.get("notes", [])):
             out.append(f"{where}: notes must be a list of strings")
             continue
@@ -151,40 +168,61 @@ def step_of(song: dict) -> float:
 
 
 def song_steps(song: dict) -> int:
-    return max(sum(int(t.rpartition(":")[2]) for t in tokens(tr)) for tr in song["tracks"])
+    return max(sum(int(t.split(":")[1]) for t in tokens(tr)) for tr in song["tracks"])
 
 
 def song_voices(song: dict, offset: float = 0.0) -> list[dict]:
     """Every voice of one pass of the song: instrument, pitch, seconds held, start in seconds, and its options
     and track settings. `offset` is silence before the first note."""
     step = step_of(song)
+    swing = song.get("swing", 0.0) * step
+    bank = instruments.bank()
     out = []
-    for tr in song["tracks"]:
-        kit = tr["inst"] == "kit"
+    for index, tr in enumerate(song["tracks"]):
+        kit = KITS.get(tr["inst"], False)
         gate = tr.get("gate") or DEFAULT_GATE
-        base = {"track_vol": tr.get("vol", DEFAULT_TRACK_VOL), "track_pan": tr.get("pan", 0.0), "track_echo": tr.get("echo", 0.0)}
+        base = {"track": index, "track_vol": tr.get("vol", DEFAULT_TRACK_VOL), "track_pan": tr.get("pan", 0.0),
+                "track_echo": tr.get("echo", 0.0)}
         time = offset
+        at_step = 0
         for tok in tokens(tr):
-            borrowed, names, steps = parse_token(tok, kit)
+            borrowed, names, steps, loud = parse_token(tok, kit)
             dur = steps * step
+            t = time + (swing if at_step % 2 else 0.0)      # swing: every second step comes late
             for n in names:
                 if not kit or borrowed:
-                    out.append({**base, "inst": borrowed or tr["inst"], "hz": freq_of(n), "dur": dur * gate, "t": time,
-                                "vol": 1 / math.sqrt(len(names)), "bend": tr.get("bend"), "bend_t": tr.get("bend_t"),
+                    out.append({**base, "inst": borrowed or tr["inst"], "hz": freq_of(n), "dur": dur * gate, "t": t,
+                                "vol": loud / math.sqrt(len(names)), "bend": tr.get("bend"), "bend_t": tr.get("bend_t"),
                                 "vib": tr.get("vib", 0.0)})
                 elif n == RISER:
-                    out.append({**base, "inst": "noise", "hz": 300.0, "dur": dur, "t": time, "vol": 0.35, "slide": 3000.0, "swell": True})
+                    out.append({**base, "inst": "noise", "hz": 300.0, "dur": dur, "t": t, "vol": 0.35 * loud, "slide": 3000.0, "swell": True})
                 else:
-                    sample, vol, rate, pan = KIT[n]
-                    out.append({**base, "inst": sample, "hz": 440 * rate, "dur": instruments.bank()[sample].dur, "t": time,
-                                "vol": vol, "pan": pan})
+                    sample, vol, rate, pan = kit[n]
+                    out.append({**base, "inst": sample, "hz": bank[sample].f0 * rate, "dur": bank[sample].dur, "t": t,
+                                "vol": vol * loud, "pan": pan})
             time += dur
+            at_step += steps
     return out
 
 
-def add_voices(mix: engine.Mix, voices: list[dict], song: bool) -> None:
+def add_voices(mix: engine.Mix, voices: list[dict], song: bool, drives: dict[int, float] | None = None) -> None:
+    """Adds voices to the mix. `drives` is track number: saturation amount; such a track's voices are first
+    summed on a bus of their own, saturated, and then given the track's volume, pan and echo send."""
     bank = instruments.bank()
+    buses: dict[int, np.ndarray] = {}
     for v in voices:
+        if song and drives and v["track"] in drives:
+            if v["track"] not in buses:
+                buses[v["track"]] = np.zeros_like(mix.dry)
+                buses[-v["track"] - 1] = np.array([v["track_vol"], v["track_pan"], v["track_echo"]])
+            bus = buses[v["track"]]
+            y, start = engine.voice(bank[v["inst"]], v["hz"], v["dur"], v["t"] * engine.SR, v.get("vol", 1.0), v.get("bend"),
+                                    v.get("bend_t"), v.get("slide"), v.get("vib", 0.0), bool(v.get("swell")), v.get("env"))
+            end = min(start + len(y), bus.shape[1])
+            left, right = engine.pan_gains(v.get("pan", 0.0))
+            bus[0, start:end] += y[:end - start] * left
+            bus[1, start:end] += y[:end - start] * right
+            continue
         y, start = engine.voice(bank[v["inst"]], v["hz"], v["dur"], (v["t"] + v.get("delay", 0.0)) * engine.SR, v.get("vol", 1.0), v.get("bend"), v.get("bend_t"),
                          v.get("slide"), v.get("vib", 0.0), bool(v.get("swell")), v.get("env"))
         if song:
@@ -192,6 +230,13 @@ def add_voices(mix: engine.Mix, voices: list[dict], song: bool) -> None:
             mix.add(y, start, gains, v["track_vol"] * engine.SONG_BUS, v["track_vol"] * v["track_echo"] * engine.SONG_BUS)
         else:
             mix.add(y, start, engine.pan_gains(v.get("pan", 0.0)), engine.SFX_BUS, v.get("echo", 0.0))
+    for track, amount in (drives or {}).items():
+        if track in buses:
+            vol, pan, send = buses[-track - 1]
+            wet = engine.pan_bus(engine.drive(buses[track], amount), pan) * (vol * engine.SONG_BUS)
+            mix.dry += wet
+            if send:
+                mix.send += wet * send
 
 
 def voices_end(voices: list[dict]) -> float:
@@ -226,7 +271,7 @@ def render_song(song: dict, once: bool = False, keep_tail: bool = False, offset:
     length = song_steps(song) * step_of(song) + (0.0 if looped else offset)
     tail = engine.echo_tail(cfg) + 0.1
     mix = engine.Mix(int(math.ceil((max(length, voices_end(voices)) + tail) * engine.SR)))
-    add_voices(mix, voices, True)
+    add_voices(mix, voices, True, {i: tr["drive"] for i, tr in enumerate(song["tracks"]) if tr.get("drive")})
     if looped:
         return engine.chain_loop(mix.dry, mix.send, int(round(length * engine.SR)), cfg)
     out = engine.chain(mix.dry, mix.send, cfg)

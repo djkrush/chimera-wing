@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SKIP_DIRS = {"out", "__pycache__"}
+SKIP_DIRS = {"out", "__pycache__", "arrangements"}   # arrangements are songs, not tools; the folder is named
 TOOL_SUFFIXES = {".py", ".sh", ".cmd", ".gd"}
 
 
@@ -29,6 +29,9 @@ class Readme(unittest.TestCase):
     def test_every_tool_is_named(self) -> None:
         missing = [t for t in tools() if t not in self.readme and t.replace("/", "\\") not in self.readme]
         self.assertEqual(missing, [], "tools not named in README.md")
+
+    def test_the_arrangements_folder_is_named(self) -> None:
+        self.assertIn("tools/audio/arrangements", self.readme.replace("\\", "/"))
 
     def test_every_cmd_is_named(self) -> None:
         found = cmd_files()

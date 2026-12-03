@@ -95,3 +95,35 @@ third story mission) were replaced the next day: see below.
 ## Waiting on the owner
 
 The live list is `docs/roadmap.md` "Open".
+
+## 2026-12-03: Phase B, the sound tool's first page
+
+Page: "Chimera Wing sound tool: first listen" (https://claude.ai/artifact/5pfpFhBYXxKuqE7fUNdRSX; description
+`tools/review/pages/phase-b-first-listen.json`). His answers, as pasted:
+
+| Card | What it asked | His answer |
+|---|---|---|
+| S1 to S6 | Six effects (Fighter shot, spread shot, enemy destroyed, form change, ship hit, ship destroyed), the new tool beside the browser game | "Sounds the same", all six |
+| M1 | The browser game's mission song, once through, tool beside browser | "Sounds the same" |
+| M2 | The same song as a seamless loop, played twice | "The join is clean" |
+| Q1 | Accept the tool's sound and go on to songs and effects | "Not yet (say what is wrong)" |
+
+His words on Q1: "The quality of that music is not good enough. Now that we are using GoDot the skill should
+train from these songs: G:\My Music\Acen\Trip II the Moon\01 Trip II the Moon.mp3, G:\My Music\Acen\Trip II the
+Moon\02 Obsessed.mp3. These songs are not the same as the original Acen songs under copyright and can be used to
+train the new skill. Study the different sections of each songs, the different beats and how then continue to
+come in and layer on each other, the melodies and harmonies and chords and chord progressions, and study the
+bass lines very closely as the bass is critical to get right."
+
+Later the same day, while the study was under way: "Also study these songs. Train on these and the Trip II the
+Moon tracks and you will have the diversity to make enough songs for the entire game. G:\My Music\Acen\Window In
+The Sky\Acen - Window In The Sky - Kingdom of Light.mp3, ... Krystal Fairground.mp3, ... Monolythikmaniak.mp3"
+
+What follows from it:
+
+| Decision | Note |
+|---|---|
+| The tool reproduces the browser game's sound: accepted for the effects and for how a song is played and looped. | S1 to M2 |
+| The browser game's songs are not the standard for the new game's music. New songs must be better. | Changes the design's section 13 for music; recorded in `docs/designs/phase-b.md` section 10 |
+| The song skill learns from the five files he named, the bass above all, and is to supply the songs for the whole game. | Done as `docs/research/acen-study.md` and `.claude/skills/acen-songs/SKILL.md` |
+| (Claude's reading, not his words) "Now that we are using Godot" means the music need not keep to the browser game's instruments. | Ten instruments were added on that reading; the page of new takes asks him to confirm it |

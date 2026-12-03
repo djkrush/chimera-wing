@@ -16,9 +16,22 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 - **Pages of sounds:** `tools/review/build_audio_page.py`. The first one, six effects and the mission song each
   beside the browser game's own sound, is with Matt: "Chimera Wing sound tool: first listen"
   (https://claude.ai/artifact/5pfpFhBYXxKuqE7fUNdRSX).
-- Still to come in this phase: the Acen song skill, the song takes, the effects for the first stages, and
-  installing what Matt chooses.
-- Engineering decisions: `docs/tech-design.md` section 16, B1 to B12.
+- **Matt's answer to the first page:** every effect and the song sound the same as the browser game and the
+  loop's join is clean; the music itself is "not good enough", and the skill is to learn from reference songs
+  he named, two and then three more (`docs/decisions.md`).
+- **The study** of those five songs, measured bar by bar: `docs/research/acen-study.md`. The bass is the loudest
+  thing in them and comes in seven kinds; layers arrive every 8 bars; there are breakdowns and stretches of
+  bass and drums alone.
+- **For better songs:** ten new instruments (deep sub, rolling bass, rave stabs, a bright piano, a grittier
+  break kit), note dynamics, swing and track saturation in the song format, and arrangements
+  (`tools/audio/compose.py`, `tools/audio/arrangements/`) so a long song can be written and changed safely.
+- **The Acen song skill:** `.claude/skills/acen-songs/SKILL.md`.
+- **Three new takes**, A (104 BPM, bright, rolling bass), B (108 BPM, dark, rolling sub) and C (120 BPM, one-note
+  bass riff), are with Matt on the page "Chimera Wing music: three new takes"
+  (https://claude.ai/artifact/RBDn8xpAKuhuPVJSmjUMQy).
+- Still to come in this phase: his choice of songs, the effects for the first stages, and installing what he
+  chooses.
+- Engineering decisions: `docs/tech-design.md` section 16, B1 to B16.
 
 ## 2026-12-03: Phase A, foundations
 

@@ -4,7 +4,8 @@ A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for
 (Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
 
 **Where it stands:** Phase A (foundations) is built and Phase B (sound) is under way: the sound tool exists and
-matches the browser game's sound; songs and sound effects are being chosen on pages. There is no game to play
+matches the browser game's sound; new songs, written after a study of your five reference songs, are being
+chosen on pages. There is no game to play
 yet: the project opens to a blank screen. The first thing to look at comes at the end of Phase D, a ship flying
 on screen. The plan is in `docs/roadmap.md`.
 
@@ -59,7 +60,8 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/review/build_page.py` | Builds an approval page (pictures at x1 and x4, sounds, tables, choices) from a short description. Claude publishes it and sends you the link | `python tools\review\build_page.py <description.json>` |
 | `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved | `python tools\art\registry.py` |
 | `tools/audio/render.py` | The sound tool: turns a song file or a sound effect into an audio file under `tools\out\audio\`. `check` tests every sound data file against the rules. Claude | `python tools\audio\render.py song <song.json>`, `python tools\audio\render.py sfx shoot`, `python tools\audio\render.py check` |
-| `tools/audio/instruments.py` | The 27 instruments the sound tool plays, rebuilt from the browser game's; run it to list them. Claude | `python tools\audio\instruments.py` |
+| `tools/audio/compose.py` | Turns a song's arrangement (a short Python file in `tools/audio/arrangements/`, one per song) into its song file in `data\audio\songs\`. Claude | `python tools\audio\compose.py --all` |
+| `tools/audio/instruments.py` | The instruments the sound tool plays: the browser game's 27, and a second group made for the new songs (deep and rolling bass, rave stabs, a break kit); run it to list them. Claude | `python tools\audio\instruments.py` |
 | `tools/audio/engine.py` | The sound tool's voice, echo, filter and compressor (no command of its own). Claude | |
 | `tools/audio/legacy_capture.py` | Captures the browser game's own sound in a hidden Chrome, with no speakers involved, and measures the sound tool against it. Claude | `python tools\audio\legacy_capture.py`, then `python tools\audio\legacy_capture.py --compare` |
 | `tools/review/build_audio_page.py` | Builds an approval page of sounds: renders each song and effect named in a description, then builds the page. Claude publishes it and sends you the link | `python tools\review\build_audio_page.py <description.json>` |
