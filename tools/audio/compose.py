@@ -28,6 +28,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hifi
 import render
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,7 +42,16 @@ ECHO_104 = {"delay": 0.144, "fb": 0.35, "mix": 0.3, "tone": 3000}     # one step
 ECHO_108 = {"delay": 0.139, "fb": 0.35, "mix": 0.3, "tone": 3200}     # one step at 108 BPM
 
 __all__ = ["Arrangement", "Bar", "midi", "name", "up", "chord", "tones", "pat", "lanes", "roll", "seq", "rest", "steps_of",
-           "ECHO_104", "ECHO_108", "BAR"]
+           "parts", "join", "shift", "stretch", "thin", "echo_at", "ECHO_104", "ECHO_108", "BAR"]
+
+
+def echo_at(bpm: float, steps: int = 3, fb: float = 0.3, mix: float = 0.25, tone: float = 4000) -> dict:
+    """An echo in time with the song: `steps` sixteenths long, shortened by octaves of time until it fits the
+    longest delay the tool allows."""
+    delay = steps * 15 / bpm
+    while delay > 0.24:
+        delay /= 2
+    return {"delay": round(delay, 4), "fb": fb, "mix": mix, "tone": tone}
 
 
 def midi(note: str) -> int:
@@ -79,6 +89,77 @@ def rest(steps: int = BAR) -> str:
 
 def steps_of(text: str) -> int:
     return sum(int(tok.split(":")[1]) for tok in text.split())
+
+
+def parts(text: str) -> list[tuple[str, int, str]]:
+    """A bar's tokens as (head, steps, loudness suffix)."""
+    out = []
+    for tok in text.split():
+        head, steps, *loud = tok.split(":")
+        out.append((head, int(steps), f":{loud[0]}" if loud else ""))
+    return out
+
+
+def join(items: list[tuple[str, int, str]]) -> str:
+    """Tokens from (head, steps, loudness suffix), neighbouring rests made one."""
+    out: list[tuple[str, int, str]] = []
+    for head, steps, loud in items:
+        if steps <= 0:
+            continue
+        if head == "R" and out and out[-1][0] == "R":
+            out[-1] = ("R", out[-1][1] + steps, "")
+        else:
+            out.append((head, steps, "" if head == "R" else loud))
+    return " ".join(f"{h}:{n}{l}" for h, n, l in out)
+
+
+def shift(text: str, semitones: int) -> str:
+    """The same line moved by semitones (12 is an octave up)."""
+    return join([(h if h == "R" else "+".join(up(n, semitones) for n in h.split("+")), n, l) for h, n, l in parts(text)])
+
+
+def stretch(text: str) -> list[str]:
+    """One bar played at half speed, as two bars. A note that would cross the bar line stops at it."""
+    bars: list[list[tuple[str, int, str]]] = [[], []]
+    at = 0
+    for head, steps, loud in parts(text):
+        start, end = at * 2, (at + steps) * 2
+        at += steps
+        for b in (0, 1):
+            lo, hi = max(start, b * BAR), min(end, (b + 1) * BAR)
+            if hi > lo:
+                bars[b].append((head if lo == start else "R", hi - lo, loud))
+    return [join(b) for b in bars]
+
+
+def thin(text: str, keep: int = 4) -> str:
+    """The line with only the notes that start on every `keep`th step, each held until the next kept note or
+    the bar's end: the same tune said in fewer notes."""
+    at, kept = 0, []
+    for head, steps, loud in parts(text):
+        if head != "R" and at % keep == 0:
+            kept.append((at, head, loud))
+        at += steps
+    out, pos = [], 0
+    for i, (start, head, loud) in enumerate(kept):
+        end = kept[i + 1][0] if i + 1 < len(kept) else BAR
+        out += [("R", start - pos, ""), (head, end - start, loud)]
+        pos = end
+    return join(out + [("R", BAR - pos, "")])
+
+
+def unapproved(song: dict) -> list[str]:
+    """Every instrument the song uses that the owner has not approved (hifi.APPROVED), sorted."""
+    used = set()
+    for tr in song["tracks"]:
+        kit = render.KITS.get(tr["inst"])
+        for tok in render.tokens(tr):
+            borrowed, names, _, _ = render.parse_token(tok, kit or False)
+            if borrowed or not kit:
+                used.add(borrowed or tr["inst"])
+            else:
+                used |= {kit[n][0] if n in kit else "riser (Z)" for n in names}
+    return sorted(used - hifi.OK)
 
 
 def pat(pattern: str, head: str) -> str:
@@ -125,14 +206,19 @@ def lanes(**letters: str) -> str:
 
 
 def roll(low: str, shape: str) -> str:
-    """A rolling bass bar of single steps from one note and its octave: L the low note, H the octave above,
-    l and h the same but soft, . a rest. roll("E1", "LLHL") is "E1:1 E1:1 E2:1 E1:1"."""
-    high = up(low)
-    table = {"L": f"{low}:1", "H": f"{high}:1", "l": f"{low}:1:{SOFT}", "h": f"{high}:1:{SOFT}", ".": "R:1"}
-    try:
-        return " ".join(table[ch] for ch in shape)
-    except KeyError as e:
-        raise ValueError(f"{e} in the bass shape '{shape}': use L H l h .") from e
+    """A bass bar of single steps from one note: L the low note, H its octave, T the minor third above it, F the
+    fifth, S the flat seventh; the small letter is the same note soft; . a rest.
+    roll("E1", "LLHL") is "E1:1 E1:1 E2:1 E1:1"."""
+    semis = {"L": 0, "H": 12, "T": 3, "F": 7, "S": 10}
+    out = []
+    for ch in shape:
+        if ch == ".":
+            out.append(("R", 1, ""))
+        elif ch.upper() in semis:
+            out.append((up(low, semis[ch.upper()]), 1, f":{SOFT}" if ch.islower() else ""))
+        else:
+            raise ValueError(f"'{ch}' in the bass shape '{shape}': use L H T F S, their small letters, and .")
+    return join(out)
 
 
 def seq(notes: list[str], length: int = 1) -> str:
@@ -163,7 +249,7 @@ class Arrangement:
                  level: float = 1.0) -> None:
         """`level` scales every track's volume: one knob to bring a finished mix to the right loudness."""
         self.level = level
-        self.head = {"version": 1, "id": song_id, "title": title, "bpm": bpm, "loop": loop, "echo": dict(echo)}
+        self.head = {"version": 1, "id": song_id, "title": title, "bpm": bpm, "loop": loop, "chain": "clean", "echo": dict(echo)}
         if swing:
             self.head["swing"] = swing
         self.bars: list[Bar] = []
@@ -189,21 +275,23 @@ class Arrangement:
             if any(n != rest() for n in notes):
                 tracks.append({**options, "notes": notes})
         song = {**self.head, "tracks": tracks}
-        bad = render.song_problems(song)
+        bad = render.song_problems(song) + [f"'{n}' is not an instrument the owner approved (hifi.APPROVED)" for n in unapproved(song)]
         if bad:
             raise ValueError(f"{song['id']}: " + "; ".join(bad))
         return song
 
 
-def load(path: Path) -> dict:
-    """Runs an arrangement file and returns its song."""
+def load(path: Path) -> list[dict]:
+    """Runs an arrangement file and returns its songs: what `songs()` gives, or the one song of `song()`. The
+    first is named as the file is; the others are its versions, `<file>_<style>`."""
     spec = importlib.util.spec_from_file_location(f"arrangement_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    song = module.song()
-    if song["id"] != path.stem:
-        raise ValueError(f"{path.name}: the song's id is '{song['id']}', not the file's name")
-    return song
+    songs = module.songs() if hasattr(module, "songs") else [module.song()]
+    ids = [s["id"] for s in songs]
+    if not ids or ids[0] != path.stem or any(not i.startswith(path.stem + "_") for i in ids[1:]) or len(set(ids)) != len(ids):
+        raise ValueError(f"{path.name}: its songs are {ids}; the first must be '{path.stem}' and the rest '{path.stem}_<style>'")
+    return songs
 
 
 def text_of(song: dict) -> bytes:
@@ -220,13 +308,15 @@ def text_of(song: dict) -> bytes:
 
 
 def stale(folder: Path = ARRANGEMENTS, songs: Path = render.SONG_DIR) -> list[str]:
-    """Arrangements whose song file is missing or is not what they give now."""
-    out = []
+    """Songs whose file is missing or is not what its arrangement gives now, and song files no arrangement makes."""
+    out, made = [], set()
     for path in sorted(folder.glob("*.py")):
-        target = songs / f"{path.stem}.json"
-        if not target.is_file() or target.read_bytes().replace(b"\r\n", b"\n") != text_of(load(path)):
-            out.append(path.stem)
-    return out
+        for song in load(path):
+            made.add(song["id"])
+            target = songs / f"{song['id']}.json"
+            if not target.is_file() or target.read_bytes().replace(b"\r\n", b"\n") != text_of(song):
+                out.append(song["id"])
+    return out + sorted(p.stem for p in songs.glob("*.json") if p.stem not in made)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -239,14 +329,13 @@ def main(argv: list[str] | None = None) -> int:
         if a.check:
             old = stale()
             for song_id in old:
-                print(f"PROBLEM: data/audio/songs/{song_id}.json is not what tools/audio/arrangements/{song_id}.py gives")
+                print(f"PROBLEM: data/audio/songs/{song_id}.json is not what an arrangement in tools/audio/arrangements/ gives")
             print("song files match their arrangements" if not old else f"{len(old)} to rebuild (python tools/audio/compose.py --all)")
             return 1 if old else 0
         paths = sorted(ARRANGEMENTS.glob("*.py")) if a.all else [a.arrangement] if a.arrangement else []
         if not paths:
             ap.error("give an arrangement file, --all or --check")
-        for path in paths:
-            song = load(path)
+        for song in [s for path in paths for s in load(path)]:
             target = render.SONG_DIR / f"{song['id']}.json"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(text_of(song))

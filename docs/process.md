@@ -73,8 +73,10 @@ Songs and sound effects are note data (`data/audio/songs/<id>.json`, `data/audio
 instruments, echo and output chain; the same data always gives the same samples.
 
 1. Write or change the data, then `python tools/audio/render.py check`. A song is written as an arrangement
-   (`tools/audio/arrangements/<id>.py`) with the `acen-songs` skill, and `python tools/audio/compose.py --all`
-   writes its song file; the song file is never edited by hand (a test compares the two).
+   (`tools/audio/arrangements/<id>.py`: a song idea, played by a style from `tools/audio/styles.py`) with the
+   `acen-songs` skill, and its other moods with the `song-versions` skill; `python tools/audio/compose.py --all`
+   writes the song files, which are never edited by hand (a test compares them); `python tools/audio/measure.py`
+   must report no problem.
 2. Bring it to the owner on a page: a description with `takes` (`tools/review/build_audio_page.py`; its header
    has the format), published like any approval page. Page descriptions are kept in `tools/review/pages/`.
 3. Only what he chooses is rendered into `assets/audio/` and marked `approved` in the registry.

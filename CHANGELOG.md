@@ -4,6 +4,16 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-03: Phase B, sound (under way)
 
+- **Matt approved the instruments** (`docs/decisions.md`): two kicks, three snares, the round sub, three moving
+  basses, six melody instruments, three for chords. The list is enforced in code; the approved recordings are
+  in the repository (`tools/audio/samples/`, 3.3 MB).
+- **A new song on the spot, and versions of any song:** a song is now a short idea played by a style
+  (`tools/audio/styles.py`). Five styles: breakbeat (the game's main one), down-tempo, ambient, progressive,
+  drum and bass. Two skills: `acen-songs` writes a new idea, `song-versions` makes versions and adds styles.
+- **Songs are checked by numbers** with `python tools/audio/measure.py`.
+- **With Matt:** takes B, C and D and take B's four versions ("Chimera Wing music: three songs and four
+  versions", https://claude.ai/artifact/Gt6NyD6cZWfGzDGrtnP8GQ); the first stages' effects with a new laser and bomb ("Chimera Wing: the sound effects the
+  first stages need", https://claude.ai/artifact/1ud593hGrc3txjumQLDjz6).
 - **The phase plan**, `docs/designs/phase-b.md`: what the browser game's sound engine is, what the tool must
   reproduce, the song and effect formats, the tests, and what the code proved wrong in the design's notes.
 - **The sound tool** (`tools/audio/`): the browser game's 27 instruments, its voice (slide, bend, vibrato, swell,

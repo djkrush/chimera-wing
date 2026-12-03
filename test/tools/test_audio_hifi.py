@@ -1,6 +1,7 @@
 """The clean instruments and the clean output chain (tools/audio/hifi.py; engine.chain_clean, reverb, ducking).
-Tests that need a downloaded recording are skipped where tools/out/vcsl/ is empty (python tools/audio/hifi.py
---fetch fills it); the recordings the owner approves will be kept in the repository, and then none is skipped."""
+The recordings of the approved instruments are in the repository (tools/audio/samples/), so those tests always
+run. Only the audition page, which also plays the instruments he turned down, needs the download cache
+(python tools/audio/hifi.py --fetch) and is skipped without it."""
 import math
 import sys
 import unittest
@@ -17,7 +18,7 @@ import render
 
 SYNTH = ("kick_synth", "sub_pure", "sub_round", "bass_pluck", "bass_fm", "bass_square", "lead_saw", "lead_soft", "pad_saw",
          "pad_warm", "stab_major", "stab_minor")
-HAVE_RECORDINGS = hifi.local(hifi.DRUMS + "Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav").is_file()
+HAVE_REJECTED = (hifi.CACHE / hifi.DRUMS / "Snare Drum, Modern 3/Snare4_rimshot_v2_rr1_Mid.wav").is_file()
 
 
 def song(tracks: list[dict], loop: bool = False) -> dict:
@@ -76,16 +77,42 @@ class Instruments(unittest.TestCase):
         for name in ("kick_synth", "bass_fm", "pad_saw"):
             self.assertTrue(np.array_equal(hifi.build(name).zones[0].data, hifi.build(name).zones[0].data), name)
 
-    @unittest.skipUnless(HAVE_RECORDINGS, "recordings not downloaded")
+    def test_the_approved_list_is_the_owners_picks(self) -> None:
+        self.assertEqual(hifi.APPROVED["Kick drum"], ["kick_real", "kick_deep"])
+        self.assertEqual(hifi.APPROVED["Snare drum"], ["snare_crisp", "snare_fat", "snare_clap"])
+        self.assertEqual(hifi.APPROVED["Deep sub bass"], ["sub_round"])
+        self.assertEqual(hifi.APPROVED["Moving bass"], ["bass_pluck", "bass_fm", "bass_square"])
+        self.assertEqual(hifi.APPROVED["Melody"], ["grand", "piano_fm", "vibes", "glock", "lead_saw", "lead_soft"])
+        self.assertEqual(hifi.APPROVED["Chords"], ["grand", "pad_saw", "pad_warm"])
+        for role, names in hifi.APPROVED.items():
+            self.assertTrue(set(names) <= set(hifi.ROLES.get(role, hifi.EXTRAS)), role)
+        self.assertEqual(set(hifi.WAITING) & hifi.OK, set())
+        self.assertTrue(set(hifi.WAITING) <= set(hifi.EXTRAS))
+        self.assertEqual(hifi.kit_name("kick_deep", "snare_clap"), "kit_deep_clap")
+        text = (ROOT / "docs/decisions.md").read_text(encoding="utf-8")
+        listed = text[text.index("**Approved instruments"):]
+        for name in sorted(hifi.OK):
+            self.assertIn(f"`{name}`", listed, "docs/decisions.md, Approved instruments")
+
+    def test_every_approved_recording_is_in_the_repository(self) -> None:
+        for name in sorted(hifi.OK | set(hifi.WAITING)):
+            hifi.get(name)
+            for path in hifi.USES.get(name, ()):
+                self.assertTrue(hifi.kept(path).is_file(), f"{name}: {path} (python tools/audio/hifi.py --keep)")
+        files = sorted(hifi.KEPT.rglob("*.flac"))
+        used = {hifi.kept(p) for name in hifi.OK | set(hifi.WAITING) for p in hifi.USES.get(name, ())}
+        self.assertEqual(set(files), used, "a kept recording no approved instrument uses")
+        self.assertLess(sum(f.stat().st_size for f in files), 6e6)
+
     def test_a_recording_starts_at_its_sound_and_ends_faded(self) -> None:
-        for name in ("kick_real", "kick_deep", "snare_rim", "hh", "grand", "vibes"):
+        for name in ("kick_real", "kick_deep", "snare_fat", "hh", "grand", "vibes", "glock", "piano_fm"):
             for inst in hifi.get(name).zones:
                 self.assertFalse(inst.loop)
                 self.assertGreater(float(np.abs(inst.data[:480]).max()), 0.02, name)
                 self.assertEqual(float(inst.data[-1]), 0.0, name)
                 self.assertLessEqual(float(np.abs(inst.data).max()), 0.9001, name)
 
-    @unittest.skipUnless(HAVE_RECORDINGS, "recordings not downloaded")
+    @unittest.skipUnless(HAVE_REJECTED, "the turned-down candidates are not downloaded")
     def test_the_audition_page_is_sound(self) -> None:
         page = hifi.audition()
         self.assertEqual([c["id"] for c in page["cards"]], ["KICK", "SNARE", "SUB", "MOVING", "MELODY", "CHORDS", "ALL"])
@@ -146,13 +173,12 @@ class CleanChain(unittest.TestCase):
         late = slice(int(1.2 * 48000), int(1.8 * 48000))
         self.assertGreater(float(np.abs(wet[:, late]).max()), float(np.abs(dry[:, late]).max()) * 5 + 1e-6)
 
-    @unittest.skipUnless(HAVE_RECORDINGS, "recordings not downloaded")
     def test_the_bass_ducks_under_the_kick(self) -> None:
         def bass_alone(duck: float) -> np.ndarray:
-            with_kick = render.render_song(song([{"inst": "sub_pure", "duck": duck, "vol": 0.6, "notes": ["A1:16"]},
-                                                 {"inst": "kit_synth_crisp", "vol": 0.8, "notes": ["R:8 K:1 R:7"]}]), keep_tail=True)
-            kick_only = render.render_song(song([{"inst": "sub_pure", "vol": 0.6, "notes": ["R:16"]},
-                                                 {"inst": "kit_synth_crisp", "vol": 0.8, "notes": ["R:8 K:1 R:7"]}]), keep_tail=True)
+            with_kick = render.render_song(song([{"inst": "sub_round", "duck": duck, "vol": 0.6, "notes": ["A1:16"]},
+                                                 {"inst": "kit_deep_crisp", "vol": 0.8, "notes": ["R:8 K:1 R:7"]}]), keep_tail=True)
+            kick_only = render.render_song(song([{"inst": "sub_round", "vol": 0.6, "notes": ["R:16"]},
+                                                 {"inst": "kit_deep_crisp", "vol": 0.8, "notes": ["R:8 K:1 R:7"]}]), keep_tail=True)
             n = min(with_kick.shape[1], kick_only.shape[1])
             return with_kick[:, :n] - kick_only[:, :n]
         at_kick = slice(int(1.0 * 48000) + 480, int(1.0 * 48000) + 1920)

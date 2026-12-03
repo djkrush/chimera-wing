@@ -15,23 +15,28 @@ What is done, what is waiting on the owner, and what is next. A new session read
   kick, poor thin drums, a bad melody instrument). He approves every instrument, wants nothing of the old
   game's sound quality in the music, liked take B's rolling sub, and wants the bass to duck under the kick and
   the drums layered.
-- **Waiting on the owner:** his picks on "Chimera Wing music: choose the instruments"
-  (https://claude.ai/artifact/ExBbymjqkGuJyA1wtbowhT; made by `python tools/audio/hifi.py --audition`).
+- **His instrument picks** (2026-12-03, `docs/decisions.md`): two kicks, three snares, the round sub
+  ("perfect"), three moving basses, six melody instruments, three for chords; the layered clip is "the quality I
+  want". Built on them the same day: the approved list in code, the kept recordings, song ideas and five styles
+  (`tools/audio/styles.py`), the measuring tool, the two skills (`acen-songs`, `song-versions`), takes B, C and
+  D, and take B in four other styles.
+- **Waiting on the owner**, two pages:
+  1. "Chimera Wing music: three songs and four versions" (https://claude.ai/artifact/Gt6NyD6cZWfGzDGrtnP8GQ): one song each for the top-down and
+     side-view stages; a verdict on each version style; four percussion sounds (crash, ride bell, tom,
+     cowbell); whether the four styles are the set he meant. Also to confirm: "snare_flat" in his picks was read
+     as `snare_fat`.
+  2. "Chimera Wing: the sound effects the first stages need" (https://claude.ai/artifact/1ud593hGrc3txjumQLDjz6): keep, remake cleaner or wrong sound
+     for each effect; a take each for the Battloid laser and the bomb.
 - **Then, in Phase B, in this order:**
-  1. Record his approved instruments in `docs/decisions.md` under "Approved instruments"; copy the approved
-     recordings into `tools/audio/samples/` and commit them (decision B19), so no test skips.
-  2. Redo takes B and C on approved instruments only, clean chain, bass ducking, three or more drum tracks,
-     better break patterns (`tools/audio/arrangements/acen_b.py`, `acen_c.py` still use the old ones).
-  3. Build what he asked for on 2026-12-03: a skill or set of skills that writes a new song on the spot (so no
-     song is reused, with one feel through the game) and makes down-tempo, ambient, progressive and drum and
-     bass versions of any song idea. Plan: keep an idea (home note, chords, motif, bass shape) apart from a
-     style (tempo, beat, layers, form) in `tools/audio/compose.py`, one skill per style or one with a section
-     each. The Last Shogunate's `melodic-progressive` skill is the guide for how versions were described.
-  4. A page of takes; he picks one song for the top-down stage and one for the side-view stage.
-  5. A page of the effects the first stages need (plan section 6). Ask whether the effects, which he judged
-     "the same" as the old game, should also be remade cleaner.
-  6. `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he chooses; walk the exit
-     check; stop. Do not start Phase C.
+  1. Record his answers in `docs/decisions.md`. Act on them: more takes if neither song is chosen (a new idea
+     with the `acen-songs` skill); approved percussion into `hifi.APPROVED`, then crashes and tom fills in the
+     styles; effects he wants cleaner remade on clean sources and brought on a page.
+  2. Stage start, clear and fail jingles in the chosen songs' keys (a one-shot style in `styles.py`), on a page.
+  3. `tools/audio/install.py` and `test/unit/test_audio_assets.gd`; install only what he chose into
+     `assets/audio/`, mark it `approved` in the registry.
+  4. Clean-up once songs are chosen (decision B27): remove the second instrument group, `drive`, and the
+     turned-down clean instruments with their tests; delete the takes he did not pick.
+  5. Walk the exit check item by item; stop. Do not start Phase C.
 
 ## Open
 

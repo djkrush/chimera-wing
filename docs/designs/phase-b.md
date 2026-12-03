@@ -480,3 +480,40 @@ for new songs. Added in answer:
 
 Still to build, in his words a "skill or set of skills" that can "create a new song on the spot" and make
 "down-tempo, ambient, progressive, and drum and bass versions of any song idea": after the instruments.
+
+## 12. After the instrument page (2026-12-03)
+
+He approved two kicks, three snares, the round sub, three moving basses, six melody instruments and three for
+chords, and said of the layered clip "This is the quality I want" (`docs/decisions.md` has his words and the
+list). Section 11's last paragraph is now built:
+
+*   `hifi.APPROVED` and `hifi.WAITING` (four percussion sounds he has not heard). `compose.py` refuses a song
+    that uses anything not approved. `python tools/audio/hifi.py --keep` keeps the approved recordings in
+    `tools/audio/samples/` (3.3 MB), so renders and tests need no network.
+*   `tools/audio/styles.py`: `Idea` (home, minor, bpm, chords, turn, motif, answer, bass, riff, beat, sounds;
+    `Idea.problems()` gives its rules) and five styles, each a function from an idea to a song:
+
+| Style | Tempo | Bars | What it is |
+|---|---|---|---|
+| `breakbeat` | the idea's, 104 to 121 | 64 | The main style: opening, break, the rolling sub, bass and drums alone, breakdown, return |
+| `downtempo` | 0.8 of it, 84 to 96, swung | 56 | A lazy break, vibes, warm pad, soft square bass |
+| `ambient` | 0.66 of it, 68 to 80 | 40 | No drums; pads, held sub, the tune at half speed |
+| `progressive` | 122 to 126 | 72 | A kick on every beat, long builds, a 16-bar breakdown |
+| `dnb` | 172 | 96 | A two-step break, the tune at half speed |
+
+*   An arrangement file is now an idea and `songs()`; `versions(IDEA)` gives the song and its four versions as
+    `<id>.json` and `<id>_<style>.json`. `compose.py` gained `parts`, `join`, `shift`, `stretch`, `thin`,
+    `echo_at`, and three more bass letters in `roll` (`T` minor third, `F` fifth, `S` flat seventh).
+*   `tools/audio/measure.py`: the numeric checks as a tool.
+*   Two skills: `acen-songs` (write a new idea) and `song-versions` (versions, and how to add a style).
+*   Takes B and C redone as ideas, take D written new; take B in all four other styles.
+*   Four new effects in `data/audio/sfx.json` for the two sounds section 6 calls new: `laser`, `laserThin`,
+    `bomb`, `bombFlat` (first-bank instruments, like the other effects).
+*   Tests: `test/tools/test_audio_styles.py`; approvals and kept recordings in `test_audio_hifi.py`; the new
+    vocabulary in `test_audio_compose.py`.
+*   Pages with him: "Chimera Wing music: three songs and four versions" (https://claude.ai/artifact/Gt6NyD6cZWfGzDGrtnP8GQ) and "Chimera Wing: the sound
+    effects the first stages need" (https://claude.ai/artifact/1ud593hGrc3txjumQLDjz6).
+
+One correction to section 6: it says the owner chooses each effect "on the effects page" from the browser
+game's effect. The effects page now also asks, per effect, whether it should be remade cleaner, since the
+music left the old game's sound behind and the effects have not.

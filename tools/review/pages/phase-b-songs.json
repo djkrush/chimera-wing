@@ -1,0 +1,251 @@
+{
+ "title": "Chimera Wing music: three songs and four versions",
+ "intro": "These use only the instruments you approved, through the clean path, with nothing driven. The bass ducks under the kick. Drums are on three or four tracks at once (kick, snare and ghost notes; hats; shaker, tambourine and conga; hand claps in the fullest parts).\n\nHow they were made is new. A song is now a short idea (home note, chords, a four-bar tune and its answer, a bass shape, a chord rhythm, a drum break) played by a style (the form, the layering, the instruments). A new song is a new idea of about twenty lines, so the game never has to reuse one, and every song shares one feel. Any idea also plays in four other styles: down-tempo, ambient, progressive, and drum and bass.\n\nThe tunes, bass lines and breaks are my own; nothing is taken from your training tracks or any other song.\n\nI cannot hear. These were written from the study and checked by numbers (no clipping, the low end leads, something changes every 8 bars, the loop joins). Nobody has listened to them. Tell me plainly what is wrong.\n\nI need one song for the top-down stage and one for the side-view stage. If none is right yet, say what to change and I will bring more: a new song now takes minutes.\n\nThere is no crash cymbal and no tom in these, because you have not heard those yet: they are in the last music card. Nothing here costs money.",
+ "cards": [
+  {
+   "id": "B",
+   "heading": "Take B: 108 BPM, A minor, dark",
+   "text": "The rolling sub you called very good, now on the round sub with a plucked bass an octave above. Opening on piano chords; the break at 0:18; the rolling sub from 0:36; the tune (saw lead) at 0:53; bass and drums alone at 1:11; the breakdown turns to A major at 1:29; everything returns at 1:47.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b.json",
+     "caption": "Take B, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "C",
+   "heading": "Take C: 120 BPM, G major, bright",
+   "text": "A one-note bass riff with a single colour note, on the sub with an FM bass above. Real kick, deep snare. The tune is on the synth piano. Break at 0:16; riff from 0:32; tune at 0:48; bass and drums alone at 1:04; an eerie breakdown at 1:20; return at 1:36.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_c.json",
+     "caption": "Take C, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "D",
+   "heading": "Take D: 114 BPM, D minor (new)",
+   "text": "Written new this session to show a song made on the spot. A falling tune on the soft lead; a bass with gaps that jumps to the fifth; snare with a clap. Break at 0:17; bass from 0:34; tune at 0:51; bass and drums alone at 1:07; the breakdown opens to F major at 1:24; return at 1:41.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_d.json",
+     "caption": "Take D, one loop"
+    }
+   ],
+   "choices": [
+    "Use for the top-down stage",
+    "Use for the side-view stage",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V1",
+   "heading": "Take B as down-tempo (86 BPM)",
+   "text": "The same chords, tune and bass shape, slow and swung: real kick and deep snare, the tune on vibraphone, a warm pad, a soft square bass. For briefings, the carrier, a calm stretch.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_downtempo.json",
+     "caption": "Take B, down-tempo"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V2",
+   "heading": "Take B as ambient (71 BPM, no drums)",
+   "text": "Pads, a held sub, slow piano notes, the tune at half speed on vibraphone with glockenspiel answering; a soft shaker in the middle. For the map, story screens, an ending.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_ambient.json",
+     "caption": "Take B, ambient"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V3",
+   "heading": "Take B as progressive (123 BPM)",
+   "text": "A kick on every beat with a clap and open hats between; the bass plays between the kicks; a long build. The tune is first heard whole on piano in the breakdown (1:02 to 1:33), then on the lead.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_progressive.json",
+     "caption": "Take B, progressive"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "V4",
+   "heading": "Take B as drum and bass (172 BPM)",
+   "text": "A two-step break at 172 with the tune at half speed over it, so the tune moves at the pace you know while the drums run fast. The drop is at 0:22; a breakdown at 1:07; the second drop at 1:29. For bosses and escapes.",
+   "takes": [
+    {
+     "song": "data/audio/songs/take_b_dnb.json",
+     "caption": "Take B, drum and bass"
+    }
+   ],
+   "choices": [
+    "This style works",
+    "Right direction, needs work",
+    "Wrong direction"
+   ]
+  },
+  {
+   "id": "PERC",
+   "heading": "Four percussion sounds you have not heard",
+   "text": "Recordings from the same library. Each is played alone twice, then inside the break. Write the names you approve in the notes. With a crash I can mark the start of a section; with toms I can write proper fills.",
+   "takes": [
+    {
+     "song_data": {
+      "version": 1,
+      "id": "perc_cym_crash",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "C:8 C:8",
+         "C:1 R:1 h:1:60 R:1 S:1 R:1 H:1 G:1:60 R:1 G:1:50 K:1 R:1 S:1 R:1 H:1 G:1:60",
+         "K:1 R:1 h:1:60 R:1 S:1 R:1 H:1 G:1:60 R:1 G:1:50 K:1 R:1 S:1 R:1 H:1 G:1:60"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "cym_crash: a cymbal crash"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "perc_cym_ride",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "Y:4 Y:4 Y:4 Y:4",
+         "K+Y:1 R:1 Y:1 R:1 S+Y:1 R:1 Y:1 R:1 Y:1 R:1 K+Y:1 R:1 S+Y:1 R:1 Y:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "cym_ride: the bell of a cymbal"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "perc_tom_real",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "T:4 L:4 T:2 T:2 L:4",
+         "K:1 R:1 h:1:60 R:1 S:1 R:1 H:1 G:1:60 T:1 T:1 L:1 L:1 S:1 T:1 L:1 L:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "tom_real: a tom, high and low"
+    },
+    {
+     "song_data": {
+      "version": 1,
+      "id": "perc_cowbell",
+      "bpm": 108,
+      "loop": false,
+      "chain": "clean",
+      "echo": {
+       "delay": 0.1389,
+       "fb": 0.3,
+       "mix": 0.25,
+       "tone": 4000
+      },
+      "tracks": [
+       {
+        "inst": "kit_deep_crisp",
+        "vol": 0.8,
+        "notes": [
+         "B:4 B:4 B:2 B:2 B:4",
+         "K+B:1 R:1 h:1:60 B:1 S:1 R:1 B:1 G:1:60 R:1 G:1:50 K+B:1 R:1 S:1 B:1 H:1 R:1"
+        ]
+       }
+      ]
+     },
+     "normalize": 0.7,
+     "caption": "cowbell"
+    }
+   ],
+   "choices": [
+    "I have marked the ones I approve in the notes",
+    "None of these"
+   ]
+  },
+  {
+   "id": "SKILL",
+   "heading": "The versions: is this the set you meant?",
+   "text": "You asked for a skill or set of skills that writes a new song on the spot and makes down-tempo, ambient, progressive and drum and bass versions of any idea. There are now two skills: one writes a new song idea, one makes versions and says how to add a style. Is a style missing?",
+   "choices": [
+    "These four styles are the set",
+    "Add a style (say which in the notes)",
+    "Not what I meant (say in the notes)"
+   ]
+  }
+ ]
+}

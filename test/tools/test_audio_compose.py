@@ -1,4 +1,4 @@
-"""The vocabulary for writing songs and the command that turns an arrangement into a song file
+"""The vocabulary for writing songs and the command that turns an arrangement into song files
 (tools/audio/compose.py)."""
 import json
 import sys
@@ -16,10 +16,14 @@ SMALL = '''from compose import *
 def song():
     a = Arrangement("small", "Small", bpm=104, echo=ECHO_104, swing=0.1, level=0.5)
     a.section("one", ["E", "A"])
-    a.track("kit2", lambda b: lanes(K="x.......x.......", S="....x.......x..."), vol=0.8, drive=2)
-    a.track("subdeep", lambda b: f"{b.chord}1:12 R:4" if b.first else None, vol=0.6)
-    a.track("lead", lambda b: None)
+    a.track("kit_deep_crisp", lambda b: lanes(K="x.......x.......", S="....x.......x..."), vol=0.8)
+    a.track("sub_round", lambda b: f"{b.chord}1:12 R:4" if b.first else None, vol=0.6, duck=0.6)
+    a.track("grand", lambda b: None)
     return a.build()
+'''
+TWO = SMALL.replace("def song():", "def one(song_id):").replace('"small"', "song_id") + '''
+def songs():
+    return [one("small"), one("small_slow")]
 '''
 
 
@@ -36,6 +40,12 @@ class Notes(unittest.TestCase):
         self.assertEqual(chord("A3", "min"), "A3+C4+E4")
         self.assertEqual(chord("A3", "min", 1), "C4+E4+A4")
         self.assertEqual(chord("C4"), "C4+E4+G4")
+
+    def test_an_echo_in_time_fits_the_tools_limit(self) -> None:
+        self.assertEqual(compose.echo_at(120)["delay"], 0.1875)          # three sixteenths
+        self.assertEqual(compose.echo_at(71)["delay"], round(3 * 15 / 71 / 4, 4))
+        for bpm in (68, 86, 108, 124, 172):
+            self.assertEqual(render.echo_problems(compose.echo_at(bpm), "x"), [])
 
 
 class Rhythm(unittest.TestCase):
@@ -54,13 +64,39 @@ class Rhythm(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differ in length"):
             lanes(K="x.", H="x")
 
-    def test_a_rolling_bass_bar(self) -> None:
+    def test_a_bass_bar_from_one_note(self) -> None:
         self.assertEqual(roll("E1", "LLH.lh"), "E1:1 E1:1 E2:1 R:1 E1:1:55 E2:1:55")
+        self.assertEqual(roll("A1", "LTFS..t"), "A1:1 C2:1 E2:1 G2:1 R:2 C2:1:55")
         with self.assertRaises(ValueError):
             roll("E1", "LLX")
 
     def test_a_run_of_notes(self) -> None:
         self.assertEqual(seq(["E5", "G#5", "R"], 2), "E5:2 G#5:2 R:2")
+
+
+class Lines(unittest.TestCase):
+    TUNE = "A4:3 C5:1 E5:2 A5:4 G5:2:70 E5:4"
+
+    def test_tokens_come_apart_and_go_back(self) -> None:
+        self.assertEqual(compose.parts("A4:3 R:1 C5+E5:2:70"), [("A4", 3, ""), ("R", 1, ""), ("C5+E5", 2, ":70")])
+        self.assertEqual(compose.join(compose.parts(self.TUNE)), self.TUNE)
+        self.assertEqual(compose.join([("R", 2, ""), ("R", 3, ""), ("C4", 0, ""), ("C4", 1, "")]), "R:5 C4:1")
+
+    def test_a_line_moves_by_semitones(self) -> None:
+        self.assertEqual(compose.shift("A4:3 R:1 C5+E5:2:70", 12), "A5:3 R:1 C6+E6:2:70")
+        self.assertEqual(compose.shift(compose.shift(self.TUNE, 7), -7), self.TUNE)
+
+    def test_a_bar_at_half_speed_is_two_bars(self) -> None:
+        first, second = compose.stretch(self.TUNE)
+        self.assertEqual(first, "A4:6 C5:2 E5:4 A5:4")           # the A5 would cross the line: it stops there
+        self.assertEqual(second, "R:4 G5:4:70 E5:8")
+        self.assertEqual((compose.steps_of(first), compose.steps_of(second)), (16, 16))
+
+    def test_a_line_said_in_fewer_notes(self) -> None:
+        self.assertEqual(compose.thin(self.TUNE), "A4:4 E5:8 E5:4")
+        self.assertEqual(compose.thin(self.TUNE, 8), "A4:16")
+        self.assertEqual(compose.thin("R:2 C5:14"), "R:16")
+        self.assertEqual(compose.steps_of(compose.thin("R:4 C5:4 R:4 D5:4")), 16)
 
 
 class Arranging(unittest.TestCase):
@@ -76,8 +112,8 @@ class Arranging(unittest.TestCase):
     def test_a_bar_of_the_wrong_length_is_refused_with_its_place(self) -> None:
         a = Arrangement("x", "X", 104, compose.ECHO_104)
         a.section("one", ["E"])
-        a.track("sub", lambda b: "E1:15")
-        with self.assertRaisesRegex(ValueError, "sub, one bar 1: 15 steps"):
+        a.track("sub_round", lambda b: "E1:15")
+        with self.assertRaisesRegex(ValueError, "sub_round, one bar 1: 15 steps"):
             a.build()
 
     def test_a_bad_song_is_refused(self) -> None:
@@ -87,13 +123,31 @@ class Arranging(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no such instrument"):
             a.build()
 
+    def test_an_instrument_the_owner_has_not_approved_is_refused(self) -> None:
+        for inst, notes, name in (("sub_pure", "E1:16", "sub_pure"), ("lead", "E4:16", "lead"), ("kit_synth_crisp", "K:16", "kick_synth"),
+                                  ("kit_deep_crisp", "C:16", "cym_crash"), ("kit_deep_rim", "S:16", "snare_rim"),
+                                  ("grand", "stab_major@C3:16", "stab_major"), ("kit_deep_crisp", "Z:16", "riser")):
+            a = Arrangement("x", "X", 104, compose.ECHO_104)
+            a.section("one", ["E"])
+            a.track(inst, lambda b, notes=notes: notes)
+            with self.assertRaisesRegex(ValueError, f"'{name}.*not an instrument the owner approved", msg=inst):
+                a.build()
+
+    def test_a_new_song_goes_through_the_clean_chain(self) -> None:
+        a = Arrangement("x", "X", 104, compose.ECHO_104)
+        a.section("one", ["E"])
+        a.track("kit_real_fat", lambda b: "K+H:4 S+A:4 G+M:4 N+P+O+h:4")
+        song = a.build()
+        self.assertEqual(song["chain"], "clean")
+        self.assertEqual(compose.unapproved(song), [])
+
 
 class Command(unittest.TestCase):
     def test_an_arrangement_becomes_a_song_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             (tmp / "small.py").write_text(SMALL, encoding="utf-8")
-            song = compose.load(tmp / "small.py")
+            (song,) = compose.load(tmp / "small.py")
             self.assertEqual(render.song_problems(song, "small"), [])
             self.assertEqual((song["swing"], len(song["tracks"])), (0.1, 2))          # the silent track is left out
             self.assertEqual([t["vol"] for t in song["tracks"]], [0.4, 0.3])          # level scales every track
@@ -104,15 +158,24 @@ class Command(unittest.TestCase):
             self.assertEqual(compose.stale(tmp, tmp), ["small"])
             (tmp / "small.json").write_bytes(text)
             self.assertEqual(compose.stale(tmp, tmp), [])
+            (tmp / "left_over.json").write_bytes(text)                               # a song file nothing makes
+            self.assertEqual(compose.stale(tmp, tmp), ["left_over"])
             (tmp / "other.py").write_text(SMALL, encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "not the file's name"):
+            with self.assertRaisesRegex(ValueError, "the first must be 'other'"):
                 compose.load(tmp / "other.py")
 
-    def test_the_repositorys_arrangements_build(self) -> None:
-        for path in sorted(compose.ARRANGEMENTS.glob("*.py")):
-            song = compose.load(path)
-            self.assertEqual(render.song_steps(song) % 16, 0, path.stem)
-            self.assertTrue(song["loop"], path.stem)
+    def test_an_arrangement_may_give_a_song_and_its_versions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "small.py").write_text(TWO, encoding="utf-8")
+            self.assertEqual([s["id"] for s in compose.load(tmp / "small.py")], ["small", "small_slow"])
+            self.assertEqual(compose.stale(tmp, tmp), ["small", "small_slow"])
+            (tmp / "small.py").write_text(TWO.replace("small_slow", "slow"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "the rest 'small_<style>'"):
+                compose.load(tmp / "small.py")
+
+    def test_the_repositorys_song_files_are_what_their_arrangements_give(self) -> None:
+        self.assertEqual(compose.stale(), [], "run: python tools/audio/compose.py --all")
 
 
 if __name__ == "__main__":

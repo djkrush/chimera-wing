@@ -5,6 +5,8 @@ new music. Nothing here imitates the browser game's sound (that is tools/audio/i
   python tools/audio/hifi.py --fetch         download every recording the instruments use into tools/out/vcsl/
   python tools/audio/hifi.py --audition      write tools/review/pages/phase-b-instruments.json, the page on which
                                              the owner hears each candidate and approves the ones songs may use
+  python tools/audio/hifi.py --keep          copy the recordings of the approved (and waiting) instruments into
+                                             tools/audio/samples/, cut to the part that is used
 
 Why: the owner's verdict on the first new takes (2026-12-03, docs/decisions.md): the bass was distorted, the
 drums were poor and thin, the melody's instrument was not acceptable, and "I am not trying to reproduce the
@@ -14,7 +16,9 @@ Versilian Community Sample Library (https://github.com/sgossner/VCSL), which its
 domain (CC0); basses, leads and pads are synthesized cleanly, with no drive and no clipping.
 
 A recording is downloaded once (tools/out/vcsl/, not in git). Recordings the owner approves are then kept in
-the repository under tools/audio/samples/ so a render never needs the network; that folder is looked in first.
+the repository under tools/audio/samples/ (mono, 48 kHz, 16-bit FLAC, only the seconds an instrument uses) so a
+render never needs the network; that folder is looked in first. APPROVED is his list (docs/decisions.md):
+tools/audio/compose.py refuses a song that uses anything else.
 An instrument is a list of zones (one sample per pitch region); `get(name).pick(hz)` gives the zone for a note.
 """
 import argparse
@@ -55,13 +59,23 @@ class Zones:
 
 
 # ---- recordings ------------------------------------------------------------------------------------------------
+KEEP_SECONDS = 3.1          # no instrument uses more of a recording than this
+USES: dict[str, set[str]] = {}       # instrument: the recordings it was built from
+_building: list[str] = []
+
+
+def kept(path: str) -> Path:
+    return (KEPT / path).with_suffix(".flac")
+
+
 def local(path: str) -> Path:
     """Where a recording is on disk: the repository's kept copy if there is one, else the download cache."""
-    kept = KEPT / path
-    return kept if kept.is_file() else CACHE / path
+    return kept(path) if kept(path).is_file() else CACHE / path
 
 
 def fetch(path: str) -> Path:
+    if _building:
+        USES.setdefault(_building[-1], set()).add(path)
     target = local(path)
     if not target.is_file():
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -75,14 +89,35 @@ def fetch(path: str) -> Path:
 def recording(path: str, seconds: float, start_db: float = -34.0) -> np.ndarray:
     """A recording as mono at 48 kHz: the silence before the sound cut off, at most `seconds` long with a short
     fade at the end, peak 0.9."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(fetch(path)), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
-                         check=True, capture_output=True).stdout
-    x = np.frombuffer(raw, dtype="<f4").astype(np.float64)
-    first = int(np.argmax(np.abs(x) > 10 ** (start_db / 20) * np.abs(x).max()))
-    x = x[max(0, first - 24):][:int(seconds * SR)].copy()
+    x = decoded(fetch(path))
+    x = x[onset(x, start_db):][:int(seconds * SR)].copy()
     fade = min(len(x), int(0.03 * SR))
     x[len(x) - fade:] *= np.linspace(1, 0, fade)
     return x * (0.9 / (np.abs(x).max() or 1))
+
+
+def decoded(file: Path) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(file), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype="<f4").astype(np.float64)
+
+
+def onset(x: np.ndarray, start_db: float = -34.0) -> int:
+    """The sample a recording is used from: 24 before it first comes within start_db of its peak."""
+    return max(0, int(np.argmax(np.abs(x) > 10 ** (start_db / 20) * np.abs(x).max())) - 24)
+
+
+def keep(path: str) -> Path:
+    """Writes the used part of a downloaded recording into the repository. The peak is kept inside the part, so
+    the onset is found at the same sample again."""
+    x = decoded(CACHE / path) if (CACHE / path).is_file() else decoded(fetch(path))
+    part = x[onset(x):][:int(KEEP_SECONDS * SR)]
+    part = part * (0.98 / (np.abs(part).max() or 1))
+    target = kept(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "flac", "-sample_fmt", "s16",
+                    "-bitexact", "-map_metadata", "-1", str(target)], input=part.astype("<f8").tobytes(), check=True)
+    return target
 
 
 def norm(x: np.ndarray, peak: float = 0.9) -> np.ndarray:
@@ -275,8 +310,40 @@ _BUILT: dict[str, Zones] = {}
 
 def get(name: str) -> Zones:
     if name not in _BUILT:
-        _BUILT[name] = build(name)
+        _building.append(name)
+        try:
+            _BUILT[name] = build(name)
+        finally:
+            _building.pop()
     return _BUILT[name]
+
+
+# The owner's picks on the instrument page, 2026-12-03 (docs/decisions.md, "Approved instruments"), by the job
+# he approved each for. A song uses nothing else (compose.unapproved).
+APPROVED = {
+    "Kick drum": ["kick_real", "kick_deep"],
+    "Snare drum": ["snare_crisp", "snare_fat", "snare_clap"],
+    "Deep sub bass": ["sub_round"],
+    "Moving bass": ["bass_pluck", "bass_fm", "bass_square"],
+    "Melody": ["grand", "piano_fm", "vibes", "glock", "lead_saw", "lead_soft"],
+    "Chords": ["grand", "pad_saw", "pad_warm"],
+    # He heard these only inside "Several together" and the snare card, and said of it "This is the quality I want".
+    "Percussion": ["ghost", "hh", "hh_soft", "hh_open", "shaker", "tamb", "conga", "handclap"],
+}
+WAITING = ["cym_crash", "cym_ride", "tom_real", "cowbell"]       # not heard by him yet: on the next page
+OK = frozenset(n for group in APPROVED.values() for n in group)
+
+
+def kit_name(kick: str, snare: str) -> str:
+    return f"kit_{kick.removeprefix('kick_')}_{snare.removeprefix('snare_')}"
+
+
+def keep_all() -> list[Path]:
+    out = []
+    for name in sorted(OK | set(WAITING)):
+        get(name)
+        out += [keep(path) for path in sorted(USES.get(name, ()))]
+    return sorted(set(out))
 
 
 def sources() -> list[str]:
@@ -360,8 +427,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="The clean instruments.")
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--audition", action="store_true")
+    ap.add_argument("--keep", action="store_true")
     a = ap.parse_args(argv)
     try:
+        if a.keep:
+            files = keep_all()
+            print(f"{len(files)} recordings, {sum(f.stat().st_size for f in files) / 1e6:.1f} MB, in {KEPT.relative_to(ROOT).as_posix()}/")
+            return 0
         if a.audition:
             target = ROOT / "tools/review/pages/phase-b-instruments.json"
             target.write_bytes((json.dumps(audition(), indent=1) + "\n").encode("utf-8"))
@@ -369,7 +441,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         for name in NAMES:
             z = get(name)
-            print(f"{name:<13}{len(z.zones)} zone{'s' if len(z.zones) > 1 else ' '}  {z.about}")
+            state = "approved" if name in OK else "waiting " if name in WAITING else "no      "
+            print(f"{name:<13}{state}  {len(z.zones)} zone{'s' if len(z.zones) > 1 else ' '}  {z.about}")
         if a.fetch:
             print(f"{len(sources())} recordings in {CACHE.relative_to(ROOT).as_posix()}/")
         return 0

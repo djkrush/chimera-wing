@@ -83,9 +83,10 @@ A planet is four missions (`docs/GDD.md`).
   `Play Chimera Wing.cmd` runs that build. `python tools/build_stamp.py --print` shows the stamp.
 - Approval page: `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`.
 - Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`).
-- New music uses only instruments the owner approved (`docs/decisions.md`), from `tools/audio/hifi.py`, clean chain.
-- Songs are written with the `acen-songs` skill: an arrangement in `tools/audio/arrangements/<id>.py`, then
-  `python tools/audio/compose.py --all` writes `data/audio/songs/<id>.json` (never edit that file by hand).
+- New music uses only instruments the owner approved (`hifi.APPROVED`, `docs/decisions.md`); `compose.py` refuses others.
+- A song is an idea in `tools/audio/arrangements/<id>.py` (skill `acen-songs`) played by a style in
+  `tools/audio/styles.py`; other moods of it are versions (skill `song-versions`). `python tools/audio/compose.py
+  --all` writes `data/audio/songs/*.json` (never edit those); `python tools/audio/measure.py <song.json>` checks one.
 - Sound: `python tools/audio/render.py song <song.json>` / `sfx <name>` / `check` (output in `tools/out/audio/`);
   a page of sounds `python tools/review/build_audio_page.py <description.json>`; the browser game's own sound
   `python tools/audio/legacy_capture.py` (`--compare` measures the tool against it).

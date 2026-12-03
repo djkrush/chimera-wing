@@ -159,4 +159,52 @@ of any song idea. This game will need a skill or set of skills that can do the s
 | The game needs a new song for each place, written on the spot, with one feel throughout; and down-tempo, ambient, progressive and drum and bass versions of any song idea, from a skill or a set of skills. | Not built yet: `docs/roadmap.md` "Now" |
 | (Claude's reading) "See if you can learn anything from The Last Shogunate" is leave to use its method, not its files: recordings from the public-domain VCSL library layered with clean synthesis, a hall reverb, ducking under the kick. | Written new in `tools/audio/hifi.py` and `tools/audio/engine.py` |
 
-**Approved instruments:** none yet. His picks from the instrument page are recorded here when he gives them.
+## 2026-12-03: Phase B, the instruments
+
+Page: "Chimera Wing music: choose the instruments" (https://claude.ai/artifact/ExBbymjqkGuJyA1wtbowhT; description
+`tools/review/pages/phase-b-instruments.json`). His answers, as pasted:
+
+| Card | His answer |
+|---|---|
+| KICK | "I have marked the ones I approve in the notes \| kick_real and kick_deep are acceptable" |
+| SNARE | "I have marked the ones I approve in the notes \| snare_crisp, snare_flat, and snare_clap are acceptable" |
+| SUB | "I have marked the ones I approve in the notes \| sub_round is perfect" |
+| MOVING | "I have marked the ones I approve in the notes \| bass_pluck, bass_fm, and bass_square are all acceptable" |
+| MELODY | "I have marked the ones I approve in the notes \| grand, piano_fm, vibes, glock, lead_saw, and lead_soft are all approved" |
+| CHORDS | "I have marked the ones I approve in the notes \| grand, pad_saw, and pad_warm are all approved" |
+| ALL (several together) | "This is the quality I want" |
+
+**Approved instruments** (the list in code is `hifi.APPROVED`; `tools/audio/compose.py` refuses a song that uses
+anything else, and a test checks this list against it):
+
+| Job | Approved |
+|---|---|
+| Kick drum | `kick_real`, `kick_deep` |
+| Snare drum | `snare_crisp`, `snare_fat`, `snare_clap` |
+| Deep sub bass | `sub_round` ("perfect") |
+| Moving bass | `bass_pluck`, `bass_fm`, `bass_square` |
+| Melody | `grand`, `piano_fm`, `vibes`, `glock`, `lead_saw`, `lead_soft` |
+| Chords | `grand`, `pad_saw`, `pad_warm` |
+| Percussion (Claude's reading, below) | `ghost`, `hh`, `hh_soft`, `hh_open`, `shaker`, `tamb`, `conga`, `handclap` |
+
+Claude's readings, not his words:
+
+- "snare_flat" is `snare_fat`: the page had no snare of that name, and the fat snare is the only one it could be.
+  Asked back in the session's report; if it is wrong the snare comes out.
+- Percussion: the ghost snare, the three hi-hats, the shaker, the tambourine and the conga were heard only
+  inside "Several together", of which he said "This is the quality I want", and the hand clap inside
+  `snare_clap`. They are used on that footing.
+- Not approved, so not used: `kick_synth`, `snare_rim`, `sub_pure`, `epiano_fm`, `stab_major`, `stab_minor`;
+  `piano_fm` for chords (he named it for melody only).
+- Not heard by him yet, so not used: `cym_crash`, `cym_ride`, `tom_real`, `cowbell`. They are on the songs page.
+
+## 2026-12-03: Phase B, three songs with versions, and the effects (waiting)
+
+Two pages are with him; his answers go here.
+
+- "Chimera Wing music: three songs and four versions" (https://claude.ai/artifact/Gt6NyD6cZWfGzDGrtnP8GQ; description
+  `tools/review/pages/phase-b-songs.json`): takes B, C and D as breakbeat songs, take B as down-tempo, ambient,
+  progressive and drum and bass, four percussion sounds, and whether the four styles are the set he meant.
+- "Chimera Wing: the sound effects the first stages need" (https://claude.ai/artifact/1ud593hGrc3txjumQLDjz6; description
+  `tools/review/pages/phase-b-effects.json`): for each effect keep, remake cleaner or wrong sound; two new
+  effects (Battloid laser, the bomb) with two takes each.

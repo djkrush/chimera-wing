@@ -1,0 +1,286 @@
+{
+ "title": "Chimera Wing: the sound effects the first stages need",
+ "intro": "On the first page you judged that the tool plays the old game's effects exactly as the browser game did. That answered whether the tool works. This page asks the other question: which of those effects go into the new game.\n\nThese are the sounds the first stages need (shots, hits, explosions, the ship, menus). Each is the browser game's effect, made by the tool. The music has moved on to clean recorded instruments; the effects have not. They are still the old game's synthesized chip sounds. For each one, say keep it, remake it cleaner, or that it is the wrong sound.\n\nTwo sounds are new, because the browser game reused another effect for them: the Battloid's laser and the special (the bomb). Each has two takes.\n\nThe sounds of each form's second gun wait for Phase E, when the guns are chosen. Stage start, clear and fail jingles come with the songs once you have picked those, in the same key.\n\nNothing here costs money.",
+ "cards": [
+  {
+   "id": "E1",
+   "heading": "Fighter twin cannon",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "shoot",
+     "caption": "shoot"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E2",
+   "heading": "Guardian spread shot",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "spread",
+     "caption": "spread"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E3",
+   "heading": "Battloid laser (new)",
+   "text": "The browser game used the spread shot's sound. Two takes: a falling two-part beam, and a thin high one.",
+   "takes": [
+    {
+     "sfx": "laser",
+     "caption": "laser"
+    },
+    {
+     "sfx": "laserThin",
+     "caption": "laserThin"
+    }
+   ],
+   "choices": [
+    "Use laser",
+    "Use laserThin",
+    "Neither: remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E4",
+   "heading": "A shot hits an enemy",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "hit",
+     "caption": "hit"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E5",
+   "heading": "A shot bounces off a protected part",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "tink",
+     "caption": "tink"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E6",
+   "heading": "A boss part is hit",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "bossHit",
+     "caption": "bossHit"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E7",
+   "heading": "An enemy is destroyed",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "explode",
+     "caption": "explode"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E8",
+   "heading": "A heavy enemy or a boss part is destroyed",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "boom",
+     "caption": "boom"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E9",
+   "heading": "The ship is hit and loses a shield",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "armor",
+     "caption": "armor"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E10",
+   "heading": "The ship is destroyed",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "die",
+     "caption": "die"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E11",
+   "heading": "Form change",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "transform",
+     "caption": "transform"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E12",
+   "heading": "The special, a bomb (new)",
+   "text": "The browser game played the big explosion. Two takes: a short charge into a blast, and a deep blast with no charge.",
+   "takes": [
+    {
+     "sfx": "bomb",
+     "caption": "bomb"
+    },
+    {
+     "sfx": "bombFlat",
+     "caption": "bombFlat"
+    }
+   ],
+   "choices": [
+    "Use bomb",
+    "Use bombFlat",
+    "Neither: remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E13",
+   "heading": "No special left",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "denied",
+     "caption": "denied"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E14",
+   "heading": "An enemy starts its attack run",
+   "text": "",
+   "takes": [
+    {
+     "sfx": "dive",
+     "caption": "dive"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E15",
+   "heading": "Near miss",
+   "text": "Only used if the near-miss idea is taken in Phase F.",
+   "takes": [
+    {
+     "sfx": "whoosh",
+     "caption": "whoosh"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "E16",
+   "heading": "Menu: move, choose",
+   "text": "Refused is the same sound as E13.",
+   "takes": [
+    {
+     "sfx": "move",
+     "caption": "move"
+    },
+    {
+     "sfx": "select",
+     "caption": "select"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Remake it cleaner",
+    "Wrong sound (say what it should be)"
+   ]
+  },
+  {
+   "id": "ALL",
+   "heading": "The effects as a whole",
+   "text": "If your answer is the same for all of them, say it once here and skip the cards above.",
+   "choices": [
+    "Keep the old game's effects as they are",
+    "Remake all of them cleaner, to match the new music",
+    "Mixed: see my answers above"
+   ]
+  }
+ ]
+}
