@@ -1,6 +1,6 @@
 {
  "fighter": {
-  "hp": 4,
+  "hp": 2,
   "hit": [
    6,
    6
@@ -10,12 +10,62 @@
   "layer": "air"
  },
  "heavy": {
-  "hp": 48,
+  "hp": 46,
   "hit": [
    20,
    12
   ],
   "points": 1000,
+  "ammo": 99,
+  "layer": "air"
+ },
+ "fighter_red": {
+  "hp": 2,
+  "hit": [
+   6,
+   6
+  ],
+  "points": 100,
+  "ammo": 3,
+  "layer": "air"
+ },
+ "fighter_gold": {
+  "hp": 2,
+  "hit": [
+   6,
+   6
+  ],
+  "points": 200,
+  "ammo": 5,
+  "layer": "air"
+ },
+ "bomber": {
+  "hp": 10,
+  "hit": [
+   10,
+   8
+  ],
+  "points": 300,
+  "ammo": 9,
+  "layer": "air"
+ },
+ "sniper": {
+  "hp": 8,
+  "hit": [
+   7,
+   7
+  ],
+  "points": 300,
+  "ammo": 9,
+  "layer": "air"
+ },
+ "gunship": {
+  "hp": 14,
+  "hit": [
+   10,
+   8
+  ],
+  "points": 400,
   "ammo": 8,
   "layer": "air"
  }

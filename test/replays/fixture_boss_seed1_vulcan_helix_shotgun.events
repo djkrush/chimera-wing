@@ -6,50 +6,53 @@
 112 form guardian
 120 spawn fighter 206 236
 120 state 2013870833 52 28 12 0 4
-162 kill fighter helix
-172 kill fighter helix
-173 form battloid
-177 form fighter
-180 state 2013870833 55 28 11 3 2
+149 kill fighter helix
+158 kill fighter helix
+165 form battloid
+167 form fighter
+180 state 1210136899 74 28 6 3 2
 240 spawn fighter 128 236
-240 state 723163348 175 28 8 3 3
-247 kill fighter vulcan
+240 state 932611783 175 28 8 3 3
+243 kill fighter vulcan
 254 spawn fighter 128 236
 262 form guardian
 268 spawn fighter 128 236
 282 spawn fighter 128 236
-300 state 3703987156 151 28 12 5 5
-346 kill fighter helix
-360 state 3703987156 94 28 10 5 4
-420 state 3703987156 25 28 8 6 3
-423 form battloid
-425 form fighter
-449 hit aim fighter 2
+283 kill fighter helix
+300 state 2496955744 231 28 9 2 4
+360 state 2496955744 141 28 10 4 4
+361 kill fighter helix
+377 kill fighter helix
+378 form battloid
+380 form fighter
+420 state 196204992 183 28 9 6 2
 451 boss_start test_boss
-480 state 3427210004 28 28 10 2 3
+478 hit aim fighter 2
+480 state 4269947146 234 28 9 0 3
 509 form guardian
 511 form battloid
-540 state 1684823864 28 66 7 0 3
-600 state 1684823864 28 103 7 2 3
-660 state 1684823864 106 103 8 4 3
-720 state 1684823864 145 103 3 7 3
-765 armor straight battloid 0
-780 state 1684823864 134 103 4 9 3
-833 boss_part test_boss gun_left shotgun
-840 state 1684823864 113 103 4 8 2
-900 state 1684823864 125 103 4 0 2
-900 sum 280 224 396 339 4 1 20
-960 state 1684823864 134 103 6 2 2
-994 boss_part test_boss gun_right shotgun
-1020 state 1684823864 93 111 5 0 1
-1080 state 1684823864 117 111 5 8 1
-1140 state 1684823864 160 111 5 5 1
-1200 state 1684823864 175 111 5 2 1
-1260 state 1684823864 164 111 5 8 1
-1320 state 1684823864 160 111 6 6 1
-1374 boss_part test_boss core shotgun
-1374 boss_end test_boss 774
-1375 form fighter
-1380 state 1684823864 99 97 6 0 0
-1440 state 3638119192 99 30 10 0 0
-1495 stage_end cleared 1495 1 4 8 4400
+540 state 245592337 234 66 8 0 3
+600 state 245592337 234 103 8 2 3
+660 state 245592337 186 103 4 4 3
+720 state 245592337 205 103 5 5 3
+771 armor straight battloid 0
+779 boss_part test_boss gun_right shotgun
+780 state 245592337 195 103 4 9 2
+840 state 245592337 119 103 4 8 2
+900 state 245592337 66 103 4 2 2
+900 sum 335 171 394 338 6 1 18
+960 state 245592337 67 103 4 2 2
+998 boss_part test_boss gun_left shotgun
+1020 state 245592337 82 111 6 0 1
+1080 state 245592337 118 111 4 8 1
+1140 state 245592337 157 111 5 5 1
+1200 state 245592337 174 111 5 2 1
+1260 state 245592337 164 111 5 8 1
+1320 state 245592337 160 111 7 6 1
+1379 boss_part test_boss core shotgun
+1379 boss_end test_boss 779
+1380 form fighter
+1380 state 245592337 96 109 5 0 0
+1440 state 3403740097 96 27 9 0 0
+1500 stage_end cleared 1500 1 6 8 4600
+1500 state 4149881838 96 27 9 0 0

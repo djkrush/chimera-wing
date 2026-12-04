@@ -45,3 +45,23 @@ func test_on_the_ship_stage_the_bot_clears_some_seed_and_uses_all_three_forms() 
 	assert_gt(cleared, 0, "a stage the bot never clears may not be clearable")
 	for form: String in ticks:
 		assert_gt(ticks[form], 0, form)
+
+
+## The real stage, with its boss, on five seeds (a flight is about 10,000 ticks). Fails only at the extremes.
+func test_the_bot_clears_the_top_down_stage_and_its_boss_on_some_seed_and_is_hit_on_the_way() -> void:
+	var cleared: int = 0
+	var hits: int = 0
+	var bonuses: int = 0
+	for seed_value: int in range(1, 6):
+		var sim: Simulation = Simulation.new(DataLoader.stage_data("orbit_patrol"), SimRng.new(seed_value))
+		var bot: PolicyBot = PolicyBot.new(seed_value)
+		while not sim.ended and sim.tick < 16000:
+			sim.step(bot.next(sim))
+		cleared += 1 if sim.result == "cleared" else 0
+		hits += sim.hits
+		bonuses += 1 if "\n".join(sim.events.lines).contains(" bonus ") else 0
+		assert_eq(sim.targets.refused, 0, "the pool never refused a plane")
+	gut.p("orbit_patrol: the bot cleared %d of 5, took %d hits, won the squadron bonus on %d" % [cleared, hits, bonuses])
+	assert_gt(cleared, 0, "a stage the bot never clears may not be clearable")
+	assert_gt(hits, 0, "a stage that never hits the bot has no teeth")
+

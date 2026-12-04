@@ -28,6 +28,155 @@
      "speed": 1.6
     }
    ]
+  },
+  "aimed_soon": {
+   "first": [
+    20,
+    40
+   ],
+   "every": 55,
+   "bullets": [
+    {
+     "kind": "aim",
+     "speed": 1.8
+    }
+   ]
+  },
+  "curtain3": {
+   "first": [
+    50,
+    70
+   ],
+   "every": 80,
+   "bullets": [
+    {
+     "kind": "straight",
+     "speed": 1.4,
+     "side": -10
+    },
+    {
+     "kind": "straight",
+     "speed": 1.4,
+     "side": 0
+    },
+    {
+     "kind": "straight",
+     "speed": 1.4,
+     "side": 10
+    }
+   ]
+  },
+  "burst3": {
+   "first": [
+    60,
+    70
+   ],
+   "every": 150,
+   "burst": [
+    3,
+    8
+   ],
+   "bullets": [
+    {
+     "kind": "aim",
+     "speed": 2.0
+    }
+   ]
+  },
+  "aimed_pair": {
+   "first": [
+    50,
+    70
+   ],
+   "every": 75,
+   "bullets": [
+    {
+     "kind": "aim",
+     "speed": 1.7,
+     "turn": -0.1
+    },
+    {
+     "kind": "aim",
+     "speed": 1.7,
+     "turn": 0.1
+    }
+   ]
+  },
+  "fan_then_curtain": {
+   "first": [
+    90,
+    90
+   ],
+   "every": 110,
+   "volleys": [
+    [
+     {
+      "kind": "straight",
+      "speed": 1.5,
+      "turn": -0.5
+     },
+     {
+      "kind": "straight",
+      "speed": 1.5,
+      "turn": -0.25
+     },
+     {
+      "kind": "straight",
+      "speed": 1.5,
+      "turn": 0
+     },
+     {
+      "kind": "straight",
+      "speed": 1.5,
+      "turn": 0.25
+     },
+     {
+      "kind": "straight",
+      "speed": 1.5,
+      "turn": 0.5
+     }
+    ],
+    [
+     {
+      "kind": "straight",
+      "speed": 1.3,
+      "side": -40
+     },
+     {
+      "kind": "straight",
+      "speed": 1.3,
+      "side": -20
+     },
+     {
+      "kind": "straight",
+      "speed": 1.3,
+      "side": 0
+     },
+     {
+      "kind": "straight",
+      "speed": 1.3,
+      "side": 20
+     },
+     {
+      "kind": "straight",
+      "speed": 1.3,
+      "side": 40
+     }
+    ]
+   ]
+  },
+  "aimed_once": {
+   "first": [
+    50,
+    110
+   ],
+   "every": 0,
+   "bullets": [
+    {
+     "kind": "aim",
+     "speed": 1.6
+    }
+   ]
   }
  }
 }

@@ -44,7 +44,7 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 		play("event:denied")
 	for line: String in new_lines:
 		var parts: PackedStringArray = line.split(" ")
-		if parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor" or parts[1] == "special":
+		if parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor" or parts[1] == "special" or parts[1] == "pickup":
 			play("event:" + parts[1])
 		elif parts[1] == "boss_part" or parts[1] == "boss_end":
 			# No sound of their own until the owner has chosen one: the approved explosion.

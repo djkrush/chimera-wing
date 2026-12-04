@@ -75,8 +75,34 @@
   },
   "heavy": {
    "top_down": [
-    "assets/placeholder/enemies/heavy_top_0.png",
-    "assets/placeholder/enemies/heavy_top_1.png"
+    "assets/placeholder/enemies/heavy_top_0.png"
+   ]
+  },
+  "fighter_red": {
+   "top_down": [
+    "assets/placeholder/enemies/fighter_top_0.png",
+    "assets/placeholder/enemies/fighter_top_1.png"
+   ]
+  },
+  "fighter_gold": {
+   "top_down": [
+    "assets/placeholder/enemies/fighter_top_0.png",
+    "assets/placeholder/enemies/fighter_top_1.png"
+   ]
+  },
+  "bomber": {
+   "top_down": [
+    "assets/placeholder/enemies/bomber_top_0.png"
+   ]
+  },
+  "sniper": {
+   "top_down": [
+    "assets/placeholder/enemies/sniper_top_0.png"
+   ]
+  },
+  "gunship": {
+   "top_down": [
+    "assets/placeholder/enemies/gunship_top_0.png"
    ]
   }
  },
@@ -87,7 +113,7 @@
   "laser": "assets/audio/sfx/laser.wav",
   "helix": "assets/audio/sfx/helix.wav",
   "shotgun": "assets/audio/sfx/shotgun.wav",
-  "vulcan": "assets/audio/sfx/shoot.wav"
+  "vulcan": "assets/audio/sfx/vulcan.wav"
  },
  "event_sound": {
   "kill": "assets/audio/sfx/explode.wav",
@@ -97,8 +123,15 @@
   "armor": "assets/audio/sfx/plate.wav",
   "struck": "assets/audio/sfx/hit.wav",
   "special": "assets/audio/sfx/bomb.wav",
-  "denied": "assets/audio/sfx/denied.wav"
+  "denied": "assets/audio/sfx/denied.wav",
+  "pickup": "assets/audio/sfx/select.wav"
  },
- "song": {},
- "backdrop": {}
+ "song": {
+  "take_b_progressive": "assets/audio/music/take_b_progressive.ogg"
+ },
+ "backdrop": {},
+ "enemy_tint": {
+  "fighter_red": "f83800",
+  "fighter_gold": "f8b800"
+ }
 }

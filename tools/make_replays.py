@@ -25,7 +25,9 @@ SECOND_GUNS = "vulcan,helix,shotgun"
 NO_BOSS = "noboss"
 REPLAYS: tuple[tuple[str, int, str], ...] = (tuple((stage, seed, "") for stage in ("fixture_min", "fixture_ship", "fixture_boss") for seed in (1, 2, 3))
                                              + tuple(("fixture_ship", seed, SECOND_GUNS) for seed in (1, 2, 3))
-                                             + (("fixture_boss", 1, SECOND_GUNS), ("fixture_boss", 1, NO_BOSS)))
+                                             + (("fixture_boss", 1, SECOND_GUNS), ("fixture_boss", 1, NO_BOSS))
+                                             + tuple(("orbit_patrol", seed, "") for seed in (1, 2, 3))
+                                             + (("orbit_patrol", 1, SECOND_GUNS), ("orbit_patrol", 1, NO_BOSS)))
 STORE = ROOT / "test/replays"
 
 

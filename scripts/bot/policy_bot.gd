@@ -40,6 +40,9 @@ func next(sim: Simulation) -> int:
 	var dodge: int = _dodge(sim)
 	if dodge != 0:
 		out |= SimInput.RIGHT if dodge > 0 else SimInput.LEFT
+	elif not sim.pickups.is_empty() and ship.shields < sim.shields_max and absf(sim.pickups[0].x - ship.x) > 2.0:
+		# An item that would give a shield back: go under it and let it come down.
+		out |= SimInput.RIGHT if sim.pickups[0].x > ship.x else SimInput.LEFT
 	else:
 		var target: SimTarget = _nearest_ahead(sim)
 		if target != null and target.x - ship.x > 2.0:

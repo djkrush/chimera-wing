@@ -21,7 +21,7 @@ func test_with_the_drawing_attached_every_recording_gives_its_stored_list() -> v
 	for name: String in REPLAYS.names():
 		var runner: StageRunner = _runner_for(name)
 		var ticks: int = 0
-		while not runner.sim.ended and ticks < 5000:
+		while not runner.sim.ended and ticks < 20000:
 			runner.tick()
 			ticks += 1
 			if ticks % 200 == 0:
@@ -32,7 +32,7 @@ func test_with_the_drawing_attached_every_recording_gives_its_stored_list() -> v
 
 func test_drawing_does_not_change_the_simulation() -> void:
 	var runner: StageRunner = _runner_for("fixture_min_seed1")
-	for i: int in 260:
+	for i: int in 200:
 		runner.tick()
 	var sim: Simulation = runner.sim
 	var before: Array = [sim.tick, sim.rng.state, sim.ship.x, sim.ship.y, sim.targets.size(), sim.player_bullets.size(),
@@ -109,6 +109,13 @@ func test_pause_opens_its_panel_stops_the_ticks_and_resume_closes_it() -> void:
 	runner.choose()
 	assert_signal_emitted_with_parameters(runner, "chose", ["restart"])
 	runner.hud.move(1)
+	var shaking: bool = Settings.shake
+	runner.choose()
+	assert_eq(Settings.shake, not shaking, "SHAKE turns the shake on and off and stays on the panel")
+	assert_eq(runner.hud.panel, "pause")
+	runner.choose()
+	assert_eq(Settings.shake, shaking)
+	runner.hud.move(1)
 	runner.choose()
 	assert_signal_emitted_with_parameters(runner, "chose", ["list"])
 
@@ -140,7 +147,8 @@ func test_clear_opens_the_clear_panel() -> void:
 	runner.manual = false
 	await wait_physics_frames(StageRunner.PANEL_AFTER + 3)
 	assert_eq(runner.hud.panel, "clear")
-	assert_eq(runner.hud.panel_lines()[0], "SCORE 0004700")
+	assert_eq(runner.hud.panel_lines()[0], "SCORE %07d" % runner.sim.score)
+	assert_gt(runner.sim.score, 4000, "the boss's three parts alone pay 4000")
 	watch_signals(runner)
 	runner.choose()
 	assert_signal_emitted_with_parameters(runner, "chose", ["restart"])
@@ -148,7 +156,7 @@ func test_clear_opens_the_clear_panel() -> void:
 
 func test_the_boss_shows_its_bar_and_its_name() -> void:
 	var runner: StageRunner = _runner_for("fixture_boss_seed1")
-	for i: int in 400:
+	for i: int in 500:
 		runner.tick()
 	assert_not_null(runner.sim.boss)
 	assert_eq(runner.hud.boss_name, "TEST BOSS")

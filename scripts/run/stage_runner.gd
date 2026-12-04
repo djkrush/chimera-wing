@@ -18,6 +18,8 @@ var record: Recording = Recording.new()
 var view: StageView = null
 var hud: Hud = null
 var sound: SoundPlayer = null
+## The stage's song, when it names one the asset map knows. It plays on through a pause.
+var music: AudioStreamPlayer = null
 var paused: bool = false
 var _source: Variant = null
 var _told: bool = false
@@ -55,10 +57,20 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 	hud.boss_name = String(data.boss_def().get("name", ""))
 	hud.shields_max = sim.ship.shields
 	hud.show_percent = bool(data.stage.get("shot_down_percent", false))
+	hud.shake_on = Settings.shake
+	view.shake_on = Settings.shake
 	add_child(hud)
 	sound = SoundPlayer.new()
 	add_child(sound)
 	sound.setup(map)
+	var song: String = (map.get("song", {}) as Dictionary).get(String(data.stage.get("song", "")), "")
+	if song != "":
+		music = AudioStreamPlayer.new()
+		music.stream = load("res://" + song) as AudioStream
+		if music.stream is AudioStreamOggVorbis:
+			(music.stream as AudioStreamOggVorbis).loop = true
+		add_child(music)
+		music.play()
 	PlayJournal.feed(sim.events.lines, 0)
 	return faults
 
@@ -99,6 +111,11 @@ func choose() -> void:
 	var what: String = hud.choice()
 	if what == "resume":
 		set_paused(false)
+	elif what == "shake":
+		Settings.shake = not Settings.shake
+		hud.shake_on = Settings.shake
+		view.shake_on = Settings.shake
+		hud.queue_redraw()
 	elif what != "":
 		chose.emit(what)
 
@@ -120,7 +137,11 @@ func tick() -> void:
 	var from: int = sim.events.size()
 	sim.step(input)
 	var new_lines: PackedStringArray = sim.events.lines.slice(from)
-	view.after_tick()
+	view.after_tick(new_lines)
+	for line: String in new_lines:
+		var parts: PackedStringArray = line.split(" ")
+		if parts[1] == "bonus":
+			hud.bonus(parts[2], parts[3].to_int())
 	sound.after_tick(sim, sim.gun_of(sim.ship.form), new_lines)
 	PlayJournal.feed(sim.events.lines, from)
 	hud.after_tick()

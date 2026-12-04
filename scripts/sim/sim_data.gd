@@ -125,6 +125,18 @@ func problems(hull_id: String) -> PackedStringArray:
 			out.append("%s: t and gap must be 0 or more and count 1 or more" % who)
 		if not _pair(entry.get("at")) or not _pair(entry.get("step")):
 			out.append("%s: at and step must be pairs" % who)
+		if entry.has("bonus") and (not (entry["bonus"] is Dictionary) or int(entry["bonus"].get("points", 0)) < 1 or String(entry["bonus"].get("name", "")).contains(" ") or String(entry["bonus"].get("name", "")) == ""):
+			out.append("%s: bonus needs a one-word name and points of 1 or more" % who)
+		elif entry.has("bonus") and (entry["bonus"] as Dictionary).has("drop") and not SimPickup.KINDS.has(entry["bonus"]["drop"]):
+			out.append("%s: a bonus can drop one of %s" % [who, ", ".join(SimPickup.KINDS)])
+		if entry.has("launch"):
+			var launch: Dictionary = entry["launch"]
+			if not enemies.has(launch.get("spawn", "")) or not paths.has(launch.get("path", "")):
+				out.append("%s: launch needs an enemy and a path that exist" % who)
+			if launch.get("pattern", "") != "" and not (patterns.get("patterns", {}) as Dictionary).has(launch["pattern"]):
+				out.append("%s: launch has no pattern %s" % [who, launch["pattern"]])
+			if int(launch.get("count", 0)) < 1 or int(launch.get("every", 0)) < 1 or int(launch.get("limit", 0)) < 1 or int(launch.get("first", -1)) < 0:
+				out.append("%s: launch needs count, every and limit of 1 or more and first of 0 or more" % who)
 	for id: String in enemies:
 		var enemy: Dictionary = enemies[id]
 		if int(enemy.get("hp", 0)) < 1 or int(enemy.get("ammo", -1)) < 0 or not _pair(enemy.get("hit")):

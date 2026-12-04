@@ -33,6 +33,40 @@
      "turn": 0.2
     }
    ]
+  },
+  "picket_gun": {
+   "cycle": 300,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "aimed",
+     "kind": "aim",
+     "count": 2,
+     "spread": 0.12,
+     "speed": 1.6
+    },
+    {
+     "t": 120,
+     "fire": "fan",
+     "kind": "straight",
+     "count": 5,
+     "spread": 0.22,
+     "speed": 1.4
+    }
+   ]
+  },
+  "picket_rings": {
+   "cycle": 222,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "ring",
+     "kind": "straight",
+     "count": 8,
+     "speed": 1.2,
+     "turn": 0.2
+    }
+   ]
   }
  },
  "bosses": {
@@ -97,6 +131,75 @@
      "hp": 160,
      "points": 3000,
      "program": "rings",
+     "offset": 0,
+     "waits_on": [
+      "gun_left",
+      "gun_right"
+     ]
+    }
+   }
+  },
+  "methyl_picket": {
+   "name": "METHYL PICKET",
+   "enter": {
+    "from": [
+     128,
+     352
+    ],
+    "to": [
+     128,
+     172
+    ],
+    "ticks": 180
+   },
+   "hold": {
+    "sway": [
+     44,
+     540
+    ]
+   },
+   "dying_ticks": 120,
+   "parts": {
+    "gun_left": {
+     "at": [
+      -34,
+      -2
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 60,
+     "points": 500,
+     "program": "picket_gun",
+     "offset": 0
+    },
+    "gun_right": {
+     "at": [
+      34,
+      -2
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 60,
+     "points": 500,
+     "program": "picket_gun",
+     "offset": 8
+    },
+    "bridge": {
+     "at": [
+      0,
+      12
+     ],
+     "hit": [
+      10,
+      10
+     ],
+     "hp": 160,
+     "points": 3000,
+     "program": "picket_rings",
      "offset": 0,
      "waits_on": [
       "gun_left",

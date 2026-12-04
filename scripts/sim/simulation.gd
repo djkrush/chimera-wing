@@ -48,6 +48,11 @@ var _hull: Dictionary = {}
 var _before: int = 0
 var _special: Dictionary = {}
 ## Places in the target pool kept for the boss's parts.
+## Items on the field, left by destroyed groups; and the shields the flight started with, the most it can hold.
+var pickups: Array[SimPickup] = []
+var shields_max: int = 0
+## Planes destroyed so far in each group that pays a bonus, by its timeline entry.
+var _group_kills: Dictionary = {}
 var _reserve: int = 0
 
 
@@ -69,6 +74,7 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	ship.x = SimTopDown.START_ACROSS
 	ship.y = SimTopDown.START_FORWARD
 	ship.shields = shields if shields >= 0 else int(_hull.get("shields", 0))
+	shields_max = ship.shields
 	ship.plates_max = int((_hull.get("armor", {}) as Dictionary).get("plates", 0))
 	ship.plates = ship.plates_max
 	loadout = data.loadout(hull_id, picks)
@@ -114,6 +120,8 @@ func step(record: int) -> void:
 	_fly_targets()
 	_fly_bullets()
 	_hits()
+	if not pickups.is_empty():
+		_fly_pickups()
 	player_bullets.sweep()
 	enemy_bullets.sweep()
 	targets.sweep()
@@ -139,33 +147,41 @@ func _end(how: String) -> void:
 
 func _spawn() -> void:
 	for due: Dictionary in stage.spawns_at(tick):
-		# A boss's parts always have room: the timeline may not fill the places kept for them.
-		if not targets.has_room(1 + _reserve):
-			targets.refused += 1
-			continue
-		var enemy: Dictionary = data.enemies[due["type"]]
-		var target: SimTarget = SimTarget.new()
-		target.type = due["type"]
-		target.start_x = due["x"]
-		target.start_y = due["y"]
-		target.x = target.start_x
-		target.y = target.start_y
-		target.hp = int(enemy["hp"])
-		target.hp_max = target.hp
-		target.hw = float(enemy["hit"][0])
-		target.hh = float(enemy["hit"][1])
-		target.ammo = int(enemy["ammo"])
-		target.points = int(enemy.get("points", 0))
-		target.layer = enemy["layer"]
-		target.path = data.paths[due["path"]]
-		if due["pattern"] != "":
-			target.pattern = data.patterns["patterns"][due["pattern"]]
-			target.first_fire = SimPattern.first_fire(target.pattern, rng)
-		if targets.add(target):
-			spawned += 1
-			events.add(tick, "spawn", [target.type, roundi(target.x), roundi(target.y)])
+		_add_target(due)
 	if boss_id != "" and boss == null and stage.cleared(tick, targets.size()):
 		_start_boss()
+
+
+## One new plane from a spawn record ({type, x, y, path, pattern, mirror, group, launch}). A full pool refuses it.
+func _add_target(due: Dictionary) -> void:
+	# A boss's parts always have room: nothing else may fill the places kept for them.
+	if not targets.has_room(1 + _reserve):
+		targets.refused += 1
+		return
+	var enemy: Dictionary = data.enemies[due["type"]]
+	var target: SimTarget = SimTarget.new()
+	target.type = due["type"]
+	target.start_x = due["x"]
+	target.start_y = due["y"]
+	target.x = target.start_x
+	target.y = target.start_y
+	target.hp = int(enemy["hp"])
+	target.hp_max = target.hp
+	target.hw = float(enemy["hit"][0])
+	target.hh = float(enemy["hit"][1])
+	target.ammo = int(enemy["ammo"])
+	target.points = int(enemy.get("points", 0))
+	target.layer = enemy["layer"]
+	target.path = data.paths[due["path"]]
+	target.flip = -1.0 if due.get("mirror", false) else 1.0
+	target.group = int(due.get("group", -1))
+	target.launch = due.get("launch", {})
+	if due["pattern"] != "":
+		target.pattern = data.patterns["patterns"][due["pattern"]]
+		target.first_fire = SimPattern.first_fire(target.pattern, rng)
+	if targets.add(target):
+		spawned += 1
+		events.add(tick, "spawn", [target.type, roundi(target.x), roundi(target.y)])
 
 
 ## The boss starts flying in; its parts take their places in the target list, protected until it arrives.
@@ -334,28 +350,51 @@ func _fire_gun() -> void:
 func _fly_targets() -> void:
 	if boss != null:
 		_fly_boss()
+	var launching: Array[SimTarget] = []
 	for target: SimTarget in targets.items:
 		target.age += 1
 		if target.part != "":
 			continue
-		target.x = target.start_x + SimPath.across(target.path, target.age)
+		target.x = target.start_x + target.flip * SimPath.across(target.path, target.age)
 		target.y = target.start_y + SimPath.forward(target.path, target.age)
 		if SimTopDown.off_field(target.x, target.y, SimTopDown.TARGET_PAST):
 			target.alive = false
 			continue
 		if target.ammo > 0 and SimPattern.due(target.pattern, target.first_fire, target.age):
 			_fire_pattern(target)
+		if not target.launch.is_empty() and _launch_due(target):
+			launching.append(target)
+	for target: SimTarget in launching:
+		_launch(target)
+
+
+func _launch_due(target: SimTarget) -> bool:
+	var since: int = target.age - int(target.launch.get("first", 0))
+	return since >= 0 and since % maxi(1, int(target.launch.get("every", 1))) == 0 and target.launched < int(target.launch.get("limit", 0))
+
+
+## A plane launches its planes: `count` of them from where it is, `spread` pixels apart, every other one mirrored.
+func _launch(target: SimTarget) -> void:
+	var count: int = int(target.launch.get("count", 1))
+	for i: int in count:
+		if target.launched >= int(target.launch.get("limit", 0)):
+			return
+		target.launched += 1
+		_add_target({"type": target.launch["spawn"], "x": target.x + (float(i) - float(count - 1) / 2.0) * float(target.launch.get("spread", 0)),
+				"y": target.y, "path": target.launch["path"], "pattern": target.launch.get("pattern", ""), "mirror": i % 2 == 1})
 
 
 func _fire_pattern(target: SimTarget) -> void:
-	for shot: Dictionary in (target.pattern["bullets"] as Array):
+	for shot: Dictionary in SimPattern.volley(target.pattern, target.first_fire, target.age):
 		if target.ammo <= 0:
 			return
 		var kind: Dictionary = data.patterns["kinds"][shot["kind"]]
-		var velocity: Array[float] = SimPattern.velocity(kind["flight"], float(shot["speed"]), target.x, target.y, ship.x, ship.y)
+		var from_x: float = target.x + float(shot.get("side", 0))
+		var velocity: Array[float] = SimPattern.turned(SimPattern.velocity(kind["flight"], float(shot["speed"]), from_x, target.y,
+				ship.x, ship.y), float(shot.get("turn", 0)))
 		var bullet: SimBullet = SimBullet.new()
 		bullet.kind = shot["kind"]
-		bullet.x = target.x
+		bullet.x = from_x
 		bullet.y = target.y
 		bullet.vx = velocity[0]
 		bullet.vy = velocity[1]
@@ -389,10 +428,43 @@ func _hurt(target: SimTarget, amount: int, by: String, x: float, y: float) -> vo
 	if target.part == "":
 		kills += 1
 		events.add(tick, "kill", [target.type, by])
+		if target.group >= 0:
+			_group_kill(target.group, target.x, target.y)
 		return
 	events.add(tick, "boss_part", [target.type, target.part, by])
 	if boss != null and boss.left() == 0 and not boss.beaten():
 		_boss_beaten()
+
+
+## A plane of a group that pays a bonus was destroyed: the bonus is paid when every plane of the group has been.
+func _group_kill(group: int, x: float, y: float) -> void:
+	_group_kills[group] = int(_group_kills.get(group, 0)) + 1
+	var entry: Dictionary = stage.timeline[group]
+	if int(_group_kills[group]) == int(entry.get("count", 1)):
+		var bonus: Dictionary = entry["bonus"]
+		score += int(bonus.get("points", 0))
+		events.add(tick, "bonus", [bonus.get("name", "bonus"), int(bonus.get("points", 0))])
+		if bonus.has("drop"):
+			var pickup: SimPickup = SimPickup.new()
+			pickup.kind = bonus["drop"]
+			pickup.x = x
+			pickup.y = y
+			pickups.append(pickup)
+			events.add(tick, "drop", [pickup.kind, roundi(x), roundi(y)])
+
+
+## Items drift down the field; the ship takes one by touching it.
+func _fly_pickups() -> void:
+	var kept: Array[SimPickup] = []
+	for pickup: SimPickup in pickups:
+		pickup.y -= SimPickup.FALL
+		if ship.alive and SimCollide.boxes(pickup.x, pickup.y, SimPickup.HALF, SimPickup.HALF, ship.x, ship.y, ship.hw, ship.hh):
+			if pickup.kind == "shield":
+				ship.shields = mini(ship.shields + 1, shields_max)
+			events.add(tick, "pickup", [pickup.kind, ship.shields])
+		elif not SimTopDown.off_field(pickup.x, pickup.y, SimTopDown.TARGET_PAST):
+			kept.append(pickup)
+	pickups = kept
 
 
 ## A bullet that ends on a target or by its life: it is gone, and its blast, if it has one, goes off where it is.

@@ -15,17 +15,21 @@ const TIME: String = "TIME %d:%02d"
 const HITS: String = "HITS TAKEN %d"
 const DOWN: String = "SHOT DOWN %d OF %d"
 const PERCENT: String = "SHOT DOWN %d%%"
+const SHAKE_OFF: String = "SHAKE OFF"
+const BONUS: String = "%s BONUS %d"
+const BONUS_TICKS: int = 120
+const BONUS_Y: int = 36
 const FORMS: Dictionary = {"fighter": "FIGHTER", "guardian": "GUARDIAN", "battloid": "BATTLOID"}
 const LETTERS: Dictionary = {"fighter": "F", "guardian": "G", "battloid": "B"}
 ## A panel's choices, as [what it does, the words shown].
 const PANELS: Dictionary = {
-	"pause": [["resume", "RESUME"], ["restart", "RESTART"], ["list", "STAGE LIST"]],
+	"pause": [["resume", "RESUME"], ["restart", "RESTART"], ["shake", "SHAKE ON"], ["list", "STAGE LIST"]],
 	"failed": [["restart", "RETRY"], ["list", "STAGE LIST"]],
 	"clear": [["restart", "AGAIN"], ["list", "STAGE LIST"]],
 }
 ## Every text the HUD can show, for the test that each fits the screen and the font.
 const TEXTS: Array[String] = [SCORE, PAUSE, CLEARED, FAILED, FAULT, SAVED, TIME, HITS, DOWN, PERCENT, "FIGHTER", "GUARDIAN",
-		"BATTLOID", "RESUME", "RESTART", "STAGE LIST", "RETRY", "AGAIN", "F", "G", "B"]
+		"BATTLOID", "RESUME", "RESTART", "STAGE LIST", "RETRY", "AGAIN", "F", "G", "B", "SHAKE ON", SHAKE_OFF, "SQUADRON BONUS 1000"]
 
 ## The layout, in screen pixels.
 const TOP_Y: int = 3
@@ -69,6 +73,11 @@ var shields_max: int = 0
 var show_percent: bool = false
 ## Ticks left to show the "saved" note, and the form's gun line.
 var note_ticks: int = 0
+## Whether the shake is on, for the PAUSE panel's line.
+var shake_on: bool = true
+## A bonus just paid, as shown, and the ticks left to show it.
+var bonus_line: String = ""
+var bonus_ticks: int = 0
 var _line_ticks: int = GUN_LINE_TICKS
 var _form: String = ""
 
@@ -143,7 +152,18 @@ func move(by: int) -> void:
 		queue_redraw()
 
 
-## What the picked choice does: "resume", "restart" or "list"; "" with no panel open.
+## A group's bonus was paid: its line shows for a while.
+func bonus(name: String, points: int) -> void:
+	bonus_line = BONUS % [name, points]
+	bonus_ticks = BONUS_TICKS
+
+
+## The words of one of a panel's choices as they stand now.
+func words_of(entry: Array) -> String:
+	return SHAKE_OFF if entry[0] == "shake" and not shake_on else String(entry[1])
+
+
+## What the picked choice does: "resume", "restart", "shake" or "list"; "" with no panel open.
 func choice() -> String:
 	return String(PANELS[panel][pick][0]) if PANELS.has(panel) else ""
 
@@ -159,6 +179,8 @@ func after_tick() -> void:
 		_line_ticks -= 1
 	if note_ticks > 0:
 		note_ticks -= 1
+	if bonus_ticks > 0:
+		bonus_ticks -= 1
 	queue_redraw()
 
 
@@ -187,6 +209,8 @@ func _draw() -> void:
 		text.draw(self, form_line(sim.ship.form, sim.gun_of(sim.ship.form), gun_names), 8, GUN_LINE_Y)
 	if note_ticks > 0:
 		text.draw_centered(self, SAVED, 128, 184)
+	if bonus_ticks > 0 and panel == "":
+		text.draw_centered(self, bonus_line, 128, BONUS_Y, BOMB)
 	if panel != "":
 		_draw_panel()
 
@@ -215,7 +239,7 @@ func _draw_panel() -> void:
 		y += 11
 	y = PANEL.end.y - 12 - (PANELS[panel] as Array).size() * 12 - (12 if panel == "pause" else 0)
 	for i: int in (PANELS[panel] as Array).size():
-		var words: String = PANELS[panel][i][1]
+		var words: String = words_of(PANELS[panel][i])
 		text.draw_centered(self, words, 128, y, INK if i == pick else DIM)
 		if i == pick:
 			text.draw(self, ">", 128 - text.width(words) / 2 - 12, y)

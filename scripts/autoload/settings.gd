@@ -9,6 +9,8 @@ const JOURNAL_VERSION: String = "res://data/play/journal_version.json"
 ## (tests and bot runs). test/fixtures/clean_slate.gd turns it off before every test run.
 var journal_on: bool = false
 var looks_seed: int = 1
+## Whether the field shakes when something big blows up (the PAUSE panel's SHAKE line). Kept for the run only.
+var shake: bool = true
 
 
 func _ready() -> void:

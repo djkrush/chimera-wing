@@ -17,6 +17,9 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build A2943FE, 2026-12-04 11:26
 
+* When an enemy dies it shows a red square. It should be an explosion animation.
+* I don't like the battleoid graphic. The ships look very cool and modern but the battleoid looks cartoonish, childish and silly.
+
 ### Build 98FB9DE, 2026-12-04 10:43
 
 ### Build 40C13CD, 2026-12-04 09:54

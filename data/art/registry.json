@@ -105,6 +105,10 @@
    "status": "approved",
    "note": "Form change (the owner, 2026-12-03)"
   },
+  "assets/audio/sfx/vulcan.wav": {
+   "status": "approved",
+   "note": "Fighter vulcan (take D, two light rounds a play: a machine gun; the owner, 2026-12-04)"
+  },
   "assets/audio/sfx/whoosh.wav": {
    "status": "approved",
    "note": "Near miss (the owner, 2026-12-03)"

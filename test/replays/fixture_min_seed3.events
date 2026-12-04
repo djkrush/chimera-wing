@@ -3,55 +3,52 @@
 120 spawn fighter 56 236
 120 state 811107 128 28 4 0 1
 144 spawn fighter 104 236
+153 kill fighter twin
 168 spawn fighter 152 236
-180 form guardian
-180 state 3025432647 57 28 7 1 3
+169 kill fighter twin
+180 state 3025432647 97 28 6 1 1
 192 spawn fighter 200 236
-216 kill fighter spread
-240 state 1909268553 55 28 10 3 3
-245 kill fighter spread
-246 form battloid
-248 form fighter
-263 hit aim fighter 2
-300 state 1909268553 158 28 6 4 2
-325 kill fighter twin
-360 state 1909268553 216 28 5 4 1
-366 kill fighter twin
-420 state 1909268553 209 28 6 0 0
+227 kill fighter twin
+240 state 1909268553 174 28 6 2 1
+289 kill fighter twin
+300 state 1909268553 178 28 5 2 0
+360 state 1909268553 178 28 6 1 0
+420 state 1909268553 178 28 6 0 0
 480 spawn fighter 200 236
-480 state 1833517003 209 28 6 0 1
-494 kill fighter twin
+480 state 1833517003 178 28 6 0 1
 504 spawn fighter 152 236
+520 kill fighter twin
 528 spawn fighter 104 236
-540 state 3448221763 175 28 6 0 2
+540 state 3448221763 176 28 6 0 2
 552 spawn fighter 56 236
 564 form guardian
-600 state 1249279236 130 28 12 1 3
-639 kill fighter spread
-640 form battloid
-642 form fighter
-660 state 1249279236 118 28 9 4 2
-672 kill fighter twin
-704 kill fighter twin
-720 state 1249279236 79 28 4 3 0
+600 state 1249279236 129 28 9 1 3
+609 kill fighter spread
+614 form battloid
+616 form fighter
+660 state 1249279236 118 28 6 3 2
+673 kill fighter twin
+697 kill fighter twin
+720 state 1249279236 79 28 5 3 0
 780 state 1249279236 79 28 6 0 0
 840 spawn fighter 28 236
 840 state 1057047055 79 28 6 0 1
 856 spawn fighter 68 236
 872 spawn fighter 108 236
-880 form guardian
-882 kill fighter twin
+872 kill fighter twin
+881 kill fighter twin
 888 spawn fighter 148 236
-900 state 2792598794 61 28 8 0 3
-900 sum 733 163 4 183 9 1 15
+900 state 2792598794 74 28 6 0 2
+900 sum 848 50 2 167 10 0 15
 904 spawn fighter 188 236
+912 form guardian
 920 spawn fighter 228 236
-924 kill fighter spread
-960 state 3100882058 106 28 10 3 4
-967 kill fighter spread
-1011 kill fighter spread
-1013 form battloid
-1015 form fighter
-1020 state 3100882058 140 28 8 5 2
-1080 state 3100882058 118 28 6 3 1
-1088 stage_end cleared 1088 1 12 14 1200
+940 kill fighter spread
+960 state 3100882058 142 28 11 3 3
+983 kill fighter spread
+984 form battloid
+987 form fighter
+1004 kill fighter twin
+1020 state 3100882058 219 28 5 4 1
+1080 state 3100882058 161 28 6 2 1
+1088 stage_end cleared 1088 0 13 14 1300

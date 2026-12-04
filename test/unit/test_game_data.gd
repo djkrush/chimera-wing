@@ -44,7 +44,7 @@ func test_the_three_forms_starting_numbers() -> void:
 	for gun: String in ["spread", "twin", "laser"]:
 		per_hit.append(int(data.guns[gun]["top_down"]["bullets"][0]["damage"]))
 	assert_eq(per_hit, [1, 2, 8], "the Guardian much weaker per hit, the Battloid very strong")
-	assert_eq(int(data.enemies["fighter"]["hp"]), 4, "two bolts of the twin cannon")
+	assert_eq(int(data.enemies["fighter"]["hp"]), 2, "one bolt of the twin cannon (the owner, 2026-12-04)")
 
 
 func test_every_guardian_gun_fires_straight_from_the_nose_and_outward_from_each_arm() -> void:

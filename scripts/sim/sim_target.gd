@@ -19,6 +19,14 @@ var ammo: int = 0
 var points: int = 0
 var layer: String = "air"
 var path: Dictionary = {}
+## 1, or -1 when its path is flown mirrored across.
+var flip: float = 1.0
+## The timeline entry it came from, for a group that pays a bonus when all of it is destroyed; -1 for none.
+var group: int = -1
+## Planes it launches while it lives ({spawn, count, first, every, limit, path, pattern, spread}), and how many
+## it has launched.
+var launch: Dictionary = {}
+var launched: int = 0
 var pattern: Dictionary = {}
 ## The age at which its pattern first fires; -1 with no pattern.
 var first_fire: int = -1

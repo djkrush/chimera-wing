@@ -66,4 +66,5 @@ func test_every_recording_reproduces_its_stored_event_list() -> void:
 func test_every_stored_run_reaches_the_end_of_the_stage() -> void:
 	for name: String in names():
 		var stored: PackedStringArray = FileAccess.get_file_as_string(FOLDER.path_join(name + ".events")).strip_edges().split("\n")
-		assert_string_contains(stored[-1], " stage_end ", name)
+		# A `state` line of the same tick may follow it.
+		assert_string_contains(stored[-1] if stored[-1].contains(" stage_end ") else stored[-2], " stage_end ", name)

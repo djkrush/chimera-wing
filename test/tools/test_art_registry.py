@@ -50,9 +50,10 @@ FIXTURE_ASSETS = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/bomb.wav",
                   "assets/audio/sfx/denied.wav", "assets/audio/sfx/die.wav",
                   "assets/audio/sfx/explode.wav", "assets/audio/sfx/helix.wav",
                   "assets/audio/sfx/hit.wav", "assets/audio/sfx/laser.wav",
-                  "assets/audio/sfx/plate.wav", "assets/audio/sfx/shoot.wav",
-                  "assets/audio/sfx/shotgun.wav", "assets/audio/sfx/spread.wav",
-                  "assets/audio/sfx/transform.wav", "assets/font/font.png",
+                  "assets/audio/sfx/plate.wav", "assets/audio/sfx/select.wav",
+                  "assets/audio/sfx/shoot.wav", "assets/audio/sfx/shotgun.wav",
+                  "assets/audio/sfx/spread.wav", "assets/audio/sfx/transform.wav",
+                  "assets/audio/sfx/vulcan.wav", "assets/font/font.png",
                   "assets/placeholder/enemies/fighter_top_0.png", "assets/placeholder/enemies/fighter_top_1.png",
                   "assets/ships/chimera_battloid_top.png", "assets/ships/chimera_battloid_top_bank_l1.png",
                   "assets/ships/chimera_battloid_top_bank_l2.png", "assets/ships/chimera_battloid_top_bank_r1.png",
@@ -101,8 +102,8 @@ class Stage(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             self.assertEqual(registry.main(["--stage", "fixture_min"]), 0)
             self.assertEqual(registry.main(["--stage", "fixture_min", "--approved-only"]), 1)
-        self.assertIn("stage fixture_min: 43 assets, 0 problems", out.getvalue())
-        self.assertIn("stage fixture_min: 43 assets, 2 problems", out.getvalue())
+        self.assertIn("stage fixture_min: 45 assets, 0 problems", out.getvalue())
+        self.assertIn("stage fixture_min: 45 assets, 2 problems", out.getvalue())
 
 
 if __name__ == "__main__":

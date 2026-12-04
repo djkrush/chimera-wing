@@ -49,6 +49,8 @@ func test_the_panels_choices_go_round_and_say_what_they_do() -> void:
 	hud.move(1)
 	assert_eq(hud.choice(), "restart")
 	hud.move(1)
+	assert_eq(hud.choice(), "shake")
+	hud.move(1)
 	assert_eq(hud.choice(), "list")
 	hud.move(1)
 	assert_eq(hud.choice(), "resume")
@@ -126,3 +128,39 @@ func test_every_change_of_form_in_the_map_has_its_frames() -> void:
 		assert_eq(frames.size(), 4, forms[i])
 		for path: String in frames:
 			assert_true(ResourceLoader.exists("res://" + path), path)
+
+
+func test_the_ship_blinks_slowly_then_fast_for_the_last_third_of_its_safe_time() -> void:
+	assert_true(StageView.blink_shows(0, 90, 7), "not safe: always drawn")
+	var slow: Array[bool] = []
+	for tick: int in 12:
+		slow.append(StageView.blink_shows(60, 90, tick))
+	assert_eq(slow, [true, true, true, true, true, true, false, false, false, false, false, false] as Array[bool])
+	var fast: Array[bool] = []
+	for tick: int in 4:
+		fast.append(StageView.blink_shows(30, 90, tick))
+	assert_eq(fast, [true, true, false, false] as Array[bool], "the last third")
+
+
+func test_the_shake_is_most_beside_the_ship_and_nothing_far_away() -> void:
+	assert_eq(StageView.shake_size(0.0), StageView.SHAKE_MOST)
+	assert_eq(StageView.shake_size(130.0), 2)
+	assert_eq(StageView.shake_size(400.0), 0)
+
+
+func test_the_boss_seen_far_below_crosses_the_whole_screen() -> void:
+	assert_lt(StageView.sighting_x(0, 720), 0)
+	assert_eq(StageView.sighting_x(360, 720), 128)
+	assert_gt(StageView.sighting_x(719, 720), 256)
+
+
+func test_a_bonus_shows_its_line_for_a_while_and_the_pause_panel_names_the_shake() -> void:
+	var hud: Hud = autofree(Hud.new())
+	hud.bonus("SQUADRON", 1000)
+	assert_eq(hud.bonus_line, "SQUADRON BONUS 1000")
+	assert_eq(hud.bonus_ticks, Hud.BONUS_TICKS)
+	assert_eq(hud.words_of(["shake", "SHAKE ON"]), "SHAKE ON")
+	hud.shake_on = false
+	assert_eq(hud.words_of(["shake", "SHAKE ON"]), "SHAKE OFF")
+	assert_eq(hud.words_of(["resume", "RESUME"]), "RESUME")
+

@@ -9,9 +9,9 @@ const STAGE: Dictionary = {"ends": "all_spawned_gone", "timeline": [
 func test_each_of_a_group_spawns_a_gap_apart_and_a_step_further() -> void:
 	var stage: SimStage = SimStage.new(STAGE)
 	assert_eq(stage.spawns_at(9).size(), 0)
-	assert_eq(stage.spawns_at(10), [{"type": "fighter", "x": 50.0, "y": 236.0, "path": "down", "pattern": "p"}] as Array[Dictionary])
+	assert_eq(stage.spawns_at(10), [{"type": "fighter", "x": 50.0, "y": 236.0, "path": "down", "pattern": "p", "mirror": false, "group": -1, "launch": {}}] as Array[Dictionary])
 	assert_eq(stage.spawns_at(11).size(), 0)
-	assert_eq(stage.spawns_at(20), [{"type": "fighter", "x": 90.0, "y": 232.0, "path": "down", "pattern": "p"}] as Array[Dictionary])
+	assert_eq(stage.spawns_at(20), [{"type": "fighter", "x": 90.0, "y": 232.0, "path": "down", "pattern": "p", "mirror": false, "group": -1, "launch": {}}] as Array[Dictionary])
 	assert_eq(stage.spawns_at(25).size(), 0)
 
 
