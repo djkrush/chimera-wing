@@ -1,6 +1,7 @@
 class_name SoundPlayer
 extends Node
-## Plays the gun's sound when the ship fired and the sounds of play events. It reads; it never changes play.
+## Plays the gun's sound when the ship fired and the sounds of play events (a kill, a hit, a plate broken, a
+## change of form, failure). It reads; it never changes play.
 
 const VOICES: int = 6
 
@@ -35,7 +36,7 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 		play("gun:" + gun)
 	for line: String in new_lines:
 		var parts: PackedStringArray = line.split(" ")
-		if parts[1] == "kill" or parts[1] == "hit":
+		if parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor":
 			play("event:" + parts[1])
 		elif parts[1] == "stage_end" and parts[2] == "failed":
 			play("event:failed")

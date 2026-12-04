@@ -1,0 +1,74 @@
+0 stage_start fixture_ship top_down 1 chimera twin spread laser 3
+60 state 1 128 28 6 0 0
+90 spawn fighter 40 236
+110 spawn fighter 84 236
+120 state 67634689 94 28 4 0 2
+130 spawn fighter 128 236
+142 form guardian
+147 kill fighter twin
+150 spawn fighter 172 236
+170 spawn fighter 216 236
+180 state 2398689233 143 28 8 1 4
+213 kill fighter spread
+240 state 2398689233 148 28 9 5 3
+254 kill fighter spread
+255 form battloid
+257 form fighter
+300 state 2398689233 226 28 6 6 2
+324 kill fighter twin
+360 state 2398689233 238 28 4 2 0
+412 hit aim fighter 2
+420 spawn fighter 128 236
+420 state 745495504 233 28 6 0 1
+434 spawn fighter 128 236
+448 spawn fighter 128 236
+456 form guardian
+462 spawn fighter 128 236
+476 spawn fighter 128 236
+480 state 2916098932 130 28 8 1 5
+529 kill fighter spread
+540 state 2916098932 114 28 7 5 4
+600 state 2916098932 53 28 8 7 4
+617 form battloid
+620 form fighter
+660 state 2916098932 30 28 6 1 0
+700 spawn sam 70 236
+700 spawn sam 186 236
+720 form guardian
+720 state 1495045943 68 28 6 0 2
+760 spawn fighter 216 236
+780 spawn fighter 172 236
+780 state 82049198 68 28 6 2 4
+800 spawn fighter 128 236
+820 spawn fighter 84 236
+822 kill sam spread
+840 state 3385103793 57 28 6 5 5
+884 kill fighter spread
+900 state 3385103793 57 28 6 9 4
+900 sum 440 455 5 173 7 1 16
+960 state 3385103793 39 28 6 9 4
+1000 spawn heavy 128 236
+1020 state 891394312 21 28 6 8 4
+1038 hit aim guardian 1
+1080 state 891394312 57 28 6 4 2
+1121 form battloid
+1140 state 891394312 128 28 4 2 1
+1184 form fighter
+1200 state 891394312 128 28 4 2 1
+1230 kill heavy twin
+1260 state 891394312 115 28 6 2 0
+1300 spawn fighter 60 236
+1320 state 3323190024 63 28 6 0 1
+1324 spawn fighter 106 236
+1343 kill fighter twin
+1348 spawn fighter 152 236
+1372 spawn fighter 198 236
+1380 form guardian
+1380 state 2383559219 106 28 6 1 3
+1382 kill fighter twin
+1430 form battloid
+1433 form fighter
+1437 kill fighter laser
+1440 state 2383559219 156 28 6 3 1
+1471 kill fighter twin
+1471 stage_end cleared 1471 2 12 21

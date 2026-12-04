@@ -17,15 +17,32 @@ static func names() -> Array[String]:
 ## Runs a stored recording through a bare simulation; returns its event text.
 static func replay(name: String) -> String:
 	var record: Recording = Recording.parse(FileAccess.get_file_as_string(FOLDER.path_join(name + ".rec")))
-	var sim: Simulation = Simulation.new(DataLoader.stage_data(record.stage), SimRng.new(record.seed_value), record.hull, record.shields)
+	var sim: Simulation = Simulation.new(DataLoader.stage_data(record.stage), SimRng.new(record.seed_value), record.hull, record.shields, record.picks())
 	var bot: ReplayBot = ReplayBot.new(record.inputs)
 	for i: int in record.inputs.size():
 		sim.step(bot.next(sim))
 	return sim.events.text()
 
 
-func test_there_are_recordings_for_seeds_1_to_3() -> void:
-	assert_eq(names(), ["fixture_min_seed1", "fixture_min_seed2", "fixture_min_seed3"] as Array[String])
+func test_there_are_recordings_of_both_proving_stages_for_seeds_1_to_3() -> void:
+	for stage: String in ["fixture_min", "fixture_ship"]:
+		for seed_value: int in [1, 2, 3]:
+			assert_has(names(), "%s_seed%d" % [stage, seed_value])
+
+
+func test_the_stored_runs_of_the_ship_stage_use_all_three_forms_and_guns() -> void:
+	var seen: Dictionary = {}
+	for name: String in names():
+		if not name.begins_with("fixture_ship"):
+			continue
+		for line: String in FileAccess.get_file_as_string(FOLDER.path_join(name + ".events")).split("\n"):
+			var event: Dictionary = SimEvents.parse_line(line)
+			if event.get("name", "") == "form":
+				seen["form " + event["fields"]["form"]] = true
+			elif event.get("name", "") == "kill":
+				seen["kill by " + event["fields"]["by"]] = true
+	for wanted: String in ["form guardian", "form battloid", "form fighter", "kill by twin", "kill by spread", "kill by laser"]:
+		assert_true(seen.has(wanted), wanted)
 
 
 func test_every_recording_is_well_formed_and_of_this_journal_version() -> void:

@@ -1,9 +1,10 @@
 """Re-makes the recordings the tests use, with one command.
 
-  python tools/make_replays.py            every stored recording: the policy bot on each stage and seed in REPLAYS
+  python tools/make_replays.py            every stored recording: the policy bot on each stage, seed and guns in REPLAYS
   python tools/make_replays.py --check    exit 1 if a fresh run differs from what is stored (nothing is written)
 
-Each recording is test/replays/<stage>_seed<n>.rec with its expected event list, .events, beside it. The policy
+Each recording is test/replays/<stage>_seed<n>.rec (with _<gun>_<gun>_<gun> after it when the guns are not each
+form's first) and its expected event list, .events, beside it. The policy
 bot flies with the seed as both the play random source's and its own. After a deliberate rule change, run this
 and read the diff of the .events files before committing it. A Godot upgrade is a commit of its own that holds
 only re-made recordings.
@@ -18,37 +19,37 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import godot_path
 
-REPLAYS: dict[str, tuple[int, ...]] = {"fixture_min": (1, 2, 3)}
+# (stage, seed, guns): guns is "" for each form's first gun, or "<fighter's>,<guardian's>,<battloid's>".
+REPLAYS: tuple[tuple[str, int, str], ...] = tuple((stage, seed, "") for stage in ("fixture_min", "fixture_ship") for seed in (1, 2, 3))
 STORE = ROOT / "test/replays"
 
 
-def name(stage: str, seed: int) -> str:
-    return f"{stage}_seed{seed}"
+def name(stage: str, seed: int, guns: str = "") -> str:
+    return f"{stage}_seed{seed}" + ("_" + guns.replace(",", "_") if guns else "")
 
 
-def command(godot: str, stage: str, seed: int, out: Path) -> list[str]:
+def command(godot: str, stage: str, seed: int, out: Path, guns: str = "") -> list[str]:
     return [godot, "--headless", "--path", str(ROOT), "-s", "tools/bot_run.gd", "--", "--stage", stage, "--seed", str(seed),
-            "--out", str(out), "--name", name(stage, seed)]
+            "--out", str(out), "--name", name(stage, seed, guns)] + (["--guns", guns] if guns else [])
 
 
-def fly(stage: str, seed: int, out: Path) -> str:
+def fly(stage: str, seed: int, out: Path, guns: str = "") -> str:
     """Runs the bot; returns its result line, or raises with Godot's output."""
-    done = subprocess.run(command(godot_path.find(), stage, seed, out), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    done = subprocess.run(command(godot_path.find(), stage, seed, out, guns), capture_output=True, text=True, encoding="utf-8", errors="replace")
     lines = [line for line in done.stdout.splitlines() if line.startswith("BOT ")]
-    if done.returncode != 0 or not lines or not (out / (name(stage, seed) + ".events")).is_file():
-        raise RuntimeError(f"the bot run for {stage} seed {seed} failed:\n{(done.stdout + done.stderr)[-2000:]}")
+    if done.returncode != 0 or not lines or not (out / (name(stage, seed, guns) + ".events")).is_file():
+        raise RuntimeError(f"the bot run for {stage} seed {seed} {guns} failed:\n{(done.stdout + done.stderr)[-2000:]}")
     return lines[-1]
 
 
 def differing(fresh: Path, stored: Path = STORE) -> list[str]:
     """The file names that differ between a fresh run's folder and the stored recordings."""
     out = []
-    for stage, seeds in REPLAYS.items():
-        for seed in seeds:
-            for ext in (".rec", ".events"):
-                file = name(stage, seed) + ext
-                if not (stored / file).is_file() or (stored / file).read_bytes() != (fresh / file).read_bytes():
-                    out.append(file)
+    for stage, seed, guns in REPLAYS:
+        for ext in (".rec", ".events"):
+            file = name(stage, seed, guns) + ext
+            if not (stored / file).is_file() or (stored / file).read_bytes() != (fresh / file).read_bytes():
+                out.append(file)
     return out
 
 
@@ -58,9 +59,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     with tempfile.TemporaryDirectory() as tmp:
         fresh = Path(tmp)
-        for stage, seeds in REPLAYS.items():
-            for seed in seeds:
-                print(fly(stage, seed, fresh), flush=True)
+        for stage, seed, guns in REPLAYS:
+            print(fly(stage, seed, fresh, guns), flush=True)
         changed = differing(fresh)
         if a.check:
             print("stored recordings match" if not changed else "differ: " + ", ".join(changed))

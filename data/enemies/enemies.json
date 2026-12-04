@@ -1,12 +1,32 @@
 {
  "fighter": {
-  "hp": 2,
+  "hp": 4,
   "hit": [
    6,
    6
   ],
   "points": 100,
   "ammo": 3,
+  "layer": "air"
+ },
+ "sam": {
+  "hp": 6,
+  "hit": [
+   10,
+   6
+  ],
+  "points": 200,
+  "ammo": 4,
+  "layer": "ground"
+ },
+ "heavy": {
+  "hp": 48,
+  "hit": [
+   20,
+   12
+  ],
+  "points": 1000,
+  "ammo": 8,
   "layer": "air"
  }
 }

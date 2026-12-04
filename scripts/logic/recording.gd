@@ -1,7 +1,11 @@
 class_name Recording
 extends RefCounted
-## A recording: the journal version, the seed, the stage, the starting ship, and one input byte a tick. As text:
-##   journal 1 / seed 1 / stage fixture_min / ship chimera fighter 3 / then one two-digit hex number per line.
+## A recording: the journal version, the seed, the stage, the starting ship, the gun of each form, and one input
+## byte a tick. As text, five header lines and then one two-digit hex number per line:
+##   journal 2 / seed 1 / stage fixture_min / ship chimera fighter 3 / guns twin spread laser
+## The guns are the Fighter's, the Guardian's and the Battloid's, `-` for a form the hull has no gun for.
+
+const HEADER: int = 5
 
 var journal: int = 0
 var seed_value: int = 1
@@ -9,6 +13,8 @@ var stage: String = ""
 var hull: String = ""
 var form: String = ""
 var shields: int = 0
+## The gun flown in each form, in SimData.FORMS order; "-" for none.
+var guns: PackedStringArray = PackedStringArray(["-", "-", "-"])
 var inputs: PackedByteArray = PackedByteArray()
 ## What was wrong with the text this was parsed from, as sentences.
 var faults: PackedStringArray = PackedStringArray()
@@ -16,20 +22,39 @@ var faults: PackedStringArray = PackedStringArray()
 
 func to_text() -> String:
 	var lines: PackedStringArray = PackedStringArray(["journal %d" % journal, "seed %d" % seed_value, "stage %s" % stage,
-			"ship %s %s %d" % [hull, form, shields]])
+			"ship %s %s %d" % [hull, form, shields], "guns " + " ".join(guns)])
 	for record: int in inputs:
 		lines.append("%02x" % record)
 	return "\n".join(lines) + "\n"
 
 
+## The loadout as the simulation takes it: form -> gun id, without the forms that have none.
+func picks() -> Dictionary:
+	var out: Dictionary = {}
+	for i: int in mini(guns.size(), SimData.FORMS.size()):
+		if guns[i] != "-" and guns[i] != "":
+			out[SimData.FORMS[i]] = guns[i]
+	return out
+
+
+## Fills the starting ship and its guns from a simulation that has not yet stepped.
+func take_start(sim: Simulation) -> void:
+	hull = sim.ship.hull
+	form = sim.ship.form
+	shields = sim.ship.shields
+	guns = PackedStringArray()
+	for each: String in SimData.FORMS:
+		guns.append(sim.gun_of(each) if sim.gun_of(each) != "" else "-")
+
+
 static func parse(text: String) -> Recording:
 	var out: Recording = Recording.new()
 	var lines: PackedStringArray = text.replace("\r", "").strip_edges().split("\n")
-	if lines.size() < 4:
-		out.faults.append("a recording has four header lines")
+	if lines.size() < HEADER:
+		out.faults.append("a recording has five header lines")
 		return out
 	var head: Array[PackedStringArray] = []
-	for i: int in 4:
+	for i: int in HEADER:
 		head.append(lines[i].split(" "))
 	if head[0].size() != 2 or head[0][0] != "journal" or not head[0][1].is_valid_int():
 		out.faults.append("line 1 must be: journal <version>")
@@ -49,7 +74,11 @@ static func parse(text: String) -> Recording:
 		out.hull = head[3][1]
 		out.form = head[3][2]
 		out.shields = head[3][3].to_int()
-	for i: int in range(4, lines.size()):
+	if head[4].size() != 1 + SimData.FORMS.size() or head[4][0] != "guns":
+		out.faults.append("line 5 must be: guns <fighter's> <guardian's> <battloid's>")
+	else:
+		out.guns = head[4].slice(1)
+	for i: int in range(HEADER, lines.size()):
 		var line: String = lines[i]
 		if line.length() != 2 or not line.is_valid_hex_number() or line.hex_to_int() > SimInput.ALL:
 			out.faults.append("line %d is not an input record: %s" % [i + 1, line])

@@ -13,6 +13,32 @@
       "assets/placeholder/ships/chimera_fighter_top_bank_r2.png"
      ]
     }
+   },
+   "guardian": {
+    "top_down": {
+     "level": "assets/placeholder/ships/chimera_guardian_top.png",
+     "bank_left": [
+      "assets/placeholder/ships/chimera_guardian_top_bank_l1.png",
+      "assets/placeholder/ships/chimera_guardian_top_bank_l2.png"
+     ],
+     "bank_right": [
+      "assets/placeholder/ships/chimera_guardian_top_bank_r1.png",
+      "assets/placeholder/ships/chimera_guardian_top_bank_r2.png"
+     ]
+    }
+   },
+   "battloid": {
+    "top_down": {
+     "level": "assets/placeholder/ships/chimera_battloid_top.png",
+     "bank_left": [
+      "assets/placeholder/ships/chimera_battloid_top_bank_l1.png",
+      "assets/placeholder/ships/chimera_battloid_top_bank_l2.png"
+     ],
+     "bank_right": [
+      "assets/placeholder/ships/chimera_battloid_top_bank_r1.png",
+      "assets/placeholder/ships/chimera_battloid_top_bank_r2.png"
+     ]
+    }
    }
   }
  },
@@ -22,16 +48,32 @@
     "assets/placeholder/enemies/fighter_top_0.png",
     "assets/placeholder/enemies/fighter_top_1.png"
    ]
+  },
+  "sam": {
+   "top_down": [
+    "assets/placeholder/enemies/sam_top_0.png",
+    "assets/placeholder/enemies/sam_top_1.png"
+   ]
+  },
+  "heavy": {
+   "top_down": [
+    "assets/placeholder/enemies/heavy_top_0.png",
+    "assets/placeholder/enemies/heavy_top_1.png"
+   ]
   }
  },
  "font": "data/art/font.json",
  "gun_sound": {
-  "twin": "assets/audio/sfx/shoot.wav"
+  "twin": "assets/audio/sfx/shoot.wav",
+  "spread": "assets/audio/sfx/spread.wav",
+  "laser": "assets/audio/sfx/laser.wav"
  },
  "event_sound": {
   "kill": "assets/audio/sfx/explode.wav",
   "hit": "assets/audio/sfx/armor.wav",
-  "failed": "assets/audio/sfx/die.wav"
+  "failed": "assets/audio/sfx/die.wav",
+  "form": "assets/audio/sfx/transform.wav",
+  "armor": "assets/audio/sfx/armor.wav"
  },
  "song": {},
  "backdrop": {}

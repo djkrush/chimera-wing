@@ -15,13 +15,13 @@ var hud: Hud = null
 var sound: SoundPlayer = null
 var paused: bool = false
 var _source: Variant = null
-var _gun: String = ""
 var _told: bool = false
 
 
 ## Builds the stage. `source` is whoever flies: anything with next(sim) -> int; the keyboard and pad when null.
 ## Returns what is wrong with the data, as sentences; empty when the stage is ready.
-func setup(stage_id: String, seed_value: int, source: Variant = null, hull: String = "chimera", shields: int = -1) -> PackedStringArray:
+## `picks` is the gun for each form (form -> gun id); a form without one flies the hull's first gun for it.
+func setup(stage_id: String, seed_value: int, source: Variant = null, hull: String = "chimera", shields: int = -1, picks: Dictionary = {}) -> PackedStringArray:
 	var data: SimData = DataLoader.stage_data(stage_id)
 	var faults: PackedStringArray = data.problems(hull)
 	hud = Hud.new()
@@ -29,15 +29,12 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 		hud.fault = true
 		add_child(hud)
 		return faults
-	sim = Simulation.new(data, SimRng.new(seed_value), hull, shields)
+	sim = Simulation.new(data, SimRng.new(seed_value), hull, shields, picks)
 	_source = source if source != null else InputReader.new()
-	_gun = data.gun_of(hull, sim.ship.form)
 	record.journal = Settings.journal_version()
 	record.seed_value = seed_value
 	record.stage = stage_id
-	record.hull = hull
-	record.form = sim.ship.form
-	record.shields = sim.ship.shields
+	record.take_start(sim)
 	var map: Dictionary = AssetMap.read()
 	view = StageView.new()
 	view.setup(sim, map, SimRng.new(Settings.looks_seed))
@@ -45,6 +42,7 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 	var font: Dictionary = AssetMap.font(map)
 	hud.text = BitmapText.new(font, load("res://" + String(font.get("image", ""))) as Texture2D if font.has("image") else null)
 	hud.sim = sim
+	hud.gun_names = gun_names(data)
 	add_child(hud)
 	sound = SoundPlayer.new()
 	add_child(sound)
@@ -69,6 +67,14 @@ func _physics_process(_delta: float) -> void:
 		tick()
 
 
+## Each gun's name as shown: gun id -> name (the id in capitals when the data gives none).
+static func gun_names(data: SimData) -> Dictionary:
+	var out: Dictionary = {}
+	for id: String in data.guns:
+		out[id] = String((data.guns[id] as Dictionary).get("name", id.to_upper()))
+	return out
+
+
 ## One tick of play.
 func tick() -> void:
 	if sim == null or sim.ended:
@@ -77,10 +83,9 @@ func tick() -> void:
 	record.inputs.append(input)
 	var from: int = sim.events.size()
 	sim.step(input)
-	_gun = sim.data.gun_of(sim.ship.hull, sim.ship.form)
 	var new_lines: PackedStringArray = sim.events.lines.slice(from)
 	view.after_tick()
-	sound.after_tick(sim, _gun, new_lines)
+	sound.after_tick(sim, sim.gun_of(sim.ship.form), new_lines)
 	PlayJournal.feed(sim.events.lines, from)
 	if hud.note_ticks > 0:
 		hud.note_ticks -= 1

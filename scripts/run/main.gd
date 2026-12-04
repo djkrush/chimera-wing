@@ -1,12 +1,15 @@
 extends Node2D
-## The boot scene. Starts one stage: `fixture_min`, or the one named after `--stage` on the command line
-## (play.cmd <stage id>). When the stage ends, fire starts it again. With `--bot` the policy bot flies, for
+## The boot scene. Shows the loadout screen (which gun each form flies with), then starts one stage:
+## `fixture_ship`, or the one named after `--stage` on the command line (play.cmd <stage id>). When the stage
+## ends, fire goes back to the loadout screen. `--guns twin,spread,laser` names the guns and skips the screen, as
+## do `--bot` and `--capture`. With `--bot` the policy bot flies, for
 ## watching a stage without playing it: tools/godot.sh --path . -- --bot. With `--capture <ticks>` the game
 ## saves one frame after that many ticks to tools/out/shots/ (beside the program in a build) and quits, so a
 ## session can look at a stage without touching the owner's screen. The stage list arrives in Phase F.
 
 const STAGE_SCENE: PackedScene = preload("res://scenes/stage/stage.tscn")
-const DEFAULT_STAGE: String = "fixture_min"
+const DEFAULT_STAGE: String = "fixture_ship"
+const HULL: String = "chimera"
 const AGAIN_AFTER: int = 45
 
 var _stage_id: String = DEFAULT_STAGE
@@ -14,13 +17,58 @@ var _bot: bool = false
 var _capture_at: int = -1
 var _runner: StageRunner = null
 var _since_end: int = -1
+var _picks: Dictionary = {}
+var _screen: LoadoutScreen = null
+var _ask: bool = true
 
 
 func _ready() -> void:
-	_stage_id = stage_from(OS.get_cmdline_user_args())
-	_bot = OS.get_cmdline_user_args().has("--bot")
-	_capture_at = number_after(OS.get_cmdline_user_args(), "--capture")
-	_start()
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	_stage_id = stage_from(args)
+	_bot = args.has("--bot")
+	_capture_at = number_after(args, "--capture")
+	_picks = picks_from(text_after(args, "--guns"))
+	_ask = not (_bot or _capture_at >= 0 or args.has("--guns"))
+	_next()
+
+
+## The text after a flag in the arguments; "" when the flag is absent or last.
+static func text_after(args: PackedStringArray, flag: String) -> String:
+	var at: int = args.find(flag)
+	return args[at + 1] if at >= 0 and at + 1 < args.size() else ""
+
+
+## "twin,spread,laser" as form -> gun id, in Fighter, Guardian, Battloid order; an empty place or `-` is no pick.
+static func picks_from(text: String) -> Dictionary:
+	var out: Dictionary = {}
+	var parts: PackedStringArray = text.split(",")
+	for i: int in mini(parts.size(), SimData.FORMS.size()):
+		if parts[i] != "" and parts[i] != "-":
+			out[SimData.FORMS[i]] = parts[i]
+	return out
+
+
+## The loadout screen, or straight into the stage when the guns were given.
+func _next() -> void:
+	var data: SimData = DataLoader.stage_data(_stage_id)
+	if not _ask or not data.problems(HULL).is_empty():
+		_start()
+		return
+	if _runner != null:
+		_runner.queue_free()
+		_runner = null
+	_since_end = -1
+	_screen = LoadoutScreen.new()
+	var map: Dictionary = AssetMap.read()
+	var font: Dictionary = AssetMap.font(map)
+	_screen.text = BitmapText.new(font, load("res://" + String(font.get("image", ""))) as Texture2D if font.has("image") else null)
+	_screen.setup(data, HULL, _picks)
+	add_child(_screen)
+	_screen.chosen.connect(func(picks: Dictionary) -> void:
+		_picks = picks
+		_screen.queue_free()
+		_screen = null
+		_start())
 
 
 ## The stage id after `--stage` in the arguments; the default when there is none or no such stage.
@@ -59,7 +107,7 @@ func _start() -> void:
 	_runner = STAGE_SCENE.instantiate() as StageRunner
 	add_child(_runner)
 	var seed_value: int = play_seed()
-	var faults: PackedStringArray = _runner.setup(_stage_id, seed_value, PolicyBot.new(seed_value) if _bot else null)
+	var faults: PackedStringArray = _runner.setup(_stage_id, seed_value, PolicyBot.new(seed_value) if _bot else null, HULL, -1, _picks)
 	for fault: String in faults:
 		print("DATA FAULT: " + fault)
 	_runner.ended.connect(func(_result: String) -> void: _since_end = 0)
@@ -78,4 +126,4 @@ func _physics_process(_delta: float) -> void:
 		return
 	_since_end += 1
 	if _since_end > AGAIN_AFTER and (Input.is_action_just_pressed("fire") or (_bot and _since_end > AGAIN_AFTER * 3)):
-		_start()
+		_next()

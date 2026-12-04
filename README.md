@@ -20,8 +20,10 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | What | How |
 |---|---|
 | Run the game from source | `.\play.cmd` |
-| Run one stage | `.\play.cmd <stage id>` (the only stage so far is `fixture_min`, which `.\play.cmd` starts anyway) |
-| Watch the bot fly it | `.\tools\godot.cmd --path . -- --bot` |
+| Run one stage | `.\play.cmd <stage id>`: `fixture_ship` (three forms; `.\play.cmd` starts it anyway) or `fixture_min` (the first proving stage) |
+| Choose each form's gun | The LOADOUT screen before the stage: up and down pick a form, left and right its gun, fire (Z, or B on the pad) flies. It comes back after every stage. There is no hangar yet |
+| Change form in flight | Select on the pad, C on the keyboard: Fighter, Guardian, Battloid, Fighter |
+| Watch the bot fly it | `.\tools\godot.cmd --path . -- --bot` (add `--guns twin,spread,laser` to name the Fighter's, Guardian's and Battloid's gun) |
 | Run the last build | Double-click `Play Chimera Wing.cmd` |
 | Make a build | `python tools\export_build.py` (add `--check` to have it start the build for two seconds) |
 | Play the browser game | Open `legacy\index.html` |
@@ -61,7 +63,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/review/build_page.py` | Builds an approval page (pictures at x1 and x4, sounds, tables, choices) from a short description. Claude publishes it and sends you the link | `python tools\review\build_page.py <description.json>` |
 | `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved. `--stage <id>` lists what one stage loads; with `--approved-only` it fails if any of it is still a placeholder (the check before a sign-off) | `python tools\art\registry.py` |
 | `tools/make_replays.py` | Re-makes the recordings the tests replay (the bot flies each stage on fixed seeds); `--check` says whether a fresh flight still matches what is stored. Claude | `python tools\make_replays.py --check` |
-| `tools/bot_run.gd` | One bot flight of a stage with no window; writes the recording and its list of play events to `tools\out\bot\`. Claude | `.\tools\godot.cmd --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` |
+| `tools/bot_run.gd` | One bot flight of a stage with no window; writes the recording and its list of play events to `tools\out\bot\`. Claude | `.\tools\godot.cmd --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` (`--guns a,b,c` names the three forms' guns) |
 | `tools/legacy_export/import.py`, `tools/legacy_export/export.js` | Brings the browser game's finished pictures across as the new game's starting art: opens it in a hidden Chrome and writes the CHIMERA, Earth's enemies and the font into `assets\placeholder\`, all marked placeholder, plus a screenshot for approval pages. Claude | `python tools\legacy_export\import.py` |
 | `tools/art/snes_convert.py` | The converter: takes any picture to the game's rules (15-bit colors, 5-step shading ramps, no partly transparent pixels), with an outline if asked; `--check` says whether a picture keeps the rules. Claude | `python tools\art\snes_convert.py in.png out.png --to 32x32 --outline` |
 | `tools/art/blender_chimera_test.py` | Makes the Blender take of the CHIMERA Fighter for the art test: builds the model by script, renders it from above, converts it. Claude | `python tools\art\blender_chimera_test.py` |

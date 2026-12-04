@@ -9,6 +9,7 @@ const FIELDS: Dictionary = {
 	"spawn": ["type", "across", "forward"],
 	"form": ["form"],
 	"hit": ["by", "form", "shields"],
+	"armor": ["by", "form", "plates"],
 	"kill": ["type", "by"],
 	"state": ["rng", "across", "forward", "player_bullets", "enemy_bullets", "targets"],
 	"sum": ["ticks_fighter", "ticks_guardian", "ticks_battloid", "shots", "kills", "hits", "most_bullets"],

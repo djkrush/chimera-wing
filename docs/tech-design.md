@@ -132,6 +132,10 @@ what in this section they change.
 *   **Hits.** The ship is not a target in the target list; enemy bullets and enemy bodies are tested against
     its hit shape. A hit costs one shield and gives a short spell of invulnerability; a hit at zero shields
     fails the mission.
+*   **Armored** (Phase E, E3): the Battloid carries one armor plate. A hit taken as a Battloid with the plate
+    whole breaks the plate in place of a shield; the plate is whole again 600 ticks later.
+*   **A flight's loadout** is one gun per form, given to the simulation when it is built, named in
+    `stage_start` and kept in the recording. The gun format is `docs/designs/phase-e.md` section 5.
 *   **Controls.**
 
 | Button | Action | Keyboard |
@@ -287,7 +291,7 @@ list directly and write their results under `tools/out/`.
 | `docs/art-audio.md` | The owner's standing art and sound direction: Robotech for ships and portraits, Truxton for mechanical detail, Space Battleship Yamato and Star Destroyers for capital ships, ground fortresses for side-view bosses, machines only; the Acen-derived music style; SNES limits. |
 | `CHANGELOG.md`, `README.md` | What changed; the owner's map of tools and shortcuts. |
 
-## 15. What exists today (Phases A to D)
+## 15. What exists today (Phases A to E)
 
 | Path | What it is |
 |---|---|
@@ -300,8 +304,9 @@ list directly and write their results under `tools/out/`.
 | `scripts/autoload/settings.gd`, `play_journal.gd` | Where output goes and whether the journal is on; the journal and its writing thread |
 | `scripts/run/stage_runner.gd`, `scenes/stage/stage.tscn` | One stage: steps the simulation each physics tick, records the input, feeds drawing, sound and journal; pause; F and F9 |
 | `scripts/view/` | `stage_view.gd` (draws the state), `hud.gd`, `bitmap_text.gd` (text from the font sheet), `sound_player.gd` |
-| `data/ship/`, `data/enemies/`, `data/stages/fixture_min.json`, `data/art/asset_map.json` | The Fighter and the twin cannon, one enemy, two paths, one pattern, the fixture stage; the asset table |
-| `tools/bot_run.gd`, `tools/make_replays.py`, `test/replays/` | A bot flight with no window; the command that re-makes the stored recordings; three recordings with their event lists |
+| `data/ship/`, `data/enemies/`, `data/stages/`, `data/art/asset_map.json` | The three forms, their guns and the armor plate; three enemies (a plane, a ground gun, a heavy), four paths, one pattern; the stages `fixture_min` and `fixture_ship`; the asset table |
+| `scripts/view/loadout_screen.gd` | The screen before a stage that picks each form's gun, until the hangar and the stage list exist |
+| `tools/bot_run.gd`, `tools/make_replays.py`, `test/replays/` | A bot flight with no window; the command that re-makes the stored recordings; the recordings of both proving stages on seeds 1 to 3 with their event lists |
 | `test/unit/sim/`, `test/integration/`, `test/bots/` | A test file per simulation script; runs with the drawing attached; the bot on seeds 1 to 20 |
 | `addons/gut/` | GUT 9.7.1, unchanged from its GitHub release |
 | `data/play/journal_version.json` | The journal's version, in one place |
@@ -465,3 +470,24 @@ The plan is `docs/designs/phase-b.md`; its section 3 lists what in the design's 
 | D15 | The budget test (the tick under 2 ms with full pools) is not added yet | The Technical Plan runs it for a sign-off; Phase D has none. It arrives with Phase F's sign-off |
 | D16 | Upkeep: the converter now finds a picture's main colors by tint with the strongest channel divided out, among pixels whose strongest channel is 48 or more | The roadmap's listed fault (C18): a dark navy canopy joined the grays. A test holds a navy patch on gray to its own ramp |
 | D17 | Fire is SNES B and the special is SNES A (the owner, 2026-12-04; the design had them the other way). Pad buttons are bound by position, and a pad that reports the wrong positions gets its own layout by pad id in `data/input/pad_bindings.json`, applied when a pad connects. The owner's pad (it sends B and A swapped) is in that file, copied from The Last Shogunate's shipped layout | His word, and where he said the mapping was. Positions are what Godot reports; the first build already had fire on the bottom button by position, but his pad sends that button's number for A, so on his pad fire was on A |
+
+### Phase E (2026-12-04)
+
+The plan is `docs/designs/phase-e.md`. What is the owner's (the second guns, the special) is in `docs/decisions.md`.
+
+| # | Decision | Why |
+|---|---|---|
+| E1 | The damage scale is doubled: the twin cannon's bolt does 2 and the `fighter` enemy has 4 hit points | Damage stays a whole number (D2), and the Guardian's pellet has to be weaker than the Fighter's bolt |
+| E2 | The laser does 8, where the browser game's did 1.2 against the twin's 1 | There the Battloid's gun was weaker than the Fighter's; the owner's rule is that the Battloid is very strong. A starting number, his to tune by play |
+| E3 | "Armored" is one plate that takes a hit as a Battloid and mends 600 ticks later; the ship is not thrown out of the form. A hit a plate takes is an `armor` event and is not counted in `hits` | The browser game's rule threw the ship out of the form and locked it, which is the silencing mechanic he put off to Phase L. Shown to him on the Phase E page with the other choices |
+| E4 | Changing form is at once, and the gun's wait belongs to the ship, not the form | Phase D's rule, kept: with one wait, changing form cannot fire a second gun early. The browser game's 14 slowed, silent ticks are left out until he has flown the plain rule |
+| E5 | A bullet's behaviors are optional fields on the bullet (`ground`, `pierce`, `life`, `blast`, `sway`); a fan is written out as its bullets. `homing` and a gun-level `beam` are fixed as formats and built only if a picked gun needs them. An unknown field is a data fault | One bullet type and one hit loop serve every gun; data that names a behavior the game lacks cannot half-work |
+| E6 | A blast tests the nearest point of a target's box against its radius, and goes off when its bullet ends on a target or by its `life`, never when the bullet leaves the field | The game's own collision code, boxes and one circle; a bomb flown off screen should do nothing |
+| E7 | In top-down a ground target is hit only by a bullet with `ground`, a blast reaches the ground only from such a bullet, and the ship flies over ground targets without ramming them | The design's rule for air and ground, with the two cases it left open |
+| E8 | The data check for a ground enemy asks for a form all of whose guns reach the ground | The design asks that every target can be hurt by a gun the ship carries; with two guns a form, the one that cannot reach might be the one picked |
+| E9 | A flight's loadout is one gun per form: `Simulation` takes picks and falls back to a form's first gun; `stage_start` names the three; a recording has a fifth header line, `guns a b c`; the journal version is 2 | A recording must replay with the guns it was flown with |
+| E10 | Until the hangar and Phase F's stage list exist, a loadout screen before each stage picks the guns (D-pad and fire only); `--guns a,b,c` does it for the game and for `tools/bot_run.gd` | The design's switches belong to a list that does not exist yet; he needs a way to fly all six guns with the pad alone |
+| E11 | A second proving stage, `fixture_ship`, is what the game starts: a crowd, a line, two ground guns and one heavy target, on placeholder pictures the import already brought. `fixture_min` is unchanged | Each form needs something that is its job; the Phase D stage has one kind of enemy |
+| E12 | The policy bot changes form by the role table: Guardian for a ground target or three or more targets on the field, Battloid for a target of 16 hit points or more, otherwise Fighter; it stays 45 ticks in a form | Phase D's plan promised it; stored recordings then cover all three forms and guns |
+| E13 | Stored recordings are listed as (stage, seed, guns); a recording flown with other than the first guns has them in its file name | So the second guns get stored event lists of their own |
+| E14 | A shot is a block the size of its hit box in its form's color (Fighter yellow, Guardian green, Battloid orange), a blast a square ring; a plate breaking plays the approved `armor` sound, the same as a hit | Plain blocks by code until effects have art; no sound is picked: the plate has none of its own until he chooses one |

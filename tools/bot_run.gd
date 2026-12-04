@@ -3,6 +3,7 @@ extends SceneTree
 ##
 ##   tools/godot.sh --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1
 ##       [--bot policy] [--out tools/out/bot] [--name <file name without extension>] [--shields N]
+##       [--guns <fighter's>,<guardian's>,<battloid's>]   (a form left empty or `-` flies its first gun)
 ##
 ## Writes <out>/<name>.rec and <out>/<name>.events and prints one line:
 ##   BOT <stage> seed <n>: <cleared|failed|unfinished> in <ticks> ticks, <hits> hits, <kills> of <spawned>
@@ -18,7 +19,7 @@ func _init() -> void:
 
 
 func _options(args: PackedStringArray) -> Dictionary:
-	var out: Dictionary = {"stage": "fixture_min", "seed": "1", "bot": "policy", "out": DEFAULT_OUT, "name": "", "shields": "-1"}
+	var out: Dictionary = {"stage": "fixture_min", "seed": "1", "bot": "policy", "out": DEFAULT_OUT, "name": "", "shields": "-1", "guns": ""}
 	var i: int = 0
 	while i + 1 < args.size():
 		if args[i].begins_with("--") and out.has(args[i].substr(2)):
@@ -39,15 +40,13 @@ func _run(options: Dictionary) -> int:
 	if options["bot"] != "policy":
 		print("BOT unknown bot %s" % options["bot"])
 		return 1
-	var sim: Simulation = Simulation.new(data, SimRng.new(seed_value), hull, String(options["shields"]).to_int())
+	var sim: Simulation = Simulation.new(data, SimRng.new(seed_value), hull, String(options["shields"]).to_int(), _picks(options["guns"]))
 	var bot: PolicyBot = PolicyBot.new(seed_value)
 	var record: Recording = Recording.new()
 	record.journal = int(DataLoader.read(JOURNAL_VERSION).get("version", 0))
 	record.seed_value = seed_value
 	record.stage = stage_id
-	record.hull = hull
-	record.form = sim.ship.form
-	record.shields = sim.ship.shields
+	record.take_start(sim)
 	var limit: int = int(data.stage.get("target_ticks", 3600)) * 4
 	while not sim.ended and sim.tick < limit:
 		var input: int = bot.next(sim)
@@ -61,6 +60,16 @@ func _run(options: Dictionary) -> int:
 	print("BOT %s seed %d: %s in %d ticks, %d hits, %d of %d" % [stage_id, seed_value,
 			sim.result if sim.ended else "unfinished", sim.tick, sim.hits, sim.kills, sim.spawned])
 	return 0 if sim.events.faults.is_empty() else 1
+
+
+## "a,b,c" as form -> gun id. (The boot scene has the same rule; a -s script cannot share it with a scene script.)
+func _picks(text: String) -> Dictionary:
+	var out: Dictionary = {}
+	var parts: PackedStringArray = text.split(",")
+	for i: int in mini(parts.size(), SimData.FORMS.size()):
+		if parts[i] != "" and parts[i] != "-":
+			out[SimData.FORMS[i]] = parts[i]
+	return out
 
 
 func _write(path: String, text: String) -> void:

@@ -2,6 +2,23 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
+## 2026-12-04: Phase E, the ship (being built; the second guns and the special wait on Matt)
+
+- **With Matt:** "Chimera Wing: the second guns and the special" (https://claude.ai/artifact/JzXqx9oCZz1hE3K1mP45KX):
+  the role table and the armor rule, the six guns with starting numbers, a card for each form's second gun with
+  the candidates passed over, and four cards on the special.
+- **The plan**, `docs/designs/phase-e.md`: all 27 of the browser game's guns with what each does; a second gun
+  proposed for each form; the gun format; what "armored" means.
+- **Built without waiting:** the Guardian (3-way spread, the only form that reaches ground targets) and the
+  Battloid (piercing laser, one armor plate that takes a hit and mends in 10 seconds); changing form with Select;
+  the bullet behaviors `ground`, `pierce`, `life`, `blast` and `sway`; a flight's loadout, kept in the recording
+  (journal version 2); a LOADOUT screen before each stage in place of the hangar; a second proving stage,
+  `fixture_ship`, with a crowd, a line, two ground guns and a heavy target; the form, its gun and the armor on
+  screen; the bot changing form by the role table.
+- **Numbers:** damage is on a doubled scale (twin cannon 2, spread 1, laser 8; the plain enemy has 4 hit points).
+- **Not built until he answers:** the three second guns, the special. Engineering decisions: `docs/tech-design.md`
+  section 16, E1 to E14.
+
 ## 2026-12-04: Phase D, the simulation core (built; a first look is with Matt)
 
 There is something to fly: `Play Chimera Wing.cmd` starts a proving stage where the CHIMERA Fighter flies, fires

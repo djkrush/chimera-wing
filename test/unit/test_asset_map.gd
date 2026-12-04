@@ -1,12 +1,19 @@
 extends GutTest
 ## Which files a stage loads. test/tools/test_art_registry.py holds the registry tool to the same list.
 
-const FIXTURE_ASSETS: Array[String] = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/die.wav", "assets/audio/sfx/explode.wav",
-		"assets/audio/sfx/shoot.wav", "assets/font/font.png",
+const FIXTURE_ASSETS: Array[String] = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/die.wav",
+		"assets/audio/sfx/explode.wav", "assets/audio/sfx/laser.wav",
+		"assets/audio/sfx/shoot.wav", "assets/audio/sfx/spread.wav",
+		"assets/audio/sfx/transform.wav", "assets/font/font.png",
 		"assets/placeholder/enemies/fighter_top_0.png", "assets/placeholder/enemies/fighter_top_1.png",
-		"assets/placeholder/ships/chimera_fighter_top.png",
+		"assets/placeholder/ships/chimera_battloid_top.png", "assets/placeholder/ships/chimera_battloid_top_bank_l1.png",
+		"assets/placeholder/ships/chimera_battloid_top_bank_l2.png", "assets/placeholder/ships/chimera_battloid_top_bank_r1.png",
+		"assets/placeholder/ships/chimera_battloid_top_bank_r2.png", "assets/placeholder/ships/chimera_fighter_top.png",
 		"assets/placeholder/ships/chimera_fighter_top_bank_l1.png", "assets/placeholder/ships/chimera_fighter_top_bank_l2.png",
-		"assets/placeholder/ships/chimera_fighter_top_bank_r1.png", "assets/placeholder/ships/chimera_fighter_top_bank_r2.png"]
+		"assets/placeholder/ships/chimera_fighter_top_bank_r1.png", "assets/placeholder/ships/chimera_fighter_top_bank_r2.png",
+		"assets/placeholder/ships/chimera_guardian_top.png", "assets/placeholder/ships/chimera_guardian_top_bank_l1.png",
+		"assets/placeholder/ships/chimera_guardian_top_bank_l2.png", "assets/placeholder/ships/chimera_guardian_top_bank_r1.png",
+		"assets/placeholder/ships/chimera_guardian_top_bank_r2.png"]
 
 const MAP: Dictionary = {"ship": {"chimera": {"fighter": {"top_down": {"level": "s.png", "bank_left": ["l1.png"], "bank_right": ["r1.png"]}},
 		"guardian": {"top_down": {"level": "g.png"}}}},

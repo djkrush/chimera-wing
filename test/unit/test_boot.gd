@@ -5,10 +5,18 @@ const MAIN: GDScript = preload("res://scripts/run/main.gd")
 
 
 func test_the_stage_named_on_the_command_line_or_the_fixture() -> void:
-	assert_eq(MAIN.stage_from(PackedStringArray([])), "fixture_min")
+	assert_eq(MAIN.stage_from(PackedStringArray([])), "fixture_ship")
 	assert_eq(MAIN.stage_from(PackedStringArray(["--stage", "fixture_min"])), "fixture_min")
-	assert_eq(MAIN.stage_from(PackedStringArray(["--stage", "no_such_stage"])), "fixture_min")
-	assert_eq(MAIN.stage_from(PackedStringArray(["--stage"])), "fixture_min")
+	assert_eq(MAIN.stage_from(PackedStringArray(["--stage", "no_such_stage"])), "fixture_ship")
+	assert_eq(MAIN.stage_from(PackedStringArray(["--stage"])), "fixture_ship")
+
+
+func test_the_guns_named_on_the_command_line() -> void:
+	assert_eq(MAIN.text_after(PackedStringArray(["--bot", "--guns", "twin,spread,laser"]), "--guns"), "twin,spread,laser")
+	assert_eq(MAIN.text_after(PackedStringArray(["--guns"]), "--guns"), "")
+	assert_eq(MAIN.picks_from("twin,spread,laser"), {"fighter": "twin", "guardian": "spread", "battloid": "laser"})
+	assert_eq(MAIN.picks_from("-,,laser"), {"battloid": "laser"}, "an empty place or a dash is no pick")
+	assert_eq(MAIN.picks_from(""), {})
 
 
 func test_the_number_after_a_flag() -> void:

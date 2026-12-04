@@ -1,0 +1,53 @@
+0 stage_start fixture_ship top_down 2 chimera twin spread laser 3
+60 state 2 128 28 6 0 0
+90 spawn fighter 40 236
+110 spawn fighter 84 236
+120 state 134253570 94 28 4 0 2
+130 spawn fighter 128 236
+142 form guardian
+147 kill fighter twin
+150 spawn fighter 172 236
+170 spawn fighter 216 236
+180 state 3819972634 141 28 8 1 4
+213 kill fighter spread
+240 state 3819972634 65 28 9 5 3
+256 kill fighter spread
+257 form battloid
+262 form fighter
+269 hit aim fighter 2
+300 state 3819972634 96 28 6 5 2
+360 state 3819972634 76 28 6 5 2
+420 spawn fighter 128 236
+420 state 818967331 24 28 6 3 2
+427 hit aim fighter 1
+434 spawn fighter 128 236
+448 spawn fighter 128 236
+456 form guardian
+462 spawn fighter 128 236
+476 spawn fighter 128 236
+480 state 1384496955 39 28 8 1 5
+540 state 1384496955 114 28 8 5 5
+600 state 1384496955 64 28 8 7 4
+619 form battloid
+621 form fighter
+660 state 1384496955 26 28 6 4 0
+700 spawn sam 70 236
+700 spawn sam 186 236
+720 state 4285479485 70 28 6 0 2
+721 form guardian
+760 spawn fighter 216 236
+780 spawn fighter 172 236
+780 state 3157281828 70 28 6 2 4
+800 spawn fighter 128 236
+820 spawn fighter 84 236
+822 kill sam spread
+840 state 2319215614 102 28 6 3 5
+900 state 2319215614 102 28 5 7 5
+900 sum 435 458 7 173 4 2 17
+934 kill fighter spread
+960 state 2319215614 91 28 6 10 4
+966 hit aim guardian 0
+1000 spawn heavy 128 236
+1020 state 4013335487 23 28 6 6 4
+1064 hit aim guardian 0
+1064 stage_end failed 1064 4 5 17

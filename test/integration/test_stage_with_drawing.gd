@@ -12,7 +12,7 @@ func _runner_for(name: String) -> StageRunner:
 	var runner: StageRunner = STAGE.instantiate() as StageRunner
 	runner.manual = true
 	add_child_autofree(runner)
-	var faults: PackedStringArray = runner.setup(record.stage, record.seed_value, ReplayBot.new(record.inputs), record.hull, record.shields)
+	var faults: PackedStringArray = runner.setup(record.stage, record.seed_value, ReplayBot.new(record.inputs), record.hull, record.shields, record.picks())
 	assert_eq(faults, PackedStringArray(), name)
 	return runner
 
@@ -75,7 +75,7 @@ func test_a_saved_recording_replays_to_the_same_events() -> void:
 	var record: Recording = Recording.parse(FileAccess.get_file_as_string(path))
 	assert_eq(record.faults, PackedStringArray())
 	assert_eq(record.inputs.size(), 400)
-	var sim: Simulation = Simulation.new(DataLoader.stage_data(record.stage), SimRng.new(record.seed_value), record.hull, record.shields)
+	var sim: Simulation = Simulation.new(DataLoader.stage_data(record.stage), SimRng.new(record.seed_value), record.hull, record.shields, record.picks())
 	for input: int in record.inputs:
 		sim.step(input)
 	assert_eq(sim.events.text(), FileAccess.get_file_as_string(path.get_basename() + ".events"))

@@ -1,7 +1,8 @@
 class_name Simulation
 extends RefCounted
 ## The simulation: plain objects that advance one tick from one input record and nothing else. It never reads the
-## keyboard, the clock, the screen or a file. The order of a tick is docs/designs/phase-d.md section 2.
+## keyboard, the clock, the screen or a file. The order of a tick is docs/designs/phase-d.md section 2; the ship's
+## forms, guns and armor are docs/designs/phase-e.md.
 
 const STATE_EVERY: int = 60
 const SUM_EVERY: int = 900
@@ -21,9 +22,16 @@ var result: String = ""
 var shots: int = 0
 var kills: int = 0
 var hits: int = 0
+## Hits a plate took in place of a shield; not counted in `hits`.
+var armor_hits: int = 0
 var spawned: int = 0
 var most_bullets: int = 0
 var form_ticks: Dictionary = {"fighter": 0, "guardian": 0, "battloid": 0}
+
+## The gun each form is flown with on this flight: form -> gun id.
+var loadout: Dictionary = {}
+## For the drawing: where a blast went off this tick, each [across, forward, radius].
+var blasts: Array = []
 
 var _mode: String = ""
 var _hull: Dictionary = {}
@@ -31,7 +39,8 @@ var _before: int = 0
 
 
 ## `p_data` must have no problems for `hull_id` (SimData.problems). `shields` of 0 or more overrides the hull's.
-func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields: int = -1) -> void:
+## `picks` names a gun for any form (form -> gun id); a form without a pick the hull lists flies its first gun.
+func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields: int = -1, picks: Dictionary = {}) -> void:
 	data = p_data
 	rng = p_rng
 	stage = SimStage.new(data.stage)
@@ -46,13 +55,21 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	ship.x = SimTopDown.START_ACROSS
 	ship.y = SimTopDown.START_FORWARD
 	ship.shields = shields if shields >= 0 else int(_hull.get("shields", 0))
+	ship.plates_max = int((_hull.get("armor", {}) as Dictionary).get("plates", 0))
+	ship.plates = ship.plates_max
+	loadout = data.loadout(hull_id, picks)
 	_take_form(ship.forms[0] if not ship.forms.is_empty() else "")
 	events.add(0, "stage_start", [data.stage_id, _mode, rng.state, hull_id, _gun_or_dash("fighter"),
 			_gun_or_dash("guardian"), _gun_or_dash("battloid"), ship.shields])
 
 
+## The gun a form is flown with on this flight; "" when the hull has none for it.
+func gun_of(form: String) -> String:
+	return loadout.get(form, "")
+
+
 func _gun_or_dash(form: String) -> String:
-	var gun: String = data.gun_of(ship.hull, form)
+	var gun: String = gun_of(form)
 	return gun if gun != "" else "-"
 
 
@@ -70,6 +87,7 @@ func step(record: int) -> void:
 	if ended:
 		return
 	tick += 1
+	blasts.clear()
 	var now: int = SimInput.clean(record)
 	_spawn()
 	_fly_ship(now)
@@ -127,6 +145,12 @@ func _fly_ship(now: int) -> void:
 		ship.invulnerable -= 1
 	if ship.wait > 0:
 		ship.wait -= 1
+	if ship.mend > 0:
+		ship.mend -= 1
+		if ship.mend == 0 and ship.plates < ship.plates_max:
+			ship.plates += 1
+			if ship.plates < ship.plates_max:
+				ship.mend = int((_hull.get("armor", {}) as Dictionary).get("mend_ticks", 0))
 	if SimInput.pressed(now, _before, SimInput.TRANSFORM) and ship.next_form() != ship.form:
 		_take_form(ship.next_form())
 		events.add(tick, "form", [ship.form])
@@ -140,7 +164,7 @@ func _fly_ship(now: int) -> void:
 
 
 func _fire_gun() -> void:
-	var gun_id: String = data.gun_of(ship.hull, ship.form)
+	var gun_id: String = gun_of(ship.form)
 	if gun_id == "":
 		return
 	var block: Dictionary = data.guns[gun_id][_mode]
@@ -160,6 +184,18 @@ func _fire_gun() -> void:
 		bullet.hw = float(shot["hit"][0])
 		bullet.hh = float(shot["hit"][1])
 		bullet.damage = int(shot["damage"])
+		bullet.life = int(shot.get("life", 0))
+		bullet.pierce = int(shot.get("pierce", 1))
+		bullet.ground = bool(shot.get("ground", false))
+		var blast: Dictionary = shot.get("blast", {})
+		bullet.blast_radius = float(blast.get("radius", 0))
+		bullet.blast_damage = int(blast.get("damage", 0))
+		var sway: Array = shot.get("sway", [])
+		if sway.size() == 3:
+			bullet.sway = float(sway[0])
+			bullet.sway_ticks = int(sway[1])
+			bullet.sway_start = float(sway[2])
+		bullet.launch()
 		if player_bullets.add(bullet):
 			shots += 1
 			ship.fired = true
@@ -202,6 +238,30 @@ func _fly_bullets() -> void:
 			bullet.move()
 			if SimTopDown.off_field(bullet.x, bullet.y, SimTopDown.BULLET_PAST):
 				bullet.alive = false
+			elif bullet.spent():
+				_end_bullet(bullet)
+
+
+## True when this bullet may hurt this target: a ground target needs a ground-capable bullet.
+static func reaches(bullet: SimBullet, target: SimTarget) -> bool:
+	return target.layer != "ground" or bullet.ground
+
+
+func _hurt(target: SimTarget, amount: int, gun: String) -> void:
+	if target.take(amount):
+		kills += 1
+		events.add(tick, "kill", [target.type, gun])
+
+
+## A bullet that ends on a target or by its life: it is gone, and its blast, if it has one, goes off where it is.
+func _end_bullet(bullet: SimBullet) -> void:
+	bullet.alive = false
+	if bullet.blast_radius <= 0.0:
+		return
+	blasts.append([bullet.x, bullet.y, bullet.blast_radius])
+	for target: SimTarget in targets.items:
+		if target.alive and reaches(bullet, target) and SimCollide.within(bullet.x, bullet.y, bullet.blast_radius, target.x, target.y, target.hw, target.hh):
+			_hurt(target, bullet.blast_damage, bullet.gun)
 
 
 func _hits() -> void:
@@ -209,12 +269,15 @@ func _hits() -> void:
 		if not bullet.alive:
 			continue
 		for target: SimTarget in targets.items:
-			if target.alive and SimCollide.boxes(bullet.x, bullet.y, bullet.hw, bullet.hh, target.x, target.y, target.hw, target.hh):
-				bullet.alive = false
-				if target.take(bullet.damage):
-					kills += 1
-					events.add(tick, "kill", [target.type, bullet.gun])
-				break
+			if not target.alive or not reaches(bullet, target) or bullet.hurt.has(target):
+				continue
+			if SimCollide.boxes(bullet.x, bullet.y, bullet.hw, bullet.hh, target.x, target.y, target.hw, target.hh):
+				_hurt(target, bullet.damage, bullet.gun)
+				bullet.pierce -= 1
+				if bullet.pierce <= 0:
+					_end_bullet(bullet)
+					break
+				bullet.hurt.append(target)
 	if ship.invulnerable > 0:
 		return
 	for bullet: SimBullet in enemy_bullets.items:
@@ -223,7 +286,7 @@ func _hits() -> void:
 			_ship_hit(bullet.kind)
 			return
 	for target: SimTarget in targets.items:
-		if target.alive and SimCollide.boxes(target.x, target.y, target.hw, target.hh, ship.x, ship.y, ship.hw, ship.hh):
+		if target.alive and target.layer != "ground" and SimCollide.boxes(target.x, target.y, target.hw, target.hh, ship.x, ship.y, ship.hw, ship.hh):
 			target.alive = false
 			kills += 1
 			events.add(tick, "kill", [target.type, "ram"])
@@ -232,6 +295,15 @@ func _hits() -> void:
 
 
 func _ship_hit(by: String) -> void:
+	var armor: Dictionary = _hull.get("armor", {})
+	if ship.plates > 0 and armor.get("form", "") == ship.form:
+		ship.plates -= 1
+		if ship.mend == 0:
+			ship.mend = int(armor.get("mend_ticks", 0))
+		ship.invulnerable = int(_hull.get("invulnerable_ticks", 0))
+		armor_hits += 1
+		events.add(tick, "armor", [by, ship.form, ship.plates])
+		return
 	hits += 1
 	if ship.shields <= 0:
 		events.add(tick, "hit", [by, ship.form, 0])

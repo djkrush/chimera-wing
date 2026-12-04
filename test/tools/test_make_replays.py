@@ -16,14 +16,17 @@ class MakeReplays(unittest.TestCase):
         self.assertEqual(cmd[:6], ["godot", "--headless", "--path", str(ROOT), "-s", "tools/bot_run.gd"])
         self.assertEqual(cmd[6:], ["--", "--stage", "fixture_min", "--seed", "2", "--out", "out", "--name", "fixture_min_seed2"])
 
+    def test_guns_other_than_the_first_are_passed_on_and_named_in_the_file(self) -> None:
+        cmd = mr.command("godot", "fixture_ship", 1, Path("out"), "gunpod,bomb,canister")
+        self.assertEqual(cmd[-4:], ["--name", "fixture_ship_seed1_gunpod_bomb_canister", "--guns", "gunpod,bomb,canister"])
+
     def test_every_listed_recording_is_stored_with_its_event_list(self) -> None:
-        for stage, seeds in mr.REPLAYS.items():
+        for stage, seed, guns in mr.REPLAYS:
             self.assertTrue((ROOT / f"data/stages/{stage}.json").is_file(), stage)
-            for seed in seeds:
-                for ext in (".rec", ".events"):
-                    self.assertTrue((mr.STORE / (mr.name(stage, seed) + ext)).is_file(), mr.name(stage, seed) + ext)
+            for ext in (".rec", ".events"):
+                self.assertTrue((mr.STORE / (mr.name(stage, seed, guns) + ext)).is_file(), mr.name(stage, seed, guns) + ext)
         stored = {p.name for p in mr.STORE.iterdir() if p.suffix in (".rec", ".events")}
-        listed = {mr.name(s, n) + e for s, seeds in mr.REPLAYS.items() for n in seeds for e in (".rec", ".events")}
+        listed = {mr.name(s, n, g) + e for s, n, g in mr.REPLAYS for e in (".rec", ".events")}
         self.assertEqual(stored, listed, "no stored recording the command would not re-make")
 
     def test_a_changed_or_missing_file_is_named(self) -> None:
@@ -31,11 +34,10 @@ class MakeReplays(unittest.TestCase):
             fresh, stored = Path(tmp) / "fresh", Path(tmp) / "stored"
             fresh.mkdir()
             stored.mkdir()
-            for stage, seeds in mr.REPLAYS.items():
-                for seed in seeds:
-                    for ext in (".rec", ".events"):
-                        (fresh / (mr.name(stage, seed) + ext)).write_text("a\n", encoding="utf-8")
-                        (stored / (mr.name(stage, seed) + ext)).write_text("a\n", encoding="utf-8")
+            for stage, seed, guns in mr.REPLAYS:
+                for ext in (".rec", ".events"):
+                    (fresh / (mr.name(stage, seed, guns) + ext)).write_text("a\n", encoding="utf-8")
+                    (stored / (mr.name(stage, seed, guns) + ext)).write_text("a\n", encoding="utf-8")
             self.assertEqual(mr.differing(fresh, stored), [])
             (stored / "fixture_min_seed1.events").write_text("b\n", encoding="utf-8")
             (stored / "fixture_min_seed3.rec").unlink()

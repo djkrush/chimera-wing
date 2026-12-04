@@ -14,5 +14,4 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
-(No build of the new game has been played yet. The first one comes at the end of Phase D: a ship flying on
-screen, as a first look.)
+(No notes yet. Builds so far: Phase D's first look, a ship flying on screen; and Phase E's, with the three forms.)

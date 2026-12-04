@@ -2,9 +2,20 @@
  "chimera": {
   "shields": 3,
   "invulnerable_ticks": 90,
+  "armor": {
+   "form": "battloid",
+   "plates": 1,
+   "mend_ticks": 600
+  },
   "guns": {
    "fighter": [
     "twin"
+   ],
+   "guardian": [
+    "spread"
+   ],
+   "battloid": [
+    "laser"
    ]
   }
  }

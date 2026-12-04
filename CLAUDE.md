@@ -88,7 +88,8 @@ A planet is four missions (`docs/GDD.md`).
   stage loads, and with `--approved-only` fails on a placeholder). Which file an id means: `data/art/asset_map.json`.
 - Recordings: `python tools/make_replays.py` re-makes the stored ones in `test/replays/` (`--check` compares);
   read the diff of the `.events` files before committing. One bot flight with no window:
-  `tools/godot.sh --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1`.
+  `tools/godot.sh --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` (`--guns a,b,c` names
+  the Fighter's, Guardian's and Battloid's gun; the game takes the same flag and then skips its loadout screen).
 - Looking at a stage without the owner's screen: `tools/godot.sh --path . -- --bot --capture 300` lets the
   policy bot fly and saves one frame to `tools/out/shots/`. Never take a screenshot of his desktop.
 - Art: `python tools/art/snes_convert.py <in> <out> [--to WxH] [--ramps N] [--outline]` takes a picture to the

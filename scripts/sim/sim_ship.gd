@@ -21,6 +21,10 @@ var wait: int = 0
 var moved_across: int = 0
 var fired: bool = false
 var alive: bool = true
+## Armor plates: whole ones now, the most it carries, and the ticks until the next broken one is whole again.
+var plates: int = 0
+var plates_max: int = 0
+var mend: int = 0
 
 
 ## The form after this one, or this one when the hull has no other.

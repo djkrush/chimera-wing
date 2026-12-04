@@ -1,0 +1,78 @@
+{
+ "title": "Chimera Wing: the second guns and the special",
+ "intro": "Phase E builds the ship: three forms, two guns for each, and one special. The second gun of each form and everything about the special are your calls. Nothing on this page is built yet, nothing here costs money, and no art or sound is picked here.\n\nNumbers are starting numbers for the top-down mode; they are tuned by your play. Damage is on a scale where the plain enemy fighter has 4 hit points. A wait is the ticks between volleys (60 ticks are a second). The side-view numbers come with Phase G.\n\nWhile you choose, I am building what does not depend on your answers: the Guardian and the Battloid with their first guns, changing form, and the gun format.\n\nUntil the hangar exists, a plain screen before the stage lets you pick each form's gun with the D-pad.\n\nThe full list of the browser game's 27 guns, with what each does, is in docs/designs/phase-e.md section 3. Any of them can be named in a notes box.",
+ "cards": [
+  {
+   "id": "R1",
+   "heading": "The three forms and their jobs",
+   "text": "For reference; these are your rules from the design, with the browser game's speeds and sizes. Select steps Fighter, Guardian, Battloid, Fighter, at once.\n\nOne thing here is new and mine: what \"armored\" means. In the browser game the Battloid's armor took one hit, then threw the ship out of the form and locked the form for 10 seconds. Being thrown out of a form is the silencing idea you put off to Phase L, so I have not copied it. Built instead: the Battloid has one armor plate. A hit taken as a Battloid breaks the plate and costs no shield; the ship stays a Battloid. The plate mends 10 seconds later. With the plate broken, a hit costs a shield as in any form.",
+   "table": {
+    "columns": ["Form", "Speed", "Size as a target", "Job (top-down)", "First gun"],
+    "rows": [
+     ["Fighter", "2.4 pixels a tick", "8 x 10", "Fast, small target, strong forward-only gun: dodging and single targets ahead", "Twin cannon"],
+     ["Guardian", "1.8", "10 x 12", "A wide spread, much weaker per hit; the only form whose shots reach ground targets: clearing groups", "3-way spread"],
+     ["Battloid", "1.3", "12 x 14", "Slow, armored, very strong focused fire: boss parts and heavy targets", "Piercing laser"]
+    ]
+   },
+   "choices": ["The armor plate is fine to start with", "Use the browser game's rule (thrown out of the form, locked 10 seconds)", "No armor at all for now", "Something else (say what)"]
+  },
+  {
+   "id": "G0",
+   "heading": "The six guns side by side: first guns and my proposals",
+   "text": "The first three are the CHIMERA's own from the browser game. The laser is much stronger than it was there (it was weaker than the Fighter's gun), because your rule says the Battloid is very strong.",
+   "table": {
+    "columns": ["Form", "Gun", "Wait", "Most shots on screen", "One volley", "Damage"],
+    "rows": [
+     ["Fighter", "Twin cannon (first)", "9", "5", "2 bolts side by side, speed 6", "2 each"],
+     ["Fighter", "Gun pod (proposed)", "22", "9", "3 heavy rounds in a line, speed 8", "3 each"],
+     ["Guardian", "3-way spread (first)", "15", "10", "3 pellets in a fan 12.6 degrees apart, speed 5; reaches the ground", "1 each"],
+     ["Guardian", "Bomb shot (proposed)", "24", "3", "1 slow bomb, speed 3.2, bursts on a hit or after 70 ticks; reaches the ground", "5 on a hit, then 3 to all within 22 pixels"],
+     ["Battloid", "Piercing laser (first)", "14", "4", "1 bolt, speed 9, goes through 3 targets", "8"],
+     ["Battloid", "Canister shot (proposed)", "20", "24", "8 pellets over 52 degrees, speed 6.5, gone after 104 pixels", "2 each (16 if all hit)"]
+    ]
+   }
+  },
+  {
+   "id": "G1",
+   "heading": "The Fighter's second gun",
+   "text": "My proposal is the gun pod. The twin cannon is a steady stream; the gun pod is about the same damage in bursts, so each burst has to be aimed. It fires forward only, and it is the VF gun pod of your art direction.\n\nPassed over: the vulcan (a fast weak stream with a little scatter, easy to hit with, lowest damage) and the needle gun (one thin fast shot through a row of planes; the Battloid's laser already does that). Not offered because they break the Fighter's job: tail vulcan and free way do not fire forward only; ripple laser, rocket salvo and afterburner are area guns, which is the Guardian's job.",
+   "choices": ["Gun pod", "Vulcan", "Needle gun", "Another (name it)"]
+  },
+  {
+   "id": "G2",
+   "heading": "The Guardian's second gun",
+   "text": "My proposal is the bomb shot. The spread covers width at once; the bomb covers a patch a moment later. In the browser game it was the ground-attack gun (in side view it falls onto ground targets), which is the Guardian's side-view job.\n\nPassed over: the helix wave (two shots twisting round each other like the double helix of the theme; a swaying column, narrower than either of the others) and the flak field (a shell that bursts into a cloud that hangs and hurts what flies into it). Not offered: the swivel vulcan needs fire let go to aim it; the mortar and the chain arc aim themselves; the orbit ring and the diagonal laser are defenses more than a spread.",
+   "choices": ["Bomb shot", "Helix wave", "Flak field", "Another (name it)"]
+  },
+  {
+   "id": "G3",
+   "heading": "The Battloid's second gun",
+   "text": "My proposal is the canister shot: a shotgun. The laser reaches the whole screen; the canister asks the slow form to close in on a boss part for about twice the laser's damage. Its fan would be fixed, not random as in the browser game, so the same press always gives the same pattern.\n\nPassed over: the hyper beam (hold to charge for two thirds of a second, then heavy twin bolts for a second, then a cool-down: strong in windows) and the lightning lock (locks onto the two nearest targets and hurts them more the longer it holds; it aims itself). Not offered: the charge shot and the thunder sword fire on letting go, and your rule is that every gun fires by holding the button; the rear rail gun fires backward; the grenade launcher and homing missiles are not focused fire.",
+   "choices": ["Canister shot", "Hyper beam", "Lightning lock", "Another (name it)"]
+  },
+  {
+   "id": "S1",
+   "heading": "The special: what it is",
+   "text": "The design proposed a bomb, and that is my proposal: on the press, every enemy bullet on screen is removed and every target on screen that can be hurt takes heavy damage. A boss part that is still protected takes none. It is the browser game's Mega Crush.\n\nThe CHIMERA's own specials in the browser game were the cluster bomb (three bombs that each burst into eight fragments) and the gene shield (a five-second barrier). Passed over for the first special: the cluster bomb can miss, which a last resort should not; the gene shield saves the ship but clears nothing; the thunder laser (a one-second beam ahead) is a second gun more than an escape. More specials come in Phase L.",
+   "choices": ["The bomb", "Cluster bomb", "Gene shield", "Thunder laser", "Something else (say what)"]
+  },
+  {
+   "id": "S2",
+   "heading": "The special: how many uses a mission",
+   "text": "Refilled at every takeoff; none is earned in flight. The browser game's pilots had 1 or 2. My proposal is 2.",
+   "choices": ["1", "2", "3"]
+  },
+  {
+   "id": "S3",
+   "heading": "The special: how hard the bomb hits",
+   "text": "My proposal is 24: six times the plain fighter's hit points, so every ordinary plane on screen is destroyed and a heavy target is hurt but not removed. The browser game's did the same against planes and took a large bite out of every boss part.",
+   "choices": ["24: destroys ordinary planes, hurts heavy ones", "Lighter: clears bullets, only weakens planes", "Heavier (say how much)"]
+  },
+  {
+   "id": "S4",
+   "heading": "The special: is the ship safe while it goes off",
+   "text": "My proposal: the ship cannot be hit for 45 ticks (three quarters of a second) from the press, and the next use must wait the same 45 ticks. The browser game's bomb gave no safety of its own. A press with none left plays the \"denied\" sound you chose.",
+   "choices": ["Safe for 45 ticks", "No safety: it clears the bullets and that is all", "Safe for longer (say how long)"]
+  }
+ ]
+}

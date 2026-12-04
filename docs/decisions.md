@@ -643,3 +643,10 @@ picks again on the page.**
   unchanged (Z fires, X special). This replaces the design's "A fire, B special".
 - His pad reports B and A swapped; its layout is taken from The Last Shogunate (`data/input/pad_bindings.json`
   there) into `data/input/pad_bindings.json` here.
+
+## 2026-12-04: Phase E: the second guns and the special (asked, not yet answered)
+
+Page: "Chimera Wing: the second guns and the special" (https://claude.ai/artifact/JzXqx9oCZz1hE3K1mP45KX;
+description `tools/review/pages/phase-e-ship.json`). Asked: R1 the armor plate; G1 to G3 the second gun of the
+Fighter (proposed: gun pod), the Guardian (bomb shot) and the Battloid (canister shot); S1 to S4 the special
+(proposed: the bomb, 2 uses, 24 damage, safe for 45 ticks). His answers and his words go here.

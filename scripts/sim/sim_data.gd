@@ -1,11 +1,13 @@
 class_name SimData
 extends RefCounted
 ## Everything a simulation is built from, as plain dictionaries (the data files, already read by something
-## outside the simulation), and every fault in them as a sentence. The formats are docs/designs/phase-d.md.
+## outside the simulation), and every fault in them as a sentence. The formats are docs/designs/phase-d.md, and
+## the gun's and the armor's docs/designs/phase-e.md section 5.
 
 const FORMS: Array[String] = ["fighter", "guardian", "battloid"]
 const MODES: Array[String] = ["top_down"]
 const LAYERS: Array[String] = ["air", "ground"]
+const BULLET_FIELDS: Array[String] = ["from", "velocity", "damage", "hit", "ground", "pierce", "life", "blast", "sway"]
 
 var hulls: Dictionary = {}
 var roles: Dictionary = {}
@@ -37,6 +39,56 @@ func gun_of(hull_id: String, form: String) -> String:
 	var carried: Dictionary = (hulls.get(hull_id, {}) as Dictionary).get("guns", {})
 	var list: Array = carried.get(form, [])
 	return list[0] if not list.is_empty() else ""
+
+
+## Every gun a hull lists for a form, first gun first.
+func guns_of(hull_id: String, form: String) -> Array[String]:
+	var out: Array[String] = []
+	var carried: Dictionary = (hulls.get(hull_id, {}) as Dictionary).get("guns", {})
+	for gun: Variant in (carried.get(form, []) as Array):
+		out.append(String(gun))
+	return out
+
+
+## One gun for each form the hull has: the pick for that form if the hull lists it, otherwise the first gun.
+func loadout(hull_id: String, picks: Dictionary = {}) -> Dictionary:
+	var out: Dictionary = {}
+	for form: String in forms_of(hull_id):
+		var listed: Array[String] = guns_of(hull_id, form)
+		var pick: String = picks.get(form, "")
+		out[form] = pick if listed.has(pick) else listed[0]
+	return out
+
+
+## True when some bullet of this gun in this mode can hit a ground target.
+func reaches_ground(gun_id: String, mode: String) -> bool:
+	for bullet: Dictionary in (((guns.get(gun_id, {}) as Dictionary).get(mode, {}) as Dictionary).get("bullets", []) as Array):
+		if bullet.get("ground", false):
+			return true
+	return false
+
+
+## What is wrong with one bullet of a gun, as sentences.
+static func bullet_problems(gun_id: String, bullet: Dictionary) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	if not _pair(bullet.get("from")) or not _pair(bullet.get("velocity")) or not _pair(bullet.get("hit")) or int(bullet.get("damage", 0)) < 1:
+		out.append("gun %s: a bullet needs from, velocity and hit pairs and damage of 1 or more" % gun_id)
+	for key: String in bullet:
+		if not BULLET_FIELDS.has(key):
+			out.append("gun %s: a bullet has no field %s" % [gun_id, key])
+	if int(bullet.get("life", 1)) < 1 or int(bullet.get("pierce", 1)) < 1:
+		out.append("gun %s: life and pierce must be 1 or more" % gun_id)
+	if bullet.has("blast"):
+		var blast: Variant = bullet["blast"]
+		if not (blast is Dictionary) or float((blast as Dictionary).get("radius", 0)) <= 0.0 or int((blast as Dictionary).get("damage", 0)) < 1:
+			out.append("gun %s: a blast needs a radius above zero and damage of 1 or more" % gun_id)
+	if bullet.has("sway"):
+		var sway: Variant = bullet["sway"]
+		if not (sway is Array) or (sway as Array).size() != 3 or int((sway as Array)[1]) < 1:
+			out.append("gun %s: sway is [pixels, ticks of one turn (1 or more), start of the turn]" % gun_id)
+		elif _pair(bullet.get("velocity")) and float(bullet["velocity"][0]) == 0.0 and float(bullet["velocity"][1]) == 0.0:
+			out.append("gun %s: a swaying bullet must move" % gun_id)
+	return out
 
 
 ## What is wrong, as sentences; empty when a simulation can be built for this hull on this stage.
@@ -104,6 +156,23 @@ func problems(hull_id: String) -> PackedStringArray:
 			if int(block.get("every", 0)) < 1 or int(block.get("cap", 0)) < 1 or bullets.is_empty():
 				out.append("gun %s: needs a %s block with every and cap of 1 or more and at least one bullet" % [gun_id, mode])
 			for bullet: Dictionary in bullets:
-				if not _pair(bullet.get("from")) or not _pair(bullet.get("velocity")) or not _pair(bullet.get("hit")) or int(bullet.get("damage", 0)) < 1:
-					out.append("gun %s: a bullet needs from, velocity and hit pairs and damage of 1 or more" % gun_id)
+				out.append_array(bullet_problems(gun_id, bullet))
+	if hull.has("armor"):
+		var armor: Dictionary = hull["armor"]
+		if not forms.has(armor.get("form", "")) or int(armor.get("plates", 0)) < 1 or int(armor.get("mend_ticks", 0)) < 1:
+			out.append("hull %s: armor needs a form the hull has, and plates and mend_ticks of 1 or more" % hull_id)
+	# Every enemy in the stage can be hurt whatever gun is picked: a ground enemy needs a form all of whose guns
+	# reach the ground.
+	var ground_form: bool = false
+	for form: String in forms:
+		var all_reach: bool = true
+		for gun_id: String in guns_of(hull_id, form):
+			all_reach = all_reach and reaches_ground(gun_id, mode)
+		ground_form = ground_form or all_reach
+	var told: Dictionary = {}
+	for entry: Dictionary in timeline:
+		var type: String = entry.get("spawn", "")
+		if (enemies.get(type, {}) as Dictionary).get("layer", "") == "ground" and not ground_form and not told.has(type):
+			told[type] = true
+			out.append("stage %s: nothing the hull %s carries is sure to reach the ground enemy %s" % [stage_id, hull_id, type])
 	return out

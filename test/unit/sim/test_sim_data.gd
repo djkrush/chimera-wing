@@ -59,3 +59,39 @@ func test_ship_faults() -> void:
 func test_path_and_pattern_faults_are_included() -> void:
 	assert_eq(_faults(func(d: SimData) -> void: d.paths["down"]["curve"] = "loop").size(), 1)
 	assert_eq(_faults(func(d: SimData) -> void: d.patterns["kinds"]["aim"]["flight"] = "curly").size(), 1)
+
+
+func test_bullet_faults() -> void:
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["homing"] = true),
+			PackedStringArray(["gun twin: a bullet has no field homing"]))
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["pierce"] = 0).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["life"] = 0).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["blast"] = {"radius": 0, "damage": 1}).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["blast"] = {"radius": 9}).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["sway"] = [4, 0, 0]).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void:
+		d.guns["twin"]["top_down"]["bullets"][0]["sway"] = [4, 8, 0]
+		d.guns["twin"]["top_down"]["bullets"][0]["velocity"] = [0, 0]).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0].merge(
+			{"ground": true, "pierce": 3, "life": 9, "blast": {"radius": 9, "damage": 1}, "sway": [4, 8, 0.5]})).size(), 0)
+
+
+func test_armor_faults() -> void:
+	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "fighter", "plates": 1, "mend_ticks": 60}).size(), 0)
+	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "battloid", "plates": 1, "mend_ticks": 60}).size(), 1, "a form the hull lacks")
+	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "fighter", "plates": 0, "mend_ticks": 60}).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "fighter", "plates": 1}).size(), 1)
+
+
+func test_a_ground_enemy_needs_a_form_whose_every_gun_reaches_the_ground() -> void:
+	assert_eq(_faults(func(d: SimData) -> void: d.enemies["fighter"]["layer"] = "ground"),
+			PackedStringArray(["stage unit: nothing the hull chimera carries is sure to reach the ground enemy fighter"]))
+	var fine: Callable = func(d: SimData) -> void:
+		d.enemies["fighter"]["layer"] = "ground"
+		d.guns["spread"]["top_down"]["bullets"][0]["ground"] = true
+		d.hulls["chimera"]["guns"]["guardian"] = ["spread"]
+	assert_eq(_faults(fine).size(), 0)
+	assert_eq(_faults(func(d: SimData) -> void:
+		fine.call(d)
+		d.guns["wave"] = {"form": "guardian", "top_down": {"every": 9, "cap": 5, "bullets": [{"from": [0, 6], "velocity": [0, 4], "damage": 1, "hit": [1, 1]}]}}
+		d.hulls["chimera"]["guns"]["guardian"] = ["spread", "wave"]).size(), 1, "a second gun that cannot reach it could be the one picked")

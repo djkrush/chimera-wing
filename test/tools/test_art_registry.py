@@ -46,12 +46,19 @@ class Registry(unittest.TestCase):
 
 
 
-FIXTURE_ASSETS = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/die.wav", "assets/audio/sfx/explode.wav",
-                  "assets/audio/sfx/shoot.wav", "assets/font/font.png",
+FIXTURE_ASSETS = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/die.wav",
+                  "assets/audio/sfx/explode.wav", "assets/audio/sfx/laser.wav",
+                  "assets/audio/sfx/shoot.wav", "assets/audio/sfx/spread.wav",
+                  "assets/audio/sfx/transform.wav", "assets/font/font.png",
                   "assets/placeholder/enemies/fighter_top_0.png", "assets/placeholder/enemies/fighter_top_1.png",
-                  "assets/placeholder/ships/chimera_fighter_top.png",
+                  "assets/placeholder/ships/chimera_battloid_top.png", "assets/placeholder/ships/chimera_battloid_top_bank_l1.png",
+                  "assets/placeholder/ships/chimera_battloid_top_bank_l2.png", "assets/placeholder/ships/chimera_battloid_top_bank_r1.png",
+                  "assets/placeholder/ships/chimera_battloid_top_bank_r2.png", "assets/placeholder/ships/chimera_fighter_top.png",
                   "assets/placeholder/ships/chimera_fighter_top_bank_l1.png", "assets/placeholder/ships/chimera_fighter_top_bank_l2.png",
-                  "assets/placeholder/ships/chimera_fighter_top_bank_r1.png", "assets/placeholder/ships/chimera_fighter_top_bank_r2.png"]
+                  "assets/placeholder/ships/chimera_fighter_top_bank_r1.png", "assets/placeholder/ships/chimera_fighter_top_bank_r2.png",
+                  "assets/placeholder/ships/chimera_guardian_top.png", "assets/placeholder/ships/chimera_guardian_top_bank_l1.png",
+                  "assets/placeholder/ships/chimera_guardian_top_bank_l2.png", "assets/placeholder/ships/chimera_guardian_top_bank_r1.png",
+                  "assets/placeholder/ships/chimera_guardian_top_bank_r2.png"]
 
 
 class Stage(unittest.TestCase):
@@ -63,9 +70,9 @@ class Stage(unittest.TestCase):
     def test_the_report_passes_with_placeholders_and_a_sign_off_does_not(self) -> None:
         reg = registry.load()
         lines, wrong = registry.stage_report("fixture_min", reg)
-        self.assertEqual((len(lines), wrong), (12, []))
+        self.assertEqual((len(lines), wrong), (len(FIXTURE_ASSETS), []))
         lines, wrong = registry.stage_report("fixture_min", reg, approved_only=True)
-        self.assertEqual(len(wrong), 7, "the ship's five pictures and the enemy's two are placeholders")
+        self.assertEqual(len(wrong), 17, "five pictures for each of the ship's three forms and the enemy's two are placeholders")
         self.assertTrue(all(line.endswith(": a placeholder") for line in wrong))
 
     def test_a_file_missing_from_the_registry_or_from_disk_is_a_problem(self) -> None:
@@ -78,15 +85,15 @@ class Stage(unittest.TestCase):
             lines, wrong = registry.stage_report("fixture_min", reg, root=root)
         self.assertIn("UNREGISTERED", lines[0])
         self.assertIn("assets/audio/sfx/armor.wav: not in the registry", wrong)
-        self.assertEqual(sum(1 for w in wrong if w.endswith("no such file")), 12)
+        self.assertEqual(sum(1 for w in wrong if w.endswith("no such file")), len(FIXTURE_ASSETS))
 
     def test_the_command(self) -> None:
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(registry.main(["--stage", "fixture_min"]), 0)
             self.assertEqual(registry.main(["--stage", "fixture_min", "--approved-only"]), 1)
-        self.assertIn("stage fixture_min: 12 assets, 0 problems", out.getvalue())
-        self.assertIn("stage fixture_min: 12 assets, 7 problems", out.getvalue())
+        self.assertIn("stage fixture_min: 25 assets, 0 problems", out.getvalue())
+        self.assertIn("stage fixture_min: 25 assets, 17 problems", out.getvalue())
 
 
 if __name__ == "__main__":

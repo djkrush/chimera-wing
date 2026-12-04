@@ -1,48 +1,53 @@
-0 stage_start fixture_min top_down 2 chimera twin - - 3
+0 stage_start fixture_min top_down 2 chimera twin spread laser 3
 60 state 2 128 28 6 0 0
 120 spawn fighter 56 236
 120 state 540738 128 28 4 0 1
 144 spawn fighter 104 236
 168 spawn fighter 152 236
-180 state 697882754 56 28 6 0 3
+180 form guardian
+180 state 697882754 57 28 7 0 3
 192 spawn fighter 200 236
-220 kill fighter twin
-240 state 1670953222 80 28 6 3 3
-289 kill fighter twin
-300 state 1670953222 152 28 5 4 2
-322 kill fighter twin
-355 kill fighter twin
-360 state 1670953222 219 28 4 4 0
-420 state 1670953222 219 28 6 0 0
+216 kill fighter spread
+240 state 1670953222 76 28 9 3 3
+269 kill fighter spread
+270 form battloid
+272 form fighter
+300 state 1670953222 165 28 4 4 2
+324 kill fighter twin
+360 state 1670953222 215 28 3 4 1
+364 kill fighter twin
+420 state 1670953222 210 28 6 0 0
 480 spawn fighter 200 236
-480 state 3819972634 219 28 6 0 1
-499 kill fighter twin
+480 state 3819972634 210 28 4 0 1
 504 spawn fighter 152 236
+522 kill fighter twin
 528 spawn fighter 104 236
-540 state 3895821145 176 28 6 0 2
+540 state 3895821145 177 28 6 0 2
 552 spawn fighter 56 236
-597 kill fighter twin
-600 state 1401905590 121 28 5 1 2
-630 kill fighter twin
-660 state 1401905590 42 28 6 3 1
-691 kill fighter twin
-720 state 1401905590 75 28 6 2 0
-780 state 1401905590 75 28 6 0 0
+564 form guardian
+600 state 1401905590 129 28 8 1 3
+649 kill fighter spread
+650 form battloid
+652 form fighter
+660 state 1401905590 150 28 6 3 2
+720 state 1401905590 150 28 6 3 2
+780 state 1401905590 193 28 6 2 1
 840 spawn fighter 28 236
-840 state 1216754474 75 28 6 0 1
+840 state 1216754474 232 28 6 2 1
 856 spawn fighter 68 236
 872 spawn fighter 108 236
-872 kill fighter twin
+880 form guardian
 888 spawn fighter 148 236
-888 kill fighter twin
-900 state 4285479485 58 28 6 0 2
-900 sum 900 0 0 162 10 0 11
+900 state 4285479485 147 28 8 1 4
+900 sum 699 197 4 167 6 0 13
 904 spawn fighter 188 236
+907 kill fighter twin
 920 spawn fighter 228 236
-936 kill fighter twin
-960 state 3157281828 150 28 6 2 3
-974 kill fighter twin
-999 kill fighter twin
-1020 state 3157281828 224 28 6 4 1
-1024 kill fighter twin
-1024 stage_end cleared 1024 0 14 14
+960 state 3157281828 147 28 8 3 5
+961 kill fighter spread
+1020 state 3157281828 203 28 9 7 3
+1025 form battloid
+1030 form fighter
+1069 hit aim fighter 2
+1080 state 3157281828 238 28 6 4 1
+1088 stage_end cleared 1088 1 8 14
