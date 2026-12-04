@@ -29,10 +29,10 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **For his first look, his to judge:** the ship's speed on the narrower screen (the design's number is the
   browser game's, unscaled: `docs/tech-design.md` D4), and anything else about how it feels. His notes go in
   `Playtest Notes.md`.
-- **Phase E, the ship, is built** (2026-12-04; plan `docs/designs/phase-e.md`; his picks and words in
+- **Phase E, the ship, is done: he approved it on build 40C13CD** (2026-12-04; plan `docs/designs/phase-e.md`; his picks and words in
   `docs/decisions.md`). Three forms; six guns (twin cannon and vulcan, 3-way spread and helix wave, piercing
   laser and shotgun); the bomb, two uses; the Battloid's armor plate; a loadout screen in place of the hangar.
-  The exit check is walked in `CHANGELOG.md`. **The build is with him.**
+  The exit check is walked in `CHANGELOG.md`.
 - **His three notes on build 0B56BB6, answered:** no ground targets in top-down (removed, and now a data fault);
   a spark and the `hit` sound when an enemy is hurt; a change of form drawn over 12 ticks (a stand-in until
   Phase F's art has the in-between frames).
@@ -86,7 +86,7 @@ Claude's, not yet done:
 | B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Done 2026-12-03** |
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Done 2026-12-04**: Blender; the browser game's font |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | **Built 2026-12-04; the first-look build is with the owner** |
-| E | The ship: three forms, a second gun per form chosen, one special | **Built 2026-12-04; the build is with the owner** |
+| E | The ship: three forms, a second gun per form chosen, one special | **Done 2026-12-04: approved on build 40C13CD** |
 | F | Top-down mode, signed off | |
 | G | Side-view mode, signed off | |
 | H | Ring mode and behind-the-ship mode, one at a time | |

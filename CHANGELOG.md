@@ -2,7 +2,7 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
-## 2026-12-04: Phase E, the ship (built; the build is with Matt)
+## 2026-12-04: Phase E, the ship (done: Matt approved it on build 40C13CD)
 
 The CHIMERA has its three forms, two guns for each, and its special. `Play Chimera Wing.cmd` starts a proving
 stage, `fixture_ship`, after a LOADOUT screen that picks each form's gun.

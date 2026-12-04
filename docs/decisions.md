@@ -704,3 +704,15 @@ His notes on build 0B56BB6 (`Playtest Notes.md`), his words and what was done:
 | The spread | Its wait is 10 ticks (was 15): half again as much fire. Per hit it stays 1, his rule that the Guardian is much weaker per hit |
 | The shotgun | Each pellet does 3 (was 2) and flies 20 ticks, 130 pixels (was 16, 104) |
 | The helix wave (Claude's change, to keep his "more powerful than the spread") | Its wait is 16 (was 20), so it still out-fires the faster spread |
+
+## 2026-12-04: Phase E approved
+
+On build 40C13CD (the vulcan, the faster spread, the stronger shotgun), in chat:
+
+> approved. give me the prompt for the next phase
+
+- Phase E, the ship, is approved as built: three forms, the six guns (twin cannon, vulcan; 3-way spread, helix
+  wave; piercing laser, shotgun), the bomb, the armor plate. Like every approval it is provisional until the mode
+  has been played inside a real Earth mission.
+- Not answered, carried to Phase F: what "deadfire missiles" means; the sounds of the three second guns and the
+  plate (O9).
