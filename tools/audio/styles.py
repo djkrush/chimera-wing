@@ -22,7 +22,7 @@ stopping for half a bar); no drums in the bridge; chords on a sweeping synth, ne
     from styles import *
     IDEA = Idea(id="my_song", title="My song", home="A", minor=True, bpm=108, ...)
     def songs():
-        return versions(IDEA)                  # the idea in every style
+        return versions(IDEA)                  # the idea in the four styles in use: ambient, progressive, trance, techno
         # or versions(IDEA, ["breakbeat", "ambient"]): only the styles the owner has not scrapped
 
 How to write an idea that sounds right is the skill .claude/skills/acen-songs/SKILL.md; how the versions work
@@ -982,14 +982,17 @@ def dnb(idea: Idea) -> dict:
     return a.build()
 
 
+# "Stop making downtempo and breakbeat songs. The progressive, trance, techno, and ambient are the only ones that
+# work other than the ones I already approved" (the owner, 2026-12-03). Drum and bass never had a candidate either.
+RETIRED = ("breakbeat", "downtempo", "dnb")
 STYLES = {"breakbeat": breakbeat, "downtempo": downtempo, "ambient": ambient, "progressive": progressive, "trance": trance, "techno": techno,
           "dnb": dnb}
 
 
 def versions(idea: Idea, styles: list[str] | None = None) -> list[dict]:
-    """The idea in the styles asked for, in the styles' order (all seven when none is named): what the owner
-    scrapped is left out by naming the rest."""
+    """The idea in the styles asked for, in the styles' order; when none is named, the four in use (RETIRED
+    styles are made only by name). What the owner scrapped is left out by naming the rest."""
     unknown = sorted(set(styles or []) - set(STYLES))
     if unknown:
         raise ValueError(f"{idea.id}: no such style: {unknown} (there are: {list(STYLES)})")
-    return [fn(idea) for name, fn in STYLES.items() if styles is None or name in styles]
+    return [fn(idea) for name, fn in STYLES.items() if (name not in RETIRED if styles is None else name in styles)]

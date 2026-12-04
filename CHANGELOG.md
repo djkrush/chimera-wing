@@ -4,6 +4,10 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-03: Phase B, sound (under way)
 
+- **Matt's verdicts on the second mixer round:** six more candidates (24 in the vault: ambient 6, progressive 7,
+  trance 5, techno 5, down-tempo 1); every breakbeat, down-tempo and drum and bass song of both rounds but one
+  is scrapped and deleted. On his word, breakbeat and down-tempo are retired (drum and bass with them): new
+  songs are ambient, progressive, trance and techno.
 - **Matt's verdicts on the first 35 songs:** 18 candidates for the game (ambient 4, progressive 5, trance 4,
   techno 4, down-tempo 1), 6 to rework, 11 scrapped and deleted; his mixes are in the songs. Built in answer: the
   second drum rhythm is now a different beat, as loud as the first and locked to it; breakbeat and drum and bass

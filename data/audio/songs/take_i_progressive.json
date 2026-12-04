@@ -665,7 +665,7 @@
     "D4+F4+A#4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.0396, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0198, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",

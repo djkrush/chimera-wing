@@ -252,7 +252,7 @@ class Styles(unittest.TestCase):
     def test_versions_are_the_styles_asked_for(self) -> None:
         self.assertEqual([s["id"] for s in styles.versions(IDEA, ["ambient", "breakbeat"])], ["probe", "probe_ambient"])
         self.assertEqual([s["id"] for s in styles.versions(IDEA, ["techno"])], ["probe_techno"])          # the rest scrapped
-        self.assertEqual(len(styles.versions(IDEA)), 7)
+        self.assertEqual([s["id"] for s in styles.versions(IDEA)], ["probe_ambient", "probe_progressive", "probe_trance", "probe_techno"])          # the retired styles only by name
         with self.assertRaisesRegex(ValueError, "no such style"):
             styles.versions(IDEA, ["polka"])
 
@@ -300,7 +300,7 @@ class Measuring(unittest.TestCase):
 
     def test_the_repositorys_songs_have_no_problems(self) -> None:
         for path in sorted(render.SONG_DIR.glob("*.json")):
-            if path.stem not in ("take_b", "take_g"):           # two are measured on every run; all of them for a page
+            if path.stem not in ("take_b_techno", "take_g_downtempo"):           # two are measured on every run; all of them for a page
                 continue
             self.assertEqual(measure.measure(render.load_song(path))[1], [], path.stem)
 

@@ -737,7 +737,7 @@
     "A#3+D4+G4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.0432, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.013, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -901,7 +901,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "vibes", "name": "answer_vibes", "vol": 0.168, "pan": -0.4, "echo": 0.5, "verb": 0.5, "notes": [
+  {"inst": "vibes", "name": "answer_vibes", "vol": 0.0924, "pan": -0.4, "echo": 0.5, "verb": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",

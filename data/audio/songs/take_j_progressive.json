@@ -443,7 +443,7 @@
     "R:1 G2:1 G2:1 G3:1 R:1 G2:1 G2:1 D3:1 R:1 G2:1 G2:1 G3:1 R:1 G2:1 D3:1 G3:1",
     "R:1 A2:1 A3:1 A2:1 R:1 E3:1 A2:1 A2:1 R:1 A3:1 A2:1 A2:1 R:1 A2:1 A3:1 A2:1"
   ]},
-  {"inst": "grand", "name": "piano", "vol": 0.308, "pan": 0.2, "echo": 0.35, "verb": 0.4, "notes": [
+  {"inst": "grand", "name": "piano", "vol": 0.4774, "pan": 0.2, "echo": 0.35, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -665,7 +665,7 @@
     "B3+D4+G4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.0396, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0099, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -739,7 +739,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "name": "figure_glock", "vol": 0.099, "pan": -0.35, "echo": 0.5, "verb": 0.3, "gate": 0.6, "notes": [
+  {"inst": "glock", "name": "figure_glock", "vol": 0.0693, "pan": -0.35, "echo": 0.5, "verb": 0.3, "gate": 0.6, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -813,7 +813,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "vibes", "name": "tune", "vol": 0.1848, "echo": 0.35, "verb": 0.3, "notes": [
+  {"inst": "vibes", "name": "tune", "vol": 0.0832, "echo": 0.35, "verb": 0.3, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -887,7 +887,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "grand", "name": "answer_piano", "vol": 0.165, "pan": 0.4, "echo": 0.5, "verb": 0.4, "notes": [
+  {"inst": "grand", "name": "answer_piano", "vol": 0.297, "pan": 0.4, "echo": 0.5, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",

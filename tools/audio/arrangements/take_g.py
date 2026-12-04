@@ -25,4 +25,4 @@ IDEA = Idea(
 
 
 def songs() -> list[dict]:
-    return versions(IDEA, ["breakbeat", "downtempo", "ambient", "progressive", "trance", "techno"])      # drum and bass: scrapped
+    return versions(IDEA, ["downtempo", "ambient", "progressive", "trance", "techno"])      # breakbeat, drum and bass: scrapped

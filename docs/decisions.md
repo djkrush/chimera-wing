@@ -450,3 +450,45 @@ now start there (`styles.USUAL`).
 - Reworks: [the six reworks](https://claude.ai/artifact/GJ5Nqh6u7RbLX81oUv9Hsm): breakbeat of takes B, E, G and drum and bass of takes B, E, H.
 - New songs, piano-led, each in seven styles: [Take I](https://claude.ai/artifact/R5w5BdHrWJW8bMQ7KENsJh) (G minor, the tune and the repeating notes on two
   pianos), [Take J](https://claude.ai/artifact/C8EuCtu69TQvkaij5VQ5JT) (D major, vibraphone tune, piano answer and the piano trick).
+
+## 2026-12-03: Phase B, the second mixer round: every breakbeat, down-tempo and drum and bass song scrapped
+
+Three mixer pages (the six reworks; takes I and J in seven styles). His pasted answers, whole; his only words
+were on take B's drum and bass: "snare kit_dnb_dnb hits double instead of once".
+
+| Song | Verdict | His mix (percent of the page) |
+|---|---|---|
+| take_b (rework) | Scrap | `snare2=0 hats2=0 shakes=65 congas=0 claps=0 tune=40 mallets=65` |
+| take_e (rework) | Scrap | `kick2=0 snare2=0 hats2=0 shakes=75 congas=0 claps=0 tune=70 air=20` |
+| take_g (rework) | Scrap | `hats2=0 air=20` |
+| take_b_dnb (rework) | Scrap | `snare2=0 hats2=0` |
+| take_e_dnb, take_h_dnb (reworks) | Scrap | |
+| take_i, take_i_downtempo, take_i_dnb | Scrap | |
+| take_i_ambient | **Candidate** | |
+| take_i_progressive | **Candidate** | `air=50` |
+| take_i_trance | **Candidate** | `shakes=50 air=30 mallets=35 answer_vibes=45` |
+| take_i_techno | **Candidate** | `air=30 answer_vibes=55` |
+| take_j | Scrap | `snare2=0 hats2=0 shakes=0 congas=0 claps=0` |
+| take_j_downtempo, take_j_techno, take_j_dnb | Scrap | |
+| take_j_ambient | **Candidate** | `tune=50` |
+| take_j_progressive | **Candidate** | `piano=155 air=25 figure_glock=70 tune=45 answer_piano=180` |
+| take_j_trance | Scrap | `air=25` |
+
+The vault now holds 24 candidates: ambient 6, progressive 7, trance 5, techno 5, down-tempo 1 (take G). No
+breakbeat and no drum and bass song has survived two rounds; the 14 scrapped songs are deleted. Takes I and J
+started from `styles.USUAL`, so their levels in `mix` are his percent times that starting level.
+
+His answer the same day, before being asked:
+
+> Stop making downtempo and breakbeat songs. The progressive, trance, techno, and ambient are the only ones that
+> work other than the ones I already approved. You can take those other two genres off the skill
+
+Done: both are off the skills and `versions(IDEA)` gives ambient, progressive, trance and techno. Drum and bass
+is retired with them (Claude's reading of "the only ones that work"; he is asked to confirm). Take G's
+down-tempo stays a candidate.
+
+**What Claude read from it** (not his words): in every two-rhythm song he opened he turned the second rhythm's
+snare and hat off, and usually the congas and claps too, and scrapped it anyway; so the fault is not only the
+second rhythm. He has given no reason for the down-tempo scraps in either round. Asked, before any third round.
+The doubled snare: `snare_dnb` is a recording with a noise layer and a tone, and its level rises again about
+70 ms after the hit; that second swell is the likely "double". It is an approved sound, so it is his call.

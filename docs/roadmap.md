@@ -30,13 +30,15 @@ What is done, what is waiting on the owner, and what is next. A new session read
   a very different rhythm, as loud as the first, and line up perfectly; the intro was too slow (start with the
   bass in full swing, end on the same loop); the songs sound alike because they share instruments (try piano
   for bells, several pianos).
-- **Waiting on the owner:** three mixing pages (20 songs): a verdict and a mix for each.
-  - The six reworks: https://claude.ai/artifact/GJ5Nqh6u7RbLX81oUv9Hsm
-  - Take I, new, in seven styles: https://claude.ai/artifact/R5w5BdHrWJW8bMQ7KENsJh
-  - Take J, new, in seven styles: https://claude.ai/artifact/C8EuCtu69TQvkaij5VQ5JT
-  Also asked: what was wrong with the down-tempo songs (four of five scrapped without a note); whether the snip
-  snare, the click snare, air and the choir are approved; which candidates are the top-down and side-view
-  stage songs (or whether those must be breakbeat songs, of which there is no candidate yet).
+- **His verdicts on the second round** (20 songs, `docs/decisions.md`): 6 more candidates (takes I and J in
+  ambient, progressive, and take I in trance and techno); all six reworks and every other breakbeat, down-tempo
+  and drum and bass song scrapped. **The vault: 24 candidates** (ambient 6, progressive 7, trance 5, techno 5,
+  down-tempo 1). No breakbeat or drum and bass song has survived two rounds.
+- **His word the same day:** stop making breakbeat and down-tempo songs; ambient, progressive, trance and techno
+  are the styles. Both are off the skills; drum and bass is retired with them (`styles.RETIRED`).
+- **Waiting on the owner (questions, no page):** which two of the 24 candidates are the top-down and side-view
+  stage songs; whether the snip snare, click snare, air and choir are approved; whether drum and bass is retired
+  too.
 - **Then, in Phase B, in this order:**
   1. Each round of pages: record his verdicts and words in `docs/decisions.md`; write his levels into each
      idea's `mix`; approve or remove the sounds on trial; rework what he marks; delete what he scraps. Which two candidates are the
@@ -44,7 +46,8 @@ What is done, what is waiting on the owner, and what is next. A new session read
   2. Stage start, clear and fail jingles in the chosen songs' keys (a one-shot style in `styles.py`), on a page.
   3. `tools/audio/install.py` (approved instruments only) and `test/unit/test_audio_assets.gd`; install the
      chosen songs and the chosen effects into `assets/audio/`, mark them `approved` in the registry.
-  4. Clean-up (decision B27): remove the second instrument group, `drive`, and the turned-down clean
+  4. Clean-up (decision B27): remove the breakbeat and drum and bass style code and their tests (retired
+     2026-12-03; down-tempo stays while take G's is a candidate), the second instrument group, `drive`, and the turned-down clean
      instruments with their tests. The song pages before the mixer (`phase-b-songs*.json`) no longer build
      and are records only.
   5. The Python suite grew from 94 to 269 seconds with the vault (rendering every breakbeat song to measure it):

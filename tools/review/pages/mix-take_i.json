@@ -8,16 +8,6 @@
  ],
  "songs": [
   {
-   "song": "data/audio/songs/take_i.json",
-   "heading": "Take I: Breakbeat",
-   "text": "Two drum rhythms on two kits, pitched 3 down. The song opens with the kick and the full bass line, four bars, and ends on the same four bars."
-  },
-  {
-   "song": "data/audio/songs/take_i_downtempo.json",
-   "heading": "Take I: Down-tempo",
-   "text": "One slow rhythm. You scrapped four of the five down-tempo songs without a note, so this is the same style with this song's instruments."
-  },
-  {
    "song": "data/audio/songs/take_i_ambient.json",
    "heading": "Take I: Ambient",
    "text": "No drums."
@@ -36,11 +26,6 @@
    "song": "data/audio/songs/take_i_techno.json",
    "heading": "Take I: Techno",
    "text": "Steady deep kick, metallic hats, no snare."
-  },
-  {
-   "song": "data/audio/songs/take_i_dnb.json",
-   "heading": "Take I: Drum and bass",
-   "text": "160 BPM, two drum rhythms. The song opens with the kick and the full bass line, four bars, and ends on the same four bars."
   }
  ]
 }

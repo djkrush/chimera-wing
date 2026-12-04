@@ -1,6 +1,6 @@
 ---
 name: acen-songs
-description: Write a new song for Chimera Wing on the spot, in the style the owner chose (early-1990s breakbeat hardcore after five training tracks he supplied), as a song idea the sound tool plays on his approved instruments, and bring takes to him on a page. Use when asked for a song, a song take, stage or boss music, a jingle, or a change to one. For another mood of an existing song (down-tempo, ambient, progressive, drum and bass) use song-versions.
+description: Write a new song for Chimera Wing on the spot, in the styles the owner kept (ambient, progressive, trance, techno; the idea's writing learned from early-1990s breakbeat hardcore after five training tracks he supplied), as a song idea the sound tool plays on his approved instruments, and bring takes to him on a page. Use when asked for a song, a song take, stage or boss music, a jingle, or a change to one. For another mood of an existing song (ambient, progressive, trance, techno) use song-versions.
 ---
 
 # Writing a song for Chimera Wing
@@ -16,6 +16,15 @@ Read first, every time:
 - `docs/decisions.md`, grep "song", "music" and "Approved instruments": his words outrank this file.
 - `tools/audio/styles.py` (its header and `Idea`), and the ideas that exist: `tools/audio/arrangements/*.py`.
 - `docs/research/acen-study.md` when a rule below needs its reason: what the five training tracks do.
+
+## Styles in use (the owner, 2026-12-03)
+
+"Stop making downtempo and breakbeat songs. The progressive, trance, techno, and ambient are the only ones that
+work other than the ones I already approved." New songs are made in **ambient, progressive, trance and techno
+only**; `versions(IDEA)` gives those four. Breakbeat, down-tempo and drum and bass are retired
+(`styles.RETIRED`): after two rounds every such song was scrapped but take G's down-tempo, which stays. Their
+code remains only until it is removed; do not make songs in them, and read what this file says about them
+(two drum rhythms, the breakbeat form) as history.
 
 ## His verdicts (2026-12-03): these outrank every rule below
 
@@ -73,8 +82,7 @@ kept a vault of all unused assets to pull from"). So every run of this skill pro
   and instruments. He said the first five "all sound very similar" because they shared instruments, and asked
   for piano instead of bells and for several pianos: give each idea its own `sounds` for the tune (`melody`),
   the answering line (`answer`) and the repeating notes (`figure`), and do not repeat a set;
-- **each in every style** (`versions(IDEA)`: breakbeat, down-tempo, ambient, progressive, trance, techno,
-  drum and bass), unless he asked for one genre, in which case four or five ideas in that genre;
+- **each in every style in use** (`versions(IDEA)`: ambient, progressive, trance, techno), unless he asked for one genre, in which case four or five ideas in that genre;
 - **on mixer pages**, one page an idea (`python tools/review/build_mix_page.py`; model description:
   `tools/review/pages/mix-take_i.json`), where he sets every track's level and marks each song **candidate for
   the game, rework or scrap**.

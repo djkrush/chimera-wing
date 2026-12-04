@@ -15,8 +15,12 @@ IDEA = Idea(
     beat=(dict(K="x.....x..x......", S="....x.......x..."),
           dict(K="x.....x..x..x...", S="....x.......x...")),
     sounds={"kick": "kick_real", "snare": "snare_clap", "bass": "bass_fm", "melody": "grand", "answer": "vibes", "figure": "grand",
-            "downtempo/melody": "grand", "ambient/melody": "grand"})
+            "downtempo/melody": "grand", "ambient/melody": "grand"},
+    # His mixes of 2026-12-03, as percent of the page times the level the page started from (styles.USUAL): all four are candidates.
+    mix={"progressive": {"air": 0.15},
+         "trance": {"shakes": 0.5, "air": 0.09, "mallets": 0.35, "answer_vibes": 0.45},
+         "techno": {"air": 0.09, "answer_vibes": 0.55}})
 
 
 def songs() -> list[dict]:
-    return versions(IDEA)
+    return versions(IDEA, ["ambient", "progressive", "trance", "techno"])      # breakbeat, down-tempo, drum and bass: scrapped

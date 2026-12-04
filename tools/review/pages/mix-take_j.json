@@ -8,16 +8,6 @@
  ],
  "songs": [
   {
-   "song": "data/audio/songs/take_j.json",
-   "heading": "Take J: Breakbeat",
-   "text": "Two drum rhythms on two kits, pitched 3 down. The song opens with the kick and the full bass line, four bars, and ends on the same four bars."
-  },
-  {
-   "song": "data/audio/songs/take_j_downtempo.json",
-   "heading": "Take J: Down-tempo",
-   "text": "One slow rhythm. You scrapped four of the five down-tempo songs without a note, so this is the same style with this song's instruments."
-  },
-  {
    "song": "data/audio/songs/take_j_ambient.json",
    "heading": "Take J: Ambient",
    "text": "No drums."
@@ -26,21 +16,6 @@
    "song": "data/audio/songs/take_j_progressive.json",
    "heading": "Take J: Progressive",
    "text": "Steady kick, the snip snare, the house hat."
-  },
-  {
-   "song": "data/audio/songs/take_j_trance.json",
-   "heading": "Take J: Trance",
-   "text": "Steady kick, the click snare, the drum-machine hat 9 down."
-  },
-  {
-   "song": "data/audio/songs/take_j_techno.json",
-   "heading": "Take J: Techno",
-   "text": "Steady deep kick, metallic hats, no snare."
-  },
-  {
-   "song": "data/audio/songs/take_j_dnb.json",
-   "heading": "Take J: Drum and bass",
-   "text": "160 BPM, two drum rhythms. The song opens with the kick and the full bass line, four bars, and ends on the same four bars."
   }
  ]
 }
