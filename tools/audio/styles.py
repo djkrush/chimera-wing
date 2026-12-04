@@ -40,7 +40,7 @@ import compose
 import hifi
 from compose import *
 
-__all__ = ["Idea", "versions", "breakbeat", "downtempo", "ambient", "progressive", "trance", "techno", "dnb", "STYLES"]
+__all__ = ["Idea", "versions", "jingles", "breakbeat", "downtempo", "ambient", "progressive", "trance", "techno", "dnb", "STYLES"]
 
 REFERENCE_HOMES = ("F#", "F", "A#")       # the training tracks' home notes: a new song uses another
 CHORD = re.compile(r"^([A-G]#?)(maj7|sus4|sus2|m7|m|7|)$")
@@ -985,6 +985,45 @@ def dnb(idea: Idea) -> dict:
 # "Stop making downtempo and breakbeat songs. The progressive, trance, techno, and ambient are the only ones that
 # work other than the ones I already approved" (the owner, 2026-12-03). Drum and bass never had a candidate either.
 RETIRED = ("breakbeat", "downtempo", "dnb")
+# ---- jingles -----------------------------------------------------------------------------------------------------
+def jingles(idea: Idea) -> list[dict]:
+    """A stage's three one-shots in its song's key, made of the idea's own tune and chords, on the piano, a
+    warm pad, bells and the sub: `<id>_start` (two bars: the tune's first bar, then its home chord), `<id>_clear`
+    (four bars: the answer's first two bars over the bridge's brighter chords, a climb, the home chord in the
+    major) and `<id>_fail` (two slow bars: a line that falls to the home note)."""
+    root, kind = chord_of(idea.chords[0])
+    bright = idea.turn[0]
+    scale = (7, 5, 3, 2) if kind in ("min", "m7") else (7, 5, 4, 2)
+    home_major = root
+
+    def make(tag: str, title: str, bpm: float, bars: list, parts_: dict, level: float = 1.0) -> dict:
+        a = Arrangement(f"{idea.id}_{tag}", f"{idea.title}: {title}", bpm=bpm, echo=echo_at(bpm, 3, fb=0.35, mix=0.3), loop=False, level=level)
+        a.section("all", bars)
+        for name_, (inst, lines, opts) in parts_.items():
+            a.track(inst, lambda b, lines=lines: lines[b.i], name=name_, **opts)
+        return a.build()
+
+    top = up(root + "4", 12)
+    start = make("start", "stage start", 132, [idea.chords[0]] * 2, {
+        "piano": ("grand", [idea.motif[0], harmonised(f"{top}:16", idea.chords[0])], dict(vol=0.4, echo=0.3, verb=0.4)),
+        "pad": ("pad_warm", [voicing(idea.chords[0]) + ":16", voicing(idea.chords[0], 1) + ":16"], dict(vol=0.2, verb=0.5, gate=1)),
+        "bells": ("glock", [None, seq(tones(root + "5", kind)[:3] + [up(root + "5")], 2) + " R:8"], dict(vol=0.18, pan=-0.3, echo=0.5, verb=0.4)),
+        "sub": ("sub_round", [f"{low(idea.chords[0])}:16"] * 2, dict(vol=0.55, gate=1))})
+    t = tones(root + "4", "maj")
+    clear = make("clear", "stage clear", 132, [bright, idea.turn[1], idea.turn[2], home_major], {
+        "piano": ("grand", [idea.answer[0], idea.answer[1], seq([t[0], t[1], t[2], up(t[0]), up(t[1]), up(t[2]), up(t[0], 24), up(t[2])], 2),
+                            "+".join([t[2], up(t[0]), up(t[1])]) + ":16"], dict(vol=0.4, echo=0.3, verb=0.4)),
+        "pad": ("pad_warm", [voicing(c, i % 2) + ":16" for i, c in enumerate([bright, idea.turn[1], idea.turn[2], home_major])], dict(vol=0.2, verb=0.5, gate=1)),
+        "bells": ("glock", [None, None, None, seq([up(t[0], 12), up(t[1], 12), up(t[2], 12), up(t[0], 24)], 2) + " R:8"], dict(vol=0.18, pan=-0.3, echo=0.5, verb=0.4)),
+        "sub": ("sub_round", [f"{low(c)}:16" for c in [bright, idea.turn[1], idea.turn[2], home_major]], dict(vol=0.55, gate=1))})
+    fall = seq([up(root + "4", s) for s in scale], 4)
+    fail = make("fail", "mission failed", 84, [idea.chords[0]] * 2, {
+        "piano": ("grand", [fall, f"{root}4:16"], dict(vol=0.4, echo=0.4, verb=0.5)),
+        "pad": ("pad_warm", [voicing(idea.chords[0]) + ":16"] * 2, dict(vol=0.22, verb=0.6, gate=1)),
+        "sub": ("sub_round", [f"{low(idea.chords[0])}:16"] * 2, dict(vol=0.5, gate=1))}, level=1.3)
+    return [start, clear, fail]
+
+
 STYLES = {"breakbeat": breakbeat, "downtempo": downtempo, "ambient": ambient, "progressive": progressive, "trance": trance, "techno": techno,
           "dnb": dnb}
 

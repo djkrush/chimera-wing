@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "music": [
+  {
+   "song": "take_b_progressive",
+   "use": "Top-down stages, planet 1 (Progressive B; the owner, 2026-12-03)"
+  },
+  {
+   "song": "take_e_trance",
+   "use": "Side-view stages, planet 1 (Trance E; the owner, 2026-12-03)"
+  },
+  {
+   "song": "take_g_ambient",
+   "use": "The carrier's menu screens, where the briefings take place (Ambient G; the owner, 2026-12-03)"
+  }
+ ],
+ "sfx": [
+  {
+   "sfx": "shoot",
+   "use": "Fighter twin cannon (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "spread",
+   "use": "Guardian spread shot (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "laser",
+   "use": "Battloid laser (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "hit",
+   "use": "A shot hits an enemy (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "tink",
+   "use": "A shot bounces off a protected part (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "bossHit",
+   "use": "A boss part is hit (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "explode",
+   "use": "An enemy is destroyed (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "boom",
+   "use": "A heavy enemy or a boss part is destroyed (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "armor",
+   "use": "The ship is hit and loses a shield (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "die",
+   "use": "The ship is destroyed (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "transform",
+   "use": "Form change (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "bomb",
+   "use": "The special, a bomb (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "denied",
+   "use": "No special left; menu refused (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "dive",
+   "use": "An enemy starts its attack run (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "whoosh",
+   "use": "Near miss (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "move",
+   "use": "Menu: move (the owner, 2026-12-03)"
+  },
+  {
+   "sfx": "select",
+   "use": "Menu: choose (the owner, 2026-12-03)"
+  }
+ ]
+}

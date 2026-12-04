@@ -79,7 +79,7 @@ class Instruments(unittest.TestCase):
 
     def test_the_approved_list_is_the_owners_picks(self) -> None:
         self.assertEqual(hifi.APPROVED["Kick drum"], ["kick_real", "kick_deep", "kick_dnb"])
-        self.assertEqual(hifi.APPROVED["Snare drum"], ["snare_crisp", "snare_fat", "snare_clap", "snare_dnb"])
+        self.assertEqual(hifi.APPROVED["Snare drum"], ["snare_crisp", "snare_fat", "snare_clap", "snare_dnb", "snare_snip", "snare_click"])
         self.assertEqual(hifi.APPROVED["Deep sub bass"], ["sub_round"])
         self.assertEqual(hifi.APPROVED["Moving bass"], ["bass_pluck", "bass_fm", "bass_square"])
         self.assertEqual(hifi.APPROVED["Melody"], ["grand", "vibes", "glock", "lead_saw", "lead_soft"])

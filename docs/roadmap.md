@@ -36,23 +36,25 @@ What is done, what is waiting on the owner, and what is next. A new session read
   down-tempo 1). No breakbeat or drum and bass song has survived two rounds.
 - **His word the same day:** stop making breakbeat and down-tempo songs; ambient, progressive, trance and techno
   are the styles. Both are off the skills; drum and bass is retired with them (`styles.RETIRED`).
-- **Waiting on the owner (questions, no page):** which two of the 24 candidates are the top-down and side-view
-  stage songs; whether the snip snare, click snare, air and choir are approved; whether drum and bass is retired
-  too.
-- **Then, in Phase B, in this order:**
-  1. Each round of pages: record his verdicts and words in `docs/decisions.md`; write his levels into each
-     idea's `mix`; approve or remove the sounds on trial; rework what he marks; delete what he scraps. Which two candidates are the
-     top-down and side-view stage songs is his call (the exit check needs those two).
-  2. Stage start, clear and fail jingles in the chosen songs' keys (a one-shot style in `styles.py`), on a page.
-  3. `tools/audio/install.py` (approved instruments only) and `test/unit/test_audio_assets.gd`; install the
-     chosen songs and the chosen effects into `assets/audio/`, mark them `approved` in the registry.
-  4. Clean-up (decision B27): remove the breakbeat and drum and bass style code and their tests (retired
-     2026-12-03; down-tempo stays while take G's is a candidate), the second instrument group, `drive`, and the turned-down clean
-     instruments with their tests. The song pages before the mixer (`phase-b-songs*.json`) no longer build
-     and are records only.
-  5. The Python suite grew from 94 to 269 seconds with the vault (rendering every breakbeat song to measure it):
-     cache renders by a hash of the song file, or measure one song a style.
-  6. Walk the exit check item by item; stop. Do not start Phase C.
+- **Chosen and installed (2026-12-03):** Progressive B for the top-down stages and Trance E for the side-view
+  stages of planet 1, Ambient G for the carrier's menu screens; the seventeen effects. The snip and click snares
+  are approved. `python tools/audio/install.py --check` holds `assets/audio/` to `data/audio/chosen.json`.
+- **Phase B's exit check is met** (walked in `CHANGELOG.md`): effects and the two stage songs chosen on pages,
+  installed and approved; the fixed short song renders to the same samples twice.
+- **Waiting on the owner (not part of the exit check):**
+  - The main menu song, four ways (the old title ported, and three remixes): https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ
+  - Stage start, clear and fail jingles in the two stage songs' keys: https://claude.ai/artifact/BhMpZAxM4NWDeCZQtgAMay
+  - Whether air and the choir are approved for new songs; whether drum and bass is retired with breakbeat and
+    down-tempo.
+  When he answers: add his picks to `data/audio/chosen.json`, run `python tools/audio/install.py`, record his
+  words, delete what he scraps.
+- **Left for the next session (upkeep, not the owner's):**
+  1. Clean-up (decision B27): remove the breakbeat and drum and bass style code and their tests (retired
+     2026-12-03; down-tempo stays while take G's is a candidate), the second instrument group, `drive`, and the
+     turned-down clean instruments with their tests. The song pages before the mixer (`phase-b-songs*.json`)
+     no longer build and are records only.
+  2. The Python suite takes about 200 seconds, most of it rendering: cache renders by a hash of the song file.
+- **Next: Phase C**, not started. It begins with its phase plan.
 
 ## Open
 

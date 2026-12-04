@@ -1,0 +1,148 @@
+"""The main menu's song: the browser game's title song (legacy/js/audio.js, `title`), which the owner said "did
+work pretty well" and asked to have ported or remixed (2026-12-03).
+
+`title` is the port: the old song's own notes, bar for bar (D and C sharp, the climb through F sharp, the theme,
+the climb again), on approved instruments: strings on the warm pad, the choir, the offbeat piano riff, the bell
+shimmer, the sub and the lead. Its timpani and orchestra hit have no approved instrument and are left out.
+The remixes are the same theme as an idea in the styles in use; the idea's answer is new (the old climb's tune
+does not fit under the theme's chords)."""
+from compose import *
+from styles import *
+
+OLD = {
+    "strings": [
+        "D3+A3+D4+F#4:16",
+        "C#3+G#3+C#4+F4:16",
+        "D3+A3+D4+F#4:16",
+        "C#3+G#3+C#4+F4:16",
+        "F#3+C#4+F#4+A#4:16",
+        "E3+B3+E4+G#4:16",
+        "D3+A3+D4+F#4:16",
+        "E3+B3+E4+G#4:16",
+        "D3+A3+D4+F#4:16",
+        "C#3+G#3+C#4+F4:16",
+        "D3+A3+D4+F#4:16",
+        "C#3+G#3+C#4+F4:16",
+        "F#3+C#4+F#4+A#4:16",
+        "E3+B3+E4+G#4:16",
+        "D3+F#3+A#3+D4:16",
+        "E3+B3+E4+G#4:16",
+    ],
+    "choir": [
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "F#3+C#4+F#4+A#4:16",
+        "E3+B3+E4+G#4:16",
+        "D3+A3+D4+F#4:16",
+        "E3+B3+E4+G#4:16",
+        "D3+A3+D4+F#4:16",
+        "C#3+G#3+C#4+F4:16",
+        "D3+A3+D4+F#4:16",
+        "C#3+G#3+C#4+F4:16",
+        "F#3+C#4+F#4+A#4:16",
+        "E3+B3+E4+G#4:16",
+        "D3+F#3+A#3+D4:16",
+        "E3+B3+E4+G#4:16",
+    ],
+    "piano": [
+        "R:1 D5:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1 R:1 D6:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1",
+        "R:1 C#5:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1 R:1 C#6:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1",
+        "R:1 D5:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1 R:1 D6:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1",
+        "R:1 C#5:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1 R:1 C#6:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:1 D5:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1 R:1 D6:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1",
+        "R:1 C#5:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1 R:1 C#6:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1",
+        "R:1 D5:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1 R:1 D6:1 R:1 A5:1 R:1 F#5:1 R:1 A5:1",
+        "R:1 C#5:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1 R:1 C#6:1 R:1 G#5:1 R:1 F5:1 R:1 G#5:1",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+    ],
+    "bells": [
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "F#5:1 A#5:1 C#6:1 F#6:1 C#6:1 A#5:1 C#6:1 F#6:1 A#5:1 C#6:1 F#6:1 C#6:1 F#6:1 C#6:1 A#5:1 C#6:1",
+        "E5:1 G#5:1 B5:1 E6:1 B5:1 G#5:1 B5:1 E6:1 G#5:1 B5:1 E6:1 B5:1 E6:1 B5:1 G#5:1 B5:1",
+        "D5:1 F#5:1 A5:1 D6:1 A5:1 F#5:1 A5:1 D6:1 F#5:1 A5:1 D6:1 A5:1 D6:1 A5:1 F#5:1 A5:1",
+        "E5:1 G#5:1 B5:1 E6:1 B5:1 G#5:1 B5:1 E6:1 G#5:1 B5:1 E6:1 B5:1 E6:1 B5:1 G#5:1 B5:1",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "F#5:1 A#5:1 C#6:1 F#6:1 C#6:1 A#5:1 C#6:1 F#6:1 A#5:1 C#6:1 F#6:1 C#6:1 F#6:1 C#6:1 A#5:1 C#6:1",
+        "E5:1 G#5:1 B5:1 E6:1 B5:1 G#5:1 B5:1 E6:1 G#5:1 B5:1 E6:1 B5:1 E6:1 B5:1 G#5:1 B5:1",
+        "D5:1 F#5:1 A#5:1 D6:1 A#5:1 F#5:1 A#5:1 D6:1 F#5:1 A#5:1 D6:1 A#5:1 D6:1 A#5:1 F#5:1 A#5:1",
+        "E5:1 G#5:1 B5:1 E6:1 B5:1 G#5:1 B5:1 E6:1 G#5:1 B5:1 E6:1 B5:1 E6:1 B5:1 G#5:1 B5:1",
+    ],
+    "sub": [
+        "D2:16",
+        "C#2:16",
+        "D2:16",
+        "C#2:16",
+        "F#2:12 F#3:4",
+        "E2:12 E3:4",
+        "D2:12 D3:4",
+        "E2:12 E3:4",
+        "D2:12 D3:4",
+        "C#2:12 C#3:4",
+        "D2:12 D3:4",
+        "C#2:12 C#3:4",
+        "F#2:12 F#3:4",
+        "E2:12 E3:4",
+        "D2:12 D3:4",
+        "E2:12 E3:4",
+    ],
+    "tune": [
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "R:16",
+        "F#5:6 A5:2 C#6:4 A5:4",
+        "G#5:6 F5:2 C#5:8",
+        "F#5:4 A5:4 D6:4 C#6:2 A5:2",
+        "C#6:6 A#5:2 G#5:4 F5:4",
+        "C#6:8 F#6:8",
+        "E6:6 D#6:2 B5:8",
+        "A#5:8 F#6:8",
+        "G#5:12 B5:4",
+    ],
+}
+
+IDEA = Idea(
+    id="title", title="Title", home="D", minor=False, bpm=104,
+    chords=("D", "C#", "D", "C#"), turn=("F#", "E", "D", "E"),
+    motif=("F#5:6 A5:2 C#6:4 A5:4", "G#5:6 F5:2 C#5:8", "F#5:4 A5:4 D6:4 C#6:2 A5:2", "C#6:6 A#5:2 G#5:4 F5:4"),
+    answer=("A5:4 F#5:4 A5:4 C#6:4", "G#5:4 F5:4 G#5:8", "D6:4 C#6:4 A5:4 F#5:4", "G#5:6 A#5:2 C#6:8"),
+    bass=("L...L..HL...L.H.", "L...L..HL..FL.H."),
+    riff=".x.x.x.x.x.x.x.x",
+    beat=(dict(K="x.......x.......", S="....x.......x..."), dict(K="x.......x.x.....", S="....x.......x...")),
+    sounds={"melody": "lead_soft", "answer": "glock", "figure": "grand"})
+
+
+def port() -> dict:
+    a = Arrangement("title", "Title (the old song, ported)", bpm=104, echo=echo_at(104, 3, fb=0.4, mix=0.3))
+    a.section("all", [None] * 16)
+    for name_, inst, opts in (("strings", "pad_warm", dict(vol=0.26, pan=-0.25, verb=0.5, gate=1)),
+                              ("choir", "choir_ah", dict(vol=0.12, pan=0.25, verb=0.6, gate=1)),
+                              ("piano", "grand", dict(vol=0.3, pan=0.35, echo=0.5, verb=0.3)),
+                              ("bells", "glock", dict(vol=0.12, pan=-0.45, echo=0.6, verb=0.4)),
+                              ("sub", "sub_round", dict(vol=0.5, gate=1)),
+                              ("tune", "lead_soft", dict(vol=0.24, echo=0.4, verb=0.3, vib=0.006))):
+        a.track(inst, lambda b, bars=OLD[name_]: bars[b.k], name=name_, **opts)
+    return a.build()
+
+
+def songs() -> list[dict]:
+    return [port()] + versions(IDEA, ["ambient", "progressive", "trance"])

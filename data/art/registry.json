@@ -1,4 +1,85 @@
 {
-	"version": 1,
-	"assets": {}
+ "version": 1,
+ "assets": {
+  "assets/audio/music/take_b_progressive.ogg": {
+   "status": "approved",
+   "note": "Top-down stages, planet 1 (Progressive B; the owner, 2026-12-03)"
+  },
+  "assets/audio/music/take_e_trance.ogg": {
+   "status": "approved",
+   "note": "Side-view stages, planet 1 (Trance E; the owner, 2026-12-03)"
+  },
+  "assets/audio/music/take_g_ambient.ogg": {
+   "status": "approved",
+   "note": "The carrier's menu screens, where the briefings take place (Ambient G; the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/armor.wav": {
+   "status": "approved",
+   "note": "The ship is hit and loses a shield (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/bomb.wav": {
+   "status": "approved",
+   "note": "The special, a bomb (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/boom.wav": {
+   "status": "approved",
+   "note": "A heavy enemy or a boss part is destroyed (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/bossHit.wav": {
+   "status": "approved",
+   "note": "A boss part is hit (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/denied.wav": {
+   "status": "approved",
+   "note": "No special left; menu refused (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/die.wav": {
+   "status": "approved",
+   "note": "The ship is destroyed (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/dive.wav": {
+   "status": "approved",
+   "note": "An enemy starts its attack run (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/explode.wav": {
+   "status": "approved",
+   "note": "An enemy is destroyed (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/hit.wav": {
+   "status": "approved",
+   "note": "A shot hits an enemy (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/laser.wav": {
+   "status": "approved",
+   "note": "Battloid laser (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/move.wav": {
+   "status": "approved",
+   "note": "Menu: move (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/select.wav": {
+   "status": "approved",
+   "note": "Menu: choose (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/shoot.wav": {
+   "status": "approved",
+   "note": "Fighter twin cannon (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/spread.wav": {
+   "status": "approved",
+   "note": "Guardian spread shot (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/tink.wav": {
+   "status": "approved",
+   "note": "A shot bounces off a protected part (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/transform.wav": {
+   "status": "approved",
+   "note": "Form change (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/whoosh.wav": {
+   "status": "approved",
+   "note": "Near miss (the owner, 2026-12-03)"
+  }
+ }
 }

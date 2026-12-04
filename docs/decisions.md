@@ -492,3 +492,29 @@ snare and hat off, and usually the congas and claps too, and scrapped it anyway;
 second rhythm. He has given no reason for the down-tempo scraps in either round. Asked, before any third round.
 The doubled snare: `snare_dnb` is a recording with a noise layer and a tone, and its level rises again about
 70 ms after the hit; that second swell is the likely "double". It is an approved sound, so it is his call.
+
+## 2026-12-03: Phase B, the first planet's songs chosen
+
+> Use Progressive B for top-down and Trance E for side-view stages for the first planet. Use Ambient G for the
+> menu screens on the carrier where the briefings take place. Try and port and/or remix the original song from
+> the javascript game as the main menu. That did work pretty well. As for the snip snare and click snare they
+> are approved.
+
+| Use | Song | File |
+|---|---|---|
+| Top-down stages, planet 1 | Progressive B | `assets/audio/music/take_b_progressive.ogg` |
+| Side-view stages, planet 1 | Trance E | `assets/audio/music/take_e_trance.ogg` |
+| The carrier's menu screens (briefings) | Ambient G | `assets/audio/music/take_g_ambient.ogg` |
+
+Installed the same day with the seventeen chosen effects (`data/audio/chosen.json`, `tools/audio/install.py`),
+each `approved` in `data/art/registry.json`. Approved instruments added: `snare_snip`, `snare_click`.
+
+Air and the choir are still not approved by name. Progressive B has air and Trance E has air and the choir, at
+the levels he mixed; he chose those songs as he heard them, so they are installed as mixed, and he is asked
+whether air and the choir are approved for new songs.
+
+Waiting, for the main menu and the jingles:
+- [The main menu song](https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ): the old title ported note for note onto approved instruments (without its timpani
+  and orchestra hit, which have no approved instrument), and remixed as ambient, progressive and trance.
+- [Stage start, clear and fail jingles](https://claude.ai/artifact/BhMpZAxM4NWDeCZQtgAMay) in A minor (for Progressive B) and E minor (for Trance E), made
+  from each song's own tune; the old game's three jingles beside them.

@@ -460,14 +460,14 @@ APPROVED = {
     "Chords": ["grand", "pad_saw", "pad_warm", "sweep_soft"],
     # He heard these only inside "Several together" and the snare card, and said of it "This is the quality I want".
     "Kick drum": ["kick_real", "kick_deep", "kick_dnb"],
-    "Snare drum": ["snare_crisp", "snare_fat", "snare_clap", "snare_dnb"],
+    "Snare drum": ["snare_crisp", "snare_fat", "snare_clap", "snare_dnb", "snare_snip", "snare_click"],
     # The four hats of the third songs page all "work"; the two open ones were heard only in songs he called "very good".
     "Percussion": ["ghost", "hh", "hh_soft", "hh_open", "shaker", "tamb", "conga", "handclap", "hh_edm", "hh_edm_open", "hat_dnb",
                    "hat_house", "hat_metal", "ohat_house", "ohat_metal"],
 }
 # On trial: offered on the page that is with him now, and used in that page's takes beside their own audition
 # cards, so he hears them in a song. Never installed; each moves to APPROVED on his yes or is taken out.
-WAITING = ["snare_snip", "snare_click", "air", "choir_ah"]
+WAITING = ["air", "choir_ah"]
 OK = frozenset(n for group in APPROVED.values() for n in group)
 USABLE = OK | frozenset(WAITING)
 

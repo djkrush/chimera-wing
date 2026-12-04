@@ -249,6 +249,21 @@ class Styles(unittest.TestCase):
         self.assertNotEqual(styles.breakbeat(IDEA)["tracks"], styles.breakbeat(other)["tracks"])
         self.assertEqual(compose.text_of(styles.dnb(IDEA)), compose.text_of(styles.dnb(IDEA)))
 
+    def test_jingles_are_three_one_shots_in_the_ideas_key(self) -> None:
+        start, clear, fail = styles.jingles(IDEA)
+        self.assertEqual([s["id"] for s in (start, clear, fail)], ["probe_start", "probe_clear", "probe_fail"])
+        for song in (start, clear, fail):
+            self.assertEqual((song["loop"], song["chain"]), (False, "clean"))
+            self.assertEqual(render.song_problems(song), [])
+            self.assertEqual(compose.unapproved(song), [])
+            self.assertLess(render.song_steps(song) * render.step_of(song), 9)
+            self.assertIn("E1:16", next(tr for tr in song["tracks"] if tr["name"] == "sub")["notes"][-1])       # it ends on the home note
+        piano = {s["id"]: next(tr for tr in s["tracks"] if tr["name"] == "piano")["notes"] for s in (start, clear, fail)}
+        self.assertEqual(piano["probe_start"][0], IDEA.motif[0])
+        self.assertEqual(piano["probe_clear"][:2], list(IDEA.answer[:2]))
+        self.assertEqual(piano["probe_clear"][-1], "B4+E5+G#5:16")                 # E minor's song clears in E major
+        self.assertEqual(piano["probe_fail"], ["B4:4 A4:4 G4:4 F#4:4", "E4:16"])
+
     def test_versions_are_the_styles_asked_for(self) -> None:
         self.assertEqual([s["id"] for s in styles.versions(IDEA, ["ambient", "breakbeat"])], ["probe", "probe_ambient"])
         self.assertEqual([s["id"] for s in styles.versions(IDEA, ["techno"])], ["probe_techno"])          # the rest scrapped
