@@ -21,6 +21,8 @@ Add a rule when the owner states one; never drop one without him.
   very strong, only as direct focused fire on bosses. (design section 6)
 - **Nothing is earned in flight:** no weapon levels or upgrades from pickups or kills. (owner, browser game M4;
   playtest note 23)
+- **An item may give back what was lost, never more:** the red squadron, destroyed whole, drops one that
+  restores a single shield, up to the number the flight started with. (owner, 2026-12-04)
 - Every gun can be fired by holding the button down. (brief)
 - Every Guardian gun is a spread: the nose fires straight and each arm fires on a diagonal; the angle is the gun's.
   (owner, 2026-12-04)

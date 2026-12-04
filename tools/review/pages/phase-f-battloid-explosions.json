@@ -1,0 +1,77 @@
+{
+ "title": "Chimera Wing: a new Battloid, and explosions",
+ "intro": "Two things from your notes on build A2943FE. Both are shown moving; neither is in the game yet. Blender made all of it, so nothing costs money.",
+ "cards": [
+  {
+   "id": "B",
+   "heading": "The Battloid, redrawn",
+   "text": "You said the ships look cool and modern and the Battloid looks cartoonish, childish and silly. My reading of why: it had a wide square chest, square shoulders, two ears on its head, arms hanging straight down and big boots, which together are the outline of a toy robot.\n\nThis one is drawn to be the same hard-edged machine as the other two: a narrow chest that keeps the Fighter's pointed front, the wings left showing as two swept blades behind the shoulders, the fins standing, arms swept back along the body, long thin legs with small feet, and a wedge of a head with a visor and one antenna. The Fighter and the Guardian are exactly as you approved them.\n\nAs before it is one package: the form at rest beside the other two, banking, and the changes into and out of it at game speed and slowed.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/ship/chimera_forms.png",
+     "caption": "Fighter, Guardian, the new Battloid"
+    },
+    {
+     "path": "../../../assets/ships/chimera_battloid_top.png",
+     "caption": "The Battloid you turned down, to compare"
+    },
+    {
+     "path": "../../../tools/out/art/ship/chimera_flying.gif",
+     "caption": "Banking"
+    },
+    {
+     "path": "../../../tools/out/art/ship/chimera_change.gif",
+     "caption": "The change of form, game speed"
+    },
+    {
+     "path": "../../../tools/out/art/ship/chimera_change_slow.gif",
+     "caption": "The change of form, slowed"
+    }
+   ],
+   "choices": [
+    "Approve this Battloid",
+    "Better, but revise (see my note)",
+    "Still wrong (see my note)",
+    "Try it seen from the front instead"
+   ]
+  },
+  {
+   "id": "X",
+   "heading": "The explosion",
+   "text": "In place of the red square. Each take is ten frames over half a second, at two sizes: small for a fighter, large for a bomber, a gunship, the heavy and a boss's gun. Each plays at the game's speed, then holds empty for a moment and plays again.\n\nA: a fireball that breaks into lumps as it cools. B: a tighter fireball with a ring that opens. C: a wide, ragged burst thrown further out.\n\nYou can pick one for everything, or one for small and another for large.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/explosion/explosion_a_small.gif",
+     "caption": "A, small"
+    },
+    {
+     "path": "../../../tools/out/art/explosion/explosion_a_large.gif",
+     "caption": "A, large"
+    },
+    {
+     "path": "../../../tools/out/art/explosion/explosion_b_small.gif",
+     "caption": "B, small"
+    },
+    {
+     "path": "../../../tools/out/art/explosion/explosion_b_large.gif",
+     "caption": "B, large"
+    },
+    {
+     "path": "../../../tools/out/art/explosion/explosion_c_small.gif",
+     "caption": "C, small"
+    },
+    {
+     "path": "../../../tools/out/art/explosion/explosion_c_large.gif",
+     "caption": "C, large"
+    }
+   ],
+   "choices": [
+    "A for both sizes",
+    "B for both sizes",
+    "C for both sizes",
+    "A mix (see my note)",
+    "None of these (see my note)"
+   ]
+  }
+ ]
+}

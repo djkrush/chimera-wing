@@ -20,6 +20,12 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 * When an enemy dies it shows a red square. It should be an explosion animation.
 * I don't like the battleoid graphic. The ships look very cool and modern but the battleoid looks cartoonish, childish and silly.
 
+Claude, 2026-12-04:
+- Explosion: agreed, and it is art, so takes of an explosion animation come to you moving on an approval page; the
+  block stays only until you pick one.
+- Battloid: recorded as turned down (docs/decisions.md). The Fighter and Guardian stay. A new Battloid, drawn to
+  look like the same hard-edged machine as the other two, comes to you on a page.
+
 ### Build 98FB9DE, 2026-12-04 10:43
 
 ### Build 40C13CD, 2026-12-04 09:54

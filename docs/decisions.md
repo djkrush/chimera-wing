@@ -762,3 +762,56 @@ His answers from the three pages, pasted into chat:
   3:50), fewer planes, slower entries from the top because our screen is 1943's on its side, the boss as a long
   hull that comes apart in stages with the bridge last, and two new offers (N1: the boss seen far below before
   it is fought; N2: the heavy launches fighters).
+
+## 2026-12-04: the stage's plan approved; the vulcan chosen; the red squadron's drop
+
+His answers from the revised plan page and the vulcan page, pasted into chat:
+
+> R: Approve the changes
+> S1: Approve
+> S2: Approve
+> S3: Approve
+> S3b: Revise (see my note) | Twin cannon should shoot down the fighter with one hit. That means adjusting all hit points down by 2
+> S4: Approve
+> N1: Take it
+> N2: Take it
+> F9: Take it
+> F10: Leave it out
+> F33: Take it
+> F12: Take it
+> F14: Take some (see my note) | Take 1 and 3
+>
+> Chimera Wing: the vulcan's sound, second round
+> V: Take D
+
+And, while the stage was being built:
+
+> The red squadron bonus should drop an item that restores a single HP on the ship
+
+- **The stage's plan is approved** as revised after the 1943 research: seven waves, about 3:50, the picket as a
+  long hull with two guns and the bridge, named METHYL PICKET.
+- **Hit points:** one bolt of the twin cannon destroys a fighter. Read as he wrote it, every enemy's hit points
+  go down by 2: fighter 2, bomber 10, sniper 8, gunship 14, heavy 46. (Claude first read it as halving, saw that
+  the heavy then fell in under a second, and took the literal reading. His to correct.) The boss's parts keep the
+  numbers of the card he approved (60, 60, 160).
+- **Enemy bullets: two kinds,** aimed and straight (he revised the card for hit points only).
+- **Taken:** N1 (the picket seen far below in wave 4), N2 (the heavy launches fighters), F9 (the red squadron's
+  bonus), F33 (gold acetylated fighters in wave 6), F12 (shot-down percent on the CLEAR panel), and of F14 the
+  shake by distance with its PAUSE line and the two blink speeds.
+- **Left out:** F10 (attacks from behind, with edge warnings) and F14's near-miss sound. Wave 5's three planes
+  from behind are two groups of three diving in from the top corners instead.
+- **The red squadron drops an item that gives back one shield,** on top of its 1,000 points. This is his own
+  exception to "nothing is earned in flight": the item restores what was lost and never upgrades; a flight
+  cannot hold more shields than it started with. Rule added to `docs/rules.md`.
+- **Vulcan: take D** (two light rounds a play). Installed as `vulcan`. O9 is closed.
+
+## 2026-12-04: his notes on build A2943FE
+
+> When an enemy dies it shows a red square. It should be an explosion animation.
+> I don't like the battleoid graphic. The ships look very cool and modern but the battleoid looks cartoonish,
+> childish and silly.
+
+- **Explosions:** an animation, not a block. It is effects art, so it comes to him moving on an approval page.
+- **The Battloid's picture is turned down** after he saw it in play; the Fighter and the Guardian stand ("very
+  cool and modern"). The package approval of the same day holds for those two; the Battloid goes back to a page.
+  Until then the game keeps the turned-down picture, marked placeholder again in the registry.

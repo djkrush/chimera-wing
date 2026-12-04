@@ -35,7 +35,7 @@ class BlenderShip(unittest.TestCase):
         for pose in blender_ship.POSES.values():
             self.assertEqual(set(pose), keys)
         half = blender_ship.mix(blender_ship.POSES["fighter"], blender_ship.POSES["battloid"], 0.5)
-        self.assertEqual(half["sweep"], 20.0)
+        self.assertEqual(half["sweep"], blender_ship.POSES["battloid"]["sweep"] / 2.0)
         self.assertEqual(blender_ship.mix(blender_ship.POSES["fighter"], blender_ship.POSES["guardian"], 0.0), blender_ship.POSES["fighter"])
 
     def test_no_part_grows_from_nothing_the_wings_only_turn(self) -> None:

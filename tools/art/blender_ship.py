@@ -51,9 +51,9 @@ POSES = {
     "guardian": {"nose": 11.0, "chest": 4.3, "chest_y": 0.0, "pack_y": -0.5, "fin": 1.0, "sweep": -28.0, "wing_x": 4.2, "wing_y": -1.0,
                  "leg_x": 4.6, "leg_y": 1.5, "leg_turn": 24.0, "leg_len": 11.5, "foot": 1.0, "arm_x": 6.0, "arm_y": 2.0, "arm_turn": 10.0,
                  "gun": 1.0, "head_y": 2.6},
-    "battloid": {"nose": 0.0, "chest": 7.0, "chest_y": 2.0, "pack_y": 6.5, "fin": 0.3, "sweep": 40.0, "wing_x": 2.6, "wing_y": 4.0,
-                 "leg_x": 3.3, "leg_y": -2.0, "leg_turn": 3.0, "leg_len": 13.5, "foot": 1.0, "arm_x": 8.7, "arm_y": 6.0, "arm_turn": 176.0,
-                 "gun": 1.0, "head_y": 9.6},
+    "battloid": {"nose": 0.0, "chest": 5.4, "chest_y": 3.0, "pack_y": 6.0, "fin": 0.7, "sweep": 24.0, "wing_x": 3.6, "wing_y": 3.5,
+                 "leg_x": 2.9, "leg_y": -1.5, "leg_turn": 5.0, "leg_len": 15.0, "foot": 0.35, "arm_x": 6.9, "arm_y": 6.2, "arm_turn": 163.0,
+                 "gun": 1.0, "head_y": 10.4},
 }
 
 try:
@@ -162,12 +162,12 @@ def build(pose: dict) -> Model:
                 (-0.5, 2.2, 1.5, 1.0)], "white")
         m.loft([(nose * 0.66, 0.3, 0.3, 1.8), (nose * 0.54, 0.95, 0.8, 1.95), (nose * 0.36, 1.1, 0.9, 2.0), (nose * 0.2, 0.5, 0.4, 1.9)], "sky")
         m.loft([(nose * 0.9, 0.5, 0.35, 1.25), (nose * 0.8, 0.75, 0.5, 1.3)], "dark", sides=6)
-    # the head: under the chest until the Battloid raises it; two lasers forward, a sensor on top
+    # the head: under the chest until the Battloid raises it; a wedge with a visor and one antenna
     m.move = (0.0, pose["head_y"], 0.0)
-    m.box(0.0, 0.0, 0.5, 1.6, 1.5, 1.2, "white", bevel=0.5)
-    m.box(0.0, 0.3, 1.5, 0.7, 0.6, 0.4, "red")
-    for side in (-0.9, 0.9):
-        m.box(side, 2.2, 0.3, 0.3, 1.2, 0.3, "lgray")
+    m.slab([(-1.3, -1.4), (-1.3, 0.6), (0.0, 2.4), (1.3, 0.6), (1.3, -1.4)], -0.7, 1.5, "white",
+           ridge=[(-0.8, -1.0, 1.5), (-0.8, 0.4, 1.5), (0.0, 1.6, 1.3), (0.8, 0.4, 1.5), (0.8, -1.0, 1.5)])
+    m.slab([(-0.9, 0.2), (0.0, 1.5), (0.9, 0.2), (0.0, 0.5)], 1.5, 1.75, "sky")
+    m.box(-1.0, 2.4, 0.2, 0.2, 1.9, 0.2, "lgray")
     # the chest plate: the Fighter's shoulders, the Battloid's wide chest
     m.move = (0.0, cy, 0.0)
     outline = [(-2.3, 5.6), (2.3, 5.6), (s, 3.4), (s, -0.6), (-s, -0.6), (-s, 3.4)]
