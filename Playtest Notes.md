@@ -9,7 +9,7 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 ## How to add a note
 
 1. Find the heading of the build you played: every new build adds its own below, newest first. The number is
-   the one the game shows under PAUSE and at the foot of the LOADOUT screen.
+   the one the game shows under PAUSE and at the foot of the STAGE LIST.
 2. Write what you saw. Pressing F in the game flags that moment in the play journal, so "the F near the second
    boss" is enough for a session to find it.
 

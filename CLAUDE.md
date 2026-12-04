@@ -89,9 +89,13 @@ A planet is four missions (`docs/GDD.md`).
 - Recordings: `python tools/make_replays.py` re-makes the stored ones in `test/replays/` (`--check` compares);
   read the diff of the `.events` files before committing. One bot flight with no window:
   `tools/godot.sh --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` (`--guns a,b,c` names
-  the Fighter's, Guardian's and Battloid's gun; the game takes the same flag and then skips its loadout screen).
-- Looking at a stage without the owner's screen: `tools/godot.sh --path . -- --bot --capture 300` lets the
-  policy bot fly and saves one frame to `tools/out/shots/`. Never take a screenshot of his desktop.
+  the Fighter's, Guardian's and Battloid's gun; the game takes the same flag and then skips its stage list; `--boss off` flies without the boss).
+- Looking at a stage without the owner's screen: `python tools/capture.py <stage> --ticks 300,900` (the policy bot
+  flies; `--replay <file.rec>` flies a recording) saves frames to `tools/out/shots/`. Never take a screenshot of
+  his desktop.
+- Sign-off: `python tools/budget.py` (the budget test, in the exported build); `python tools/review/build_signoff.py
+  <stage>` (the page); `python tools/make_shortcuts.py` (a `Play <name>.cmd` per stage that names a `shortcut`).
+- Playtest report: skill `playtest-report` (`python tools/journal/read.py --all`, `tools/review/build_report.py`).
 - Art: `python tools/art/snes_convert.py <in> <out> [--to WxH] [--ramps N] [--outline]` takes a picture to the
   rules (`--check` reports); `python tools/legacy_export/import.py` re-brings the browser game's art into
   `assets/placeholder/`; a page of takes `python tools/review/build_art_takes.py <description.json>`.
@@ -115,7 +119,7 @@ A planet is four missions (`docs/GDD.md`).
 `project.godot` at the root. `scripts/autoload/` (Settings, InputSetup, PlayJournal), `scripts/run/` (the boot
 scene and the stage runner), `scenes/`, `scripts/sim/` (the simulation: no nodes), `scripts/logic/` (reading
 data files, recordings, the asset table), `scripts/input/`, `scripts/view/` (drawing),
-`scripts/bot/`. `data/` is JSON the game loads (`data/play/journal_version.json` is the one place the journal's
+`scripts/bot/`. `data/` is JSON the game loads (`data/bosses/` holds bosses and their fire programs: `docs/designs/phase-f.md`; `data/play/journal_version.json` is the one place the journal's
 version lives; `data/play/build.json` is the build stamp, not in git); `data/audio/` is the sound tool's source
 (`sfx.json`, `songs/<id>.json`: `docs/designs/phase-b.md`), rendered into `assets/audio/` only once chosen;
 `assets/placeholder/` is the browser game's art, each picture a placeholder until approved (then it moves out). Tests: `test/unit/`, `test/integration/`,

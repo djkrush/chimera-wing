@@ -42,7 +42,18 @@ What is done, what is waiting on the owner, and what is next. A new session read
   reading of his words; the ship's speed (still open from Phase D).
 - **Owed to him, small:** a sound page for the three second guns (each borrows its form's first gun's sound) and
   for the armor plate breaking (it plays the hit sound). Nothing else in Phase E waits on him.
-- **Next: Phase F**, not started. It begins with C1 (research 1943) and its phase plan.
+- **Phase F, the top-down mode, is in progress** (2026-12-04; plan `docs/designs/phase-f.md`). 1943 is researched
+  (`docs/research/shooters.md`). **Waiting on the owner: the stage's plan page**, "Chimera Wing: the top-down
+  stage's plan" (https://claude.ai/artifact/4Nwjy8P5BeKVdqPFQwuQT2): the waves, the enemies, the boss, and the
+  offers F9, F10, F33, F12, F14. **The stage is not built until he answers.**
+- **Built while he reads** (none of it depends on his answers): the boss format and fire steps on a test boss
+  (`fixture_boss`), the HUD's layout and panels with placeholder marks, the stage list with the gun and boss
+  switches, frame capture, the stage shortcuts tool, the journal reader, the playtest report page and its skill,
+  the budget test (under 1 ms from source after one loop was tightened), the sign-off page builder.
+- **Still to do in Phase F after his answer:** the stage's formats (`legs` paths, `mirror`, `warn`, pattern fans),
+  the stage and its boss; the art pages (the ship with its form-change frames, the enemies and the boss, the
+  effects, all by Blender); the sound page (O9, and any sound the stage adds); recordings, the bot test, the
+  budget run on the build; the sign-off page and his outcome.
 - **To check before writing new music styles:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a
   half sixteenths below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with
   it, so it is not changed; raise it with him first.
@@ -57,7 +68,7 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 ## Open
 
-Waiting on the owner (O1 and O2, the instruments and the first songs and effects, were answered in Phase B; O4,
+Waiting on the owner (**O10, first: the top-down stage's plan page**, link under "Now"; O1 and O2, the instruments and the first songs and effects, were answered in Phase B; O4,
 the second guns and the special, in Phase E):
 
 | # | What | Where he answers | Needed by |
@@ -73,7 +84,7 @@ Claude's, not yet done:
 
 | # | What | When |
 |---|---|---|
-| C1 | Research 1943 and add it to `docs/research/shooters.md` | Before Phase F's plan |
+| C1 | Done 2026-12-04: 1943 is in `docs/research/shooters.md`. How its turrets fire and how its HUD is laid out could not be found in writing | - |
 | C2 | Research Gyruss and Afterburner | Before Phase H's plans |
 | C3 | Decide which approach mode comes first, ring or behind-the-ship | After Phase G |
 | C4 | A memory check on the Godot build (playtest note 24) | Phase K, and at each later sign-off |
@@ -87,7 +98,7 @@ Claude's, not yet done:
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Done 2026-12-04**: Blender; the browser game's font |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | **Built 2026-12-04; the first-look build is with the owner** |
 | E | The ship: three forms, a second gun per form chosen, one special | **Done 2026-12-04: approved on build 40C13CD** |
-| F | Top-down mode, signed off | |
+| F | Top-down mode, signed off | **In progress: the stage's plan page is with the owner** |
 | G | Side-view mode, signed off | |
 | H | Ring mode and behind-the-ship mode, one at a time | |
 | I | Earth's two bosses: the battleship in orbit and the HISTONE BUNKER | |

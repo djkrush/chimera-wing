@@ -20,9 +20,10 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | What | How |
 |---|---|
 | Run the game from source | `.\play.cmd` |
-| Run one stage | `.\play.cmd <stage id>`: `fixture_ship` (three forms; `.\play.cmd` starts it anyway) or `fixture_min` (the first proving stage) |
-| Choose each form's gun | The LOADOUT screen before the stage: up and down pick a form, left and right its gun, fire (Z, or B on the pad) flies. It comes back after every stage. There is no hangar yet |
-| Find the build number | Pause (Enter, or Start on the pad): it is under PAUSE, and at the foot of the LOADOUT screen, as `BUILD <commit> <date>` |
+| Run one stage | `.\play.cmd <stage id>` opens the stage list on that stage: `fixture_boss` (the test boss), `fixture_ship` (three forms) or `fixture_min` (the first proving stage) |
+| Choose the stage, its boss and each form's gun | The STAGE LIST the game opens on: up and down pick a row, left and right change it (the stage; BOSS ON or OFF; each form's gun), fire (Z, or B on the pad) on START flies. There is no hangar yet |
+| Pause, start again, or go back to the list | Start (Enter): RESUME, RESTART, STAGE LIST, picked with the D-pad and fire. The FAILED and CLEAR panels offer the same two ways on |
+| Find the build number | Pause (Enter, or Start on the pad): it is under the PAUSE panel, and at the foot of the STAGE LIST, as `BUILD <commit> <date>` |
 | Use the special (the bomb, two a stage) | A on the pad, X on the keyboard |
 | Change form in flight | Select on the pad, C on the keyboard: Fighter, Guardian, Battloid, Fighter |
 | Watch the bot fly it | `.\tools\godot.cmd --path . -- --bot` (add `--guns twin,spread,laser` to name the Fighter's, Guardian's and Battloid's gun) |
@@ -37,6 +38,7 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | Notes on a build | `Playtest Notes.md`, under that build's heading: making a build adds the heading for you (any form; press F in the game to flag a moment in the journal) |
 | A moment worth keeping | Press F9 in the game: the flight so far is saved as a recording (`play\build\recordings\`, or `tools\out\recordings\` from source) that Claude can replay exactly |
 | Choices on a page Claude sends | Pick on the page, press "Copy my answers", paste into the chat |
+| A playtest report | Ask Claude for one: a page of what the build's journal recorded (time played, hits and what caused them, time in each form, failures, your F flags) |
 
 ### Read
 
@@ -65,7 +67,13 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/review/build_page.py` | Builds an approval page (pictures at x1 and x4, sounds, tables, choices) from a short description. Claude publishes it and sends you the link | `python tools\review\build_page.py <description.json>` |
 | `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved. `--stage <id>` lists what one stage loads; with `--approved-only` it fails if any of it is still a placeholder (the check before a sign-off) | `python tools\art\registry.py` |
 | `tools/make_replays.py` | Re-makes the recordings the tests replay (the bot flies each stage on fixed seeds); `--check` says whether a fresh flight still matches what is stored. Claude | `python tools\make_replays.py --check` |
-| `tools/bot_run.gd` | One bot flight of a stage with no window; writes the recording and its list of play events to `tools\out\bot\`. Claude | `.\tools\godot.cmd --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` (`--guns a,b,c` names the three forms' guns) |
+| `tools/bot_run.gd` | One bot flight of a stage with no window; writes the recording and its list of play events to `tools\out\bot\`. Claude | `.\tools\godot.cmd --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` (`--guns a,b,c` names the three forms' guns; `--boss off` flies a stage without its boss) |
+| `tools/capture.py` | Frame capture: saves frames of a stage with the bot flying, or of a stored recording, to `tools\out\shots\`, so Claude can look at a stage without your screen and a sign-off page can show it. Claude | `python tools\capture.py fixture_boss --ticks 60,560` |
+| `tools/make_shortcuts.py` | Writes a `Play <name>.cmd` at the top of the folder for every stage that names a shortcut; double-clicking one opens the last build on that stage. None exists until the top-down stage is built. Claude | `python tools\make_shortcuts.py` |
+| `tools/journal/read.py` | The journal reader: what the build's play journal recorded, as numbers (flights, time, hits and their causes, time in each form, failures, F flags). Claude | `python tools\journal\read.py --all` |
+| `tools/review/build_report.py` | Builds the playtest report page from the journal reader's numbers. Claude publishes it and sends you the link | `python tools\review\build_report.py --build <commit>` |
+| `tools/budget.py` | The budget test, run for a sign-off: starts the build with every pool full (100 of your bullets, 200 enemy bullets, 40 targets) and checks one tick of play takes under 2 ms. Claude | `python tools\budget.py` |
+| `tools/review/build_signoff.py` | Builds a stage's sign-off page: the seven sign-off items, each with its evidence from the recordings, the data and the tests, and your three outcomes. Claude publishes it and sends you the link | `python tools\review\build_signoff.py <stage id>` |
 | `tools/legacy_export/import.py`, `tools/legacy_export/export.js` | Brings the browser game's finished pictures across as the new game's starting art: opens it in a hidden Chrome and writes the CHIMERA, Earth's enemies and the font into `assets\placeholder\`, all marked placeholder, plus a screenshot for approval pages. Claude | `python tools\legacy_export\import.py` |
 | `tools/art/snes_convert.py` | The converter: takes any picture to the game's rules (15-bit colors, 5-step shading ramps, no partly transparent pixels), with an outline if asked; `--check` says whether a picture keeps the rules. Claude | `python tools\art\snes_convert.py in.png out.png --to 32x32 --outline` |
 | `tools/art/blender_chimera_test.py` | Makes the Blender take of the CHIMERA Fighter for the art test: builds the model by script, renders it from above, converts it. Claude | `python tools\art\blender_chimera_test.py` |

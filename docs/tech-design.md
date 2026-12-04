@@ -167,8 +167,8 @@ protected.
 
 A stage is a data file: a timeline of events in ticks (spawn this group on this path, start the boss, end when
 this force is beaten). Enemy paths and firing patterns are named entries in shared data files. A boss mission's
-stage is the fight toward the boss followed by the boss, in one mode. Formats are in the Detailed
-Implementation Plan.
+stage is the fight toward the boss followed by the boss, in one mode. Formats are in the phase plans
+(`docs/designs/phase-d.md`; bosses and their fire programs, `docs/designs/phase-f.md` sections 3 and 4).
 
 ## 9. The play journal
 
@@ -180,7 +180,7 @@ list directly and write their results under `tools/out/`.
 | Event | Fields |
 |---|---|
 | `start`, `quit` (journal only) | build stamp, journal version |
-| `stage_start` | stage id, mode, seed, hull, the three guns, shields |
+| `stage_start` | stage id, mode, seed, hull, the three guns, shields, the boss flown |
 | `spawn` | enemy type, position |
 | `state` (every 60 ticks) | the random source's state, the ship's position, live player bullets, enemy bullets and targets |
 | `sum` (every 900 ticks) | ticks in each form, shots fired, kills, hits taken, most bullets on screen |
@@ -188,8 +188,8 @@ list directly and write their results under `tools/out/`.
 | `special` | uses left |
 | `hit` | what hit the ship (enemy type or bullet kind), form, shields left |
 | `kill` | enemy type, gun or special that did it |
-| `boss` | boss started; boss part destroyed; boss beaten, with ticks taken |
-| `stage_end` | cleared or failed, ticks, hits taken, kills out of enemies spawned |
+| `boss_start`, `boss_part`, `boss_end` | boss started; a part destroyed (which, by what); boss beaten, with ticks taken |
+| `stage_end` | cleared or failed, ticks, hits taken, kills out of enemies spawned, score |
 | `flag` (journal only) | the song, backdrop and stage ids when the owner presses F |
 
 ## 10. The bots
@@ -291,7 +291,7 @@ list directly and write their results under `tools/out/`.
 | `docs/art-audio.md` | The owner's standing art and sound direction: Robotech for ships and portraits, Truxton for mechanical detail, Space Battleship Yamato and Star Destroyers for capital ships, ground fortresses for side-view bosses, machines only; the Acen-derived music style; SNES limits. |
 | `CHANGELOG.md`, `README.md` | What changed; the owner's map of tools and shortcuts. |
 
-## 15. What exists today (Phases A to E)
+## 15. What exists today (Phases A to F, in progress)
 
 | Path | What it is |
 |---|---|
@@ -305,11 +305,16 @@ list directly and write their results under `tools/out/`.
 | `scripts/run/stage_runner.gd`, `scenes/stage/stage.tscn` | One stage: steps the simulation each physics tick, records the input, feeds drawing, sound and journal; pause; F and F9 |
 | `scripts/view/` | `stage_view.gd` (draws the state), `hud.gd`, `bitmap_text.gd` (text from the font sheet), `sound_player.gd` |
 | `data/ship/`, `data/enemies/`, `data/stages/`, `data/art/asset_map.json` | The three forms, their guns and the armor plate; three enemies (a plane, a ground gun, a heavy), four paths, one pattern; the stages `fixture_min` and `fixture_ship`; the asset table |
-| `scripts/view/loadout_screen.gd` | The screen before a stage that picks each form's gun, until the hangar and the stage list exist |
 | `tools/bot_run.gd`, `tools/make_replays.py`, `test/replays/` | A bot flight with no window; the command that re-makes the stored recordings; the recordings of both proving stages on seeds 1 to 3 with their event lists |
 | `test/unit/sim/`, `test/integration/`, `test/bots/` | A test file per simulation script; runs with the drawing attached; the bot on seeds 1 to 20 |
 | `addons/gut/` | GUT 9.7.1, unchanged from its GitHub release |
 | `data/play/journal_version.json` | The journal's version, in one place |
+| `scripts/sim/sim_boss.gd`, `data/bosses/bosses.json`, `data/stages/fixture_boss.json` | Bosses: the parent, its parts and their fire programs; the test boss; its proving stage |
+| `scripts/view/stage_list.gd`, `scripts/view/hud.gd` | The stage list (stage, boss on or off, guns); the HUD's two rows and the PAUSE, FAILED and CLEAR panels |
+| `scripts/run/budget.gd`, `tools/budget.py` | The budget test in the game, and the tool that runs it in the exported build |
+| `tools/capture.py`, `tools/make_shortcuts.py` | Frame capture; the stage shortcuts |
+| `tools/journal/read.py`, `tools/review/build_report.py`, `.claude/skills/playtest-report/SKILL.md` | The journal reader, the playtest report page and its skill |
+| `tools/review/build_signoff.py` | The sign-off page of a mode's stage |
 | `data/art/registry.json` | The art registry: the chosen sounds (approved) and the starting art (placeholder) |
 | `test/unit/` | `test_pack_settings.gd` (the hard numbers by key), `test_suite_health.gd` (every test script parses) |
 | `test/tools/` | Python `unittest` files for the tools |
@@ -500,3 +505,25 @@ The plan is `docs/designs/phase-e.md`. What is the owner's (the second guns, the
 | E21 | The build stamp ignores `Playtest Notes.md` when it judges uncommitted changes, and each build adds its heading to that file; the build number is shown under PAUSE and on the loadout screen | His two requests of the day; his notes must not mark every build as changed |
 | E22 | `scatter` on a bullet: radians either side of its line, drawn in thousandths from the play random source, one draw a round | The vulcan's stream. The play source keeps a recording exact; a gun with no scatter draws nothing, so other guns' recordings do not move |
 | E23 | The gun's sound plays at most once in 6 ticks | The vulcan fires 20 rounds a second; the browser game also skipped shots' sounds for it |
+
+### Phase F (2026-12-04)
+
+The plan is `docs/designs/phase-f.md`. What is the owner's (the stage's plan, every picture and sound, the sign-off) is in `docs/decisions.md`.
+
+| # | Decision | Why |
+|---|---|---|
+| F1 | A boss is data (`data/bosses/bosses.json`): a parent that flies in on a line and then holds and sways, and parts that are ordinary targets placed relative to it. A part may wait on others (`waits_on`): until they are gone it cannot be hurt and does not fire. The boss is beaten when every part is destroyed, and breaks up over `dying_ticks` | The design's "a parent with child targets", with the browser game's sealed parts. A data check holds that the waiting has no loop |
+| F2 | Boss guns fire by programs: a cycle length and steps at fixed ticks, off the boss's own clock, each part `offset` ticks late. Three fire steps: `aimed`, `fan`, `ring`. Nothing in a boss draws a random number, and a test holds that | The owner's rule; the browser game's `PROGRAMS`. A fight is the same every time, so it can be learned and a recording of it is stable |
+| F3 | The design's one `boss` event is three: `boss_start`, `boss_part` (which part, by which gun), `boss_end` (ticks from arrival). `stage_start` also names the boss flown and `stage_end` the score. The journal's version is 3 | An event's fields are fixed by its name |
+| F4 | "With its boss and without" is a switch on the flight (`Simulation`'s `with_boss`, the stage list's BOSS row, `--boss off`), kept in a recording's sixth header line. Flown without, the stage ends when its planes are gone | One stage file, so the two flights cannot drift apart |
+| F5 | The timeline may not take the places the boss's parts need: a spawn beyond `cap - parts` is refused | The design's "a boss's parts always have room" |
+| F6 | Boss parts do not ram the ship, and a protected part stops a shot with a dull spark and no sound | The ship flies over a capital ship, as in the browser game. No sound is picked for a stopped shot until the owner chooses one |
+| F7 | The score is the points of what guns and the special destroy (a rammed plane pays nothing) | The design's top row shows a score; nothing is bought with it |
+| F8 | The stage list replaces the loadout screen: stage, boss on or off, each form's gun, START. A stage is offered when its data has a `name`; proving stages come last | The design's "stage list with the gun switches" and sign-off item 3 |
+| F9 | PAUSE, FAILED and CLEAR are panels with choices (RESUME, RESTART or RETRY or AGAIN, STAGE LIST), picked with the D-pad and fire. The runner tells the boot scene the choice; the panel after an ending opens 45 ticks late | Defeat and clear must lead back to the stage list with only the pad's buttons, and a held fire button must not choose |
+| F10 | The HUD's marks are blocks and letters drawn by code, and the test boss is drawn as plain blocks | No art may be picked without the owner; both are replaced by approved art |
+| F11 | The busiest loop of a tick, the player's bullets against the targets, has its box test written out in place and asks a bullet's already-hurt list only when it has one. The rule and every stored recording are unchanged | The budget test's first run in the exported build was 1.99 ms of 2.0. With this it is under 1 ms from source. It is not the design's "sort by position", which is still held back until the budget fails |
+| F12 | The budget test fills the pools itself each tick (targets that cannot be destroyed, slow bullets) on a stage that never ends, and is started by `--budget` in the exported game; `tools/budget.py` reads the result. Only a run of the exported build can pass | The design's numbers (100, 200, 40 live; five runs of 600 ticks; the median) need a state no real stage holds for 600 ticks |
+| F13 | `--capture` takes a list of ticks and `--replay <file>` flies a recording, so a sign-off page's frames are the same every run (`tools/capture.py`) | The design's frame-capture tool; frames from a bot flight alone would move whenever the bot does |
+| F14 | A stage's shortcut is a `Play <name>.cmd` at the root, written by `tools/make_shortcuts.py` from the stage's `shortcut` field and held to it by a test | "The stage's shortcut as a full path" for every later mode, with nothing to keep in step by hand |
+| F15 | The sign-off page marks an item MET only when its evidence is in hand: a suite line not given, a budget run not made or a registry check that fails is NOT MET. Item 4 is marked for the owner's play | The design: "a skipped run does not count as a pass" |

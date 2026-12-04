@@ -407,19 +407,30 @@ func _end_bullet(bullet: SimBullet) -> void:
 
 
 func _hits() -> void:
+	# The busiest loop of a tick (100 bullets against 40 targets): the box test of SimCollide.boxes is written out
+	# here, and a bullet's list of targets already hurt is asked only when it has any. The rule is unchanged.
+	var target_items: Array = targets.items
 	for bullet: SimBullet in player_bullets.items:
 		if not bullet.alive:
 			continue
-		for target: SimTarget in targets.items:
-			if not target.alive or bullet.hurt.has(target):
+		var bx: float = bullet.x
+		var by: float = bullet.y
+		var bw: float = bullet.hw
+		var bh: float = bullet.hh
+		var pierced: bool = not bullet.hurt.is_empty()
+		for target: SimTarget in target_items:
+			if not target.alive:
 				continue
-			if SimCollide.boxes(bullet.x, bullet.y, bullet.hw, bullet.hh, target.x, target.y, target.hw, target.hh):
-				_hurt(target, bullet.damage, bullet.gun, bullet.x, clampf(bullet.y, target.y - target.hh, target.y + target.hh))
+			if absf(bx - target.x) < bw + target.hw and absf(by - target.y) < bh + target.hh:
+				if pierced and bullet.hurt.has(target):
+					continue
+				_hurt(target, bullet.damage, bullet.gun, bx, clampf(by, target.y - target.hh, target.y + target.hh))
 				bullet.pierce -= 1
 				if bullet.pierce <= 0:
 					_end_bullet(bullet)
 					break
 				bullet.hurt.append(target)
+				pierced = true
 	if ship.invulnerable > 0:
 		return
 	for bullet: SimBullet in enemy_bullets.items:
