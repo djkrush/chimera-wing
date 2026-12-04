@@ -1,0 +1,38 @@
+{
+ "ship": {
+  "chimera": {
+   "fighter": {
+    "top_down": {
+     "level": "assets/placeholder/ships/chimera_fighter_top.png",
+     "bank_left": [
+      "assets/placeholder/ships/chimera_fighter_top_bank_l1.png",
+      "assets/placeholder/ships/chimera_fighter_top_bank_l2.png"
+     ],
+     "bank_right": [
+      "assets/placeholder/ships/chimera_fighter_top_bank_r1.png",
+      "assets/placeholder/ships/chimera_fighter_top_bank_r2.png"
+     ]
+    }
+   }
+  }
+ },
+ "enemy": {
+  "fighter": {
+   "top_down": [
+    "assets/placeholder/enemies/fighter_top_0.png",
+    "assets/placeholder/enemies/fighter_top_1.png"
+   ]
+  }
+ },
+ "font": "data/art/font.json",
+ "gun_sound": {
+  "twin": "assets/audio/sfx/shoot.wav"
+ },
+ "event_sound": {
+  "kill": "assets/audio/sfx/explode.wav",
+  "hit": "assets/audio/sfx/armor.wav",
+  "failed": "assets/audio/sfx/die.wav"
+ },
+ "song": {},
+ "backdrop": {}
+}

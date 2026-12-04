@@ -5,8 +5,14 @@
   python tools/art/registry.py --status placeholder  only those
   python tools/art/registry.py --check               exit 1 if the file is malformed
 
-The --stage check (does this stage load only approved assets?) is added in Phase D, with the rule that maps
-an id in a data file to a file.
+  python tools/art/registry.py --stage fixture_min   what that stage loads, each with its status; exit 1 if a
+                                                     file is missing from the registry or from disk
+  python tools/art/registry.py --stage fixture_min --approved-only   a sign-off: also exit 1 on any placeholder
+
+What a stage loads is decided by one table, data/art/asset_map.json, which the game reads too
+(scripts/logic/asset_map.gd, the same rule): the hull's pictures in every form it has a gun for, in the stage's
+mode; every enemy in its timeline; the font sheet; the hull's gun sounds; every event sound; its song and
+backdrop if it names them.
 
 File shape: { "version": 1, "assets": { "<path from the repository root>": { "status": "...", "note": "..." } } }
 """
@@ -49,11 +55,62 @@ def counts(reg: dict) -> dict[str, int]:
     return {s: sum(1 for e in reg["assets"].values() if e["status"] == s) for s in STATUSES}
 
 
+def _add(found: set, value) -> None:
+    if isinstance(value, str) and value:
+        found.add(value)
+    elif isinstance(value, list):
+        for item in value:
+            _add(found, item)
+    elif isinstance(value, dict):
+        for item in value.values():
+            _add(found, item)
+
+
+def stage_assets(stage_id: str, hull: str = "chimera", root: Path = ROOT) -> list[str]:
+    """Every file a stage loads with this hull, from the repository root, sorted. The rule of
+    scripts/logic/asset_map.gd, from the same table."""
+    def read(rel: str) -> dict:
+        return json.loads((root / rel).read_text(encoding="utf-8"))
+    table, stage, guns = read("data/art/asset_map.json"), read(f"data/stages/{stage_id}.json"), read("data/ship/hulls.json")[hull]["guns"]
+    mode, found = stage["mode"], set()
+    for form in ("fighter", "guardian", "battloid"):
+        if guns.get(form):
+            _add(found, table.get("ship", {}).get(hull, {}).get(form, {}).get(mode, {}))
+            for gun in guns[form]:
+                _add(found, table.get("gun_sound", {}).get(gun, ""))
+    for entry in stage.get("timeline", []):
+        _add(found, table.get("enemy", {}).get(entry.get("spawn", ""), {}).get(mode, []))
+    if table.get("font"):
+        _add(found, read(table["font"]).get("image", ""))
+    _add(found, table.get("event_sound", {}))
+    for kind in ("song", "backdrop"):
+        if kind in stage:
+            _add(found, table.get(kind, {}).get(stage[kind], ""))
+    return sorted(found)
+
+
+def stage_report(stage_id: str, reg: dict, approved_only: bool = False, root: Path = ROOT) -> tuple[list[str], list[str]]:
+    """(lines to print, problems) for a stage's assets."""
+    lines, bad = [], []
+    for path in stage_assets(stage_id, root=root):
+        status = reg["assets"].get(path, {}).get("status")
+        lines.append(f"{status or 'UNREGISTERED':<12}{path}")
+        if status is None:
+            bad.append(f"{path}: not in the registry")
+        elif approved_only and status != "approved":
+            bad.append(f"{path}: a placeholder")
+        if not (root / path).is_file():
+            bad.append(f"{path}: no such file")
+    return lines, bad
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="List the art registry.")
     ap.add_argument("--status", choices=STATUSES)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--file", type=Path, default=REGISTRY)
+    ap.add_argument("--stage", help="list what this stage loads")
+    ap.add_argument("--approved-only", action="store_true", help="with --stage: fail on any placeholder (a sign-off)")
     a = ap.parse_args(argv)
     reg = load(a.file)
     bad = problems(reg)
@@ -61,6 +118,13 @@ def main(argv: list[str] | None = None) -> int:
         print("PROBLEM: " + line)
     if bad:
         return 1
+    if a.stage:
+        lines, wrong = stage_report(a.stage, reg, a.approved_only)
+        print("\n".join(lines))
+        for line in wrong:
+            print("PROBLEM: " + line)
+        print(f"stage {a.stage}: {len(lines)} assets, {len(wrong)} problems")
+        return 1 if wrong else 0
     if a.check:
         print("registry OK")
         return 0

@@ -1,0 +1,49 @@
+0 stage_start fixture_min top_down 3 chimera twin - - 3
+60 state 3 128 28 6 0 0
+120 spawn fighter 56 236
+120 state 811107 128 28 4 0 1
+144 spawn fighter 104 236
+168 spawn fighter 152 236
+180 state 3025432647 56 28 6 1 3
+192 spawn fighter 200 236
+220 kill fighter twin
+240 state 1909268553 68 28 6 3 3
+263 hit aim fighter 2
+297 kill fighter twin
+300 state 1909268553 142 28 5 5 2
+322 kill fighter twin
+349 kill fighter twin
+360 state 1909268553 224 28 4 4 0
+420 state 1909268553 224 28 6 0 0
+480 spawn fighter 200 236
+480 state 1833517003 224 28 6 0 1
+500 kill fighter twin
+504 spawn fighter 152 236
+528 spawn fighter 104 236
+540 state 3448221763 176 28 6 0 2
+552 spawn fighter 56 236
+600 state 1249279236 128 28 6 1 3
+605 kill fighter twin
+660 state 1249279236 118 28 6 3 2
+667 kill fighter twin
+707 kill fighter twin
+720 state 1249279236 80 28 6 2 0
+780 state 1249279236 80 28 6 0 0
+840 spawn fighter 28 236
+840 state 1057047055 80 28 6 0 1
+856 spawn fighter 68 236
+872 spawn fighter 108 236
+873 kill fighter twin
+888 spawn fighter 148 236
+890 kill fighter twin
+900 state 2792598794 54 28 6 0 2
+900 sum 900 0 0 164 10 1 11
+904 spawn fighter 188 236
+920 spawn fighter 228 236
+938 kill fighter twin
+960 state 3100882058 147 28 6 3 3
+976 kill fighter twin
+1000 kill fighter twin
+1020 state 3100882058 224 28 6 4 1
+1025 kill fighter twin
+1025 stage_end cleared 1025 1 14 14

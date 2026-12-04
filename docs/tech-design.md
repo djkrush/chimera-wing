@@ -2,7 +2,8 @@
 
 The technical plan of `docs/designs/chimera-wing-godot-foundations.md`, kept current as the code changes. Where
 this file and the design differ, this file describes what is built and "Decisions made while building" says why.
-Phases A and B are built, and Phase C's tools and starting art; sections 3 to 11 describe what Phases D to G build.
+Phases A to D are built: sections 3 to 5 and 9 to 11 are in code (Phase D, `docs/designs/phase-d.md` for the
+formats); sections 6 to 8 are built as far as the Fighter, one gun and plane targets, and Phases E to G complete them.
 
 Engineering structure is Claude's to decide and report under the first tenet. Where an alternative was
 weighed, the Alternatives section says why it was not taken; the owner can overrule any of them.
@@ -286,13 +287,22 @@ list directly and write their results under `tools/out/`.
 | `docs/art-audio.md` | The owner's standing art and sound direction: Robotech for ships and portraits, Truxton for mechanical detail, Space Battleship Yamato and Star Destroyers for capital ships, ground fortresses for side-view bosses, machines only; the Acen-derived music style; SNES limits. |
 | `CHANGELOG.md`, `README.md` | What changed; the owner's map of tools and shortcuts. |
 
-## 15. What exists today (Phases A and B, and Phase C's tools)
+## 15. What exists today (Phases A to D)
 
 | Path | What it is |
 |---|---|
 | `project.godot`, `export_presets.cfg` | The project at the hard numbers; one export preset, "Windows", the data pack inside the program |
-| `scenes/main.tscn`, `scripts/run/main.gd` | The boot scene: a blank black screen |
-| `scripts/autoload/settings.gd`, `input_setup.gd`, `play_journal.gd` | Empty autoloads, filled in Phase D |
+| `scenes/main.tscn`, `scripts/run/main.gd` | The boot scene: starts `fixture_min` or the stage after `--stage`; `--bot` lets the policy bot fly; `--capture <ticks>` saves a frame and quits |
+| `scripts/sim/` | The simulation, no nodes: `simulation.gd` (the tick), `sim_rng`, `sim_input`, `sim_events`, `sim_pool`, `sim_bullet`, `sim_target`, `sim_ship`, `sim_collide`, `sim_path`, `sim_pattern`, `sim_stage`, `sim_data`, `modes/top_down` |
+| `scripts/logic/` | `data_loader.gd` (data files to dictionaries), `recording.gd` (a recording as text), `asset_map.gd` (which file an id means) |
+| `scripts/bot/` | `replay_bot.gd`, `policy_bot.gd` |
+| `scripts/input/input_reader.gd`, `scripts/autoload/input_setup.gd` | The keyboard and pad as one input byte; the actions |
+| `scripts/autoload/settings.gd`, `play_journal.gd` | Where output goes and whether the journal is on; the journal and its writing thread |
+| `scripts/run/stage_runner.gd`, `scenes/stage/stage.tscn` | One stage: steps the simulation each physics tick, records the input, feeds drawing, sound and journal; pause; F and F9 |
+| `scripts/view/` | `stage_view.gd` (draws the state), `hud.gd`, `bitmap_text.gd` (text from the font sheet), `sound_player.gd` |
+| `data/ship/`, `data/enemies/`, `data/stages/fixture_min.json`, `data/art/asset_map.json` | The Fighter and the twin cannon, one enemy, two paths, one pattern, the fixture stage; the asset table |
+| `tools/bot_run.gd`, `tools/make_replays.py`, `test/replays/` | A bot flight with no window; the command that re-makes the stored recordings; three recordings with their event lists |
+| `test/unit/sim/`, `test/integration/`, `test/bots/` | A test file per simulation script; runs with the drawing attached; the bot on seeds 1 to 20 |
 | `addons/gut/` | GUT 9.7.1, unchanged from its GitHub release |
 | `data/play/journal_version.json` | The journal's version, in one place |
 | `data/art/registry.json` | The art registry: the chosen sounds (approved) and the starting art (placeholder) |
@@ -433,3 +443,24 @@ The plan is `docs/designs/phase-b.md`; its section 3 lists what in the design's 
 | C16 | `rd.py` follows the service as it really is (checked live, 2026-12-04): a request is answered with a task id, printed at once, then polled; pictures come inline, as links, or from the request log; `fetch <task id>` saves a paid job at no cost and `recent` lists the account's jobs. The answer-field guesses of C10 held for the balance and the estimate and were wrong for the pictures | The first paid request was accepted and charged while the tool, expecting the pictures in the answer, reported an error. Nothing was sent twice: the job was found with a free listing and saved. The Last Shogunate's tool was read for the polling paths |
 | C17 | The key stays out of the tool: `rd.py` still reads only `RD_API_KEY`, and a session fills that for one command from `~/.config/retrodiffusion/api_key`, the file The Last Shogunate made | The owner pointed to where the key already is. One key file on the PC, no second copy, and the tool's tested rule (environment only, never written) is unchanged |
 | C18 | The four Retro Diffusion pictures were passed through the converter with five ramps and no outline: each already had 17 to 24 colors and its own black outline, so only 15-bit rounding applied. Known weakness, listed in the roadmap: with four ramps one picture's dark navy canopy joined the gray family, because main colors are founded only on pixels of brightness 48 or more | Showing them as drawn is the honest take; the weakness matters for Blender renders with dark saturated parts and is to be fixed before Phase F's art |
+
+### Phase D (2026-12-04)
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | The order of one tick is fixed and written down (`docs/designs/phase-d.md` section 2): spawn, ship, targets, bullets, hits, end, `state` and `sum` | Repeatable play needs one order; the design named the parts and not their order |
+| D2 | Hit points and damage are whole numbers: a `fighter` has 2, a twin-cannon bullet does 1 | The browser game used halves (hp 1, damage one half). Whole numbers are exact and read plainly in data and events |
+| D3 | The stick moves one step on each axis and a diagonal is not slowed; the gun fires while fewer than `cap` of its bullets are live (so a pair can make six) | Both are the browser game's own behavior, kept so the first look feels like the ship he knows. Either is one line of data or code to change when he has flown it |
+| D4 | The design's "starting numbers scaled to 256" (speed 2.4, hit 4) are the browser game's numbers unscaled, and are used as written. The ship therefore crosses the 256-wide screen in about 100 ticks, where the browser game's took about 170 | The design fixed them as starting numbers. Whether the ship is too fast for the narrower screen is feel, and feel is his: raised with the first look |
+| D5 | Which file an id means is one table, `data/art/asset_map.json`, read by the game and by `tools/art/registry.py --stage` | A placeholder's path changes when it is approved, so a naming rule would break; two readers of one table cannot disagree, and a test on each side holds the fixture stage to one list |
+| D6 | Three stored recordings (seeds 1 to 3), not twenty | The bot test flies seeds 1 to 20 live on every full run; twenty stored files of one stage would add review noise only |
+| D7 | A flight by hand gets its play seed from the clock, outside the simulation, and the recording keeps it | Each flight differs, and any of them can still be replayed exactly |
+| D8 | The journal is off whenever there is no screen (tests, bot runs), on from source, and in a build on any branch but `main`; it writes to `journal/` beside the program, or `tools/out/journal/` from source. Recordings (F9) and captured frames follow the same rule | The design said "beside the game"; from source there is no "beside", and `tools/out/` is where tool output already goes |
+| D9 | The drawing finds where to draw a burst by noticing a target that was on screen and is gone; play events carry no positions for it | Events stay whole numbers and ids as designed, and the drawing still needs nothing from the simulation but its state |
+| D10 | Shots, bursts and the star backdrop are plain blocks and dots drawn by code in 15-bit colors | They have no art until Phases E and F, and no art may be made or picked without the owner. They are not pictures, so they are not in the registry |
+| D11 | The boot scene takes `--bot` (the policy bot flies) and `--capture <ticks>` (save one frame and quit) | A session can look at a stage without the owner's hands or his screen. A first attempt to grab the window from outside caught his desktop instead; the game saving its own frame cannot |
+| D12 | The policy bot repeats its last input one tick in eight, from its own random source | Without it every seed flies the same against a stage that draws few random numbers; with it the 20 seeds differ, as 20 flights by hand would |
+| D13 | Positions and speeds in the simulation are plain decimal numbers, never `Vector2`; the purity test forbids it along with the clock, files, nodes, `Input`, global random functions and the autoloads | Godot's `Vector2` holds 32-bit numbers; plain numbers are 64-bit, and one kind of arithmetic everywhere is easier to keep repeatable |
+| D14 | Every fault in the data is found before a simulation is built (`SimData.problems`), as sentences; a stage with faulty data shows "DATA FAULT" and builds nothing | The design asked for data checks as tests; the same check at start-up means a bad edit cannot half-run |
+| D15 | The budget test (the tick under 2 ms with full pools) is not added yet | The Technical Plan runs it for a sign-off; Phase D has none. It arrives with Phase F's sign-off |
+| D16 | Upkeep: the converter now finds a picture's main colors by tint with the strongest channel divided out, among pixels whose strongest channel is 48 or more | The roadmap's listed fault (C18): a dark navy canopy joined the grays. A test holds a navy patch on gray to its own ramp |

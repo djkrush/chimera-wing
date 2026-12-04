@@ -1,0 +1,30 @@
+class_name SimTarget
+extends RefCounted
+## One thing the player can hit: a plane now; ground guns and boss parts later. One take-damage rule for all.
+
+var alive: bool = true
+var type: String = ""
+var x: float = 0.0
+var y: float = 0.0
+## Where it spawned; its path is measured from here.
+var start_x: float = 0.0
+var start_y: float = 0.0
+var age: int = 0
+var hp: int = 1
+var hw: float = 1.0
+var hh: float = 1.0
+var ammo: int = 0
+var points: int = 0
+var layer: String = "air"
+var path: Dictionary = {}
+var pattern: Dictionary = {}
+## The age at which its pattern first fires; -1 with no pattern.
+var first_fire: int = -1
+
+
+## Takes damage; true when that destroyed it.
+func take(amount: int) -> bool:
+	hp -= amount
+	if hp <= 0:
+		alive = false
+	return not alive

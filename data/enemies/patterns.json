@@ -1,0 +1,33 @@
+{
+ "kinds": {
+  "aim": {
+   "hit": [
+    2,
+    2
+   ],
+   "flight": "aimed"
+  },
+  "straight": {
+   "hit": [
+    2,
+    2
+   ],
+   "flight": "straight"
+  }
+ },
+ "patterns": {
+  "aimed_single": {
+   "first": [
+    40,
+    80
+   ],
+   "every": 70,
+   "bullets": [
+    {
+     "kind": "aim",
+     "speed": 1.6
+    }
+   ]
+  }
+ }
+}

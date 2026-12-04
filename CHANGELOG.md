@@ -2,6 +2,36 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
+## 2026-12-04: Phase D, the simulation core (built; a first look is with Matt)
+
+There is something to fly: `Play Chimera Wing.cmd` starts a proving stage where the CHIMERA Fighter flies, fires
+its twin cannon and destroys one kind of enemy. It is a first look, not a sign-off, on placeholder art.
+
+- **Exit check, item by item:**
+  1. A fixture stage with one enemy type runs from a bot-made recording with no window and reproduces its stored
+     event list: yes (`test/replays/test_replays.gd`, three recordings, seeds 1 to 3).
+  2. The same run with the drawing attached gives the same list: yes (`test/integration/test_stage_with_drawing.gd`).
+  3. The purity test passes: yes (`test/unit/test_sim_purity.gd`).
+  4. `Play Chimera Wing.cmd` starts a build showing a ship that flies, fires one gun and destroys the enemy: yes
+     (the build was started and a frame saved from it with the bot flying; a kill is in its journal).
+  5. That build goes to the owner as a first look: sent with a "what to try" list.
+- **The simulation** (`scripts/sim/`): plain objects that advance one tick from one input byte, with one seeded
+  random source and their own collision test. No nodes, clock, files or `Input` in it; a test scans for them.
+- **Data** (`data/ship/`, `data/enemies/`, `data/stages/`): the Fighter, the twin cannon, one enemy, two paths, one
+  firing pattern, the fixture stage. Every format with an example is in `docs/designs/phase-d.md`.
+- **Recordings and play events:** a recording is the seed, the stage, the ship and one input byte a tick; beside
+  it is the list of play events it must reproduce. `python tools/make_replays.py` re-makes the stored ones.
+- **The bots:** the replay bot, and a policy bot that dodges, lines up and holds fire. On seeds 1 to 20 it clears
+  the fixture stage every time with three shields and 13 times of 20 with none.
+- **The journal:** a `develop` build writes one JSON line an event into `play/build/journal/`, each with the clock
+  time, from its own thread. F flags a moment; F9 saves the flight so far as a recording.
+- **Which file an id means** is one table, `data/art/asset_map.json`; `python tools/art/registry.py --stage <id>`
+  lists what a stage loads and, with `--approved-only`, fails on any placeholder.
+- **On screen:** the placeholder Fighter with its banking frames, the placeholder enemy, the approved font and
+  sounds. Shots, explosions and the star backdrop are plain blocks and dots until their art exists.
+- **Upkeep on the way:** the converter no longer folds a dark navy into gray (the roadmap's listed fault).
+- **The phase plan**, `docs/designs/phase-d.md`. Engineering decisions: `docs/tech-design.md` section 16, D1 to D16.
+
 ## 2026-12-04: Phase C, the art test (done: the route is Blender, the font is the browser game's)
 
 - **Matt picked Blender** for ships and enemies, on the page with the Blender take and the existing sprite.

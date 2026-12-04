@@ -21,7 +21,15 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Retro Diffusion:** four RD Lite pictures were made on 2026-12-04 at his word ($0.20; balance after $10.78)
   and are on the page as takes 3a to 3d. He picked Blender before seeing them; **the route stays Blender unless
   he picks again on the page**. The key is in `~/.config/retrodiffusion/api_key` (how to use it: `CLAUDE.md`).
-- **Next: Phase D**, not started. It begins with its phase plan.
+- **Phase D, the simulation core, is built** (2026-12-04; plan `docs/designs/phase-d.md`): the simulation with no
+  nodes in it, one input byte a tick, the seeded random source, recordings, the journal, the two bots, the
+  registry's `--stage` check, and the fixture stage `fixture_min` (the Fighter, the twin cannon, one enemy). The
+  exit check is walked in `CHANGELOG.md`. **The first-look build is with the owner** (`Play Chimera Wing.cmd`); it
+  is not a sign-off.
+- **For his first look, his to judge:** the ship's speed on the narrower screen (the design's number is the
+  browser game's, unscaled: `docs/tech-design.md` D4), and anything else about how it feels. His notes go in
+  `Playtest Notes.md`.
+- **Next: Phase E**, not started. It begins with its phase plan, and needs him for O4.
 - **To check before writing new music styles:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a
   half sixteenths below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with
   it, so it is not changed; raise it with him first.
@@ -33,9 +41,6 @@ What is done, what is waiting on the owner, and what is next. A new session read
      turned-down clean instruments with their tests. The song pages before the mixer (`phase-b-songs*.json`)
      no longer build and are records only.
   2. The Python suite takes about 200 seconds, most of it rendering: cache renders by a hash of the song file.
-  3. The converter puts dark saturated pixels (a navy canopy) in the gray family when asked for four ramps: main
-     colors are founded only on pixels of brightness 48 or more (`snes_convert.SURE_BRIGHT`). Fix and test it
-     before Phase F's Blender art (decision C18).
 
 ## Open
 
@@ -66,7 +71,7 @@ Claude's, not yet done:
 | A | Foundations: close out the browser game, project, documents, approval pages | **Done 2026-12-03** |
 | B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Done 2026-12-03** |
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Done 2026-12-04**: Blender; the browser game's font |
-| D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | |
+| D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | **Built 2026-12-04; the first-look build is with the owner** |
 | E | The ship: three forms, a second gun per form chosen, one special | |
 | F | Top-down mode, signed off | |
 | G | Side-view mode, signed off | |

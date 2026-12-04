@@ -86,7 +86,9 @@ agrees. Retro Diffusion: RD Lite first; RD Core or RD Pro only where a picture f
 
 `data/art/registry.json` lists every picture and sound the game loads, by path, with a status: `placeholder` or
 `approved`. `python tools/art/registry.py` lists it. A sign-off build fails its check if the stage loads a
-placeholder (the `--stage` check arrives in Phase D).
+placeholder: `python tools/art/registry.py --stage <id> --approved-only`. Without `--approved-only` it lists what
+the stage loads and fails only on a file missing from the registry or from disk. Which file an id in a data file
+means is one table, `data/art/asset_map.json`, read by the game and by that tool.
 
 ## Sound
 
@@ -148,15 +150,17 @@ a real Earth mission.
 - The budget test (simulation tick under 2 ms with every pool full, in the exported game) is run for a
   sign-off, not on every push. A skipped run is not a pass.
 
-## Recordings (from Phase D)
+## Recordings
 
 The recordings the tests depend on are made by the policy bot on fixed seeds, so after a deliberate rule change
-they are re-made with one command (`tools/make_replays.py`, Phase D) and the diff of the stored event lists is
-read before it is committed. A Godot upgrade is a commit of its own that holds only re-made recordings.
+they are re-made with one command (`python tools/make_replays.py`; `--check` only compares) and the diff of the
+stored event lists (`test/replays/*.events`) is read before it is committed. The owner's F9 saves the flight so
+far as a recording and its events; those are for looking at and are not part of the suite. A Godot upgrade is a commit of its own that holds only re-made recordings.
 
-## The play journal and playtest reports (from Phase D)
+## The play journal and playtest reports
 
-A build from `develop` writes one JSON line per play event to a file beside the game; a build from `main` never
+A build from `develop` writes one JSON line per play event to a file beside the game (`play/build/journal/`, one
+file a run; from source `tools/out/journal/`); it is off with no screen (tests, bot runs); a build from `main` never
 does (the build stamp, `data/play/build.json`, carries the branch). The owner presses F to flag a moment. When he
 asks for a playtest report, a page shows time played, hits taken, time in each form, form changes, special uses,
 failures and their causes, every number read from the journal. The journal's version is in

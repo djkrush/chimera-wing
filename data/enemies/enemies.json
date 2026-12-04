@@ -1,0 +1,12 @@
+{
+ "fighter": {
+  "hp": 2,
+  "hit": [
+   6,
+   6
+  ],
+  "points": 100,
+  "ammo": 3,
+  "layer": "air"
+ }
+}

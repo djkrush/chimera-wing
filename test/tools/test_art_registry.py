@@ -45,5 +45,49 @@ class Registry(unittest.TestCase):
         self.assertEqual(registry.problems(registry.load()), [])
 
 
+
+FIXTURE_ASSETS = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/die.wav", "assets/audio/sfx/explode.wav",
+                  "assets/audio/sfx/shoot.wav", "assets/font/font.png",
+                  "assets/placeholder/enemies/fighter_top_0.png", "assets/placeholder/enemies/fighter_top_1.png",
+                  "assets/placeholder/ships/chimera_fighter_top.png",
+                  "assets/placeholder/ships/chimera_fighter_top_bank_l1.png", "assets/placeholder/ships/chimera_fighter_top_bank_l2.png",
+                  "assets/placeholder/ships/chimera_fighter_top_bank_r1.png", "assets/placeholder/ships/chimera_fighter_top_bank_r2.png"]
+
+
+class Stage(unittest.TestCase):
+    """What a stage loads. test/unit/test_asset_map.gd holds the game to the same list."""
+
+    def test_the_fixture_stage_loads_exactly_these(self) -> None:
+        self.assertEqual(registry.stage_assets("fixture_min"), FIXTURE_ASSETS)
+
+    def test_the_report_passes_with_placeholders_and_a_sign_off_does_not(self) -> None:
+        reg = registry.load()
+        lines, wrong = registry.stage_report("fixture_min", reg)
+        self.assertEqual((len(lines), wrong), (12, []))
+        lines, wrong = registry.stage_report("fixture_min", reg, approved_only=True)
+        self.assertEqual(len(wrong), 7, "the ship's five pictures and the enemy's two are placeholders")
+        self.assertTrue(all(line.endswith(": a placeholder") for line in wrong))
+
+    def test_a_file_missing_from_the_registry_or_from_disk_is_a_problem(self) -> None:
+        reg = {"version": 1, "assets": {p: {"status": "approved"} for p in FIXTURE_ASSETS[1:]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in ("data/art/asset_map.json", "data/art/font.json", "data/stages/fixture_min.json", "data/ship/hulls.json"):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_bytes((ROOT / rel).read_bytes())
+            lines, wrong = registry.stage_report("fixture_min", reg, root=root)
+        self.assertIn("UNREGISTERED", lines[0])
+        self.assertIn("assets/audio/sfx/armor.wav: not in the registry", wrong)
+        self.assertEqual(sum(1 for w in wrong if w.endswith("no such file")), 12)
+
+    def test_the_command(self) -> None:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(registry.main(["--stage", "fixture_min"]), 0)
+            self.assertEqual(registry.main(["--stage", "fixture_min", "--approved-only"]), 1)
+        self.assertIn("stage fixture_min: 12 assets, 0 problems", out.getvalue())
+        self.assertIn("stage fixture_min: 12 assets, 7 problems", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

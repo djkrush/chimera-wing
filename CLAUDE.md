@@ -82,7 +82,13 @@ A planet is four missions (`docs/GDD.md`).
 - Build: `python tools/export_build.py` (stamp, export, copy to `play/build/`; `--check` also starts it);
   `Play Chimera Wing.cmd` runs that build. `python tools/build_stamp.py --print` shows the stamp.
 - Approval page: `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`.
-- Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`).
+- Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`; `--stage <id>` lists what a
+  stage loads, and with `--approved-only` fails on a placeholder). Which file an id means: `data/art/asset_map.json`.
+- Recordings: `python tools/make_replays.py` re-makes the stored ones in `test/replays/` (`--check` compares);
+  read the diff of the `.events` files before committing. One bot flight with no window:
+  `tools/godot.sh --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1`.
+- Looking at a stage without the owner's screen: `tools/godot.sh --path . -- --bot --capture 300` lets the
+  policy bot fly and saves one frame to `tools/out/shots/`. Never take a screenshot of his desktop.
 - Art: `python tools/art/snes_convert.py <in> <out> [--to WxH] [--ramps N] [--outline]` takes a picture to the
   rules (`--check` reports); `python tools/legacy_export/import.py` re-brings the browser game's art into
   `assets/placeholder/`; a page of takes `python tools/review/build_art_takes.py <description.json>`.
@@ -103,8 +109,9 @@ A planet is four missions (`docs/GDD.md`).
 - The browser game: open `legacy/index.html` (its own notes: `legacy/CLAUDE.md`, `legacy/README.md`).
 
 ## Layout (full map: `docs/tech-design.md`)
-`project.godot` at the root. `scripts/autoload/` (Settings, InputSetup, PlayJournal: stubs until Phase D),
-`scripts/run/`, `scenes/`; from Phase D `scripts/sim/` (the simulation: no nodes), `scripts/view/` (drawing),
+`project.godot` at the root. `scripts/autoload/` (Settings, InputSetup, PlayJournal), `scripts/run/` (the boot
+scene and the stage runner), `scenes/`, `scripts/sim/` (the simulation: no nodes), `scripts/logic/` (reading
+data files, recordings, the asset table), `scripts/input/`, `scripts/view/` (drawing),
 `scripts/bot/`. `data/` is JSON the game loads (`data/play/journal_version.json` is the one place the journal's
 version lives; `data/play/build.json` is the build stamp, not in git); `data/audio/` is the sound tool's source
 (`sfx.json`, `songs/<id>.json`: `docs/designs/phase-b.md`), rendered into `assets/audio/` only once chosen;

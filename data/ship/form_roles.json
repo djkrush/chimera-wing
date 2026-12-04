@@ -1,0 +1,12 @@
+{
+ "fighter": {
+  "top_down": {
+   "speed": 2.4,
+   "hit": [
+    4,
+    5
+   ],
+   "job": "Fast, small target, strong forward-only gun"
+  }
+ }
+}

@@ -80,6 +80,20 @@ class Ramps(unittest.TestCase):
         self.assertTrue(np.all(out[:16, :, 0] > out[:16, :, 2]), "the red half stays red")
         self.assertTrue(np.all(out[16:, :, 2] > out[16:, :, 0]), "the blue half stays blue")
 
+    def test_a_dark_strong_color_keeps_its_own_ramp(self) -> None:
+        """A navy patch on a gray picture (brightness under 48) is a main color of its own, not a dark gray."""
+        rng = np.random.default_rng(5)
+        p = picture(24, 24, (0, 0, 0, 255))
+        gray = rng.integers(60, 250, (24, 24))
+        p[..., 0], p[..., 1], p[..., 2] = gray, gray, gray
+        p[8:16, 8:16, 0] = rng.integers(8, 24, (8, 8))
+        p[8:16, 8:16, 1] = rng.integers(24, 40, (8, 8))
+        p[8:16, 8:16, 2] = rng.integers(90, 120, (8, 8))
+        out, ramps = sc.ramp_map(sc.harden(p), ramps=4)
+        self.assertEqual(len(ramps), 2)
+        patch = out[8:16, 8:16].astype(int)
+        self.assertTrue(np.all(patch[..., 2] - patch[..., 0] > 48), "the patch is still blue")
+
     def test_never_more_than_five_colors_a_ramp(self) -> None:
         rng = np.random.default_rng(3)
         noise = rng.integers(0, 256, (24, 24, 4)).astype(np.uint8)

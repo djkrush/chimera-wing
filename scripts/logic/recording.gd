@@ -1,0 +1,58 @@
+class_name Recording
+extends RefCounted
+## A recording: the journal version, the seed, the stage, the starting ship, and one input byte a tick. As text:
+##   journal 1 / seed 1 / stage fixture_min / ship chimera fighter 3 / then one two-digit hex number per line.
+
+var journal: int = 0
+var seed_value: int = 1
+var stage: String = ""
+var hull: String = ""
+var form: String = ""
+var shields: int = 0
+var inputs: PackedByteArray = PackedByteArray()
+## What was wrong with the text this was parsed from, as sentences.
+var faults: PackedStringArray = PackedStringArray()
+
+
+func to_text() -> String:
+	var lines: PackedStringArray = PackedStringArray(["journal %d" % journal, "seed %d" % seed_value, "stage %s" % stage,
+			"ship %s %s %d" % [hull, form, shields]])
+	for record: int in inputs:
+		lines.append("%02x" % record)
+	return "\n".join(lines) + "\n"
+
+
+static func parse(text: String) -> Recording:
+	var out: Recording = Recording.new()
+	var lines: PackedStringArray = text.replace("\r", "").strip_edges().split("\n")
+	if lines.size() < 4:
+		out.faults.append("a recording has four header lines")
+		return out
+	var head: Array[PackedStringArray] = []
+	for i: int in 4:
+		head.append(lines[i].split(" "))
+	if head[0].size() != 2 or head[0][0] != "journal" or not head[0][1].is_valid_int():
+		out.faults.append("line 1 must be: journal <version>")
+	else:
+		out.journal = head[0][1].to_int()
+	if head[1].size() != 2 or head[1][0] != "seed" or not head[1][1].is_valid_int():
+		out.faults.append("line 2 must be: seed <number>")
+	else:
+		out.seed_value = head[1][1].to_int()
+	if head[2].size() != 2 or head[2][0] != "stage":
+		out.faults.append("line 3 must be: stage <id>")
+	else:
+		out.stage = head[2][1]
+	if head[3].size() != 4 or head[3][0] != "ship" or not head[3][3].is_valid_int():
+		out.faults.append("line 4 must be: ship <hull> <form> <shields>")
+	else:
+		out.hull = head[3][1]
+		out.form = head[3][2]
+		out.shields = head[3][3].to_int()
+	for i: int in range(4, lines.size()):
+		var line: String = lines[i]
+		if line.length() != 2 or not line.is_valid_hex_number() or line.hex_to_int() > SimInput.ALL:
+			out.faults.append("line %d is not an input record: %s" % [i + 1, line])
+			break
+		out.inputs.append(line.hex_to_int())
+	return out

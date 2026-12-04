@@ -1,0 +1,60 @@
+{
+ "mode": "top_down",
+ "target_ticks": 1500,
+ "caps": {
+  "player": 100,
+  "enemy": 200,
+  "targets": 40
+ },
+ "timeline": [
+  {
+   "t": 120,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 24,
+   "at": [
+    56,
+    236
+   ],
+   "step": [
+    48,
+    0
+   ],
+   "path": "sway_down",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 480,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 24,
+   "at": [
+    200,
+    236
+   ],
+   "step": [
+    -48,
+    0
+   ],
+   "path": "sway_down",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 840,
+   "spawn": "fighter",
+   "count": 6,
+   "gap": 16,
+   "at": [
+    28,
+    236
+   ],
+   "step": [
+    40,
+    0
+   ],
+   "path": "straight_down",
+   "pattern": "aimed_single"
+  }
+ ],
+ "ends": "all_spawned_gone"
+}

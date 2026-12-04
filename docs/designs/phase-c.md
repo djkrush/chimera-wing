@@ -74,12 +74,13 @@ Steps, in order. All arithmetic is whole numbers or sorted, so the same picture 
 3. **15-bit:** each color channel `v` becomes `round(round(v * 31 / 255) * 255 / 31)`, the browser game's own
    rounding, so its sprites pass through unchanged.
 4. **Ramps** (skipped when the picture already has no more than `5 x N` colors):
-   - **The main colors.** Each solid pixel has a tint: its color with the brightness divided out (`Cb` and `Cr` as they
-     would be at brightness 128). Main colors are found among the pixels of brightness 48 or more, whose tint
-     is sure; darker pixels then join the nearest. The
+   - **The main colors.** Each solid pixel has a tint: its color with the strength divided out (`Cb` and `Cr` as they
+     would be with the strongest channel at 255; changed 2026-12-04 from dividing by brightness, which put a
+     dark navy with the grays). Main colors are found among the pixels whose strongest channel is 48 or more;
+     the rest then join the nearest. The
      pixels are split into at most `N` families by tint: the first family's center is the most common tint; each
      next center is the tint farthest from all centers so far, and no more are added once the farthest is closer
-     than 24 (on the 0 to 255 scale); then centers are moved to the mean of their pixels and pixels re-assigned,
+     than 40 (on the 0 to 255 scale); then centers are moved to the mean of their pixels and pixels re-assigned,
      ten times. A family is one main color.
    - **A ramp** is built for each family from its own pixels: they are sorted by brightness and cut into five
      groups by brightness (five-center clustering on one number, starting at the 10th, 30th, 50th, 70th and 90th

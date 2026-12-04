@@ -3,11 +3,10 @@
 A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for Windows. You fly the CHIMERA
 (Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
 
-**Where it stands:** Phase A (foundations) is built and Phase B (sound) is under way: the sound tool exists and
-matches the browser game's sound; new songs, written after a study of your five reference songs, are being
-chosen on pages. There is no game to play
-yet: the project opens to a blank screen. The first thing to look at comes at the end of Phase D, a ship flying
-on screen. The plan is in `docs/roadmap.md`.
+The game is being rebuilt in Godot. What runs today (Phase D) is a proving stage, not a level: the CHIMERA
+Fighter flies and fires its twin cannon at one kind of enemy, on placeholder art, with stand-in blocks for shots
+and explosions. Controls: arrow keys or D-pad to move, Z or A to fire, Enter or Start to pause; C (change form)
+and X (special) do nothing until Phase E. The plan and what is waiting on you are in `docs/roadmap.md`.
 
 The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is
 `legacy/README.md`.
@@ -21,7 +20,8 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | What | How |
 |---|---|
 | Run the game from source | `.\play.cmd` |
-| Run one stage (from Phase D) | `.\play.cmd <stage id>` |
+| Run one stage | `.\play.cmd <stage id>` (the only stage so far is `fixture_min`, which `.\play.cmd` starts anyway) |
+| Watch the bot fly it | `.\tools\godot.cmd --path . -- --bot` |
 | Run the last build | Double-click `Play Chimera Wing.cmd` |
 | Make a build | `python tools\export_build.py` (add `--check` to have it start the build for two seconds) |
 | Play the browser game | Open `legacy\index.html` |
@@ -30,7 +30,8 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 
 | What | Where |
 |---|---|
-| Notes on a build | `Playtest Notes.md` (any form; press F in the game to flag a moment, from Phase D) |
+| Notes on a build | `Playtest Notes.md` (any form; press F in the game to flag a moment in the journal) |
+| A moment worth keeping | Press F9 in the game: the flight so far is saved as a recording (`play\build\recordings\`, or `tools\out\recordings\` from source) that Claude can replay exactly |
 | Choices on a page Claude sends | Pick on the page, press "Copy my answers", paste into the chat |
 
 ### Read
@@ -49,7 +50,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 
 | Tool | What it does | PowerShell |
 |---|---|---|
-| `play.cmd` | Runs the game from source; with a stage id, starts that stage (from Phase D) | `.\play.cmd` |
+| `play.cmd` | Runs the game from source; with a stage id, starts that stage | `.\play.cmd` |
 | `Play Chimera Wing.cmd` | Runs the last exported build in `play\build\` | double-click |
 | `tools/export_build.py` | Writes the build stamp, exports the Windows build to `export\windows\`, copies it to `play\build\`. Stops with a message if the export templates are missing or the game is running | `python tools\export_build.py` |
 | `tools/build_stamp.py` | Writes `data\play\build.json`: commit, date, branch, journal version, a hash of the data files. Claude | `python tools\build_stamp.py --print` |
@@ -58,7 +59,9 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/godot.sh`, `tools/godot.cmd` | Find and run Godot 4.7 with any arguments. Claude | `.\tools\godot.cmd --path .` (add `-e` for the editor) |
 | `tools/godot_path.py` | Where Godot is and which version, for the Python tools. Claude | `python tools\godot_path.py` |
 | `tools/review/build_page.py` | Builds an approval page (pictures at x1 and x4, sounds, tables, choices) from a short description. Claude publishes it and sends you the link | `python tools\review\build_page.py <description.json>` |
-| `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved | `python tools\art\registry.py` |
+| `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved. `--stage <id>` lists what one stage loads; with `--approved-only` it fails if any of it is still a placeholder (the check before a sign-off) | `python tools\art\registry.py` |
+| `tools/make_replays.py` | Re-makes the recordings the tests replay (the bot flies each stage on fixed seeds); `--check` says whether a fresh flight still matches what is stored. Claude | `python tools\make_replays.py --check` |
+| `tools/bot_run.gd` | One bot flight of a stage with no window; writes the recording and its list of play events to `tools\out\bot\`. Claude | `.\tools\godot.cmd --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` |
 | `tools/legacy_export/import.py`, `tools/legacy_export/export.js` | Brings the browser game's finished pictures across as the new game's starting art: opens it in a hidden Chrome and writes the CHIMERA, Earth's enemies and the font into `assets\placeholder\`, all marked placeholder, plus a screenshot for approval pages. Claude | `python tools\legacy_export\import.py` |
 | `tools/art/snes_convert.py` | The converter: takes any picture to the game's rules (15-bit colors, 5-step shading ramps, no partly transparent pixels), with an outline if asked; `--check` says whether a picture keeps the rules. Claude | `python tools\art\snes_convert.py in.png out.png --to 32x32 --outline` |
 | `tools/art/blender_chimera_test.py` | Makes the Blender take of the CHIMERA Fighter for the art test: builds the model by script, renders it from above, converts it. Claude | `python tools\art\blender_chimera_test.py` |
@@ -84,10 +87,10 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `legacy\` | The browser game, unchanged |
 | `docs\` | The design, roadmap, decisions, rules, research |
 | `assets\` | What the game loads: `audio\` (the sounds you chose), `font\` (the font you approved) and `placeholder\` (the browser game's art, standing in until you approve or replace each picture) |
-| `scenes\`, `scripts\`, `data\` | The Godot game. `data\audio\` holds the songs and sound effects as note data, which the sound tool turns into audio |
+| `scenes\`, `scripts\`, `data\` | The Godot game. `scripts\sim\` is the play itself, with no drawing in it; `data\ship\`, `data\enemies\` and `data\stages\` are the numbers it plays by. `data\audio\` holds the songs and sound effects as note data, which the sound tool turns into audio |
 | `test\` | Tests: `unit`, `integration`, `replays`, `bots` (Godot) and `tools` (Python) |
 | `tools\` | The tools above; `tools\out\` is their output and is not in git |
-| `export\`, `play\build\` | Builds; not in git |
+| `export\`, `play\build\` | Builds; not in git. A build from `develop` writes a play journal into `play\build\journal\`, one file a run |
 | `addons\gut\` | GUT 9.7.1, the test runner |
 
 ## What this PC needs

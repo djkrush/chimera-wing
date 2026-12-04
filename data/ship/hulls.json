@@ -1,0 +1,11 @@
+{
+ "chimera": {
+  "shields": 3,
+  "invulnerable_ticks": 90,
+  "guns": {
+   "fighter": [
+    "twin"
+   ]
+  }
+ }
+}

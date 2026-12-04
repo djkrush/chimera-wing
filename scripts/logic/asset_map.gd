@@ -1,0 +1,59 @@
+class_name AssetMap
+extends RefCounted
+## Which picture or sound an id in a data file means: one table, data/art/asset_map.json, read by the game and by
+## tools/art/registry.py. A path changes there when a placeholder is replaced, and nowhere else.
+
+const PATH: String = "res://data/art/asset_map.json"
+
+
+static func read() -> Dictionary:
+	return DataLoader.read(PATH)
+
+
+static func _add(out: Dictionary, value: Variant) -> void:
+	if value is String and value != "":
+		out[value] = true
+	elif value is Array:
+		for item: Variant in value:
+			_add(out, item)
+	elif value is Dictionary:
+		for key: Variant in value:
+			_add(out, value[key])
+
+
+## A ship's pictures in one form and mode: { "level": path, "bank_left": [..], "bank_right": [..] }.
+static func ship(map: Dictionary, hull: String, form: String, mode: String) -> Dictionary:
+	return (((map.get("ship", {}) as Dictionary).get(hull, {}) as Dictionary).get(form, {}) as Dictionary).get(mode, {})
+
+
+## An enemy's frames in one mode.
+static func enemy(map: Dictionary, type: String, mode: String) -> Array:
+	return ((map.get("enemy", {}) as Dictionary).get(type, {}) as Dictionary).get(mode, [])
+
+
+## The font sheet's layout: { "image", "cell", "columns", "advance", "chars" }.
+static func font(map: Dictionary) -> Dictionary:
+	var layout: String = map.get("font", "")
+	return DataLoader.read("res://" + layout) if layout != "" else {}
+
+
+## Every file a stage loads with this hull, from the repository root, sorted: the hull's pictures in every form
+## it has a gun for, each enemy in the timeline, the font sheet, the hull's gun sounds, every event sound, and
+## the stage's song and backdrop if it names them.
+static func stage_assets(map: Dictionary, data: SimData, hull: String) -> PackedStringArray:
+	var found: Dictionary = {}
+	var mode: String = data.stage.get("mode", "")
+	for form: String in data.forms_of(hull):
+		_add(found, ship(map, hull, form, mode))
+		for gun: String in (data.hulls[hull]["guns"][form] as Array):
+			_add(found, (map.get("gun_sound", {}) as Dictionary).get(gun, ""))
+	for entry: Dictionary in (data.stage.get("timeline", []) as Array):
+		_add(found, enemy(map, entry.get("spawn", ""), mode))
+	_add(found, font(map).get("image", ""))
+	_add(found, map.get("event_sound", {}))
+	for kind: String in ["song", "backdrop"]:
+		if data.stage.has(kind):
+			_add(found, (map.get(kind, {}) as Dictionary).get(data.stage[kind], ""))
+	var out: PackedStringArray = PackedStringArray(found.keys())
+	out.sort()
+	return out

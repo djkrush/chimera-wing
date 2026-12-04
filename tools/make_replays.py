@@ -1,0 +1,76 @@
+"""Re-makes the recordings the tests use, with one command.
+
+  python tools/make_replays.py            every stored recording: the policy bot on each stage and seed in REPLAYS
+  python tools/make_replays.py --check    exit 1 if a fresh run differs from what is stored (nothing is written)
+
+Each recording is test/replays/<stage>_seed<n>.rec with its expected event list, .events, beside it. The policy
+bot flies with the seed as both the play random source's and its own. After a deliberate rule change, run this
+and read the diff of the .events files before committing it. A Godot upgrade is a commit of its own that holds
+only re-made recordings.
+"""
+import argparse
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import godot_path
+
+REPLAYS: dict[str, tuple[int, ...]] = {"fixture_min": (1, 2, 3)}
+STORE = ROOT / "test/replays"
+
+
+def name(stage: str, seed: int) -> str:
+    return f"{stage}_seed{seed}"
+
+
+def command(godot: str, stage: str, seed: int, out: Path) -> list[str]:
+    return [godot, "--headless", "--path", str(ROOT), "-s", "tools/bot_run.gd", "--", "--stage", stage, "--seed", str(seed),
+            "--out", str(out), "--name", name(stage, seed)]
+
+
+def fly(stage: str, seed: int, out: Path) -> str:
+    """Runs the bot; returns its result line, or raises with Godot's output."""
+    done = subprocess.run(command(godot_path.find(), stage, seed, out), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    lines = [line for line in done.stdout.splitlines() if line.startswith("BOT ")]
+    if done.returncode != 0 or not lines or not (out / (name(stage, seed) + ".events")).is_file():
+        raise RuntimeError(f"the bot run for {stage} seed {seed} failed:\n{(done.stdout + done.stderr)[-2000:]}")
+    return lines[-1]
+
+
+def differing(fresh: Path, stored: Path = STORE) -> list[str]:
+    """The file names that differ between a fresh run's folder and the stored recordings."""
+    out = []
+    for stage, seeds in REPLAYS.items():
+        for seed in seeds:
+            for ext in (".rec", ".events"):
+                file = name(stage, seed) + ext
+                if not (stored / file).is_file() or (stored / file).read_bytes() != (fresh / file).read_bytes():
+                    out.append(file)
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Re-make the stored recordings.")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(argv)
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh = Path(tmp)
+        for stage, seeds in REPLAYS.items():
+            for seed in seeds:
+                print(fly(stage, seed, fresh), flush=True)
+        changed = differing(fresh)
+        if a.check:
+            print("stored recordings match" if not changed else "differ: " + ", ".join(changed))
+            return 1 if changed else 0
+        STORE.mkdir(parents=True, exist_ok=True)
+        for file in changed:
+            (STORE / file).write_bytes((fresh / file).read_bytes())
+    print(f"{len(changed)} files written to test/replays/" if changed else "nothing changed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

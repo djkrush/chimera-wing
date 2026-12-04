@@ -1,0 +1,42 @@
+extends GutTest
+## Which files a stage loads. test/tools/test_art_registry.py holds the registry tool to the same list.
+
+const FIXTURE_ASSETS: Array[String] = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/die.wav", "assets/audio/sfx/explode.wav",
+		"assets/audio/sfx/shoot.wav", "assets/font/font.png",
+		"assets/placeholder/enemies/fighter_top_0.png", "assets/placeholder/enemies/fighter_top_1.png",
+		"assets/placeholder/ships/chimera_fighter_top.png",
+		"assets/placeholder/ships/chimera_fighter_top_bank_l1.png", "assets/placeholder/ships/chimera_fighter_top_bank_l2.png",
+		"assets/placeholder/ships/chimera_fighter_top_bank_r1.png", "assets/placeholder/ships/chimera_fighter_top_bank_r2.png"]
+
+const MAP: Dictionary = {"ship": {"chimera": {"fighter": {"top_down": {"level": "s.png", "bank_left": ["l1.png"], "bank_right": ["r1.png"]}},
+		"guardian": {"top_down": {"level": "g.png"}}}},
+		"enemy": {"fighter": {"top_down": ["e0.png", "e1.png"]}, "bomber": {"top_down": ["b0.png"]}},
+		"gun_sound": {"twin": "twin.wav", "spread": "spread.wav"}, "event_sound": {"kill": "kill.wav"},
+		"song": {"s1": "s1.ogg"}, "backdrop": {"b1": "b1.png"}}
+
+
+func test_the_fixture_stage_loads_exactly_these() -> void:
+	var files: PackedStringArray = AssetMap.stage_assets(AssetMap.read(), DataLoader.stage_data("fixture_min"), "chimera")
+	assert_eq(Array(files), Array(FIXTURE_ASSETS))
+
+
+func test_only_forms_with_a_gun_and_enemies_in_the_timeline_are_loaded() -> void:
+	var files: PackedStringArray = AssetMap.stage_assets(MAP, SimFixture.data(), "chimera")
+	assert_eq(Array(files), ["e0.png", "e1.png", "kill.wav", "l1.png", "r1.png", "s.png", "twin.wav"])
+
+
+func test_a_stage_that_names_a_song_and_a_backdrop_loads_them() -> void:
+	var data: SimData = SimFixture.data()
+	data.stage["song"] = "s1"
+	data.stage["backdrop"] = "b1"
+	var files: PackedStringArray = AssetMap.stage_assets(MAP, data, "chimera")
+	assert_has(Array(files), "s1.ogg")
+	assert_has(Array(files), "b1.png")
+
+
+func test_lookups() -> void:
+	assert_eq(AssetMap.ship(MAP, "chimera", "fighter", "top_down")["level"], "s.png")
+	assert_eq(AssetMap.ship(MAP, "chimera", "battloid", "top_down"), {})
+	assert_eq(AssetMap.enemy(MAP, "fighter", "top_down"), ["e0.png", "e1.png"])
+	assert_eq(AssetMap.enemy(MAP, "fighter", "side"), [])
+	assert_eq(AssetMap.font(AssetMap.read())["image"], "assets/font/font.png")

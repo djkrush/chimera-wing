@@ -25,9 +25,9 @@ STEPS = 5
 DEFAULT_RAMPS = 4
 MAX_RAMPS = 6
 ALPHA_CUT = 128
-FAMILY_GAP = 24.0        # a new main color must be at least this far, in tint, from the ones found
+FAMILY_GAP = 40.0        # a new main color must be at least this far, in tint, from the ones found
 ROUNDS = 10
-SURE_BRIGHT = 48.0       # under this brightness a pixel's tint is too coarse to found a main color
+SURE_LEVEL = 48          # a pixel can found a main color if its strongest channel is at least this
 
 
 class ConvertError(ValueError):
@@ -82,9 +82,9 @@ def colors_of(pixels: np.ndarray) -> np.ndarray:
 
 
 def _tint(rgb: np.ndarray) -> np.ndarray:
-    """Color with the brightness divided out: (Cb, Cr) as they would be at brightness 128."""
+    """Color with the strength divided out: (Cb, Cr) as they would be with the strongest channel at 255."""
     r, g, b = rgb[:, 0].astype(np.float64), rgb[:, 1].astype(np.float64), rgb[:, 2].astype(np.float64)
-    scale = 128.0 / np.maximum(_bright(rgb.astype(np.float64)), 16.0)
+    scale = 255.0 / np.maximum(rgb.max(axis=1).astype(np.float64), 16.0)
     return np.stack([(-0.168736 * r - 0.331264 * g + 0.5 * b) * scale, (0.5 * r - 0.418688 * g - 0.081312 * b) * scale], axis=1)
 
 
@@ -100,9 +100,10 @@ def _nearest(points: np.ndarray, centers: np.ndarray) -> np.ndarray:
 
 def families(rgb: np.ndarray, ramps: int) -> np.ndarray:
     """The family (main color) of each solid pixel, as an index. `rgb` is n x 3. The main colors are found
-    among the pixels bright enough to have a sure tint (all of them when none is); dark pixels then join."""
+    among the pixels with a sure tint, those whose strongest channel is at least SURE_LEVEL (all of them
+    when none is); the rest then join."""
     tint = _tint(rgb)
-    sure = _bright(rgb.astype(np.float64)) >= SURE_BRIGHT
+    sure = rgb.max(axis=1) >= SURE_LEVEL
     known = tint[sure] if np.any(sure) else tint
     kinds, counts = np.unique(np.round(known, 3), axis=0, return_counts=True)
     centers = [kinds[int(np.argmax(counts))]]             # ties: the first in sorted order
