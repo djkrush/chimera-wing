@@ -26,6 +26,12 @@ const RING: Color = Color8(255, 214, 66)
 const MORPH_TICKS: int = 12
 const ENEMY_SHOT_CORE: Color = Color8(255, 239, 239)
 const ENEMY_SHOT_EDGE: Color = Color8(247, 58, 82)
+## A boss with no art yet: a plain hull under its parts, each part a block the size of its hit box, darker while
+## it is protected; a dull spark where a shot stopped on a protected part.
+const BOSS_HULL: Color = Color8(41, 49, 74)
+const BOSS_PART: Color = Color8(165, 173, 189)
+const BOSS_SHUT: Color = Color8(82, 90, 132)
+const BLOCKED: Color = Color8(132, 132, 132)
 const BURST: Array[Color] = [Color8(255, 255, 255), Color8(255, 214, 66), Color8(247, 115, 33), Color8(165, 41, 16)]
 
 var sim: Simulation = null
@@ -37,6 +43,8 @@ var _bursts: Array[Vector3] = []
 var _blasts: Array = []
 ## Sparks still showing, each (x, y, ticks left).
 var _sparks: Array[Vector3] = []
+## Dull sparks still showing, where a shot stopped on a protected part.
+var _dull: Array[Vector3] = []
 var _flash: int = 0
 ## The change of form being shown: ticks left, and the form it started from.
 var _morph: int = 0
@@ -112,6 +120,14 @@ func after_tick() -> void:
 		var at: Vector2 = project(hit[0], hit[1])
 		sparks.append(Vector3(at.x, at.y, SPARK_TICKS))
 	_sparks = sparks
+	var dull: Array[Vector3] = []
+	for spark: Vector3 in _dull:
+		if spark.z > 1:
+			dull.append(Vector3(spark.x, spark.y, spark.z - 1))
+	for hit: Array in sim.blocked:
+		var at: Vector2 = project(hit[0], hit[1])
+		dull.append(Vector3(at.x, at.y, SPARK_TICKS))
+	_dull = dull
 	_flash = maxi(_flash - 1, 0)
 	if _special_now():
 		_flash = FLASH_TICKS
@@ -152,7 +168,16 @@ func _draw() -> void:
 	for star: Vector3 in _stars:
 		var y: int = (int(star.y) + sim.tick * int(star.z) / 2) % int(SCREEN.y)
 		draw_rect(Rect2(star.x, y, 1, 1), STAR_BRIGHT if star.z > 2 else STAR_DIM)
+	if sim.boss != null and not sim.boss.done:
+		var middle: Vector2 = project(sim.boss.x, sim.boss.y)
+		draw_rect(Rect2(middle.x - 48, middle.y - 20, 96, 34), BOSS_HULL)
 	for target: SimTarget in sim.targets.items:
+		if target.part != "":
+			var at: Vector2 = project(target.x, target.y)
+			var half: Vector2 = Vector2(roundi(target.hw), roundi(target.hh))
+			draw_rect(Rect2(at - half, half * 2), BOSS_SHUT if target.protected else BOSS_PART)
+			draw_rect(Rect2(at - half, half * 2), SHOT_CORE if not target.protected else BOSS_PART, false)
+			continue
 		var frames: Array[Texture2D] = _enemy.get(target.type, [] as Array[Texture2D])
 		if not frames.is_empty():
 			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true)
@@ -172,6 +197,8 @@ func _draw() -> void:
 	for blast: Array in _blasts:
 		var reach: int = int(blast[2]) * (BLAST_TICKS + 1 - int(blast[3])) / BLAST_TICKS
 		draw_rect(Rect2(blast[0] - reach, blast[1] - reach, reach * 2, reach * 2), BLAST, false)
+	for spark: Vector3 in _dull:
+		draw_rect(Rect2(spark.x - 1, spark.y - 1, 3, 3), BLOCKED)
 	for spark: Vector3 in _sparks:
 		var size: int = 1 + int(spark.z) / 2
 		draw_rect(Rect2(spark.x - size, spark.y - size, size * 2, size * 2), SPARK, spark.z > 2)

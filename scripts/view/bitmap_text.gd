@@ -40,16 +40,16 @@ func glyph(c: String) -> Rect2i:
 	return Rect2i((at % columns) * cell.x, (at / columns) * cell.y, cell.x, cell.y)
 
 
-## Draws text with its top left corner at x, y.
-func draw(canvas: CanvasItem, text: String, x: int, y: int) -> void:
+## Draws text with its top left corner at x, y. `tint` multiplies the sheet's colors (white leaves them).
+func draw(canvas: CanvasItem, text: String, x: int, y: int, tint: Color = Color.WHITE) -> void:
 	if texture == null:
 		return
 	for i: int in text.length():
 		var region: Rect2i = glyph(text[i])
 		if region.size.x > 0:
-			canvas.draw_texture_rect_region(texture, Rect2(x + i * advance, y, cell.x, cell.y), Rect2(region))
+			canvas.draw_texture_rect_region(texture, Rect2(x + i * advance, y, cell.x, cell.y), Rect2(region), tint)
 
 
 ## Draws text centered on x.
-func draw_centered(canvas: CanvasItem, text: String, x: int, y: int) -> void:
-	draw(canvas, text, x - width(text) / 2, y)
+func draw_centered(canvas: CanvasItem, text: String, x: int, y: int, tint: Color = Color.WHITE) -> void:
+	draw(canvas, text, x - width(text) / 2, y, tint)

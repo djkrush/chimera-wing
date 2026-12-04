@@ -20,9 +20,27 @@ func test_the_guns_named_on_the_command_line() -> void:
 
 
 func test_the_number_after_a_flag() -> void:
-	assert_eq(MAIN.number_after(PackedStringArray(["--bot", "--capture", "200"]), "--capture"), 200)
-	assert_eq(MAIN.number_after(PackedStringArray(["--capture"]), "--capture"), -1)
-	assert_eq(MAIN.number_after(PackedStringArray([]), "--capture"), -1)
+	assert_eq(MAIN.numbers_after(PackedStringArray(["--bot", "--capture", "200"]), "--capture"), [200] as Array[int])
+	assert_eq(MAIN.numbers_after(PackedStringArray(["--capture", "900,300,x"]), "--capture"), [300, 900] as Array[int], "a list, in rising order")
+	assert_eq(MAIN.numbers_after(PackedStringArray(["--capture"]), "--capture"), [] as Array[int])
+	assert_eq(MAIN.numbers_after(PackedStringArray([]), "--capture"), [] as Array[int])
+
+
+func test_a_recording_named_on_the_command_line_is_read() -> void:
+	var path: String = ProjectSettings.globalize_path("res://test/replays/fixture_boss_seed1_noboss.rec")
+	var record: Recording = MAIN.replay_from(path)
+	assert_not_null(record)
+	assert_eq([record.stage, record.boss], ["fixture_boss", "-"])
+	assert_null(MAIN.replay_from(""))
+	assert_null(MAIN.replay_from(path + ".missing"))
+
+
+func test_the_budget_run_keeps_every_pool_full_and_times_each_tick() -> void:
+	var result: Dictionary = Budget.run(2, 30)
+	assert_true(result["full"], "100 player bullets, 200 enemy bullets and 40 targets at the start of every tick")
+	assert_eq((result["medians_ms"] as Array).size(), 2)
+	assert_gt(float(result["median_ms"]), 0.0)
+	assert_eq(result["limit_ms"], 2.0)
 
 
 func test_a_play_seed_is_never_zero() -> void:

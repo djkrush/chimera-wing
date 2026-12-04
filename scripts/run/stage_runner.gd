@@ -5,6 +5,11 @@ extends Node2D
 ## outside the simulation: while paused no tick runs and nothing is recorded.
 
 signal ended(result: String)
+## A panel's choice that the runner does not act on itself: "restart" or "list".
+signal chose(what: String)
+
+## Ticks after the stage ends before its panel opens, so the last moments are seen and a held button chooses nothing.
+const PANEL_AFTER: int = 45
 
 ## Tests set this and call tick() themselves.
 var manual: bool = false
@@ -16,6 +21,7 @@ var sound: SoundPlayer = null
 var paused: bool = false
 var _source: Variant = null
 var _told: bool = false
+var _since_end: int = 0
 
 
 ## Builds the stage. `source` is whoever flies: anything with next(sim) -> int; the keyboard and pad when null.
@@ -46,6 +52,9 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 	hud.stamp = Settings.build_stamp()
 	hud.from_source = Settings.from_source()
 	hud.gun_names = gun_names(data)
+	hud.boss_name = String(data.boss_def().get("name", ""))
+	hud.shields_max = sim.ship.shields
+	hud.show_percent = bool(data.stage.get("shot_down_percent", false))
 	add_child(hud)
 	sound = SoundPlayer.new()
 	add_child(sound)
@@ -58,9 +67,18 @@ func _physics_process(_delta: float) -> void:
 	if sim == null or manual:
 		return
 	if Input.is_action_just_pressed("pause") and not sim.ended:
-		paused = not paused
-		hud.paused = paused
-		hud.queue_redraw()
+		set_paused(not paused)
+	elif hud.panel != "":
+		if Input.is_action_just_pressed("move_up"):
+			hud.move(-1)
+		if Input.is_action_just_pressed("move_down"):
+			hud.move(1)
+		if Input.is_action_just_pressed("fire"):
+			choose()
+	if sim.ended and hud.panel == "":
+		_since_end += 1
+		if _since_end >= PANEL_AFTER:
+			hud.open("clear" if sim.result == "cleared" else "failed")
 	if Input.is_action_just_pressed("flag"):
 		PlayJournal.flag(sim.tick, record.stage, sim.data.stage.get("song", ""), sim.data.stage.get("backdrop", ""))
 	if Input.is_action_just_pressed("save_recording"):
@@ -68,6 +86,21 @@ func _physics_process(_delta: float) -> void:
 		hud.note_ticks = 90
 	if not paused:
 		tick()
+
+
+## Pause is outside the simulation: the PAUSE panel opens and no tick runs.
+func set_paused(on: bool) -> void:
+	paused = on
+	hud.open("pause" if on else "")
+
+
+## Fire on the open panel: RESUME is done here; RESTART and STAGE LIST are told to whoever started the stage.
+func choose() -> void:
+	var what: String = hud.choice()
+	if what == "resume":
+		set_paused(false)
+	elif what != "":
+		chose.emit(what)
 
 
 ## Each gun's name as shown: gun id -> name (the id in capitals when the data gives none).
@@ -90,9 +123,7 @@ func tick() -> void:
 	view.after_tick()
 	sound.after_tick(sim, sim.gun_of(sim.ship.form), new_lines)
 	PlayJournal.feed(sim.events.lines, from)
-	if hud.note_ticks > 0:
-		hud.note_ticks -= 1
-	hud.queue_redraw()
+	hud.after_tick()
 	if sim.ended and not _told:
 		_told = true
 		ended.emit(sim.result)

@@ -24,6 +24,15 @@ static func stage_exists(stage_id: String) -> bool:
 	return stage_id.is_valid_filename() and FileAccess.file_exists(STAGE % stage_id)
 
 
+## Every stage's data by id.
+static func stages() -> Dictionary:
+	var out: Dictionary = {}
+	for file: String in DirAccess.get_files_at(STAGE.get_base_dir()):
+		if file.ends_with(".json"):
+			out[file.get_basename()] = read(STAGE % file.get_basename())
+	return out
+
+
 ## Everything a simulation of this stage needs. Check it with SimData.problems before building one.
 static func stage_data(stage_id: String) -> SimData:
 	var data: SimData = SimData.new()

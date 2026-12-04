@@ -28,7 +28,9 @@ func test_every_hud_text_fits_a_line_and_is_in_the_approved_font() -> void:
 	var chars: String = AssetMap.font(AssetMap.read()).get("chars", "")
 	assert_gt(chars.length(), 50)
 	for text: String in Hud.TEXTS:
-		var shown: String = text % 3 if text.contains("%d") else text
+		var shown: String = text
+		if text.contains("%"):
+			shown = text % ([3, 4] if text.count("%") - 2 * text.count("%%") == 2 else [3])
 		assert_lte(shown.length(), 32, shown)
 		assert_eq(BitmapText.missing(shown, chars), "", shown)
 

@@ -1,0 +1,111 @@
+extends GutTest
+## The HUD's layout values, lines and panels (docs/designs/phase-f.md section 6).
+
+
+func _part(hp: int, hp_max: int, alive: bool = true) -> SimTarget:
+	var part: SimTarget = SimTarget.new()
+	part.hp = hp
+	part.hp_max = hp_max
+	part.alive = alive
+	return part
+
+
+func test_the_rows_keep_to_the_top_and_the_bottom_of_the_screen() -> void:
+	assert_lt(Hud.TOP_Y + 10, 16, "the top row")
+	assert_gt(Hud.BOTTOM_Y, 208, "the bottom row")
+	assert_lte(Hud.BOTTOM_Y + 10, 224)
+	assert_lte(Hud.BOSS_BAR.end.x, 256 - 8)
+	assert_gt(Hud.BOSS_BAR.position.x, 8 + (Hud.SCORE % 0).length() * 8, "the bar starts clear of the score")
+	assert_gt(Hud.FORM_X[0], Hud.SHIELD_AT.x + 5 * Hud.MARK_STEP, "the forms start clear of five shields")
+	assert_lt(Hud.PLATE_AT.x + 5, Hud.SPECIAL_RIGHT - 3 * Hud.MARK_STEP, "three bombs stay clear of the plate")
+
+
+func test_the_lines() -> void:
+	assert_eq(Hud.SCORE % 4700, "SCORE 0004700")
+	assert_eq(Hud.time_line(0), "TIME 0:00")
+	assert_eq(Hud.time_line(60 * 247 + 59), "TIME 4:07")
+	assert_eq(Hud.form_line("fighter", "twin", {"twin": "TWIN CANNON"}), "FIGHTER: TWIN CANNON")
+	assert_eq([Hud.percent(7, 8), Hud.percent(8, 8), Hud.percent(0, 0)], [87, 100, 100])
+
+
+func test_the_boss_bar_is_the_live_parts_share_with_a_notch_between_parts() -> void:
+	var parts: Array[SimTarget] = [_part(60, 60), _part(60, 60), _part(160, 160)]
+	assert_eq(Hud.boss_bar(parts, 112), {"filled": 112, "notches": [24, 48] as Array[int]})
+	parts[0].alive = false
+	parts[1].hp = 30
+	assert_eq(Hud.boss_bar(parts, 112)["filled"], 190 * 112 / 280)
+	parts[1].alive = false
+	parts[2].hp = 1
+	assert_eq(Hud.boss_bar(parts, 112)["filled"], 1, "never empty while a part lives")
+	parts[2].alive = false
+	assert_eq(Hud.boss_bar(parts, 112)["filled"], 0)
+
+
+func test_the_panels_choices_go_round_and_say_what_they_do() -> void:
+	var hud: Hud = autofree(Hud.new())
+	assert_eq(hud.choice(), "")
+	hud.open("pause")
+	assert_eq(hud.choice(), "resume")
+	hud.move(1)
+	assert_eq(hud.choice(), "restart")
+	hud.move(1)
+	assert_eq(hud.choice(), "list")
+	hud.move(1)
+	assert_eq(hud.choice(), "resume")
+	hud.open("failed")
+	assert_eq(hud.choice(), "restart")
+	hud.move(-1)
+	assert_eq(hud.choice(), "list")
+	hud.open("clear")
+	assert_eq(hud.choice(), "restart")
+
+
+func test_the_clear_and_failed_panels_lines() -> void:
+	var hud: Hud = autofree(Hud.new())
+	var s: Simulation = SimFixture.sim([SimFixture.entry(10, [128, 200])])
+	s.score = 1200
+	s.tick = 3600 + 125
+	s.hits = 2
+	s.kills = 3
+	s.spawned = 4
+	hud.sim = s
+	hud.open("clear")
+	assert_eq(hud.panel_lines(), ["SCORE 0001200", "TIME 1:02", "HITS TAKEN 2"] as Array[String])
+	hud.show_percent = true
+	assert_eq(hud.panel_lines()[-1], "SHOT DOWN 75%")
+	hud.open("failed")
+	assert_eq(hud.panel_lines(), ["TIME 1:02", "SHOT DOWN 3 OF 4"] as Array[String])
+	hud.open("pause")
+	assert_eq(hud.panel_lines(), [] as Array[String])
+
+
+func test_the_build_line_shown_on_pause_and_on_the_stage_list() -> void:
+	var chars: String = AssetMap.font(AssetMap.read()).get("chars", "")
+	var clean: String = Hud.build_line({"commit": "a05068d", "dirty": false, "date": "2026-12-04 05:41"}, false)
+	assert_eq(clean, "BUILD A05068D 2026-12-04 05:41")
+	var dirty: String = Hud.build_line({"commit": "a05068d", "dirty": true, "date": "2026-12-04 05:41"}, false)
+	assert_eq(dirty, "BUILD A05068D+ 2026-12-04 05:41", "made from uncommitted changes")
+	assert_eq(Hud.build_line({"commit": "a05068d"}, true), "BUILD: FROM SOURCE", "the stamp on disk is the last export's, not this run's")
+	assert_eq(Hud.build_line({}, false), "BUILD: NO STAMP")
+	for line: String in [clean, dirty, "BUILD: FROM SOURCE", "BUILD: NO STAMP"]:
+		assert_eq(BitmapText.missing(line, chars), "", line)
+		assert_lte(line.length(), 32, line)
+
+
+func test_every_shipped_boss_name_is_in_the_font_and_fits() -> void:
+	var chars: String = AssetMap.font(AssetMap.read()).get("chars", "")
+	var bosses: Dictionary = DataLoader.read(DataLoader.BOSSES).get("bosses", {})
+	assert_gt(bosses.size(), 0)
+	for id: String in bosses:
+		var name: String = bosses[id].get("name", "")
+		assert_gt(name.length(), 0, id)
+		assert_eq(BitmapText.missing(name, chars), "", name)
+		assert_lte(name.length(), 30, name)
+
+
+func test_a_change_of_form_closes_the_old_picture_and_opens_the_new() -> void:
+	assert_eq(StageView.morph_step(12, "fighter", "guardian"), ["fighter", 1.0])
+	assert_eq(StageView.morph_step(9, "fighter", "guardian"), ["fighter", 0.5])
+	assert_eq(StageView.morph_step(6, "fighter", "guardian"), ["guardian", 0.0], "the turn: a line")
+	assert_eq(StageView.morph_step(3, "fighter", "guardian"), ["guardian", 0.5])
+	assert_eq(StageView.morph_step(1, "fighter", "guardian")[0], "guardian")
