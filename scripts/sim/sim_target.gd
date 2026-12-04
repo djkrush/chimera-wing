@@ -11,6 +11,8 @@ var start_x: float = 0.0
 var start_y: float = 0.0
 var age: int = 0
 var hp: int = 1
+## The hit points it spawned with.
+var hp_max: int = 1
 var hw: float = 1.0
 var hh: float = 1.0
 var ammo: int = 0

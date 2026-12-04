@@ -9,14 +9,24 @@
   },
   "guns": {
    "fighter": [
-    "twin"
+    "twin",
+    "gunpod"
    ],
    "guardian": [
-    "spread"
+    "spread",
+    "helix"
    ],
    "battloid": [
-    "laser"
+    "laser",
+    "shotgun"
    ]
+  },
+  "special": {
+   "kind": "bomb",
+   "uses": 2,
+   "damage": 24,
+   "safe_ticks": 45,
+   "wait_ticks": 45
   }
  }
 }

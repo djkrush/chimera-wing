@@ -29,17 +29,19 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **For his first look, his to judge:** the ship's speed on the narrower screen (the design's number is the
   browser game's, unscaled: `docs/tech-design.md` D4), and anything else about how it feels. His notes go in
   `Playtest Notes.md`.
-- **Phase E, the ship, is being built** (2026-12-04; plan `docs/designs/phase-e.md`). **Waiting on him (O4):**
-  the page "Chimera Wing: the second guns and the special" (https://claude.ai/artifact/JzXqx9oCZz1hE3K1mP45KX;
-  description `tools/review/pages/phase-e-ship.json`): the second gun of each form, the special (what, uses,
-  damage, safety), and whether the armor plate stands. Built without waiting: the Guardian and the Battloid with
-  the spread and the laser, changing form, the armor plate, the gun format (`ground`, `pierce`, `life`, `blast`,
-  `sway`), loadouts, the loadout screen, the stage `fixture_ship`, the bot's form changes. **Still to build after
-  his picks:** the three second guns, the special and its event, the bot's use of it, the re-made recordings, the
-  exit check, the build. Sounds for the second guns need a sound page (they borrow the first gun's until then).
-- **Seen while building, for his play to judge:** on the browser game's numbers the Guardian's spread kills more
-  slowly than the twin cannon even against a group (the bot's kills on `fixture_min` fell from 14 of 14 to 7 of
-  14 once it used the Guardian for groups). A shorter wait (15 to 10) is the first thing to try.
+- **Phase E, the ship, is built** (2026-12-04; plan `docs/designs/phase-e.md`; his picks and words in
+  `docs/decisions.md`). Three forms; six guns (twin cannon and gun pod, 3-way spread and helix wave, piercing
+  laser and shotgun); the bomb, two uses; the Battloid's armor plate; a loadout screen in place of the hangar.
+  The exit check is walked in `CHANGELOG.md`. **The build is with him.**
+- **His three notes on build 0B56BB6, answered:** no ground targets in top-down (removed, and now a data fault);
+  a spark and the `hit` sound when an enemy is hurt; a change of form drawn over 12 ticks (a stand-in until
+  Phase F's art has the in-between frames).
+- **For his play to judge:** the helix wave as built is Claude's reading of his words; the Guardian's spread still
+  kills more slowly than the twin cannon even against a group (a shorter wait, 15 to 10, is the first thing to
+  try); the ship's speed (still open from Phase D).
+- **Owed to him, small:** a sound page for the three second guns (each borrows its form's first gun's sound) and
+  for the armor plate breaking (it plays the hit sound). Nothing else in Phase E waits on him.
+- **Next: Phase F**, not started. It begins with C1 (research 1943) and its phase plan.
 - **To check before writing new music styles:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a
   half sixteenths below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with
   it, so it is not changed; raise it with him first.
@@ -54,12 +56,13 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 ## Open
 
-Waiting on the owner (O1 and O2, the instruments and the first songs and effects, were answered in Phase B):
+Waiting on the owner (O1 and O2, the instruments and the first songs and effects, were answered in Phase B; O4,
+the second guns and the special, in Phase E):
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O4 | The second gun for each form; the special's details and uses; the armor plate | The page "Chimera Wing: the second guns and the special" (sent 2026-12-04) | Phase E, now |
+| O9 | Sounds for the gun pod, the helix wave, the shotgun and the armor plate breaking | A sound page | Before Phase F's sign-off |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |
@@ -82,7 +85,7 @@ Claude's, not yet done:
 | B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Done 2026-12-03** |
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Done 2026-12-04**: Blender; the browser game's font |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | **Built 2026-12-04; the first-look build is with the owner** |
-| E | The ship: three forms, a second gun per form chosen, one special | **Being built 2026-12-04; waiting on his picks** |
+| E | The ship: three forms, a second gun per form chosen, one special | **Built 2026-12-04; the build is with the owner** |
 | F | Top-down mode, signed off | |
 | G | Side-view mode, signed off | |
 | H | Ring mode and behind-the-ship mode, one at a time | |
@@ -168,7 +171,7 @@ it), **after the milestone, unscheduled** (a candidate, with no date), or **drop
 | F3 | Ordnance bought by the rack (M2) | With the shop |
 | F4 | Barrier and escort modules (M2) | With the shop |
 | F5b | Mk II and Mk III upgrade tiers (M2) | With the shop |
-| F15 | More hulls and the gun ladder (M4) | Decided: hulls and guns grow per system |
+| F15 | More hulls and the gun ladder (M4) | Decided: hulls and guns grow per system. His ideas for later Guardian guns (2026-12-04): "lightning and deadfire missles", each fired from the nose and both arms |
 | F17 | Pilot perks with a mechanic (M4) | The milestone's pilot choice is simple; perks need the shop and specials to act on |
 | F18 | Unique art per hull (M4) | With F15 |
 | F20 | The double-helix finale (M5) | With P12 |

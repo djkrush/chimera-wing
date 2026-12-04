@@ -17,4 +17,6 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 0B56BB6, 2026-12-04 06:05
 
-
+* There shouldn't be tanks in space because or top-down views because they cannot be shot-down with the fighter.
+* The spread shot and laser seemed to go through one of the stronger enemies and then they died. Enemies need a sound and visual indicator when they get hit so the player knows they are making progress to defeating them
+* When the player changes forms it should animate from the original form to the new form

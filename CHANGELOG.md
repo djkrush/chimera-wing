@@ -2,22 +2,32 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
-## 2026-12-04: Phase E, the ship (being built; the second guns and the special wait on Matt)
+## 2026-12-04: Phase E, the ship (built; the build is with Matt)
 
-- **With Matt:** "Chimera Wing: the second guns and the special" (https://claude.ai/artifact/JzXqx9oCZz1hE3K1mP45KX):
-  the role table and the armor rule, the six guns with starting numbers, a card for each form's second gun with
-  the candidates passed over, and four cards on the special.
-- **The plan**, `docs/designs/phase-e.md`: all 27 of the browser game's guns with what each does; a second gun
-  proposed for each form; the gun format; what "armored" means.
-- **Built without waiting:** the Guardian (3-way spread, the only form that reaches ground targets) and the
-  Battloid (piercing laser, one armor plate that takes a hit and mends in 10 seconds); changing form with Select;
-  the bullet behaviors `ground`, `pierce`, `life`, `blast` and `sway`; a flight's loadout, kept in the recording
-  (journal version 2); a LOADOUT screen before each stage in place of the hangar; a second proving stage,
-  `fixture_ship`, with a crowd, a line, two ground guns and a heavy target; the form, its gun and the armor on
-  screen; the bot changing form by the role table.
-- **Numbers:** damage is on a doubled scale (twin cannon 2, spread 1, laser 8; the plain enemy has 4 hit points).
-- **Not built until he answers:** the three second guns, the special. Engineering decisions: `docs/tech-design.md`
-  section 16, E1 to E14.
+The CHIMERA has its three forms, two guns for each, and its special. `Play Chimera Wing.cmd` starts a proving
+stage, `fixture_ship`, after a LOADOUT screen that picks each form's gun.
+
+- **Exit check, item by item:**
+  1. Matt has picked the second gun for each form and settled the special on a page: yes, on "Chimera Wing: the
+     second guns and the special" (https://claude.ai/artifact/JzXqx9oCZz1hE3K1mP45KX); his words are in
+     `docs/decisions.md`.
+  2. All three forms, all six guns and the special work in the fixture stage: yes. The stored recordings of
+     `fixture_ship` hold all three forms, a kill by each of the six guns and the special going off, and a test
+     checks that they do (`test/replays/test_replays.gd`).
+  3. Unit tests pass: yes; the full suite ends RESULT: PASS.
+- **Forms:** Fighter (fast, small), Guardian (spread from the nose and both arms), Battloid (slow, one armor plate
+  that takes a hit and mends in 10 seconds). Select changes form; the change is drawn over 12 ticks.
+- **Guns:** twin cannon and gun pod; 3-way spread and helix wave; piercing laser and shotgun. Damage is on a
+  doubled scale (the plain enemy has 4 hit points).
+- **The special:** a bomb, two uses a mission: every enemy bullet removed, 24 to everything on screen, the ship
+  safe for 45 ticks.
+- **His notes on build 0B56BB6:** no ground targets in top-down stages; a spark and a sound when an enemy is hurt
+  and not destroyed; a change of form is animated (a stand-in by code until the ship's art has the frames).
+- **Also at his word:** the build number is on screen under PAUSE and on the LOADOUT screen; every new build adds
+  its heading to `Playtest Notes.md`.
+- **The plan**, `docs/designs/phase-e.md` (all 27 of the browser game's guns; the gun format). Engineering
+  decisions: `docs/tech-design.md` section 16, E1 to E21.
+- **Not his yet:** sounds for the three second guns and the plate (each borrows an approved sound for now).
 
 ## 2026-12-04: Phase D, the simulation core (built; a first look is with Matt)
 

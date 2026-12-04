@@ -30,7 +30,7 @@ func test_there_are_recordings_of_both_proving_stages_for_seeds_1_to_3() -> void
 			assert_has(names(), "%s_seed%d" % [stage, seed_value])
 
 
-func test_the_stored_runs_of_the_ship_stage_use_all_three_forms_and_guns() -> void:
+func test_the_stored_runs_of_the_ship_stage_use_all_three_forms_all_six_guns_and_the_special() -> void:
 	var seen: Dictionary = {}
 	for name: String in names():
 		if not name.begins_with("fixture_ship"):
@@ -41,7 +41,10 @@ func test_the_stored_runs_of_the_ship_stage_use_all_three_forms_and_guns() -> vo
 				seen["form " + event["fields"]["form"]] = true
 			elif event.get("name", "") == "kill":
 				seen["kill by " + event["fields"]["by"]] = true
-	for wanted: String in ["form guardian", "form battloid", "form fighter", "kill by twin", "kill by spread", "kill by laser"]:
+			elif event.get("name", "") == "special":
+				seen["special"] = true
+	for wanted: String in ["form guardian", "form battloid", "form fighter", "kill by twin", "kill by spread", "kill by laser",
+			"kill by gunpod", "kill by helix", "kill by shotgun", "special"]:
 		assert_true(seen.has(wanted), wanted)
 
 

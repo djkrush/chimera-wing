@@ -40,22 +40,6 @@
    "pattern": "aimed_single"
   },
   {
-   "t": 700,
-   "spawn": "sam",
-   "count": 2,
-   "gap": 0,
-   "at": [
-    70,
-    236
-   ],
-   "step": [
-    116,
-    0
-   ],
-   "path": "ground_scroll",
-   "pattern": "aimed_single"
-  },
-  {
    "t": 760,
    "spawn": "fighter",
    "count": 4,

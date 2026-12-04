@@ -30,12 +30,15 @@ var form_ticks: Dictionary = {"fighter": 0, "guardian": 0, "battloid": 0}
 
 ## The gun each form is flown with on this flight: form -> gun id.
 var loadout: Dictionary = {}
-## For the drawing: where a blast went off this tick, each [across, forward, radius].
+## For the drawing: where a blast went off this tick, each [across, forward, radius]; and where something was
+## hurt and not destroyed, each [across, forward].
 var blasts: Array = []
+var struck: Array = []
 
 var _mode: String = ""
 var _hull: Dictionary = {}
 var _before: int = 0
+var _special: Dictionary = {}
 
 
 ## `p_data` must have no problems for `hull_id` (SimData.problems). `shields` of 0 or more overrides the hull's.
@@ -58,6 +61,8 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	ship.plates_max = int((_hull.get("armor", {}) as Dictionary).get("plates", 0))
 	ship.plates = ship.plates_max
 	loadout = data.loadout(hull_id, picks)
+	_special = _hull.get("special", {})
+	ship.specials = int(_special.get("uses", 0))
 	_take_form(ship.forms[0] if not ship.forms.is_empty() else "")
 	events.add(0, "stage_start", [data.stage_id, _mode, rng.state, hull_id, _gun_or_dash("fighter"),
 			_gun_or_dash("guardian"), _gun_or_dash("battloid"), ship.shields])
@@ -88,6 +93,7 @@ func step(record: int) -> void:
 		return
 	tick += 1
 	blasts.clear()
+	struck.clear()
 	var now: int = SimInput.clean(record)
 	_spawn()
 	_fly_ship(now)
@@ -125,6 +131,7 @@ func _spawn() -> void:
 		target.x = target.start_x
 		target.y = target.start_y
 		target.hp = int(enemy["hp"])
+		target.hp_max = target.hp
 		target.hw = float(enemy["hit"][0])
 		target.hh = float(enemy["hit"][1])
 		target.ammo = int(enemy["ammo"])
@@ -155,12 +162,39 @@ func _fly_ship(now: int) -> void:
 		_take_form(ship.next_form())
 		events.add(tick, "form", [ship.form])
 	form_ticks[ship.form] = int(form_ticks.get(ship.form, 0)) + 1
+	ship.special_denied = false
+	if ship.special_wait > 0:
+		ship.special_wait -= 1
+	if SimInput.pressed(now, _before, SimInput.SPECIAL) and ship.special_wait == 0 and not _special.is_empty():
+		_use_special()
 	var at: Array[float] = SimTopDown.move(ship.x, ship.y, now, ship.speed)
 	ship.x = at[0]
 	ship.y = at[1]
 	ship.moved_across = SimInput.across(now)
 	if SimInput.held(now, SimInput.FIRE) and ship.wait == 0:
 		_fire_gun()
+
+
+## The special, a bomb: every enemy bullet is removed, every target on the field takes its damage, and the ship
+## cannot be hit for a while. With none left, the press is refused.
+func _use_special() -> void:
+	if ship.specials <= 0:
+		ship.special_denied = true
+		return
+	ship.specials -= 1
+	ship.special_wait = int(_special.get("wait_ticks", 0))
+	ship.invulnerable = maxi(ship.invulnerable, int(_special.get("safe_ticks", 0)))
+	var cleared: int = 0
+	for bullet: SimBullet in enemy_bullets.items:
+		if bullet.alive:
+			bullet.alive = false
+			cleared += 1
+	var hurt: int = 0
+	for target: SimTarget in targets.items:
+		if target.alive and not SimTopDown.off_field(target.x, target.y, 0.0):
+			hurt += 1
+			_hurt(target, int(_special.get("damage", 0)), "special", target.x, target.y)
+	events.add(tick, "special", [ship.specials, cleared, hurt])
 
 
 func _fire_gun() -> void:
@@ -186,7 +220,6 @@ func _fire_gun() -> void:
 		bullet.damage = int(shot["damage"])
 		bullet.life = int(shot.get("life", 0))
 		bullet.pierce = int(shot.get("pierce", 1))
-		bullet.ground = bool(shot.get("ground", false))
 		var blast: Dictionary = shot.get("blast", {})
 		bullet.blast_radius = float(blast.get("radius", 0))
 		bullet.blast_damage = int(blast.get("damage", 0))
@@ -242,15 +275,13 @@ func _fly_bullets() -> void:
 				_end_bullet(bullet)
 
 
-## True when this bullet may hurt this target: a ground target needs a ground-capable bullet.
-static func reaches(bullet: SimBullet, target: SimTarget) -> bool:
-	return target.layer != "ground" or bullet.ground
-
-
-func _hurt(target: SimTarget, amount: int, gun: String) -> void:
+## Damage to a target at a point: a kill is an event; a target that survives is marked for the drawing.
+func _hurt(target: SimTarget, amount: int, by: String, x: float, y: float) -> void:
 	if target.take(amount):
 		kills += 1
-		events.add(tick, "kill", [target.type, gun])
+		events.add(tick, "kill", [target.type, by])
+	else:
+		struck.append([x, y])
 
 
 ## A bullet that ends on a target or by its life: it is gone, and its blast, if it has one, goes off where it is.
@@ -260,8 +291,8 @@ func _end_bullet(bullet: SimBullet) -> void:
 		return
 	blasts.append([bullet.x, bullet.y, bullet.blast_radius])
 	for target: SimTarget in targets.items:
-		if target.alive and reaches(bullet, target) and SimCollide.within(bullet.x, bullet.y, bullet.blast_radius, target.x, target.y, target.hw, target.hh):
-			_hurt(target, bullet.blast_damage, bullet.gun)
+		if target.alive and SimCollide.within(bullet.x, bullet.y, bullet.blast_radius, target.x, target.y, target.hw, target.hh):
+			_hurt(target, bullet.blast_damage, bullet.gun, target.x, target.y)
 
 
 func _hits() -> void:
@@ -269,10 +300,10 @@ func _hits() -> void:
 		if not bullet.alive:
 			continue
 		for target: SimTarget in targets.items:
-			if not target.alive or not reaches(bullet, target) or bullet.hurt.has(target):
+			if not target.alive or bullet.hurt.has(target):
 				continue
 			if SimCollide.boxes(bullet.x, bullet.y, bullet.hw, bullet.hh, target.x, target.y, target.hw, target.hh):
-				_hurt(target, bullet.damage, bullet.gun)
+				_hurt(target, bullet.damage, bullet.gun, bullet.x, clampf(bullet.y, target.y - target.hh, target.y + target.hh))
 				bullet.pierce -= 1
 				if bullet.pierce <= 0:
 					_end_bullet(bullet)
@@ -286,7 +317,7 @@ func _hits() -> void:
 			_ship_hit(bullet.kind)
 			return
 	for target: SimTarget in targets.items:
-		if target.alive and target.layer != "ground" and SimCollide.boxes(target.x, target.y, target.hw, target.hh, ship.x, ship.y, ship.hw, ship.hh):
+		if target.alive and SimCollide.boxes(target.x, target.y, target.hw, target.hh, ship.x, ship.y, ship.hw, ship.hh):
 			target.alive = false
 			kills += 1
 			events.add(tick, "kill", [target.type, "ram"])

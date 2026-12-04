@@ -205,3 +205,18 @@ until he has chosen one on a sound page), the re-made recordings, the build.
 - `beam` and `homing` are fixed as formats and built only if a picked gun uses them.
 
 Nothing in the design's technical plan is changed.
+
+## 10. The owner's answers (2026-12-04) and what they changed
+
+His words are in `docs/decisions.md`. Gun pod for the Fighter; the canister shot for the Battloid, named the
+shotgun; the bomb as proposed (2 uses, 24, safe for 45 ticks); the armor plate stands.
+
+Changed from this plan:
+
+- **The Guardian.** Not the bomb shot: every Guardian gun is a spread from the nose (straight) and each arm
+  (diagonal, the angle the gun's). The second gun is the helix wave in that layout: three twisting pairs, the
+  arms at 20 degrees, 6 shots of damage 1 at speed 6.5, wait 20, cap 12. The spread now fires from the same
+  three places.
+- **No ground targets in top-down** (his note on build 0B56BB6): the `ground` field of section 5 and the ground
+  guns of `fixture_ship` are removed, and a top-down stage with a ground enemy is a data fault.
+- **A hit shows and sounds; a change of form is animated** (his notes): tech design E17 and E18.

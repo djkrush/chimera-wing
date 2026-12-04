@@ -123,12 +123,12 @@ what in this section they change.
 | Battloid | Slow, armored, very strong focused fire: for boss parts | Slow, armored, very strong focused fire: for boss parts |
 
 *   **Guns.** The ship starts with the CHIMERA's own three from the browser game: twin cannon (Fighter),
-    spread shot (Guardian) and laser (Battloid). In Phase E the owner picks a second gun for each form, so
-    the hangar has a choice of two per form, all owned from the start. Until the hangar exists, the
+    spread shot (Guardian) and laser (Battloid), and the owner's second for each (2026-12-04): gun pod, helix
+    wave and shotgun, so the hangar has a choice of two per form, all owned from the start. Every Guardian gun
+    fires straight from the nose and on a diagonal from each arm. Until the hangar exists, the
     proving-ground list has a switch per form that picks which of the two a stage is flown with.
-*   **Special.** One, refilled at takeoff. Proposed: a bomb that clears enemy bullets on screen and damages
-    every target in view that can be hurt at that moment. Its details and number of uses are settled in
-    Phase E.
+*   **Special.** One, refilled at takeoff: a bomb, two uses, that removes every enemy bullet, does 24 to
+    every target on the field that can be hurt, and keeps the ship safe for 45 ticks (the owner, 2026-12-04).
 *   **Hits.** The ship is not a target in the target list; enemy bullets and enemy bodies are tested against
     its hit shape. A hit costs one shield and gives a short spell of invulnerability; a hit at zero shields
     fails the mission.
@@ -157,9 +157,9 @@ protected.
 *   **Pools.** Player bullets, enemy bullets and targets each have their own pool and cap, so enemy fire can
     never crowd out the player's shots. A full pool refuses a new item; the oldest is not removed. A boss's
     parts are counted before the boss arrives and always have room.
-*   **Air and ground.** In top-down, a ground target can be hit only by a bullet marked ground-capable. In
-    side-view, position decides: any bullet that reaches a target hits it. A boss's parts can be hit by every
-    gun in both modes.
+*   **Air and ground.** A top-down stage has no ground targets (the owner, 2026-12-04, replacing the design's
+    ground-capable bullets: nothing there may be out of a form's reach). In side-view, position decides: any
+    bullet that reaches a target hits it. A boss's parts can be hit by every gun in both modes.
 *   **Stages that cannot be won are caught by a data check:** every part a boss part waits on exists and the
     waiting has no loop; every target in a stage can be hurt by a gun the ship carries in that mode.
 
@@ -481,13 +481,20 @@ The plan is `docs/designs/phase-e.md`. What is the owner's (the second guns, the
 | E2 | The laser does 8, where the browser game's did 1.2 against the twin's 1 | There the Battloid's gun was weaker than the Fighter's; the owner's rule is that the Battloid is very strong. A starting number, his to tune by play |
 | E3 | "Armored" is one plate that takes a hit as a Battloid and mends 600 ticks later; the ship is not thrown out of the form. A hit a plate takes is an `armor` event and is not counted in `hits` | The browser game's rule threw the ship out of the form and locked it, which is the silencing mechanic he put off to Phase L. Shown to him on the Phase E page with the other choices |
 | E4 | Changing form is at once, and the gun's wait belongs to the ship, not the form | Phase D's rule, kept: with one wait, changing form cannot fire a second gun early. The browser game's 14 slowed, silent ticks are left out until he has flown the plain rule |
-| E5 | A bullet's behaviors are optional fields on the bullet (`ground`, `pierce`, `life`, `blast`, `sway`); a fan is written out as its bullets. `homing` and a gun-level `beam` are fixed as formats and built only if a picked gun needs them. An unknown field is a data fault | One bullet type and one hit loop serve every gun; data that names a behavior the game lacks cannot half-work |
+| E5 | A bullet's behaviors are optional fields on the bullet (`pierce`, `life`, `blast`, `sway`); a fan is written out as its bullets. `homing` and a gun-level `beam` are fixed as formats and built only if a picked gun needs them. An unknown field is a data fault | One bullet type and one hit loop serve every gun; data that names a behavior the game lacks cannot half-work |
 | E6 | A blast tests the nearest point of a target's box against its radius, and goes off when its bullet ends on a target or by its `life`, never when the bullet leaves the field | The game's own collision code, boxes and one circle; a bomb flown off screen should do nothing |
-| E7 | In top-down a ground target is hit only by a bullet with `ground`, a blast reaches the ground only from such a bullet, and the ship flies over ground targets without ramming them | The design's rule for air and ground, with the two cases it left open |
-| E8 | The data check for a ground enemy asks for a form all of whose guns reach the ground | The design asks that every target can be hurt by a gun the ship carries; with two guns a form, the one that cannot reach might be the one picked |
+| E7 | Withdrawn the same day: the `ground` bullet field and its rules, built from the design's "ground-capable" rule | The owner: no ground targets in top-down. See E15 |
+| E8 | Withdrawn with E7: the check that a ground enemy is in reach of some form | |
 | E9 | A flight's loadout is one gun per form: `Simulation` takes picks and falls back to a form's first gun; `stage_start` names the three; a recording has a fifth header line, `guns a b c`; the journal version is 2 | A recording must replay with the guns it was flown with |
 | E10 | Until the hangar and Phase F's stage list exist, a loadout screen before each stage picks the guns (D-pad and fire only); `--guns a,b,c` does it for the game and for `tools/bot_run.gd` | The design's switches belong to a list that does not exist yet; he needs a way to fly all six guns with the pad alone |
-| E11 | A second proving stage, `fixture_ship`, is what the game starts: a crowd, a line, two ground guns and one heavy target, on placeholder pictures the import already brought. `fixture_min` is unchanged | Each form needs something that is its job; the Phase D stage has one kind of enemy |
-| E12 | The policy bot changes form by the role table: Guardian for a ground target or three or more targets on the field, Battloid for a target of 16 hit points or more, otherwise Fighter; it stays 45 ticks in a form | Phase D's plan promised it; stored recordings then cover all three forms and guns |
+| E11 | A second proving stage, `fixture_ship`, is what the game starts: a crowd, a line and one heavy target (and, until E15, two ground guns), on placeholder pictures the import already brought. `fixture_min` is unchanged | Each form needs something that is its job; the Phase D stage has one kind of enemy |
+| E12 | The policy bot changes form by the role table: Battloid for a target that started with 16 hit points or more (and it closes to 70 below it), Guardian for three or more targets on the field, otherwise Fighter; it stays 45 ticks in a form. At one shield with a hit coming it uses the special | Phase D's plan promised it; stored recordings then cover all three forms and guns |
 | E13 | Stored recordings are listed as (stage, seed, guns); a recording flown with other than the first guns has them in its file name | So the second guns get stored event lists of their own |
 | E14 | A shot is a block the size of its hit box in its form's color (Fighter yellow, Guardian green, Battloid orange), a blast a square ring; a plate breaking plays the approved `armor` sound, the same as a hit | Plain blocks by code until effects have art; no sound is picked: the plate has none of its own until he chooses one |
+| E15 | A top-down stage that spawns a ground enemy is a data fault; enemies keep `layer` for side-view | His rule made impossible to break by a data edit; side-view's ground targets arrive in Phase G |
+| E16 | The special is data on the hull (`special`: kind, uses, damage, safe_ticks, wait_ticks). It goes off on a fresh press; "on the field" means inside the field's bounds; it is a `special` event (uses left, bullets cleared, targets hurt) and its kills are `kill <type> special`. A refused press is no event: a flag for one tick, for the sound | His numbers stay data he can tune; events stay what changed play, and a refused press changes nothing |
+| E17 | The simulation lists, for one tick, where something was hurt and not destroyed (`struck`), as it does blasts; the drawing makes sparks from it and the sound plays `hit` once a tick | Play events stay few (a hit is not one), and the drawing still only reads |
+| E18 | A change of form is drawn over 12 ticks by squashing the old picture to a line and opening the new; the simulation's change is still at once | He asked for an animation; in-between frames are art and wait for Phase F. A view-only stand-in changes no play rule and no recording |
+| E19 | The Guardian rule is held by a test on the data: every Guardian gun has a bullet from the nose flying straight and bullets from each side flying outward | A later gun cannot quietly break his rule |
+| E20 | A target keeps the hit points it spawned with (`hp_max`) | The bot must still treat a nearly destroyed heavy as heavy; a hit-point bar will need it in Phase F |
+| E21 | The build stamp ignores `Playtest Notes.md` when it judges uncommitted changes, and each build adds its heading to that file; the build number is shown under PAUSE and on the loadout screen | His two requests of the day; his notes must not mark every build as changed |

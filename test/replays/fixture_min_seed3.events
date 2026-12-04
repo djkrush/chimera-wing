@@ -7,48 +7,49 @@
 180 form guardian
 180 state 3025432647 57 28 7 1 3
 192 spawn fighter 200 236
-216 kill fighter spread
-240 state 1909268553 66 28 9 3 3
-300 state 1909268553 112 28 9 5 3
-319 kill fighter spread
-320 form battloid
-322 form fighter
-342 kill fighter twin
-360 state 1909268553 202 28 6 4 1
-382 kill fighter twin
-420 state 1909268553 192 28 6 1 0
+240 state 1909268553 55 28 8 4 4
+253 kill fighter spread
+300 state 1909268553 112 28 9 6 3
+307 kill fighter spread
+308 form battloid
+310 form fighter
+337 kill fighter twin
+360 state 1909268553 215 28 5 4 1
+377 kill fighter twin
+420 state 1909268553 195 28 6 0 0
 480 spawn fighter 200 236
-480 state 1833517003 192 28 6 0 1
+480 state 1833517003 195 28 6 0 1
 504 spawn fighter 152 236
-526 kill fighter twin
+521 kill fighter twin
 528 spawn fighter 104 236
-540 state 3448221763 183 28 6 0 2
+540 state 3448221763 176 28 6 0 2
 552 spawn fighter 56 236
 564 form guardian
 600 state 1249279236 129 28 9 1 3
-660 state 1249279236 136 28 9 4 3
-686 hit aim guardian 2
-691 kill fighter spread
-695 form battloid
-697 form fighter
+660 state 1249279236 133 28 7 4 3
+683 hit aim guardian 2
+687 kill fighter spread
+688 form battloid
+690 form fighter
 720 state 1249279236 151 28 6 3 2
-780 state 1249279236 202 28 6 2 1
+780 state 1249279236 201 28 6 2 1
 831 hit aim fighter 1
 840 spawn fighter 28 236
-840 state 1057047055 231 28 4 1 1
+840 state 1057047055 230 28 6 1 1
+844 special 1 1 0
 856 spawn fighter 68 236
 872 spawn fighter 108 236
 880 form guardian
 888 spawn fighter 148 236
-900 state 2792598794 148 28 8 1 4
-900 sum 604 292 4 171 6 2 14
+900 state 2792598794 109 28 7 1 4
+900 sum 623 273 4 169 6 2 15
 904 spawn fighter 188 236
 920 spawn fighter 228 236
-949 kill fighter spread
-960 state 3100882058 128 28 8 4 5
-1020 state 3100882058 153 28 9 9 4
-1041 form battloid
-1043 form fighter
-1073 hit aim fighter 0
-1080 state 3100882058 177 28 6 4 1
-1088 stage_end cleared 1088 3 7 14
+941 kill fighter spread
+950 kill fighter special
+950 kill fighter special
+950 kill fighter special
+950 kill fighter special
+950 kill fighter special
+950 special 0 4 5
+950 stage_end cleared 950 2 12 14

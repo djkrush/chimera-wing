@@ -34,9 +34,13 @@ func play(key: String) -> void:
 func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> void:
 	if sim.ship.fired:
 		play("gun:" + gun)
+	if not sim.struck.is_empty():
+		play("event:struck")
+	if sim.ship.special_denied:
+		play("event:denied")
 	for line: String in new_lines:
 		var parts: PackedStringArray = line.split(" ")
-		if parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor":
+		if parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor" or parts[1] == "special":
 			play("event:" + parts[1])
 		elif parts[1] == "stage_end" and parts[2] == "failed":
 			play("event:failed")

@@ -1,0 +1,75 @@
+0 stage_start fixture_ship top_down 2 chimera gunpod helix shotgun 3
+60 state 2 128 28 3 0 0
+90 spawn fighter 40 236
+110 spawn fighter 84 236
+120 state 134253570 94 28 3 0 2
+130 spawn fighter 128 236
+142 form guardian
+150 spawn fighter 172 236
+151 kill fighter gunpod
+170 spawn fighter 216 236
+180 state 3819972634 141 28 12 1 4
+240 state 3819972634 96 28 9 5 4
+283 kill fighter helix
+300 state 3819972634 139 28 11 8 3
+319 kill fighter helix
+320 form battloid
+323 form fighter
+360 state 3819972634 160 28 3 5 1
+383 hit aim fighter 2
+420 spawn fighter 128 236
+420 state 818967331 232 28 3 1 2
+434 spawn fighter 128 236
+448 spawn fighter 128 236
+456 form guardian
+462 spawn fighter 128 236
+476 spawn fighter 128 236
+480 state 1384496955 129 28 6 0 5
+514 kill fighter helix
+540 state 1384496955 142 28 4 5 4
+567 kill fighter helix
+600 state 1384496955 182 28 5 5 3
+619 form battloid
+621 form fighter
+660 state 1384496955 226 28 3 1 0
+720 state 1384496955 226 28 3 0 0
+760 spawn fighter 216 236
+780 spawn fighter 172 236
+780 state 4285479485 236 28 3 0 2
+799 kill fighter gunpod
+800 spawn fighter 128 236
+820 spawn fighter 84 236
+832 form guardian
+840 state 3157281828 172 28 3 0 3
+900 state 3157281828 171 28 6 3 3
+900 sum 485 410 5 189 6 1 19
+902 kill fighter helix
+903 form battloid
+905 form fighter
+912 kill fighter gunpod
+960 state 3157281828 163 28 3 2 1
+1000 spawn heavy 128 236
+1020 state 52840766 187 28 3 2 2
+1040 form guardian
+1042 form battloid
+1080 state 52840766 130 77 0 2 1
+1140 state 52840766 136 119 0 3 1
+1188 kill heavy shotgun
+1189 form fighter
+1200 state 52840766 130 82 0 2 0
+1260 state 52840766 142 30 3 1 0
+1300 spawn fighter 60 236
+1320 state 2319215614 94 30 3 0 1
+1324 spawn fighter 106 236
+1347 kill fighter gunpod
+1348 spawn fighter 152 236
+1372 spawn fighter 198 236
+1380 form guardian
+1380 state 444256053 106 30 3 1 3
+1388 kill fighter gunpod
+1435 form battloid
+1439 form fighter
+1440 state 444256053 152 30 5 3 2
+1443 kill fighter gunpod
+1465 kill fighter gunpod
+1465 stage_end cleared 1465 1 13 19

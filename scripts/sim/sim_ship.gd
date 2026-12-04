@@ -25,6 +25,10 @@ var alive: bool = true
 var plates: int = 0
 var plates_max: int = 0
 var mend: int = 0
+## Uses of the special left, the ticks until it may be used again, and whether a press was refused this tick.
+var specials: int = 0
+var special_wait: int = 0
+var special_denied: bool = false
 
 
 ## The form after this one, or this one when the hull has no other.

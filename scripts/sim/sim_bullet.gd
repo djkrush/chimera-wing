@@ -23,8 +23,6 @@ var life: int = 0
 var pierce: int = 1
 ## The targets it has already hurt.
 var hurt: Array[SimTarget] = []
-## True when it can hit a ground target in top-down.
-var ground: bool = false
 ## When it ends on a target or by its life, every target within the radius takes the blast's damage; 0 for none.
 var blast_radius: float = 0.0
 var blast_damage: int = 0

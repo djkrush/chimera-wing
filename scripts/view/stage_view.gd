@@ -16,6 +16,14 @@ const SHOT_CORE: Color = Color8(255, 255, 255)
 const SHOT_EDGE: Dictionary = {"fighter": Color8(255, 214, 66), "guardian": Color8(66, 230, 189), "battloid": Color8(255, 132, 49)}
 const BLAST_TICKS: int = 8
 const BLAST: Color = Color8(255, 181, 66)
+## A spark where a shot hurt something that lived; the special's flash and ring; the ticks a change of form takes
+## to show. All plain blocks and squashes by code until the effects and the change have art.
+const SPARK_TICKS: int = 5
+const SPARK: Color = Color8(255, 255, 255)
+const FLASH_TICKS: int = 16
+const FLASH: Color = Color8(255, 255, 255)
+const RING: Color = Color8(255, 214, 66)
+const MORPH_TICKS: int = 12
 const ENEMY_SHOT_CORE: Color = Color8(255, 239, 239)
 const ENEMY_SHOT_EDGE: Color = Color8(247, 58, 82)
 const BURST: Array[Color] = [Color8(255, 255, 255), Color8(255, 214, 66), Color8(247, 115, 33), Color8(165, 41, 16)]
@@ -27,6 +35,13 @@ var _stars: Array[Vector3] = []
 var _bursts: Array[Vector3] = []
 ## Blasts still showing, each [x, y, radius, ticks left].
 var _blasts: Array = []
+## Sparks still showing, each (x, y, ticks left).
+var _sparks: Array[Vector3] = []
+var _flash: int = 0
+## The change of form being shown: ticks left, and the form it started from.
+var _morph: int = 0
+var _morph_from: String = ""
+var _form: String = ""
 ## gun id -> its form's shot color.
 var _shot_edge: Dictionary = {}
 var _seen: Dictionary = {}
@@ -89,8 +104,45 @@ func after_tick() -> void:
 		var at: Vector2 = project(blast[0], blast[1])
 		showing.append([at.x, at.y, roundi(blast[2]), BLAST_TICKS])
 	_blasts = showing
+	var sparks: Array[Vector3] = []
+	for spark: Vector3 in _sparks:
+		if spark.z > 1:
+			sparks.append(Vector3(spark.x, spark.y, spark.z - 1))
+	for hit: Array in sim.struck:
+		var at: Vector2 = project(hit[0], hit[1])
+		sparks.append(Vector3(at.x, at.y, SPARK_TICKS))
+	_sparks = sparks
+	_flash = maxi(_flash - 1, 0)
+	if _special_now():
+		_flash = FLASH_TICKS
+	_morph = maxi(_morph - 1, 0)
+	if _form != "" and sim.ship.form != _form:
+		_morph_from = _form
+		_morph = MORPH_TICKS
+	_form = sim.ship.form
 	_tilt = move_toward(_tilt, sim.ship.moved_across * BANK_STEPS, 1) as int
 	queue_redraw()
+
+
+## True when the special went off on the simulation's present tick.
+func _special_now() -> bool:
+	var head: String = "%d special " % sim.tick
+	for i: int in range(sim.events.lines.size() - 1, -1, -1):
+		var line: String = sim.events.lines[i]
+		if line.begins_with(head):
+			return true
+		if not line.begins_with("%d " % sim.tick):
+			return false
+	return false
+
+
+## How wide the ship is drawn while a change of form shows, as a share of its width, and of which form: the old
+## picture closes to a line, then the new one opens.
+static func morph_step(left: int, from: String, to: String) -> Array:
+	var half: int = MORPH_TICKS / 2
+	if left > half:
+		return [from, float(left - half) / half]
+	return [to, 1.0 - float(left) / half]
 
 
 func _draw() -> void:
@@ -100,11 +152,10 @@ func _draw() -> void:
 	for star: Vector3 in _stars:
 		var y: int = (int(star.y) + sim.tick * int(star.z) / 2) % int(SCREEN.y)
 		draw_rect(Rect2(star.x, y, 1, 1), STAR_BRIGHT if star.z > 2 else STAR_DIM)
-	for layer: String in ["ground", "air"]:        # what stands on the ground is drawn under what flies
-		for target: SimTarget in sim.targets.items:
-			var frames: Array[Texture2D] = _enemy.get(target.type, [] as Array[Texture2D])
-			if target.layer == layer and not frames.is_empty():
-				_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true)
+	for target: SimTarget in sim.targets.items:
+		var frames: Array[Texture2D] = _enemy.get(target.type, [] as Array[Texture2D])
+		if not frames.is_empty():
+			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true)
 	for bullet: SimBullet in sim.player_bullets.items:
 		var at: Vector2 = project(bullet.x, bullet.y)
 		var half: Vector2 = Vector2(maxi(1, roundi(bullet.hw)), maxi(1, roundi(bullet.hh)))
@@ -121,8 +172,21 @@ func _draw() -> void:
 	for blast: Array in _blasts:
 		var reach: int = int(blast[2]) * (BLAST_TICKS + 1 - int(blast[3])) / BLAST_TICKS
 		draw_rect(Rect2(blast[0] - reach, blast[1] - reach, reach * 2, reach * 2), BLAST, false)
+	for spark: Vector3 in _sparks:
+		var size: int = 1 + int(spark.z) / 2
+		draw_rect(Rect2(spark.x - size, spark.y - size, size * 2, size * 2), SPARK, spark.z > 2)
 	if sim.ship.alive and (sim.ship.invulnerable == 0 or (sim.tick / 2) % 2 == 0):
-		_sprite(_ship_picture(), project(sim.ship.x, sim.ship.y), false)
+		if _morph > 0:
+			var step: Array = morph_step(_morph, _morph_from, sim.ship.form)
+			_sprite((_ship.get(step[0], {}) as Dictionary).get("level") as Texture2D, project(sim.ship.x, sim.ship.y), false, step[1])
+		else:
+			_sprite(_ship_picture(), project(sim.ship.x, sim.ship.y), false)
+	if _flash > FLASH_TICKS - 3:
+		draw_rect(Rect2(Vector2.ZERO, SCREEN), FLASH)
+	elif _flash > 0:
+		var reach: int = (FLASH_TICKS - _flash) * 20
+		var middle: Vector2 = project(sim.ship.x, sim.ship.y)
+		draw_rect(Rect2(middle.x - reach, middle.y - reach, reach * 2, reach * 2), RING, false, 3.0)
 
 
 func _ship_picture() -> Texture2D:
@@ -134,9 +198,11 @@ func _ship_picture() -> Texture2D:
 	return pictures.get("level") as Texture2D
 
 
-func _sprite(picture: Texture2D, at: Vector2, facing_down: bool) -> void:
+## `wide` is the share of its width it is drawn at (a change of form squashes it).
+func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1.0) -> void:
 	if picture == null:
 		return
 	var size: Vector2 = picture.get_size()
-	var corner: Vector2 = at - Vector2(int(size.x) / 2, int(size.y) / 2)
-	draw_texture_rect(picture, Rect2(corner, Vector2(size.x, -size.y if facing_down else size.y)), false)
+	var width: int = maxi(1, roundi(size.x * wide))
+	var corner: Vector2 = at - Vector2(width / 2, int(size.y) / 2)
+	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false)

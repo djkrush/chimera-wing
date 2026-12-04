@@ -7,7 +7,7 @@ extends RefCounted
 const FORMS: Array[String] = ["fighter", "guardian", "battloid"]
 const MODES: Array[String] = ["top_down"]
 const LAYERS: Array[String] = ["air", "ground"]
-const BULLET_FIELDS: Array[String] = ["from", "velocity", "damage", "hit", "ground", "pierce", "life", "blast", "sway"]
+const BULLET_FIELDS: Array[String] = ["from", "velocity", "damage", "hit", "pierce", "life", "blast", "sway"]
 
 var hulls: Dictionary = {}
 var roles: Dictionary = {}
@@ -58,14 +58,6 @@ func loadout(hull_id: String, picks: Dictionary = {}) -> Dictionary:
 		var pick: String = picks.get(form, "")
 		out[form] = pick if listed.has(pick) else listed[0]
 	return out
-
-
-## True when some bullet of this gun in this mode can hit a ground target.
-func reaches_ground(gun_id: String, mode: String) -> bool:
-	for bullet: Dictionary in (((guns.get(gun_id, {}) as Dictionary).get(mode, {}) as Dictionary).get("bullets", []) as Array):
-		if bullet.get("ground", false):
-			return true
-	return false
 
 
 ## What is wrong with one bullet of a gun, as sentences.
@@ -161,18 +153,15 @@ func problems(hull_id: String) -> PackedStringArray:
 		var armor: Dictionary = hull["armor"]
 		if not forms.has(armor.get("form", "")) or int(armor.get("plates", 0)) < 1 or int(armor.get("mend_ticks", 0)) < 1:
 			out.append("hull %s: armor needs a form the hull has, and plates and mend_ticks of 1 or more" % hull_id)
-	# Every enemy in the stage can be hurt whatever gun is picked: a ground enemy needs a form all of whose guns
-	# reach the ground.
-	var ground_form: bool = false
-	for form: String in forms:
-		var all_reach: bool = true
-		for gun_id: String in guns_of(hull_id, form):
-			all_reach = all_reach and reaches_ground(gun_id, mode)
-		ground_form = ground_form or all_reach
+	if hull.has("special"):
+		var special: Dictionary = hull["special"]
+		if special.get("kind", "") != "bomb" or int(special.get("uses", -1)) < 0 or int(special.get("damage", 0)) < 1 or int(special.get("safe_ticks", -1)) < 0 or int(special.get("wait_ticks", -1)) < 0:
+			out.append("hull %s: the special is a bomb with damage of 1 or more, and uses, safe_ticks and wait_ticks of 0 or more" % hull_id)
+	# The owner's rule (2026-12-04): nothing in a top-down stage that a form cannot shoot, so no ground enemies.
 	var told: Dictionary = {}
 	for entry: Dictionary in timeline:
 		var type: String = entry.get("spawn", "")
-		if (enemies.get(type, {}) as Dictionary).get("layer", "") == "ground" and not ground_form and not told.has(type):
+		if mode == "top_down" and (enemies.get(type, {}) as Dictionary).get("layer", "") == "ground" and not told.has(type):
 			told[type] = true
-			out.append("stage %s: nothing the hull %s carries is sure to reach the ground enemy %s" % [stage_id, hull_id, type])
+			out.append("stage %s: the ground enemy %s cannot be in a top-down stage" % [stage_id, type])
 	return out

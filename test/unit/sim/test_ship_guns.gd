@@ -1,17 +1,16 @@
 extends GutTest
-## The ship of Phase E: what a bullet can do beyond flying straight, ground targets, the armor plate and the
-## loadout (docs/designs/phase-e.md sections 2 and 5).
+## The ship of Phase E: what a bullet can do beyond flying straight, the armor plate, the loadout and the special
+## (docs/designs/phase-e.md sections 2, 5 and 6).
 
 const FIRE: int = SimInput.FIRE
 
 
 ## The fixture with the twin cannon firing one bullet of this kind, and this timeline.
-func _sim(bullet: Dictionary, timeline: Array, layer: String = "air") -> Simulation:
+func _sim(bullet: Dictionary, timeline: Array) -> Simulation:
 	var d: SimData = SimFixture.data()
 	var shot: Dictionary = {"from": [0, 6], "velocity": [0, 6], "damage": 1, "hit": [1, 3]}
 	shot.merge(bullet, true)
 	d.guns["twin"]["top_down"]["bullets"] = [shot]
-	d.enemies["fighter"]["layer"] = layer
 	d.stage["timeline"] = timeline
 	return Simulation.new(d, SimRng.new(1))
 
@@ -73,34 +72,6 @@ func test_a_bullet_that_leaves_the_field_does_not_blast() -> void:
 	SimFixture.steps(s, 40)
 	assert_eq(s.player_bullets.size(), 0)
 	assert_eq(_hp(s), [2] as Array[int])
-
-
-func test_a_ground_target_is_hit_only_by_a_ground_capable_bullet() -> void:
-	var over: Simulation = _sim({}, [SimFixture.entry(1, [128, 70])], "ground")
-	over.step(FIRE)
-	SimFixture.steps(over, 15)
-	assert_eq(_hp(over), [2] as Array[int], "it passes over")
-	var down: Simulation = _sim({"ground": true}, [SimFixture.entry(1, [128, 70])], "ground")
-	down.step(FIRE)
-	SimFixture.steps(down, 15)
-	assert_eq(_hp(down), [1] as Array[int])
-
-
-func test_a_blast_reaches_the_ground_only_from_a_ground_capable_bullet() -> void:
-	var air: Simulation = _sim({"life": 6, "blast": {"radius": 30, "damage": 1}}, [SimFixture.entry(1, [128, 70])], "ground")
-	air.step(FIRE)
-	SimFixture.steps(air, 8)
-	assert_eq([_hp(air), air.blasts.size() + air.player_bullets.size()], [[2] as Array[int], 0])
-	var ground: Simulation = _sim({"ground": true, "life": 4, "blast": {"radius": 30, "damage": 1}}, [SimFixture.entry(1, [150, 58])], "ground")
-	ground.step(FIRE)
-	SimFixture.steps(ground, 5)
-	assert_eq(_hp(ground), [1] as Array[int])
-
-
-func test_the_ship_flies_over_a_ground_target() -> void:
-	var s: Simulation = _sim({}, [SimFixture.entry(1, [128, 28])], "ground")
-	SimFixture.steps(s, 5)
-	assert_eq([s.hits, s.targets.size()], [0, 1])
 
 
 func test_a_wave_sways_across_its_flight() -> void:
@@ -217,3 +188,90 @@ func test_changing_form_changes_the_gun_and_keeps_the_ships_one_wait() -> void:
 	assert_eq(s.player_bullets.size(), 2, "the spread waits out the twin cannon's wait")
 	SimFixture.steps(s, 8, FIRE)
 	assert_eq((s.player_bullets.items[-1] as SimBullet).gun, "spread")
+
+
+# ---- a hit that does not destroy
+
+func test_a_target_that_is_hurt_and_lives_is_marked_for_one_tick_where_the_shot_met_it() -> void:
+	var s: Simulation = _sim({}, [SimFixture.entry(1, [128, 70])])
+	s.step(FIRE)
+	var guard: int = 0
+	while s.struck.is_empty() and guard < 20:
+		s.step(0)
+		guard += 1
+	assert_eq(s.struck.size(), 1)
+	assert_eq(s.struck[0][0], 128.0)
+	assert_between(float(s.struck[0][1]), 64.0, 76.0, "inside the target's box")
+	s.step(0)
+	assert_eq(s.struck.size(), 0)
+
+
+func test_a_shot_that_destroys_marks_nothing() -> void:
+	var s: Simulation = _sim({"damage": 2}, [SimFixture.entry(1, [128, 70])])
+	s.step(FIRE)
+	var marks: int = 0
+	for i: int in 12:
+		s.step(0)
+		marks += s.struck.size()
+	assert_eq([s.kills, marks], [1, 0])
+
+
+# ---- the special
+
+func _bomber(timeline: Array, uses: int = 2) -> Simulation:
+	var d: SimData = SimFixture.data()
+	d.hulls["chimera"]["special"] = {"kind": "bomb", "uses": uses, "damage": 2, "safe_ticks": 30, "wait_ticks": 10}
+	d.enemies["tough"] = {"hp": 5, "hit": [6, 6], "points": 0, "ammo": 0, "layer": "air"}
+	d.stage["timeline"] = timeline
+	return Simulation.new(d, SimRng.new(1))
+
+
+func test_the_bomb_clears_every_enemy_bullet_and_hurts_every_target_on_the_field() -> void:
+	var tough: Dictionary = SimFixture.entry(1, [200, 150])
+	tough["spawn"] = "tough"
+	var s: Simulation = _bomber([SimFixture.entry(1, [40, 200], "still", "drop"), tough, SimFixture.entry(1, [128, 236])])
+	SimFixture.steps(s, 12)
+	assert_eq(s.enemy_bullets.size(), 1)
+	s.step(SimInput.SPECIAL)
+	assert_eq(s.events.lines[-1], "13 special 1 1 2", "one use left; one bullet cleared; two targets on the field")
+	assert_eq(s.events.lines[-2], "13 kill fighter special")
+	assert_eq(s.enemy_bullets.size(), 0)
+	assert_eq(_hp(s), [3, 2] as Array[int], "the tough one is hurt; the one still past the field's edge is untouched")
+	assert_eq(s.struck, [[200.0, 150.0]])
+	assert_eq([s.ship.specials, s.ship.invulnerable, s.ship.special_wait], [1, 30, 10])
+
+
+func test_it_needs_a_fresh_press_and_its_wait() -> void:
+	var s: Simulation = _bomber([SimFixture.entry(500, [128, 200])])
+	SimFixture.steps(s, 5, SimInput.SPECIAL)
+	assert_eq(s.ship.specials, 1, "held down, it goes off once")
+	s.step(0)
+	s.step(SimInput.SPECIAL)
+	assert_eq(s.ship.specials, 1, "a press inside its wait does nothing")
+	SimFixture.steps(s, 6)
+	s.step(SimInput.SPECIAL)
+	assert_eq(s.ship.specials, 0)
+
+
+func test_with_none_left_the_press_is_refused_and_nothing_happens() -> void:
+	var s: Simulation = _bomber([SimFixture.entry(1, [128, 200])], 0)
+	s.step(SimInput.SPECIAL)
+	assert_true(s.ship.special_denied)
+	assert_eq([s.events.size(), _hp(s), s.ship.invulnerable], [2, [2] as Array[int], 0])
+	s.step(0)
+	assert_false(s.ship.special_denied, "refused for that tick only")
+
+
+func test_a_hull_with_no_special_ignores_the_button() -> void:
+	var s: Simulation = SimFixture.sim([SimFixture.entry(500, [128, 200])])
+	s.step(SimInput.SPECIAL)
+	assert_eq([s.ship.specials, s.ship.special_denied, s.events.size()], [0, false, 1])
+
+
+func test_the_bomb_keeps_the_ship_safe_from_a_body_it_did_not_destroy() -> void:
+	var tough: Dictionary = SimFixture.entry(2, [128, 28])
+	tough["spawn"] = "tough"
+	var s: Simulation = _bomber([tough])
+	s.step(SimInput.SPECIAL)
+	SimFixture.steps(s, 20)
+	assert_eq(s.hits, 0)

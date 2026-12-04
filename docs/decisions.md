@@ -644,9 +644,50 @@ picks again on the page.**
 - His pad reports B and A swapped; its layout is taken from The Last Shogunate (`data/input/pad_bindings.json`
   there) into `data/input/pad_bindings.json` here.
 
-## 2026-12-04: Phase E: the second guns and the special (asked, not yet answered)
+## 2026-12-04: Phase E: the second guns, the special, and three notes on build 0B56BB6
 
 Page: "Chimera Wing: the second guns and the special" (https://claude.ai/artifact/JzXqx9oCZz1hE3K1mP45KX;
-description `tools/review/pages/phase-e-ship.json`). Asked: R1 the armor plate; G1 to G3 the second gun of the
-Fighter (proposed: gun pod), the Guardian (bomb shot) and the Battloid (canister shot); S1 to S4 the special
-(proposed: the bomb, 2 uses, 24 damage, safe for 45 ticks). His answers and his words go here.
+description `tools/review/pages/phase-e-ship.json`). His answers, as pasted:
+
+> R1: The armor plate is fine to start with
+> G0: (no choice yet)
+> G1: Gun pod
+> G2: Another (name it) | Try having the Guardian always do some kind of spread shot because the arms come out in
+> the form. This means the nose gun and each arm can shoot. The nose shoots straight and each arm shoots diagonal
+> where the angle can change depending on the gun. Try this with the spread helix wave. More powerful than the
+> spread but maybe has a longer cooldown but shoots faster. Future guns could be lightning and deadfire missles.
+> G3: Canister shot | Call it a shotgun
+> S1: The bomb
+> S2: 2
+> S3: 24: destroys ordinary planes, hurts heavy ones
+> S4: Safe for 45 ticks
+
+| What | His choice | As built |
+|---|---|---|
+| Armor | The plate is fine to start with | One plate, taken as a Battloid, mends in 600 ticks |
+| Fighter's second gun | Gun pod | `gunpod`: 3 rounds in a line, damage 3 each, wait 22 |
+| Guardian's guns, a new rule | Every Guardian gun is a spread: the nose fires straight and each arm fires on a diagonal, the angle set by the gun | Both Guardian guns fire from the nose and from 7 pixels either side; a test holds every Guardian gun to it |
+| Guardian's second gun | The helix wave in that layout: stronger than the spread, a longer wait, faster shots. A try | `helix`: three twisting pairs (nose, and arms at 20 degrees), 6 shots of damage 1, speed 6.5, wait 20. **Claude's reading** of "spread helix wave"; his to correct after flying it |
+| Battloid's second gun | Canister shot, called the shotgun | `shotgun`, shown as SHOTGUN: 8 pellets in a fixed fan, damage 2 each, gone after 16 ticks |
+| The special | The bomb; 2 uses; 24 damage; safe for 45 ticks | As chosen; 45 ticks before the next use |
+| Later Guardian guns | "lightning and deadfire missles" | Not built; listed in `docs/roadmap.md` (F15). "Deadfire" is recorded as he wrote it: ask what it means when those guns are designed |
+
+His notes on build 0B56BB6 (`Playtest Notes.md`), his words and what was done:
+
+> There shouldn't be tanks in space because or top-down views because they cannot be shot-down with the fighter.
+
+- **No ground targets in top-down stages.** The ground guns are out of `fixture_ship`, and a top-down stage that
+  spawns a ground enemy is a data fault. This replaces the design's rule that in top-down only ground-capable
+  bullets hit ground targets; the `ground` bullet field is removed. Ground targets remain a side-view matter.
+
+> The spread shot and laser seemed to go through one of the stronger enemies and then they died. Enemies need a
+> sound and visual indicator when they get hit so the player knows they are making progress to defeating them
+
+- **A hit that does not destroy shows and sounds:** a white spark where the shot met the target, and the `hit`
+  sound he approved in Phase B for exactly this. The spark is a plain block until effects have art.
+
+> When the player changes forms it should animate from the original form to the new form
+
+- **A change of form is shown over 12 ticks:** the old picture closes to a line and the new one opens. This is a
+  stand-in made by code from the two pictures; real in-between frames are art, made with the ship in Phase F and
+  his to approve. The play rule is unchanged: the form, its speed and its gun change at once.

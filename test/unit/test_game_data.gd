@@ -34,15 +34,35 @@ func test_the_three_forms_starting_numbers() -> void:
 		speeds.append(data.roles[form]["top_down"]["speed"])
 	assert_eq(speeds, [2.4, 1.8, 1.3], "the Fighter is fastest and the Battloid slowest")
 	assert_eq(data.loadout("chimera"), {"fighter": "twin", "guardian": "spread", "battloid": "laser"}, "the CHIMERA's own three")
+	assert_eq(data.hulls["chimera"]["guns"], {"fighter": ["twin", "gunpod"], "guardian": ["spread", "helix"], "battloid": ["laser", "shotgun"]},
+			"the owner's second guns, 2026-12-04")
+	assert_eq(data.hulls["chimera"]["special"], {"kind": "bomb", "uses": 2.0, "damage": 24.0, "safe_ticks": 45.0, "wait_ticks": 45.0},
+			"the owner's special, 2026-12-04")
+	assert_eq(data.guns["shotgun"]["name"], "SHOTGUN", "his name for the canister shot")
 	assert_eq(data.hulls["chimera"]["armor"], {"form": "battloid", "plates": 1.0, "mend_ticks": 600.0})
 	var per_hit: Array = []
 	for gun: String in ["spread", "twin", "laser"]:
 		per_hit.append(int(data.guns[gun]["top_down"]["bullets"][0]["damage"]))
 	assert_eq(per_hit, [1, 2, 8], "the Guardian much weaker per hit, the Battloid very strong")
 	assert_eq(int(data.enemies["fighter"]["hp"]), 4, "two bolts of the twin cannon")
-	assert_true(data.reaches_ground("spread", "top_down"))
-	assert_false(data.reaches_ground("twin", "top_down"))
-	assert_false(data.reaches_ground("laser", "top_down"))
+
+
+func test_every_guardian_gun_fires_straight_from_the_nose_and_outward_from_each_arm() -> void:
+	var data: SimData = DataLoader.stage_data("fixture_ship")
+	for gun: String in data.guns_of("chimera", "guardian"):
+		var seen: Dictionary = {}
+		for bullet: Dictionary in data.guns[gun]["top_down"]["bullets"]:
+			var side: int = signi(int(bullet["from"][0]))
+			assert_eq(signf(float(bullet["velocity"][0])), float(side), gun + ": the nose fires straight, an arm fires outward")
+			seen[side] = true
+		assert_eq(seen.size(), 3, gun + ": the nose and both arms")
+
+
+func test_no_top_down_stage_has_a_ground_enemy() -> void:
+	for id: String in _stage_ids():
+		var data: SimData = DataLoader.stage_data(id)
+		for entry: Dictionary in data.stage["timeline"]:
+			assert_eq(data.enemies[entry["spawn"]]["layer"], "air", "%s: %s" % [id, entry["spawn"]])
 
 
 func test_every_gun_the_chimera_lists_fires_the_volley_its_data_gives() -> void:
@@ -62,13 +82,12 @@ func test_every_gun_the_chimera_lists_fires_the_volley_its_data_gives() -> void:
 				assert_gt(bullet.y, sim.ship.y, gun + " fires forward")
 
 
-func test_the_ship_proving_stage_has_a_crowd_a_line_a_ground_gun_and_a_heavy_target() -> void:
+func test_the_ship_proving_stage_has_a_crowd_a_line_and_a_heavy_target() -> void:
 	var data: SimData = DataLoader.stage_data("fixture_ship")
 	var types: Dictionary = {}
 	for entry: Dictionary in data.stage["timeline"]:
 		types[entry["spawn"]] = true
-	assert_eq(types.keys(), ["fighter", "sam", "heavy"])
-	assert_eq(data.enemies["sam"]["layer"], "ground")
+	assert_eq(types.keys(), ["fighter", "heavy"])
 	assert_gte(int(data.enemies["heavy"]["hp"]), PolicyBot.HEAVY_HP)
 	assert_lte(SimStage.new(data.stage).total(), 40)
 

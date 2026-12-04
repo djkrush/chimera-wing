@@ -22,6 +22,14 @@ Add a rule when the owner states one; never drop one without him.
 - **Nothing is earned in flight:** no weapon levels or upgrades from pickups or kills. (owner, browser game M4;
   playtest note 23)
 - Every gun can be fired by holding the button down. (brief)
+- Every Guardian gun is a spread: the nose fires straight and each arm fires on a diagonal; the angle is the gun's.
+  (owner, 2026-12-04)
+- The Battloid is armored: one plate takes a hit in place of a shield and mends in 10 seconds. (owner, 2026-12-04)
+- One special, a bomb, two uses a mission: it clears enemy bullets, hurts everything on screen and keeps the ship
+  safe for 45 ticks. (owner, 2026-12-04)
+- A top-down stage has no ground targets: nothing there that a form cannot shoot. (owner, 2026-12-04)
+- A hit that does not destroy an enemy shows and sounds. (owner, 2026-12-04)
+- A change of form is animated. (owner, 2026-12-04)
 - The game is playable with a D-pad, A, B, Select and Start. (design)
 
 ## Enemies and bosses

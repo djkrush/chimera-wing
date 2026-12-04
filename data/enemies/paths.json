@@ -17,13 +17,6 @@
    -1.5
   ]
  },
- "ground_scroll": {
-  "curve": "line",
-  "velocity": [
-   0,
-   -0.6
-  ]
- },
  "slow_down": {
   "curve": "line",
   "velocity": [

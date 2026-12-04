@@ -90,3 +90,11 @@ func test_the_build_line_shown_on_pause_and_on_the_loadout_screen() -> void:
 	for line: String in [clean, dirty, "BUILD: FROM SOURCE", "BUILD: NO STAMP"]:
 		assert_eq(BitmapText.missing(line, chars), "", line)
 		assert_lte(line.length(), 32, line)
+
+
+func test_a_change_of_form_closes_the_old_picture_and_opens_the_new() -> void:
+	assert_eq(StageView.morph_step(12, "fighter", "guardian"), ["fighter", 1.0])
+	assert_eq(StageView.morph_step(9, "fighter", "guardian"), ["fighter", 0.5])
+	assert_eq(StageView.morph_step(6, "fighter", "guardian"), ["guardian", 0.0], "the turn: a line")
+	assert_eq(StageView.morph_step(3, "fighter", "guardian"), ["guardian", 0.5])
+	assert_eq(StageView.morph_step(1, "fighter", "guardian")[0], "guardian")

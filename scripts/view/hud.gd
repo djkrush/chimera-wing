@@ -11,10 +11,11 @@ const AGAIN: String = "PRESS FIRE"
 const FAULT: String = "DATA FAULT: SEE THE LOG"
 const SAVED: String = "RECORDING SAVED"
 const ARMOR: String = "ARMOR"
+const SPECIAL: String = "SPECIAL %d"
 const MENDING: String = "ARMOR IN %d"
 const FORMS: Dictionary = {"fighter": "FIGHTER", "guardian": "GUARDIAN", "battloid": "BATTLOID"}
 ## Every text the HUD can show, for the test that each fits the screen and the font.
-const TEXTS: Array[String] = [SHIELDS, PAUSE, CLEARED, FAILED, AGAIN, FAULT, SAVED, ARMOR, MENDING, "FIGHTER", "GUARDIAN", "BATTLOID"]
+const TEXTS: Array[String] = [SHIELDS, PAUSE, CLEARED, FAILED, AGAIN, FAULT, SAVED, ARMOR, MENDING, SPECIAL, "FIGHTER", "GUARDIAN", "BATTLOID"]
 
 var text: BitmapText = BitmapText.new()
 var sim: Simulation = null
@@ -61,6 +62,7 @@ func _draw() -> void:
 	text.draw(self, form_line(sim.ship.form, sim.gun_of(sim.ship.form), gun_names), 8, 210)
 	var plate: String = armor_line(sim.ship)
 	text.draw(self, plate, 248 - text.width(plate), 6)
+	text.draw(self, SPECIAL % sim.ship.specials, 8, 18)
 	if note_ticks > 0:
 		text.draw_centered(self, SAVED, 128, 206)
 	if sim.ended:

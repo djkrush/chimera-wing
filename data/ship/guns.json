@@ -48,8 +48,8 @@
    "bullets": [
     {
      "from": [
-      0,
-      6
+      -7,
+      2
      ],
      "velocity": [
       -1.091,
@@ -59,29 +59,27 @@
      "hit": [
       1,
       1
-     ],
-     "ground": true
+     ]
     },
     {
      "from": [
       0,
-      6
+      8
      ],
      "velocity": [
-      0.0,
-      5.0
+      0,
+      5
      ],
      "damage": 1,
      "hit": [
       1,
       1
-     ],
-     "ground": true
+     ]
     },
     {
      "from": [
-      0,
-      6
+      7,
+      2
      ],
      "velocity": [
       1.091,
@@ -91,8 +89,7 @@
      "hit": [
       1,
       1
-     ],
-     "ground": true
+     ]
     }
    ]
   }
@@ -119,6 +116,329 @@
       7
      ],
      "pierce": 3
+    }
+   ]
+  }
+ },
+ "gunpod": {
+  "name": "GUN POD",
+  "form": "fighter",
+  "top_down": {
+   "every": 22,
+   "cap": 9,
+   "bullets": [
+    {
+     "from": [
+      0,
+      6
+     ],
+     "velocity": [
+      0,
+      8
+     ],
+     "damage": 3,
+     "hit": [
+      1,
+      3
+     ]
+    },
+    {
+     "from": [
+      0,
+      13
+     ],
+     "velocity": [
+      0,
+      8
+     ],
+     "damage": 3,
+     "hit": [
+      1,
+      3
+     ]
+    },
+    {
+     "from": [
+      0,
+      20
+     ],
+     "velocity": [
+      0,
+      8
+     ],
+     "damage": 3,
+     "hit": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ },
+ "helix": {
+  "name": "HELIX WAVE",
+  "form": "guardian",
+  "top_down": {
+   "every": 20,
+   "cap": 12,
+   "bullets": [
+    {
+     "from": [
+      -7,
+      2
+     ],
+     "velocity": [
+      -2.229,
+      6.106
+     ],
+     "damage": 1,
+     "hit": [
+      2,
+      2
+     ],
+     "sway": [
+      6,
+      20,
+      0
+     ]
+    },
+    {
+     "from": [
+      -7,
+      2
+     ],
+     "velocity": [
+      -2.229,
+      6.106
+     ],
+     "damage": 1,
+     "hit": [
+      2,
+      2
+     ],
+     "sway": [
+      6,
+      20,
+      0.5
+     ]
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      0.0,
+      6.5
+     ],
+     "damage": 1,
+     "hit": [
+      2,
+      2
+     ],
+     "sway": [
+      6,
+      20,
+      0
+     ]
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      0.0,
+      6.5
+     ],
+     "damage": 1,
+     "hit": [
+      2,
+      2
+     ],
+     "sway": [
+      6,
+      20,
+      0.5
+     ]
+    },
+    {
+     "from": [
+      7,
+      2
+     ],
+     "velocity": [
+      2.229,
+      6.106
+     ],
+     "damage": 1,
+     "hit": [
+      2,
+      2
+     ],
+     "sway": [
+      6,
+      20,
+      0
+     ]
+    },
+    {
+     "from": [
+      7,
+      2
+     ],
+     "velocity": [
+      2.229,
+      6.106
+     ],
+     "damage": 1,
+     "hit": [
+      2,
+      2
+     ],
+     "sway": [
+      6,
+      20,
+      0.5
+     ]
+    }
+   ]
+  }
+ },
+ "shotgun": {
+  "name": "SHOTGUN",
+  "form": "battloid",
+  "top_down": {
+   "every": 20,
+   "cap": 24,
+   "bullets": [
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      -2.827,
+      5.853
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      -2.053,
+      6.167
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      -1.246,
+      6.379
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      -0.418,
+      6.487
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      0.418,
+      6.487
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      1.246,
+      6.379
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      2.053,
+      6.167
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
+    },
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      2.827,
+      5.853
+     ],
+     "damage": 2,
+     "hit": [
+      1,
+      1
+     ],
+     "life": 16
     }
    ]
   }

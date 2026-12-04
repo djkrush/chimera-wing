@@ -2,19 +2,25 @@ class_name PolicyBot
 extends RefCounted
 ## A simple player that sees only what a player could: the ship, the targets and the bullets. It steps away from
 ## whatever will touch it soon, otherwise lines up on the nearest target ahead, and holds fire. One tick in eight
-## it repeats its last input, as a hand would. It changes form by the role table: Guardian for a ground target or
-## a crowd, Battloid for a heavy target, otherwise Fighter. Its numbers are compared between builds, never read as
+## it repeats its last input, as a hand would. It changes form by the role table: Battloid for a heavy target,
+## Guardian for a crowd, otherwise Fighter. Down to its last shield with a hit coming, it uses the special. Its numbers are compared between builds, never read as
 ## a person's.
 
 const LOOK_AHEAD: int = 30
 const GROW: float = 3.0
 const HOME_FORWARD: float = 28.0
 const SLOPPY_ONE_IN: int = 8
-## The role table as the bot reads it: this many targets on the field are a crowd; this many hit points are heavy.
+## The role table as the bot reads it: this many targets on the field are a crowd; a target that started with
+## this many hit points is heavy, however hurt it is.
 const CROWD: int = 3
 const HEAVY_HP: int = 16
 ## Ticks it stays in a form before it will change again.
 const DWELL: int = 45
+## It uses the special when a hit is coming and it has this many shields or fewer.
+const SPECIAL_AT: int = 1
+## As a Battloid it closes to this far below a heavy target, and no further up the field than the limit.
+const CLOSE: float = 70.0
+const CLOSE_LIMIT: float = 120.0
 
 var rng: SimRng
 var last: int = 0
@@ -40,10 +46,13 @@ func next(sim: Simulation) -> int:
 			out |= SimInput.RIGHT
 		elif target != null and target.x - ship.x < -2.0:
 			out |= SimInput.LEFT
-	if ship.y > HOME_FORWARD + 2.0:
+	var home: float = home_row(sim)
+	if ship.y > home + 2.0:
 		out |= SimInput.DOWN
-	elif ship.y < HOME_FORWARD - 2.0:
+	elif ship.y < home - 2.0:
 		out |= SimInput.UP
+	if dodge != 0 and ship.shields <= SPECIAL_AT and ship.specials > 0 and not SimInput.held(last, SimInput.SPECIAL):
+		out |= SimInput.SPECIAL
 	_since_change += 1
 	var want: String = wanted_form(sim)
 	if want != ship.form and ship.forms.has(want) and _since_change >= DWELL and not SimInput.held(last, SimInput.TRANSFORM):
@@ -54,6 +63,17 @@ func next(sim: Simulation) -> int:
 	return out
 
 
+## The row the bot holds: its home row, or as a Battloid closing to CLOSE below a heavy target, since the Battloid's
+## job is focused fire and one of its guns is short-ranged.
+static func home_row(sim: Simulation) -> float:
+	if sim.ship.form != "battloid":
+		return HOME_FORWARD
+	for target: SimTarget in sim.targets.items:
+		if target.hp_max >= HEAVY_HP and target.y <= SimTopDown.FORWARD:
+			return clampf(target.y - CLOSE, HOME_FORWARD, CLOSE_LIMIT)
+	return HOME_FORWARD
+
+
 ## The form the role table calls for with what is on the field now.
 static func wanted_form(sim: Simulation) -> String:
 	var on_field: int = 0
@@ -61,10 +81,8 @@ static func wanted_form(sim: Simulation) -> String:
 	for target: SimTarget in sim.targets.items:
 		if target.y > SimTopDown.FORWARD:
 			continue
-		if target.layer == "ground":
-			return "guardian"
 		on_field += 1
-		heavy = heavy or target.hp >= HEAVY_HP
+		heavy = heavy or target.hp_max >= HEAVY_HP
 	if heavy:
 		return "battloid"
 	return "guardian" if on_field >= CROWD else "fighter"
