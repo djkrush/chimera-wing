@@ -458,6 +458,7 @@ APPROVED = {
     # piano_fm was in his first picks; on hearing it carry take C he said it "was definitely not approved": out.
     "Melody": ["grand", "vibes", "glock", "lead_saw", "lead_soft"],
     "Chords": ["grand", "pad_saw", "pad_warm", "sweep_soft"],
+    "Ambient layer": ["air", "choir_ah"],      # "Air and choir are approved for new songs" (2026-12-03)
     # He heard these only inside "Several together" and the snare card, and said of it "This is the quality I want".
     "Kick drum": ["kick_real", "kick_deep", "kick_dnb"],
     "Snare drum": ["snare_crisp", "snare_fat", "snare_clap", "snare_dnb", "snare_snip", "snare_click"],
@@ -467,7 +468,7 @@ APPROVED = {
 }
 # On trial: offered on the page that is with him now, and used in that page's takes beside their own audition
 # cards, so he hears them in a song. Never installed; each moves to APPROVED on his yes or is taken out.
-WAITING = ["air", "choir_ah"]
+WAITING = []
 OK = frozenset(n for group in APPROVED.values() for n in group)
 USABLE = OK | frozenset(WAITING)
 

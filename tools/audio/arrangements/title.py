@@ -3,7 +3,8 @@ work pretty well" and asked to have ported or remixed (2026-12-03).
 
 `title` is the port: the old song's own notes, bar for bar (D and C sharp, the climb through F sharp, the theme,
 the climb again), on approved instruments: strings on the warm pad, the choir, the offbeat piano riff, the bell
-shimmer, the sub and the lead. Its timpani and orchestra hit have no approved instrument and are left out.
+shimmer, the sub and the lead. Its timpani and orchestra hit have no approved instrument and are left out; a
+piano chord on the loop's first beat is added at the owner's word.
 The remixes are the same theme as an idea in the styles in use; the idea's answer is new (the old climb's tune
 does not fit under the theme's chords)."""
 from compose import *
@@ -144,6 +145,9 @@ def port() -> dict:
                               ("sub", "sub_round", dict(vol=0.5, gate=1)),
                               ("tune", "lead_soft", dict(vol=0.24, echo=0.4, verb=0.3, vib=0.006))):
         a.track(inst, lambda b, bars=OLD[name_]: bars[b.k], name=name_, **opts)
+    # "It should start with a piano hit to solidify the beginning and the loop" (the owner, 2026-12-03): the home
+    # chord, low and full, on the first beat of the loop; not in the old song.
+    a.track("grand", lambda b: "D2+D3+A3+D4+F#4:8 R:8" if b.k == 0 else None, name="hit", vol=0.45, verb=0.4, gate=1)
     return a.build()
 
 

@@ -15,6 +15,8 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 - **The main menu song and the jingles are chosen and installed too:** the browser game's title, ported onto
   approved instruments, and its own three jingles (he preferred them to new ones). Looping songs now start
   from silence and run into their loop; the mixing page loops without the small gap it had.
+- **Air and the choir are approved; drum and bass is retired.** The menu song has a piano hit on its first beat,
+  at Matt's word.
 - **With Matt, earlier:** [the main menu song](https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ) (the old title ported and remixed) and [the stage jingles](https://claude.ai/artifact/BhMpZAxM4NWDeCZQtgAMay).
 - **Matt's verdicts on the second mixer round:** six more candidates (24 in the vault: ambient 6, progressive 7,
   trance 5, techno 5, down-tempo 1); every breakbeat, down-tempo and drum and bass song of both rounds but one

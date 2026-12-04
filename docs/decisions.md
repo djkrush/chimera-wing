@@ -538,3 +538,13 @@ Done the same day:
 - **The jingles are the browser game's own** stage start, victory and game over (`data/audio/legacy/`, installed as
   `stage.ogg`, `victory.ogg`, `gameover.ogg`); the new ones are deleted.
 - The vault has 26 candidates (the title's progressive and trance remixes added).
+
+## 2026-12-03: Phase B, the menu song's start; air, choir; drum and bass
+
+> The menu song starts at the end of one chord and the the beginning of another. It should start with a piano
+> hit to solidify the beginning and the loop. Air and choir are approved for new songs. Drum and Bass is retired
+
+- A piano hit (the home chord on the grand piano) is on the first beat of the title's loop, on its own track
+  `hit`; installed, and with him to confirm (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ).
+- `air` and `choir_ah` are approved (`hifi.APPROVED`, "Ambient layer"). Nothing is on trial.
+- Drum and bass is retired, as breakbeat and down-tempo are.

@@ -1,16 +1,16 @@
 {
- "title": "Chimera Wing mixer: the main menu song, start and loop fixed",
+ "title": "Chimera Wing mixer: the main menu song with a piano hit",
  "choices": [
   "Use it for the main menu",
   "Rework",
   "Scrap"
  ],
- "intro": "You said the port should be the main menu but \"it starts with a clip. It needs to start smooth and loop smooth.\" I found two faults, both mine, and neither in the song.\n\n1. The mixer page. Its tracks are MP3 files, and MP3 decoding put a few hundredths of a second of silence at the front of every track, so every song on every mixer page had a small gap each time it looped. Songs that end on a kick hid it; this one, all held notes, did not. The page now finds the exact start of the loop and loops there.\n\n2. A looping file begins with the echo of its own end, so played from its first sample it starts with a click. The page now fades in over 3 hundredths of a second when you press play. In the game, every looping song is now installed as a first pass that starts from silence and then runs into the loop, so it starts clean with no fade.\n\nThe song's notes and instruments are unchanged. It is installed as the main menu; say if it still is not right and I take it out.\n\nI cannot hear. I checked the loop by numbers and that the page plays in Chrome. Nothing costs money.",
+ "intro": "You said the menu song \"starts at the end of one chord and the beginning of another. It should start with a piano hit to solidify the beginning and the loop.\"\n\nIt now has one: the home chord, low and full, on the grand piano on the first beat of the loop. It is on its own track, called hit, so you can set its level. Nothing else is changed.\n\nWhat you heard at the start is the end of the last chord still ringing when the loop comes round. In the game the song starts from silence the first time, so that only happens at the loop point, under the hit.\n\nIt is installed as the main menu with the hit. I cannot hear. Nothing costs money.",
  "songs": [
   {
    "song": "data/audio/songs/title.json",
    "heading": "The port",
-   "text": "The old title, 16 bars at 104 BPM, 37 seconds. Let it play past 0:37 to hear the loop point."
+   "text": "The old title, 16 bars at 104 BPM, 37 seconds, with the piano hit on the first beat. Let it play past 0:37 to hear the loop point."
   }
  ]
 }
