@@ -29,6 +29,8 @@ its twin cannon and destroys one kind of enemy. It is a first look, not a sign-o
   lists what a stage loads and, with `--approved-only`, fails on any placeholder.
 - **On screen:** the placeholder Fighter with its banking frames, the placeholder enemy, the approved font and
   sounds. Shots, explosions and the star backdrop are plain blocks and dots until their art exists.
+- **Controls, at Matt's word the same day:** on an SNES pad B fires and A is the special; his own pad, which
+  reports those two swapped, has its layout in `data/input/pad_bindings.json`.
 - **Upkeep on the way:** the converter no longer folds a dark navy into gray (the roadmap's listed fault).
 - **The phase plan**, `docs/designs/phase-d.md`. Engineering decisions: `docs/tech-design.md` section 16, D1 to D16.
 

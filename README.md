@@ -5,8 +5,8 @@ A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for
 
 The game is being rebuilt in Godot. What runs today (Phase D) is a proving stage, not a level: the CHIMERA
 Fighter flies and fires its twin cannon at one kind of enemy, on placeholder art, with stand-in blocks for shots
-and explosions. Controls: arrow keys or D-pad to move, Z or A to fire, Enter or Start to pause; C (change form)
-and X (special) do nothing until Phase E. The plan and what is waiting on you are in `docs/roadmap.md`.
+and explosions. Controls: arrow keys or D-pad to move, Z or the pad's B to fire, Enter or Start to pause; C or Select (change
+form) and X or the pad's A (special) do nothing until Phase E. The plan and what is waiting on you are in `docs/roadmap.md`.
 
 The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is
 `legacy/README.md`.

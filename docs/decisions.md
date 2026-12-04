@@ -633,3 +633,13 @@ the balance ($10.98) before the request; then the four RD Lite pictures were mad
 $10.78.** One request, one charge (the tool misread the service's first answer; the job was found and saved at no
 cost, nothing was sent twice). The four are on the page as takes 3a to 3d. **The route stays Blender unless he
 picks again on the page.**
+
+## 2026-12-04: Controls: B fires, A is the special
+
+> Change the controls for SNES controller. I want the B button to shoot the guns and the A button to use the
+> special weapon attack. The mappings for the inputs to the buttons are in The Last Shogunate project
+
+- On an SNES pad: **B fires, A is the special**, Select changes form, Start pauses, the D-pad moves. Keyboard
+  unchanged (Z fires, X special). This replaces the design's "A fire, B special".
+- His pad reports B and A swapped; its layout is taken from The Last Shogunate (`data/input/pad_bindings.json`
+  there) into `data/input/pad_bindings.json` here.

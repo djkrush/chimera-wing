@@ -29,7 +29,9 @@ decisions with his words, `docs/decisions.md` (a journal, grep it).
 - Screen **256 x 224**, square pixels, landscape, whole-number scaling, nearest filtering, pixel snap; window x4.
 - Play tick **60 a second, fixed**; every timing counts ticks. Physics interpolation off. Compatibility renderer.
 - Colors 15-bit; shading in 5-step ramps; no soft edges, gradients or partly transparent pixels.
-- Controls: D-pad, A (fire, Z), B (special, X), Select (change form, C), Start (pause, Enter). Nothing may need
+- Controls, on an SNES pad: D-pad, B (fire, Z), A (special, X), Select (change form, C), Start (pause, Enter).
+  Pad buttons are positions: SNES B, the bottom button, is Godot's `JOY_BUTTON_A`; a pad that reports them
+  wrongly gets a layout in `data/input/pad_bindings.json`. Nothing may need
   more buttons. Keyboard-only test keys: F (flag this moment in the journal), F9 (save a recording).
 - Caps: 100 player bullets, 200 enemy bullets, 40 targets, each in its own pool.
 - Godot 4.7.2 stable with its Windows export templates; GUT 9.7.1; Python 3 with numpy and Pillow; ffmpeg;

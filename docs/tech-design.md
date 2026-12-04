@@ -137,8 +137,8 @@ what in this section they change.
 | Button | Action | Keyboard |
 |---|---|---|
 | D-pad | Move | Arrow keys |
-| A | Fire (held down fires continuously) | Z |
-| B | Special | X |
+| B (the bottom button of an SNES pad) | Fire (held down fires continuously) | Z |
+| A (the right button) | Special | X |
 | Select | Change form: Fighter, Guardian, Battloid, then Fighter again | C |
 | Start | Pause | Enter |
 | (keyboard only, for testing) | Mark this moment in the journal; save a recording | F; F9 |
@@ -464,3 +464,4 @@ The plan is `docs/designs/phase-b.md`; its section 3 lists what in the design's 
 | D14 | Every fault in the data is found before a simulation is built (`SimData.problems`), as sentences; a stage with faulty data shows "DATA FAULT" and builds nothing | The design asked for data checks as tests; the same check at start-up means a bad edit cannot half-run |
 | D15 | The budget test (the tick under 2 ms with full pools) is not added yet | The Technical Plan runs it for a sign-off; Phase D has none. It arrives with Phase F's sign-off |
 | D16 | Upkeep: the converter now finds a picture's main colors by tint with the strongest channel divided out, among pixels whose strongest channel is 48 or more | The roadmap's listed fault (C18): a dark navy canopy joined the grays. A test holds a navy patch on gray to its own ramp |
+| D17 | Fire is SNES B and the special is SNES A (the owner, 2026-12-04; the design had them the other way). Pad buttons are bound by position, and a pad that reports the wrong positions gets its own layout by pad id in `data/input/pad_bindings.json`, applied when a pad connects. The owner's pad (it sends B and A swapped) is in that file, copied from The Last Shogunate's shipped layout | His word, and where he said the mapping was. Positions are what Godot reports; the first build already had fire on the bottom button by position, but his pad sends that button's number for A, so on his pad fire was on A |

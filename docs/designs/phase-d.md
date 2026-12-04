@@ -190,7 +190,7 @@ registry or from disk; with `--approved-only` (a sign-off) it also fails on any 
 | `scripts/logic/asset_map.gd` | Section 4 |
 | `scripts/bot/replay_bot.gd`, `scripts/bot/policy_bot.gd` | Section 6 |
 | `scripts/input/input_reader.gd` | The keyboard and pad as one input byte |
-| `scripts/autoload/input_setup.gd` | Defines the actions: arrows and D-pad, Z/A, X/B, C/Select, Enter/Start, F, F9 |
+| `scripts/autoload/input_setup.gd` | Defines the actions: arrows and D-pad, Z or SNES B (fire), X or SNES A (special), C or Select, Enter or Start, F, F9; per-pad layouts from `data/input/pad_bindings.json` (the owner, 2026-12-04) |
 | `scripts/autoload/settings.gd` | Where output goes (beside the program in a build, `tools/out/` from source), whether the journal is on, the looks random source's seed |
 | `scripts/autoload/play_journal.gd` | The journal: a thread writes JSON lines, each with the clock time, the tick, the event's name and its named fields; `start`, `quit`, `flag` |
 | `scripts/run/stage_runner.gd` | Owns one simulation. Each physics tick, unless paused: asks the input source for a byte, records it, steps, hands the new events to the drawing, the sound and the journal. F9 saves the recording |

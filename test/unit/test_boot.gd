@@ -34,6 +34,47 @@ func test_every_action_is_defined_with_its_keyboard_key() -> void:
 		assert_true(found, action + " has its key")
 
 
+const OWNERS_PAD: String = "0300c680790000001100000000000000"
+
+
+func test_on_an_snes_pad_b_fires_and_a_is_the_special() -> void:
+	# Godot names buttons by position: the bottom one (SNES B) is JOY_BUTTON_A, the right one (SNES A) JOY_BUTTON_B.
+	var none: Array[Dictionary] = []
+	assert_eq(InputSetup.pad_buttons("fire", none, {}), [[-1, JOY_BUTTON_A]] as Array[Array], "SNES B, the bottom button")
+	assert_eq(InputSetup.pad_buttons("special", none, {}), [[-1, JOY_BUTTON_B]] as Array[Array], "SNES A, the right button")
+	assert_eq(InputSetup.pad_buttons("transform", none, {}), [[-1, JOY_BUTTON_BACK]] as Array[Array], "Select")
+	assert_eq(InputSetup.pad_buttons("pause", none, {}), [[-1, JOY_BUTTON_START]] as Array[Array], "Start")
+	assert_eq(InputSetup.pad_buttons("flag", none, {}), [] as Array[Array], "keyboard only")
+
+
+func test_the_owners_pad_which_reports_b_and_a_swapped_has_its_own_layout() -> void:
+	var layouts: Dictionary = InputSetup.read_layouts(DataLoader.read(InputSetup.BINDINGS))
+	assert_true(layouts.has(OWNERS_PAD))
+	var pads: Array[Dictionary] = [{"device": 0, "id": OWNERS_PAD}, {"device": 1, "id": "some-other-pad"}]
+	assert_eq(InputSetup.pad_buttons("fire", pads, layouts), [[0, 1], [1, JOY_BUTTON_A]] as Array[Array],
+			"his pad sends button 1 for its B; any other pad keeps Godot's own position")
+	assert_eq(InputSetup.pad_buttons("special", pads, layouts), [[0, 0], [1, JOY_BUTTON_B]] as Array[Array])
+	assert_eq(InputSetup.pad_buttons("pause", pads, layouts), [[0, 6], [1, JOY_BUTTON_START]] as Array[Array])
+	assert_eq(InputSetup.pad_buttons("transform", pads, layouts), [[0, 4], [1, JOY_BUTTON_BACK]] as Array[Array])
+	assert_eq(InputSetup.pad_buttons("move_up", pads, layouts)[0], [0, 11])
+
+
+func test_a_layout_entry_that_is_not_a_button_is_left_out() -> void:
+	var layouts: Dictionary = InputSetup.read_layouts({"pads": {"p": {"bindings": {"a": "b3", "b": "+a5", "nonsense": "b1", "start": "bx"}}}})
+	assert_eq(layouts, {"p": {"a": 3}})
+
+
+func test_defining_for_a_plugged_in_pad_binds_its_own_buttons_to_that_pad() -> void:
+	var pads: Array[Dictionary] = [{"device": 0, "id": OWNERS_PAD}]
+	InputSetup.define(pads, InputSetup.read_layouts(DataLoader.read(InputSetup.BINDINGS)))
+	var found: Array = []
+	for event: InputEvent in InputMap.action_get_events("fire"):
+		if event is InputEventJoypadButton:
+			found.append([event.device, (event as InputEventJoypadButton).button_index])
+	InputSetup.define()
+	assert_eq(found, [[0, 1]])
+
+
 func test_the_pad_needs_only_the_dpad_and_four_buttons() -> void:
 	var buttons: Dictionary = {}
 	for action: String in InputMap.get_actions():
@@ -42,7 +83,7 @@ func test_the_pad_needs_only_the_dpad_and_four_buttons() -> void:
 		for event: InputEvent in InputMap.action_get_events(action):
 			if event is InputEventJoypadButton:
 				buttons[(event as InputEventJoypadButton).button_index] = true
-	assert_eq(buttons.size(), 8, "four directions, A, B, Select, Start")
+	assert_eq(buttons.size(), 8, "four directions, B, A, Select, Start")
 
 
 func test_the_input_reader_maps_actions_to_the_records_bits() -> void:
