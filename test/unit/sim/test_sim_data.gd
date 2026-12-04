@@ -66,6 +66,7 @@ func test_bullet_faults() -> void:
 			PackedStringArray(["gun twin: a bullet has no field homing"]))
 	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["ground"] = true).size(), 1, "a field the game once had")
 	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["pierce"] = 0).size(), 1)
+	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["scatter"] = 0).size(), 1)
 	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["life"] = 0).size(), 1)
 	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["blast"] = {"radius": 0, "damage": 1}).size(), 1)
 	assert_eq(_faults(func(d: SimData) -> void: d.guns["twin"]["top_down"]["bullets"][0]["blast"] = {"radius": 9}).size(), 1)

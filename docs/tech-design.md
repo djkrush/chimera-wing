@@ -123,7 +123,7 @@ what in this section they change.
 | Battloid | Slow, armored, very strong focused fire: for boss parts | Slow, armored, very strong focused fire: for boss parts |
 
 *   **Guns.** The ship starts with the CHIMERA's own three from the browser game: twin cannon (Fighter),
-    spread shot (Guardian) and laser (Battloid), and the owner's second for each (2026-12-04): gun pod, helix
+    spread shot (Guardian) and laser (Battloid), and the owner's second for each (2026-12-04): vulcan (the gun pod was tried and dropped), helix
     wave and shotgun, so the hangar has a choice of two per form, all owned from the start. Every Guardian gun
     fires straight from the nose and on a diagonal from each arm. Until the hangar exists, the
     proving-ground list has a switch per form that picks which of the two a stage is flown with.
@@ -481,7 +481,7 @@ The plan is `docs/designs/phase-e.md`. What is the owner's (the second guns, the
 | E2 | The laser does 8, where the browser game's did 1.2 against the twin's 1 | There the Battloid's gun was weaker than the Fighter's; the owner's rule is that the Battloid is very strong. A starting number, his to tune by play |
 | E3 | "Armored" is one plate that takes a hit as a Battloid and mends 600 ticks later; the ship is not thrown out of the form. A hit a plate takes is an `armor` event and is not counted in `hits` | The browser game's rule threw the ship out of the form and locked it, which is the silencing mechanic he put off to Phase L. Shown to him on the Phase E page with the other choices |
 | E4 | Changing form is at once, and the gun's wait belongs to the ship, not the form | Phase D's rule, kept: with one wait, changing form cannot fire a second gun early. The browser game's 14 slowed, silent ticks are left out until he has flown the plain rule |
-| E5 | A bullet's behaviors are optional fields on the bullet (`pierce`, `life`, `blast`, `sway`); a fan is written out as its bullets. `homing` and a gun-level `beam` are fixed as formats and built only if a picked gun needs them. An unknown field is a data fault | One bullet type and one hit loop serve every gun; data that names a behavior the game lacks cannot half-work |
+| E5 | A bullet's behaviors are optional fields on the bullet (`pierce`, `life`, `blast`, `sway`, and from E22 `scatter`); a fan is written out as its bullets. `homing` and a gun-level `beam` are fixed as formats and built only if a picked gun needs them. An unknown field is a data fault | One bullet type and one hit loop serve every gun; data that names a behavior the game lacks cannot half-work |
 | E6 | A blast tests the nearest point of a target's box against its radius, and goes off when its bullet ends on a target or by its `life`, never when the bullet leaves the field | The game's own collision code, boxes and one circle; a bomb flown off screen should do nothing |
 | E7 | Withdrawn the same day: the `ground` bullet field and its rules, built from the design's "ground-capable" rule | The owner: no ground targets in top-down. See E15 |
 | E8 | Withdrawn with E7: the check that a ground enemy is in reach of some form | |
@@ -498,3 +498,5 @@ The plan is `docs/designs/phase-e.md`. What is the owner's (the second guns, the
 | E19 | The Guardian rule is held by a test on the data: every Guardian gun has a bullet from the nose flying straight and bullets from each side flying outward | A later gun cannot quietly break his rule |
 | E20 | A target keeps the hit points it spawned with (`hp_max`) | The bot must still treat a nearly destroyed heavy as heavy; a hit-point bar will need it in Phase F |
 | E21 | The build stamp ignores `Playtest Notes.md` when it judges uncommitted changes, and each build adds its heading to that file; the build number is shown under PAUSE and on the loadout screen | His two requests of the day; his notes must not mark every build as changed |
+| E22 | `scatter` on a bullet: radians either side of its line, drawn in thousandths from the play random source, one draw a round | The vulcan's stream. The play source keeps a recording exact; a gun with no scatter draws nothing, so other guns' recordings do not move |
+| E23 | The gun's sound plays at most once in 6 ticks | The vulcan fires 20 rounds a second; the browser game also skipped shots' sounds for it |

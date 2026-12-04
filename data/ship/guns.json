@@ -39,11 +39,37 @@
    ]
   }
  },
+ "vulcan": {
+  "name": "VULCAN",
+  "form": "fighter",
+  "top_down": {
+   "every": 3,
+   "cap": 16,
+   "bullets": [
+    {
+     "from": [
+      0,
+      6
+     ],
+     "velocity": [
+      0,
+      7
+     ],
+     "damage": 1,
+     "hit": [
+      1,
+      2
+     ],
+     "scatter": 0.07
+    }
+   ]
+  }
+ },
  "spread": {
   "name": "3-WAY SPREAD",
   "form": "guardian",
   "top_down": {
-   "every": 15,
+   "every": 10,
    "cap": 10,
    "bullets": [
     {
@@ -94,92 +120,11 @@
    ]
   }
  },
- "laser": {
-  "name": "PIERCING LASER",
-  "form": "battloid",
-  "top_down": {
-   "every": 14,
-   "cap": 4,
-   "bullets": [
-    {
-     "from": [
-      0,
-      8
-     ],
-     "velocity": [
-      0,
-      9
-     ],
-     "damage": 8,
-     "hit": [
-      1,
-      7
-     ],
-     "pierce": 3
-    }
-   ]
-  }
- },
- "gunpod": {
-  "name": "GUN POD",
-  "form": "fighter",
-  "top_down": {
-   "every": 22,
-   "cap": 9,
-   "bullets": [
-    {
-     "from": [
-      0,
-      6
-     ],
-     "velocity": [
-      0,
-      8
-     ],
-     "damage": 3,
-     "hit": [
-      1,
-      3
-     ]
-    },
-    {
-     "from": [
-      0,
-      13
-     ],
-     "velocity": [
-      0,
-      8
-     ],
-     "damage": 3,
-     "hit": [
-      1,
-      3
-     ]
-    },
-    {
-     "from": [
-      0,
-      20
-     ],
-     "velocity": [
-      0,
-      8
-     ],
-     "damage": 3,
-     "hit": [
-      1,
-      3
-     ]
-    }
-   ]
-  }
- },
  "helix": {
   "name": "HELIX WAVE",
   "form": "guardian",
   "top_down": {
-   "every": 20,
+   "every": 16,
    "cap": 12,
    "bullets": [
     {
@@ -305,6 +250,32 @@
    ]
   }
  },
+ "laser": {
+  "name": "PIERCING LASER",
+  "form": "battloid",
+  "top_down": {
+   "every": 14,
+   "cap": 4,
+   "bullets": [
+    {
+     "from": [
+      0,
+      8
+     ],
+     "velocity": [
+      0,
+      9
+     ],
+     "damage": 8,
+     "hit": [
+      1,
+      7
+     ],
+     "pierce": 3
+    }
+   ]
+  }
+ },
  "shotgun": {
   "name": "SHOTGUN",
   "form": "battloid",
@@ -321,12 +292,12 @@
       -2.827,
       5.853
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     },
     {
      "from": [
@@ -337,12 +308,12 @@
       -2.053,
       6.167
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     },
     {
      "from": [
@@ -353,12 +324,12 @@
       -1.246,
       6.379
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     },
     {
      "from": [
@@ -369,12 +340,12 @@
       -0.418,
       6.487
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     },
     {
      "from": [
@@ -385,12 +356,12 @@
       0.418,
       6.487
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     },
     {
      "from": [
@@ -401,12 +372,12 @@
       1.246,
       6.379
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     },
     {
      "from": [
@@ -417,12 +388,12 @@
       2.053,
       6.167
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     },
     {
      "from": [
@@ -433,12 +404,12 @@
       2.827,
       5.853
      ],
-     "damage": 2,
+     "damage": 3,
      "hit": [
       1,
       1
      ],
-     "life": 16
+     "life": 20
     }
    ]
   }

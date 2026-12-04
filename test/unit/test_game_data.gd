@@ -34,7 +34,7 @@ func test_the_three_forms_starting_numbers() -> void:
 		speeds.append(data.roles[form]["top_down"]["speed"])
 	assert_eq(speeds, [2.4, 1.8, 1.3], "the Fighter is fastest and the Battloid slowest")
 	assert_eq(data.loadout("chimera"), {"fighter": "twin", "guardian": "spread", "battloid": "laser"}, "the CHIMERA's own three")
-	assert_eq(data.hulls["chimera"]["guns"], {"fighter": ["twin", "gunpod"], "guardian": ["spread", "helix"], "battloid": ["laser", "shotgun"]},
+	assert_eq(data.hulls["chimera"]["guns"], {"fighter": ["twin", "vulcan"], "guardian": ["spread", "helix"], "battloid": ["laser", "shotgun"]},
 			"the owner's second guns, 2026-12-04")
 	assert_eq(data.hulls["chimera"]["special"], {"kind": "bomb", "uses": 2.0, "damage": 24.0, "safe_ticks": 45.0, "wait_ticks": 45.0},
 			"the owner's special, 2026-12-04")

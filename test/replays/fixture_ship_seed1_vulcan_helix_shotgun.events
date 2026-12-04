@@ -1,0 +1,76 @@
+0 stage_start fixture_ship top_down 1 chimera vulcan helix shotgun 3
+60 state 4283899417 128 28 9 0 0
+90 spawn fighter 40 236
+110 spawn fighter 84 236
+120 state 3048316442 94 28 9 0 2
+130 spawn fighter 128 236
+142 form guardian
+149 kill fighter vulcan
+150 spawn fighter 172 236
+170 spawn fighter 216 236
+180 state 3519656371 143 28 12 1 4
+239 kill fighter helix
+240 state 3519656371 103 28 10 5 3
+264 kill fighter helix
+265 form battloid
+267 form fighter
+300 state 703511808 100 28 10 7 2
+343 hit aim fighter 2
+360 state 3935634630 143 28 10 2 1
+420 spawn fighter 128 236
+420 state 4269947146 234 28 10 3 2
+434 spawn fighter 128 236
+448 spawn fighter 128 236
+456 form guardian
+462 spawn fighter 128 236
+476 spawn fighter 128 236
+480 state 212436567 129 28 11 0 5
+499 kill fighter helix
+528 kill fighter helix
+540 state 212436567 140 28 10 4 3
+600 state 212436567 176 28 11 5 3
+617 form battloid
+620 form fighter
+646 hit aim fighter 1
+647 special 1 1 0
+660 state 615260890 233 28 9 0 0
+720 state 293065209 233 28 9 0 0
+760 spawn fighter 216 236
+769 kill fighter vulcan
+780 spawn fighter 172 236
+780 state 1521926548 226 28 9 0 1
+800 spawn fighter 128 236
+819 kill fighter vulcan
+820 spawn fighter 84 236
+840 state 2669008679 149 28 9 1 2
+897 kill fighter vulcan
+900 state 3268050439 98 28 5 2 1
+900 sum 611 284 5 313 8 2 18
+960 state 2879626729 103 28 8 3 1
+968 kill fighter vulcan
+1000 spawn heavy 128 236
+1020 state 3017013542 127 28 8 0 1
+1040 form guardian
+1043 form battloid
+1080 state 592129226 127 76 8 1 1
+1102 special 0 1 1
+1109 kill heavy shotgun
+1110 form fighter
+1140 state 3664697062 127 39 7 0 0
+1200 state 1089262576 127 30 10 0 0
+1260 state 3453223750 127 30 10 0 0
+1300 spawn fighter 60 236
+1320 state 3499591674 79 30 10 0 1
+1324 spawn fighter 106 236
+1348 spawn fighter 152 236
+1351 kill fighter vulcan
+1372 spawn fighter 198 236
+1380 form guardian
+1380 state 1378314662 106 30 15 0 3
+1382 kill fighter vulcan
+1423 kill fighter helix
+1430 form battloid
+1433 form fighter
+1440 state 1378314662 184 30 8 2 1
+1442 kill fighter helix
+1442 stage_end cleared 1442 2 14 19

@@ -17,8 +17,8 @@ class MakeReplays(unittest.TestCase):
         self.assertEqual(cmd[6:], ["--", "--stage", "fixture_min", "--seed", "2", "--out", "out", "--name", "fixture_min_seed2"])
 
     def test_guns_other_than_the_first_are_passed_on_and_named_in_the_file(self) -> None:
-        cmd = mr.command("godot", "fixture_ship", 1, Path("out"), "gunpod,bomb,canister")
-        self.assertEqual(cmd[-4:], ["--name", "fixture_ship_seed1_gunpod_bomb_canister", "--guns", "gunpod,bomb,canister"])
+        cmd = mr.command("godot", "fixture_ship", 1, Path("out"), "vulcan,helix,shotgun")
+        self.assertEqual(cmd[-4:], ["--name", "fixture_ship_seed1_vulcan_helix_shotgun", "--guns", "vulcan,helix,shotgun"])
 
     def test_every_listed_recording_is_stored_with_its_event_list(self) -> None:
         for stage, seed, guns in mr.REPLAYS:

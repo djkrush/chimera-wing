@@ -691,3 +691,16 @@ His notes on build 0B56BB6 (`Playtest Notes.md`), his words and what was done:
 - **A change of form is shown over 12 ticks:** the old picture closes to a line and the new one opens. This is a
   stand-in made by code from the two pictures; real in-between frames are art, made with the ship in Phase F and
   his to approve. The play rule is unchanged: the form, its speed and its gun change at once.
+
+## 2026-12-04: his notes on build 1B680DD: the vulcan, a stronger spread and shotgun
+
+> I don't like the gun pod. Try the vulcan instead.
+> The spread shot is too weak.
+> The shotgun is too weak.
+
+| Note | Done |
+|---|---|
+| The gun pod | Removed. The Fighter's second gun is the **vulcan**: one weak round (damage 1) every 3 ticks at speed 7 with a small scatter, up to 16 on screen. A try, at his word |
+| The spread | Its wait is 10 ticks (was 15): half again as much fire. Per hit it stays 1, his rule that the Guardian is much weaker per hit |
+| The shotgun | Each pellet does 3 (was 2) and flies 20 ticks, 130 pixels (was 16, 104) |
+| The helix wave (Claude's change, to keep his "more powerful than the spread") | Its wait is 16 (was 20), so it still out-fires the faster spread |

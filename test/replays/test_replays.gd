@@ -44,7 +44,7 @@ func test_the_stored_runs_of_the_ship_stage_use_all_three_forms_all_six_guns_and
 			elif event.get("name", "") == "special":
 				seen["special"] = true
 	for wanted: String in ["form guardian", "form battloid", "form fighter", "kill by twin", "kill by spread", "kill by laser",
-			"kill by gunpod", "kill by helix", "kill by shotgun", "special"]:
+			"kill by vulcan", "kill by helix", "kill by shotgun", "special"]:
 		assert_true(seen.has(wanted), wanted)
 
 

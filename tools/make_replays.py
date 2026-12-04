@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import godot_path
 
 # (stage, seed, guns): guns is "" for each form's first gun, or "<fighter's>,<guardian's>,<battloid's>".
-SECOND_GUNS = "gunpod,helix,shotgun"
+SECOND_GUNS = "vulcan,helix,shotgun"
 REPLAYS: tuple[tuple[str, int, str], ...] = (tuple((stage, seed, "") for stage in ("fixture_min", "fixture_ship") for seed in (1, 2, 3))
                                              + tuple(("fixture_ship", seed, SECOND_GUNS) for seed in (1, 2, 3)))
 STORE = ROOT / "test/replays"

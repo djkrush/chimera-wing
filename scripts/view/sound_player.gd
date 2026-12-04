@@ -4,10 +4,13 @@ extends Node
 ## change of form, failure). It reads; it never changes play.
 
 const VOICES: int = 6
+## The fewest ticks between two plays of the gun's sound, so a fast gun does not play it twenty times a second.
+const GUN_GAP: int = 6
 
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
 var _next: int = 0
+var _gun_at: int = -GUN_GAP
 
 
 func setup(map: Dictionary) -> void:
@@ -32,7 +35,8 @@ func play(key: String) -> void:
 
 ## After a tick: the gun, then each new event that has a sound.
 func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> void:
-	if sim.ship.fired:
+	if sim.ship.fired and sim.tick - _gun_at >= GUN_GAP:
+		_gun_at = sim.tick
 		play("gun:" + gun)
 	if not sim.struck.is_empty():
 		play("event:struck")

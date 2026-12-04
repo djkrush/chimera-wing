@@ -220,3 +220,6 @@ Changed from this plan:
 - **No ground targets in top-down** (his note on build 0B56BB6): the `ground` field of section 5 and the ground
   guns of `fixture_ship` are removed, and a top-down stage with a ground enemy is a data fault.
 - **A hit shows and sounds; a change of form is animated** (his notes): tech design E17 and E18.
+- **After build 1B680DD** (his notes): the gun pod is out and the vulcan is the Fighter's second gun (one round of
+  damage 1 every 3 ticks, speed 7, `scatter` 0.07, cap 16); the spread's wait is 10; a shotgun pellet does 3 and
+  lasts 20 ticks; the helix wave's wait is 16.

@@ -7,7 +7,7 @@ extends RefCounted
 const FORMS: Array[String] = ["fighter", "guardian", "battloid"]
 const MODES: Array[String] = ["top_down"]
 const LAYERS: Array[String] = ["air", "ground"]
-const BULLET_FIELDS: Array[String] = ["from", "velocity", "damage", "hit", "pierce", "life", "blast", "sway"]
+const BULLET_FIELDS: Array[String] = ["from", "velocity", "damage", "hit", "scatter", "pierce", "life", "blast", "sway"]
 
 var hulls: Dictionary = {}
 var roles: Dictionary = {}
@@ -70,6 +70,8 @@ static func bullet_problems(gun_id: String, bullet: Dictionary) -> PackedStringA
 			out.append("gun %s: a bullet has no field %s" % [gun_id, key])
 	if int(bullet.get("life", 1)) < 1 or int(bullet.get("pierce", 1)) < 1:
 		out.append("gun %s: life and pierce must be 1 or more" % gun_id)
+	if bullet.has("scatter") and float(bullet["scatter"]) <= 0.0:
+		out.append("gun %s: scatter is radians either side, above zero" % gun_id)
 	if bullet.has("blast"):
 		var blast: Variant = bullet["blast"]
 		if not (blast is Dictionary) or float((blast as Dictionary).get("radius", 0)) <= 0.0 or int((blast as Dictionary).get("damage", 0)) < 1:

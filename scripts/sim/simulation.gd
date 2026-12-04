@@ -228,6 +228,13 @@ func _fire_gun() -> void:
 			bullet.sway = float(sway[0])
 			bullet.sway_ticks = int(sway[1])
 			bullet.sway_start = float(sway[2])
+		var scatter: float = float(shot.get("scatter", 0))
+		if scatter > 0.0:
+			# An angle either side of the bullet's line, in thousandths of the scatter, from the play random source.
+			var angle: float = (rng.below(2001) - 1000) / 1000.0 * scatter
+			var turned_x: float = bullet.vx * cos(angle) + bullet.vy * sin(angle)
+			bullet.vy = bullet.vy * cos(angle) - bullet.vx * sin(angle)
+			bullet.vx = turned_x
 		bullet.launch()
 		if player_bullets.add(bullet):
 			shots += 1

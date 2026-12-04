@@ -1,0 +1,79 @@
+0 stage_start fixture_ship top_down 3 chimera vulcan helix shotgun 3
+60 state 3477245826 128 28 9 0 0
+90 spawn fighter 40 236
+110 spawn fighter 84 236
+120 state 83970207 94 28 9 0 2
+130 spawn fighter 128 236
+143 form guardian
+150 spawn fighter 172 236
+154 kill fighter vulcan
+170 spawn fighter 216 236
+180 state 1450119808 141 28 12 2 4
+240 state 1450119808 90 28 6 4 4
+242 kill fighter helix
+253 kill fighter helix
+254 form battloid
+256 form fighter
+263 kill fighter vulcan
+300 state 1261612828 64 28 9 4 1
+360 state 4088655134 74 28 9 2 1
+420 spawn fighter 128 236
+420 state 2135626679 83 28 9 2 2
+434 spawn fighter 128 236
+448 spawn fighter 128 236
+456 form guardian
+462 spawn fighter 128 236
+476 spawn fighter 128 236
+480 hit aim guardian 2
+480 state 2195629769 29 28 11 0 5
+540 kill fighter helix
+540 state 2195629769 115 28 8 5 4
+592 hit aim guardian 1
+593 kill fighter special
+593 kill fighter special
+593 kill fighter special
+593 special 1 6 3
+594 form battloid
+596 form fighter
+600 state 2195629769 92 28 8 0 1
+660 state 2769302959 92 28 9 0 0
+720 state 1692885085 92 28 9 0 0
+760 spawn fighter 216 236
+780 spawn fighter 172 236
+780 state 2406572453 140 28 9 0 2
+800 spawn fighter 128 236
+812 form guardian
+820 spawn fighter 84 236
+829 kill fighter vulcan
+840 state 200673976 197 28 8 2 3
+851 kill fighter helix
+858 kill fighter helix
+861 form battloid
+863 form fighter
+900 state 1319286038 96 28 9 3 1
+900 sum 596 298 6 314 11 2 18
+960 state 3702952504 106 28 10 2 1
+969 kill fighter vulcan
+1000 spawn heavy 128 236
+1020 state 3740515816 128 28 9 0 1
+1040 form guardian
+1042 form battloid
+1080 state 3582557582 128 77 8 1 1
+1097 kill heavy special
+1097 special 0 1 1
+1099 form fighter
+1140 state 1885058712 125 29 8 0 0
+1200 state 883276862 125 29 9 0 0
+1260 state 179651875 125 29 9 0 0
+1300 spawn fighter 60 236
+1320 state 3717170838 77 29 9 0 1
+1324 spawn fighter 106 236
+1339 kill fighter vulcan
+1348 spawn fighter 152 236
+1354 kill fighter vulcan
+1372 spawn fighter 198 236
+1380 state 1009588684 123 29 9 0 2
+1412 kill fighter vulcan
+1440 state 1729061366 197 29 9 1 1
+1451 kill fighter vulcan
+1451 stage_end cleared 1451 2 17 19

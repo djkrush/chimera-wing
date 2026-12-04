@@ -17,7 +17,9 @@ stage, `fixture_ship`, after a LOADOUT screen that picks each form's gun.
   3. Unit tests pass: yes; the full suite ends RESULT: PASS.
 - **Forms:** Fighter (fast, small), Guardian (spread from the nose and both arms), Battloid (slow, one armor plate
   that takes a hit and mends in 10 seconds). Select changes form; the change is drawn over 12 ticks.
-- **Guns:** twin cannon and gun pod; 3-way spread and helix wave; piercing laser and shotgun. Damage is on a
+- **Guns:** twin cannon and vulcan (the gun pod was tried in build 1B680DD and dropped at his word); 3-way spread
+  and helix wave; piercing laser and shotgun. After his notes on that build the spread fires half again as fast
+  and the shotgun hits harder and reaches further. Damage is on a
   doubled scale (the plain enemy has 4 hit points).
 - **The special:** a bomb, two uses a mission: every enemy bullet removed, 24 to everything on screen, the ship
   safe for 45 ticks.

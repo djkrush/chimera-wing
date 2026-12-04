@@ -275,3 +275,26 @@ func test_the_bomb_keeps_the_ship_safe_from_a_body_it_did_not_destroy() -> void:
 	s.step(SimInput.SPECIAL)
 	SimFixture.steps(s, 20)
 	assert_eq(s.hits, 0)
+
+
+# ---- scatter
+
+func test_a_scattered_round_leaves_at_its_speed_within_its_angle_and_draws_from_the_play_source() -> void:
+	var s: Simulation = _sim({"scatter": 0.1, "velocity": [0, 7]}, [SimFixture.entry(500, [128, 200])])
+	var before: int = s.rng.state
+	s.step(FIRE)
+	var bullet: SimBullet = s.player_bullets.items[0]
+	assert_ne(s.rng.state, before, "one draw a round")
+	assert_almost_eq(sqrt(bullet.vx * bullet.vx + bullet.vy * bullet.vy), 7.0, 0.0001)
+	assert_lte(absf(atan2(bullet.vx, bullet.vy)), 0.1001)
+	assert_ne(bullet.vx, 0.0)
+	var again: Simulation = _sim({"scatter": 0.1, "velocity": [0, 7]}, [SimFixture.entry(500, [128, 200])])
+	again.step(FIRE)
+	assert_eq((again.player_bullets.items[0] as SimBullet).vx, bullet.vx, "the same seed scatters the same way")
+
+
+func test_a_round_with_no_scatter_draws_nothing() -> void:
+	var s: Simulation = _sim({}, [SimFixture.entry(500, [128, 200])])
+	var before: int = s.rng.state
+	s.step(FIRE)
+	assert_eq(s.rng.state, before)

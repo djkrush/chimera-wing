@@ -8,68 +8,76 @@
 147 kill fighter twin
 150 spawn fighter 172 236
 170 spawn fighter 216 236
-180 state 3819972634 141 28 8 1 4
-225 kill fighter spread
-240 state 3819972634 78 28 7 5 3
-269 kill fighter spread
-270 form battloid
-272 form fighter
-300 state 3819972634 95 28 7 6 2
-360 state 3819972634 56 28 6 5 2
+180 state 3819972634 141 28 11 1 4
+231 kill fighter spread
+240 state 3819972634 110 28 10 5 3
+253 kill fighter spread
+254 form battloid
+256 form fighter
+261 hit aim fighter 2
+300 state 3819972634 126 28 6 6 2
+348 kill fighter twin
+360 state 3819972634 220 28 6 3 0
 420 spawn fighter 128 236
-420 state 818967331 23 28 6 3 2
-429 hit aim fighter 2
+420 state 818967331 232 28 6 1 1
+431 hit aim fighter 1
 434 spawn fighter 128 236
 448 spawn fighter 128 236
 456 form guardian
 462 spawn fighter 128 236
 476 spawn fighter 128 236
-480 state 1384496955 41 28 8 1 5
-540 state 1384496955 113 28 6 5 5
-600 state 1384496955 66 28 8 7 4
-619 form battloid
-621 form fighter
-660 state 1384496955 22 28 6 4 0
-720 state 1384496955 24 28 6 0 0
+480 state 1384496955 131 28 11 0 5
+516 kill fighter spread
+518 kill fighter special
+518 kill fighter special
+518 kill fighter special
+518 kill fighter special
+518 special 1 4 4
+519 form battloid
+521 form fighter
+540 state 1384496955 131 28 9 0 0
+600 state 1384496955 131 28 6 0 0
+660 state 1384496955 131 28 6 0 0
+720 state 1384496955 131 28 6 0 0
 760 spawn fighter 216 236
 780 spawn fighter 172 236
-780 state 4285479485 72 28 6 0 2
+780 state 4285479485 179 28 6 0 2
 800 spawn fighter 128 236
 812 form guardian
 820 spawn fighter 84 236
-840 state 3157281828 150 28 6 1 4
-900 state 3157281828 105 28 6 5 4
-900 sum 516 380 4 170 3 1 17
-905 kill fighter spread
-960 state 3157281828 82 28 5 6 3
+823 kill fighter twin
+840 state 3157281828 196 28 9 1 3
+848 kill fighter spread
+859 form battloid
+861 form fighter
+900 state 3157281828 107 28 6 3 2
+900 sum 672 222 6 187 11 2 17
+948 kill fighter twin
+958 kill fighter special
+958 special 0 3 1
+960 state 3157281828 134 28 5 0 0
 1000 spawn heavy 128 236
-1014 form battloid
-1016 form fighter
-1020 state 52840766 37 28 6 3 3
-1054 hit aim fighter 1
-1055 kill fighter special
-1055 special 1 3 2
-1068 form guardian
-1070 form battloid
-1080 state 52840766 72 41 5 0 1
-1135 kill heavy special
-1135 special 0 1 1
-1136 form fighter
-1140 state 52840766 128 100 1 0 0
-1200 state 52840766 128 28 6 0 0
-1260 state 52840766 128 28 6 0 0
+1020 state 52840766 129 28 6 0 1
+1040 form guardian
+1042 form battloid
+1080 state 52840766 129 77 1 1 1
+1085 kill heavy laser
+1093 form fighter
+1140 state 52840766 138 29 6 1 0
+1200 state 52840766 138 29 6 0 0
+1260 state 52840766 138 29 6 0 0
 1300 spawn fighter 60 236
-1320 state 2319215614 80 28 6 0 1
+1320 state 2319215614 90 29 6 0 1
 1324 spawn fighter 106 236
 1348 spawn fighter 152 236
-1355 kill fighter twin
+1356 form guardian
+1358 kill fighter twin
 1372 spawn fighter 198 236
-1380 form guardian
-1380 state 444256053 106 28 6 1 3
-1386 kill fighter twin
-1435 form battloid
-1439 form fighter
-1440 state 444256053 151 28 8 3 2
-1453 kill fighter twin
-1500 state 444256053 185 28 5 2 1
-1540 stage_end cleared 1540 2 9 19
+1380 state 444256053 101 29 11 1 3
+1395 kill fighter spread
+1406 form battloid
+1409 form fighter
+1429 kill fighter twin
+1440 state 444256053 175 29 6 3 1
+1467 kill fighter twin
+1467 stage_end cleared 1467 2 18 19

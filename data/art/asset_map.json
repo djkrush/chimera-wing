@@ -61,9 +61,9 @@
   "twin": "assets/audio/sfx/shoot.wav",
   "spread": "assets/audio/sfx/spread.wav",
   "laser": "assets/audio/sfx/laser.wav",
-  "gunpod": "assets/audio/sfx/shoot.wav",
   "helix": "assets/audio/sfx/spread.wav",
-  "shotgun": "assets/audio/sfx/laser.wav"
+  "shotgun": "assets/audio/sfx/laser.wav",
+  "vulcan": "assets/audio/sfx/shoot.wav"
  },
  "event_sound": {
   "kill": "assets/audio/sfx/explode.wav",

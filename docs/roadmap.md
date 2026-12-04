@@ -30,15 +30,16 @@ What is done, what is waiting on the owner, and what is next. A new session read
   browser game's, unscaled: `docs/tech-design.md` D4), and anything else about how it feels. His notes go in
   `Playtest Notes.md`.
 - **Phase E, the ship, is built** (2026-12-04; plan `docs/designs/phase-e.md`; his picks and words in
-  `docs/decisions.md`). Three forms; six guns (twin cannon and gun pod, 3-way spread and helix wave, piercing
+  `docs/decisions.md`). Three forms; six guns (twin cannon and vulcan, 3-way spread and helix wave, piercing
   laser and shotgun); the bomb, two uses; the Battloid's armor plate; a loadout screen in place of the hangar.
   The exit check is walked in `CHANGELOG.md`. **The build is with him.**
 - **His three notes on build 0B56BB6, answered:** no ground targets in top-down (removed, and now a data fault);
   a spark and the `hit` sound when an enemy is hurt; a change of form drawn over 12 ticks (a stand-in until
   Phase F's art has the in-between frames).
-- **For his play to judge:** the helix wave as built is Claude's reading of his words; the Guardian's spread still
-  kills more slowly than the twin cannon even against a group (a shorter wait, 15 to 10, is the first thing to
-  try); the ship's speed (still open from Phase D).
+- **His notes on build 1B680DD, answered:** the gun pod is replaced by the vulcan; the spread fires every 10
+  ticks (was 15); the shotgun's pellets do 3 and reach 130 pixels.
+- **For his play to judge:** the vulcan, the stronger spread and shotgun; the helix wave as built is Claude's
+  reading of his words; the ship's speed (still open from Phase D).
 - **Owed to him, small:** a sound page for the three second guns (each borrows its form's first gun's sound) and
   for the armor plate breaking (it plays the hit sound). Nothing else in Phase E waits on him.
 - **Next: Phase F**, not started. It begins with C1 (research 1943) and its phase plan.
@@ -62,7 +63,7 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O9 | Sounds for the gun pod, the helix wave, the shotgun and the armor plate breaking | A sound page | Before Phase F's sign-off |
+| O9 | Sounds for the vulcan, the helix wave, the shotgun and the armor plate breaking | A sound page | Before Phase F's sign-off |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |
