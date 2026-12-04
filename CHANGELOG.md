@@ -4,6 +4,14 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-03: Phase B, sound (under way)
 
+- **The mixing page** (`tools/review/build_mix_page.py`): Matt sets the level of every track of a song and mutes
+  what he does not want, because Claude cannot hear. **The vault's first 35 songs**: five ideas (takes B, E, F, G,
+  H), each as breakbeat, down-tempo, ambient, progressive, trance, techno and drum and bass, on five mixing
+  pages, for him to mark candidate, rework or scrap.
+- **From his third round of notes:** only the break kit of the five new kits was kept, and is used across
+  styles; two tight single-layer snares sized from his reference tracks; no snare in techno; every song opens
+  and ends on kick and bass alone; two drum rhythms on two kits in breakbeat and drum and bass; the Acen piano
+  trick (the tune walked on the piano, then in chords, then a change of key) as an option; air and a choir.
 - **Matt's verdict on the second songs page:** take B "could work for the game" once the drums are fixed; C and
   D wrong direction; the break 3 semitones down; the dark sweep and two drum-machine hats approved. Built in
   answer: five drum kits made the way The Last Shogunate's were, a Techno style measured from his own folders,

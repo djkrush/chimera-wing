@@ -168,54 +168,20 @@ BASS_DRUM = DRUMS + "Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav"
 HAT_CLOSED = STRUCK + "Hi-Hat Cymbal/HiHat_HitC_v2_rr1_Mid.wav"
 HAT_OPEN = STRUCK + "Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav"
 KIT_PARTS = {
-    "kick_boom": "a kit bass drum recording over a synthesized boom, gently saturated (the boom-bap kick)",
-    "snare_boom": "a snare recording with a synthesized body and a noise crack, gently saturated",
-    "hat_boom": "recording: a closed hat, a little shorter",
-    "kick_dust": "the boom-bap kick darker: its top rolled off",
-    "snare_dust": "the boom-bap snare darker and dustier",
-    "hat_dust": "the hat darker and dustier",
-    "kick_house": "synthesized: a tight punchy drum-machine kick with a click",
-    "clap_house": "three noise bursts and a tail over a hand-clap recording",
-    "hat_house": "a hat recording, its low part cut, with a noise tick on top",
-    "ohat_house": "an open-hat recording, its low part cut, shortened",
-    "kick_techno": "synthesized: a long heavy kick",
-    "clap_techno": "the layered clap with a longer, wider tail",
-    "hat_metal": "synthesized: a metallic drum-machine hat (six square tones), very short",
-    "ohat_metal": "synthesized: the metallic hat left to ring",
     "kick_dnb": "a short punchy kick: a fast sweep, the recording and a click",
     "snare_dnb": "a snare recording tuned up a fourth with a noise crack: the ringing snare of a break",
     "hat_dnb": "recording: a closed hat cut very short",
+    "hat_house": "a hat recording, its low part cut, with a noise tick on top",
+    "ohat_house": "an open-hat recording, its low part cut, shortened",
+    "hat_metal": "synthesized: a metallic drum-machine hat (six square tones), very short",
+    "ohat_metal": "synthesized: the metallic hat left to ring",
+    "snare_snip": "synthesized: a scissor cut, two blades closing 9 ms apart; 45 ms long, 900 Hz to 4 kHz",
+    "snare_click": "synthesized: a click of a snare, 20 ms long, around 1.6 kHz",
 }
 
 
 def kit_part(name: str, rng: Rng) -> np.ndarray:
     exp, tanh = np.exp, np.tanh
-    if name in ("kick_boom", "kick_dust"):
-        n = int(0.6 * SR)
-        x = tanh(1.8 * (sweep_kick(0.6, 46, 90, 0.035, 0.22) + 0.7 * padded(recording(BASS_DRUM, 0.6), n)))
-        return x if name == "kick_boom" else band(tanh(1.4 * x), 1, 3200)
-    if name in ("snare_boom", "snare_dust"):
-        sn = recording(SNARE_NS, 0.45)
-        t = np.arange(len(sn)) / SR
-        x = tanh(1.5 * (norm(sn) + 0.5 * np.sin(TAU * 185 * t) * exp(-t / 0.04) + 0.6 * noise_hit(rng, len(sn) / SR, 1800, 9000, 0.09)))
-        return x if name == "snare_boom" else band(tanh(1.4 * x), 1, 3200)
-    if name in ("hat_boom", "hat_dust"):
-        x = recording(HAT_CLOSED, 0.18)
-        return x if name == "hat_boom" else band(x, 1, 4500)
-    if name == "kick_house":
-        return tanh(1.6 * (sweep_kick(0.45, 50, 170, 0.022, 0.2) + 0.5 * padded(noise_hit(rng, 0.05, 1500, 7000, 0.003), int(0.45 * SR))))
-    if name == "kick_techno":
-        return tanh(1.6 * (sweep_kick(0.6, 44, 150, 0.028, 0.32) + 0.35 * padded(noise_hit(rng, 0.05, 1500, 7000, 0.003), int(0.6 * SR))))
-    if name in ("clap_house", "clap_techno"):
-        n = int(0.5 * SR)
-        x = np.zeros(n)
-        for i in range(3):
-            burst = noise_hit(rng, 0.02, 900, 7000, 0.004)
-            at = int(i * 0.009 * SR)
-            x[at:at + len(burst)] += burst
-        tail = noise_hit(rng, 0.48, 800, 6000, 0.12 if name == "clap_house" else 0.2)
-        x[int(0.018 * SR):int(0.018 * SR) + len(tail)] += 0.8 * tail[:n - int(0.018 * SR)]
-        return norm(x) + 0.6 * padded(recording(STRUCK + "Claps/Clap_rr1.wav", 0.5), n)
     if name == "hat_house":
         x = recording(HAT_CLOSED, 0.12)
         return norm(band(x, 3000, 14000)) + 0.6 * padded(noise_hit(rng, 0.1, 8000, 14000, 0.01), len(x))
@@ -240,6 +206,21 @@ def kit_part(name: str, rng: Rng) -> np.ndarray:
     if name == "hat_dnb":
         x = recording(HAT_CLOSED, 0.09)
         return x * exp(-np.arange(len(x)) / SR / 0.025)
+    # The two tight snares follow what the backbeat sound measures in the owner's progressive and techno
+    # reference tracks (2026-12-03): 30 to 130 ms to fall 10 dB (median 46), its energy from 800 Hz to 3.2 kHz
+    # with little above 6 kHz. One sound, no layers, no echo: he heard layered claps as "an echo/chorus effect".
+    if name == "snare_snip":
+        n = int(0.12 * SR)
+        x = np.zeros(n)
+        for at, level, decay in ((0.0, 0.7, 0.006), (0.009, 1.0, 0.02)):          # the blades meet, then the cut
+            hit = noise_hit(rng, 0.1, 900, 4000, decay)
+            i = int(at * SR)
+            x[i:i + len(hit)] += level * hit[:n - i]
+        t = np.arange(n) / SR
+        return x + 0.25 * (np.sin(TAU * 2300 * t) + np.sin(TAU * 3150 * t)) * exp(-t / 0.008)
+    if name == "snare_click":
+        t = np.arange(int(0.06 * SR)) / SR
+        return noise_hit(rng, 0.06, 1000, 3000, 0.009) + 0.5 * np.sin(TAU * 1600 * t) * exp(-t / 0.006)
     raise KeyError(name)
 
 
@@ -340,6 +321,22 @@ def build(name: str) -> Zones:
             d[-4800:] *= np.linspace(1, 0, 4800)
             zones.append(Inst(norm(d), float(f0), False, {"a": 0.05, "r": 0.9}, SR))
         return Zones(zones, "synthesized: a dark sweep that opens after the note starts and stays open")
+    # --- ambient layers, after The Last Shogunate's air and choir (the owner, 2026-12-03: they "worked well")
+    if name == "air":
+        n = 2 * SR
+        x = band(rng.white(3 * n), 220, 330)[n:2 * n] + 0.3 * band(rng.white(3 * n), 500, 3000)[n:2 * n]
+        fade = 4096
+        w = np.linspace(0, 1, fade)
+        loop = x[fade:].copy()
+        loop[-fade:] = loop[-fade:] * (1 - w) + x[:fade] * w
+        return Zones([sustained(norm(loop), 262.0, {"a": 1.5, "r": 2.0})], "synthesized: air, noise through a narrow band at the note's pitch; a texture, not a tune")
+    if name == "choir_ah":
+        zones = []
+        for f0 in (131, 262, 523):
+            formants = ((650, 90, 1.0), (1080, 110, 0.5), (2650, 160, 0.25))               # the vowel "ah"
+            amp = lambda k, f0=f0: sum(g * exp(-0.5 * ((f0 * k - f) / w) ** 2) for f, w, g in formants) + 0.25 / k
+            zones.append(sustained(looped(f0, [(-1, 0.7), (0, 1.0), (1, 0.7), (2, 0.4)], amp, 5000, 2.0), float(f0), {"a": 0.35, "r": 0.9}))
+        return Zones(zones, "synthesized: a soft choir on \"ah\", four voices a note")
     # --- the drum kits made the way The Last Shogunate made its kits (the owner, 2026-12-03: they "were actually
     # very good and may translate to this game"): a synthesized body under or in place of a recording, noise
     # shaped into claps and hats, and a gentle soft saturation that glues the layers. New code; its method only.
@@ -425,27 +422,20 @@ ROLES = {
     "Chords": ["grand", "piano_fm", "stab_major", "pad_saw", "pad_warm"],
 }
 EXTRAS = ["ghost", "hh", "hh_soft", "hh_open", "cym_crash", "cym_ride", "handclap", "tamb", "shaker", "conga", "cowbell", "tom_real", "stab_minor",
-          "hh_edm", "hh_edm_open", "sweep_soft", *KIT_PARTS]
+          "hh_edm", "hh_edm_open", "sweep_soft", "air", "choir_ah", *KIT_PARTS]
 NAMES = tuple(dict.fromkeys([n for group in ROLES.values() for n in group] + EXTRAS))
 assert not set(NAMES) & set(__import__("instruments").NAMES), "a clean instrument shares a name with the first bank"
 # Kits: letter: (instrument, volume, rate, pan). K S G H O C Y P T L as in the other kits; M tambourine,
-# A shaker, N conga, B cowbell, h a soft hat; the drum-machine sounds: E closed hat, U open hat, Q clap.
+# A shaker, N conga, B cowbell, h a soft hat; drum-machine hats E closed and U open; D the break kit's tight hat;
+# J and j the house hat closed and open; I and i the metallic hat closed and open.
 PERC = {"G": ("ghost", 0.5, 1.0, 0.0), "H": ("hh", 0.5, 1.0, 0.3), "h": ("hh_soft", 0.45, 1.0, 0.3), "O": ("hh_open", 0.4, 1.0, 0.3),
         "C": ("cym_crash", 0.5, 1.0, -0.35), "Y": ("cym_ride", 0.35, 1.0, 0.35), "P": ("handclap", 0.6, 1.0, -0.15), "T": ("tom_real", 0.7, 1.0, 0.2),
         "L": ("tom_real", 0.7, 0.75, -0.2), "M": ("tamb", 0.4, 1.0, -0.3), "A": ("shaker", 0.4, 1.0, 0.4), "N": ("conga", 0.5, 1.0, -0.25),
-        "B": ("cowbell", 0.3, 1.0, 0.25), "E": ("hh_edm", 0.4, 1.0, 0.25), "U": ("hh_edm_open", 0.35, 1.0, 0.25)}
+        "B": ("cowbell", 0.3, 1.0, 0.25), "E": ("hh_edm", 0.4, 1.0, 0.25), "U": ("hh_edm_open", 0.35, 1.0, 0.25),
+        "D": ("hat_dnb", 0.5, 1.0, 0.3), "J": ("hat_house", 0.45, 1.0, 0.25), "j": ("ohat_house", 0.45, 1.0, 0.25),
+        "I": ("hat_metal", 0.4, 1.0, 0.25), "i": ("ohat_metal", 0.4, 1.0, 0.25)}
 KITS = {f"kit_{k}_{s}": {"K": (f"kick_{k}", 1.0, 1.0, 0.0), "S": (f"snare_{s}", 0.85, 1.0, 0.0), **PERC}
-        for k in ("real", "deep", "synth") for s in ("crisp", "fat", "rim", "clap")}
-# The kits after The Last Shogunate's: each a whole kit of its own sounds. K kick, S snare or clap, H closed hat,
-# O open hat, A shaker (the approved recording).
-SHAKER = ("shaker", 0.4, 1.0, 0.4)
-KITS.update({
-    "kit_boom": {"K": ("kick_boom", 1.0, 1.0, 0.0), "S": ("snare_boom", 0.9, 1.0, 0.0), "H": ("hat_boom", 0.5, 1.0, 0.3), "O": ("hh_open", 0.4, 1.0, 0.3), "A": SHAKER},
-    "kit_dust": {"K": ("kick_dust", 1.0, 1.0, 0.0), "S": ("snare_dust", 0.9, 1.0, 0.0), "H": ("hat_dust", 0.55, 1.0, 0.3), "O": ("hh_open", 0.3, 1.0, 0.3), "A": SHAKER},
-    "kit_house": {"K": ("kick_house", 1.0, 1.0, 0.0), "S": ("clap_house", 0.8, 1.0, 0.0), "H": ("hat_house", 0.45, 1.0, 0.25), "O": ("ohat_house", 0.45, 1.0, 0.25), "A": SHAKER},
-    "kit_techno": {"K": ("kick_techno", 1.0, 1.0, 0.0), "S": ("clap_techno", 0.8, 1.0, 0.0), "H": ("hat_metal", 0.4, 1.0, 0.25), "O": ("ohat_metal", 0.4, 1.0, 0.25), "A": SHAKER},
-    "kit_dnb": {"K": ("kick_dnb", 1.0, 1.0, 0.0), "S": ("snare_dnb", 0.9, 1.0, 0.0), "H": ("hat_dnb", 0.5, 1.0, 0.3), "O": ("hh_open", 0.35, 1.0, 0.3), "A": SHAKER},
-})
+        for k in ("real", "deep", "synth", "dnb") for s in ("crisp", "fat", "rim", "clap", "dnb", "snip", "click")}
 
 _BUILT: dict[str, Zones] = {}
 
@@ -463,19 +453,21 @@ def get(name: str) -> Zones:
 # The owner's picks on the instrument page, 2026-12-03 (docs/decisions.md, "Approved instruments"), by the job
 # he approved each for. A song uses nothing else (compose.unapproved).
 APPROVED = {
-    "Kick drum": ["kick_real", "kick_deep"],
-    "Snare drum": ["snare_crisp", "snare_fat", "snare_clap"],
     "Deep sub bass": ["sub_round"],
     "Moving bass": ["bass_pluck", "bass_fm", "bass_square"],
     # piano_fm was in his first picks; on hearing it carry take C he said it "was definitely not approved": out.
     "Melody": ["grand", "vibes", "glock", "lead_saw", "lead_soft"],
     "Chords": ["grand", "pad_saw", "pad_warm", "sweep_soft"],
     # He heard these only inside "Several together" and the snare card, and said of it "This is the quality I want".
-    "Percussion": ["ghost", "hh", "hh_soft", "hh_open", "shaker", "tamb", "conga", "handclap", "hh_edm", "hh_edm_open"],
+    "Kick drum": ["kick_real", "kick_deep", "kick_dnb"],
+    "Snare drum": ["snare_crisp", "snare_fat", "snare_clap", "snare_dnb"],
+    # The four hats of the third songs page all "work"; the two open ones were heard only in songs he called "very good".
+    "Percussion": ["ghost", "hh", "hh_soft", "hh_open", "shaker", "tamb", "conga", "handclap", "hh_edm", "hh_edm_open", "hat_dnb",
+                   "hat_house", "hat_metal", "ohat_house", "ohat_metal"],
 }
 # On trial: offered on the page that is with him now, and used in that page's takes beside their own audition
 # cards, so he hears them in a song. Never installed; each moves to APPROVED on his yes or is taken out.
-WAITING = list(KIT_PARTS)
+WAITING = ["snare_snip", "snare_click", "air", "choir_ah"]
 OK = frozenset(n for group in APPROVED.values() for n in group)
 USABLE = OK | frozenset(WAITING)
 

@@ -13,8 +13,8 @@ IDEA = Idea(
     riff=".x..x..x...x..x.",
     beat=(dict(K="x.....x...x.....", S="....x.......x..."),
           dict(K="x.....x...x..x..", S="....x.......x...")),
-    sounds={"kit": "kit_dust", "bass": "bass_square", "melody": "vibes"})
+    sounds={"kick": "kick_real", "snare": "snare_fat", "bass": "bass_square", "melody": "vibes"})
 
 
 def songs() -> list[dict]:
-    return [breakbeat(IDEA)]
+    return versions(IDEA)

@@ -546,3 +546,21 @@ Still no song; take B "could work for the game" once the drums are fixed (`docs/
 *   A seventh style, `techno`, 130 BPM, from measurements of his reference folders.
 *   Takes C and D deleted; takes E (E minor, 112) and F (C minor, 106) written.
 *   Page with him: "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH).
+
+## 15. After the third songs page (2026-12-03)
+
+The songs are close ("perfect except the snare", "very good. It just needs mixing"); he does the mix himself
+from now on (`docs/decisions.md`). Changed in answer:
+
+*   The mixing page: `tools/review/build_mix_page.py`, `render.render_stems`, a track's `name`, an idea's `mix`.
+*   Song format: `tracks[].name`, small letters, digits and underscores; what a mixing page calls the track.
+*   Instruments: the break kit approved (`kick_dnb`, `snare_dnb`, `hat_dnb`) and the house and metallic hats;
+    the other Shogunate-method kicks, snares and claps removed. On trial: `snare_snip`, `snare_click`, `air`,
+    `choir_ah`. Kit letters added: `D` the break kit's hat, `J j` the house hat closed and open, `I i` the
+    metallic hat closed and open.
+*   Styles: four bars of kick and bass to open and one to end (`Arrangement.only`); two drum rhythms in
+    `breakbeat` and `dnb`; no snare in `techno`; the piano trick (`Idea.trick`) with a change of key in
+    `breakbeat`; an idea's melody instrument carries its tune in every style.
+*   The vault: five ideas (takes B, E, F, G, H), each in all seven styles: 35 songs, on five mixing pages.
+    The phase's exit check still asks for one song each for the top-down and side-view stages; the rest stay in
+    `data/audio/songs/` as the vault he asked for, to pull from in later phases.

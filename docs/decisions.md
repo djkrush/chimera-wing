@@ -324,9 +324,78 @@ his earlier rule was that nothing is driven. The kits keep a light saturation an
 chords `sweep_soft`, `pad_saw`, `pad_warm` (and `grand`, never as struck chords); percussion `ghost`, `hh`,
 `hh_soft`, `hh_open`, `shaker`, `tamb`, `conga`, `handclap`, `hh_edm`, `hh_edm_open`.
 
-## 2026-12-03: Phase B, the Shogunate kits, Techno, new songs (waiting)
+## 2026-12-03: Phase B, the Shogunate kits, Techno, new songs
 
-Page: "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH; description
-`tools/review/pages/phase-b-songs-3.json`): five kits, six hats in one beat, takes B, E and F, and take B as
-progressive, trance, techno and drum and bass. The songs use the kits on trial, which the page says. His
-answers go here.
+Page: "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH;
+description `tools/review/pages/phase-b-songs-3.json`). His answers, as pasted:
+
+| Card | His answer |
+|---|---|
+| KITS | "I have marked the kits I approve in the notes \| I only like kit_dnb. Try to use it in other genres. Don't only use a house kit for progress house and a DNB kit for drum and bass. Each kit can work in other scenarios." |
+| HATS | "None: say what it should be \| house kit's hat,  hh_edm, hh_edm 9 semitones down, and metallic hat and metallic hat semitones down all work." |
+| B | "Right direction, needs work \| This song is perfect except the snare is still not tight enough because it has a light chorus effect. Also the shakers are too loud." |
+| E | "Right direction, needs work \| This song is very good. It just needs mixing." |
+| F | "Right direction, needs work \| The melody and shakers are too loud. This could work if I help with the mix." |
+| V3 progressive | "Right direction, needs work \| The snare is all wrong. It has an echo/chorus effect. Snare should be very tight almost like a click sound for this genre. Everything else is very good." |
+| V5 trance | "Right direction, needs work \| The snare is all wrong. It has an echo/chorus effect. Snares in this style should be very tight almost like a click sound. Everything else is very good." |
+| V6 techno | "Right direction, needs work \| Techno songs shouldn't have snares. The rest of the song is very good." |
+| V4 drum and bass | "This style works" |
+
+In the chat with it and after it, in order:
+
+1. "Why aren't any of these songs using the grand piano that I approved? These new songs might be perfect with
+   an approval page where I can change the mix. I did this in Last Shogunate where I would get an approval page
+   with all the tracks of a song and I could tweak the levels of each track and also mute them. It also had some
+   ambient sounds like air and choir that worked well. The main issue is that you cannot hear so I have to do the
+   mix. For the down tempo songs (~100 bpm) I want you to experiment with each song having two different drum
+   rhythms with different kits and one starts it off, then the other blends in, then the break with no beats,
+   then bring the second back, then bring them both together again and then the song restarts with the original.
+   Don't combine two drums for the progressive, ambient, or techno."
+2. "Another snare idea is a sound like a scissor cut. Listen to the reference music to get an idea of the snare
+   length and range"
+3. "Some songs still start with the very last part of a symbol or hat. All songs should start with a clean bass
+   line and bass kick and then lead into the hats and snare when appropriate."
+4. "Also we don't need to only make remixes of one song idea. We can make four or five of each genre and then I
+   can choose if they should be candidates for the game or reworked or scrapped. This is how the music library
+   for The Last Shogunate was built. We kept a vault of all unused assets to pull from and created the assets in
+   a single session for use later."
+5. "Remember that with this skill it should always end with a mixer page, several different songs with a range
+   of instruments and melodies etc, and also the remixes of each with the different styles."
+6. "Another trick in the Acen style of music is walking a melody with single notes in a piano and then adding
+   chords to the same phrase and then changing keys all together."
+7. "The acen trick I just described is different than having the chords by themselves. The piano chords and
+   other tight chords will work but they have to compliment an existing melody."
+8. "The Acen trick can be added to all genres but when creating new songs you shouldn't always use it"
+9. "For drum and bass songs also experiment with two drum tracks like I described earlier in the downtempo
+   tracks. It should not be used for \"four on the floor\" songs like house, progressive, and techno"
+
+What was done with it:
+
+| His word | Result |
+|---|---|
+| Only `kit_dnb`; use it in other genres | `kick_dnb`, `snare_dnb`, `hat_dnb` approved. The break kit is the first rhythm of every breakbeat song and its kick drives progressive and trance. The other four kits' kicks, snares and claps are removed |
+| Four hats all work | `hat_house`, `hat_metal` approved (with their open forms, heard in songs he called very good); progressive uses the house hat, trance `hh_edm` 9 down, techno the metallic hat |
+| The snare has a chorus effect; it should be a click; a scissor cut | Two single-layer snares on trial, sized from his reference tracks: `snare_snip`, `snare_click` |
+| Techno has no snare | None |
+| A page where he changes the mix | `tools/review/build_mix_page.py`: a level, Mute and Solo for every track; his numbers go into the idea's `mix` |
+| Air and choir | `air`, `choir_ah`, on trial, each on a track of its own |
+| Why no grand piano | Because he had turned down piano chords, it was left only in two bridges. It is back: as a melody instrument (take G) and in the piano trick |
+| Two drum rhythms on two kits | Breakbeat (the songs near 100 BPM) and drum and bass; never where the kick is on every beat |
+| A clean start | Every song with drums opens with four bars of kick and bass alone and ends with one, so nothing rings over the restart |
+| The Acen piano trick; not always | `Idea.trick`: the piano walks the tune, then plays it with the chord under every note, and the breakbeat song's last eight bars change key. On for takes B and G only |
+| A vault, four or five a genre; every run ends with a mixer page of several songs and their remixes | Five ideas, each in all seven styles, on five mixer pages; verdicts are candidate, rework or scrap. Both skills now end this way |
+
+Claude's readings, not his words: "the down tempo songs (~100 bpm)" are the breakbeat songs (104 to 121 BPM),
+not the 86 BPM down-tempo style he had said works; that style keeps one rhythm. Asked back on the page.
+
+**Approved instruments** as they stand: kicks `kick_real`, `kick_deep`, `kick_dnb`; snares `snare_crisp`,
+`snare_fat`, `snare_clap`, `snare_dnb`; `sub_round`; `bass_pluck`, `bass_fm`, `bass_square`; melody `grand`,
+`vibes`, `glock`, `lead_saw`, `lead_soft`; chords `sweep_soft`, `pad_saw`, `pad_warm` (and `grand` under a
+melody); percussion `ghost`, `hh`, `hh_soft`, `hh_open`, `shaker`, `tamb`, `conga`, `handclap`, `hh_edm`,
+`hh_edm_open`, `hat_dnb`, `hat_house`, `ohat_house`, `hat_metal`, `ohat_metal`.
+
+## 2026-12-03: Phase B, the vault's first five songs, on mixer pages (waiting)
+
+Five mixer pages, one a song idea, each with its seven styles (descriptions `tools/review/pages/mix-take_<x>.json`);
+the links are in `docs/roadmap.md` "Now". His verdicts (candidate, rework, scrap) and mixes go here, and the
+mixes into each idea's `mix`.

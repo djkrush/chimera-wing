@@ -87,6 +87,8 @@ A planet is four missions (`docs/GDD.md`).
 - A song is an idea in `tools/audio/arrangements/<id>.py` (skill `acen-songs`) played by a style in
   `tools/audio/styles.py`; other moods of it are versions (skill `song-versions`). `python tools/audio/compose.py
   --all` writes `data/audio/songs/*.json` (never edit those); `python tools/audio/measure.py <song.json>` checks one.
+- The owner does every mix (Claude cannot hear): songs go to him on a mixing page, `python tools/review/build_mix_page.py
+  <description.json>`, and his levels go into the idea's `mix`.
 - Sound: `python tools/audio/render.py song <song.json>` / `sfx <name>` / `check` (output in `tools/out/audio/`);
   a page of sounds `python tools/review/build_audio_page.py <description.json>`; the browser game's own sound
   `python tools/audio/legacy_capture.py` (`--compare` measures the tool against it).

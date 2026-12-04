@@ -57,7 +57,7 @@ DEFAULT_GATE = 0.92
 DEFAULT_TRACK_VOL = 0.3
 SILENCE_DB = -70.0
 ECHO_LIMITS = {"delay": (0.016, 0.24), "fb": (0.0, 0.9), "mix": (0.0, 1.0), "tone": (200.0, 20000.0)}
-TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "drive", "duck", "verb", "pitch", "notes"}
+TRACK_KEYS = {"inst", "vol", "pan", "echo", "gate", "bend", "bend_t", "vib", "drive", "duck", "verb", "pitch", "name", "notes"}
 VOICE_KEYS = {"inst", "hz", "dur", "vol", "pan", "echo", "delay", "slide", "bend", "bend_t", "vib", "swell", "env"}
 
 
@@ -148,6 +148,8 @@ def song_problems(song: dict, name: str | None = None) -> list[str]:
         for key in ("duck", "verb"):
             if key in tr and not (isinstance(tr[key], (int, float)) and 0 <= tr[key] <= 1):
                 out.append(f"{where}: {key} must be from 0 to 1")
+        if "name" in tr and not (isinstance(tr["name"], str) and re.fullmatch(r"[a-z][a-z0-9_]*", tr["name"])):
+            out.append(f"{where}: name (what the track is called on a mixing page) is small letters, digits and underscores")
         if "pitch" in tr and not (kit and isinstance(tr["pitch"], (int, float)) and -12 <= tr["pitch"] <= 12):
             out.append(f"{where}: pitch (semitones, -12 to 12) is for kit tracks: it plays the drums slower and lower, or faster and higher")
         if "drive" in tr and not (isinstance(tr["drive"], (int, float)) and 0 < tr["drive"] <= 10):
@@ -310,6 +312,32 @@ def render_song(song: dict, once: bool = False, keep_tail: bool = False, offset:
         return engine.chain_loop(mix.dry, mix.send, frames, cfg)
     out = engine.chain(mix.dry, mix.send, cfg)
     return out if keep_tail else trim(out)
+
+
+def render_stems(song: dict) -> tuple[list[str], list[np.ndarray]]:
+    """A looping clean-chain song as one seamless loop a track: (names, stereo arrays). The stems add up to the
+    song (the chain is linear and the bass ducks under the whole song's kicks, not its own stem's); all are
+    scaled together so that their sum peaks at 0.9 at most."""
+    if not (song["loop"] and song.get("chain") == "clean"):
+        raise ValueError("stems are for looping songs on the clean chain")
+    cfg = {**engine.DEFAULT_ECHO, **song.get("echo", {})}
+    voices = song_voices(song)
+    length = song_steps(song) * step_of(song)
+    frames = int(round(length * engine.SR))
+    size = int(math.ceil((max(length, voices_end(voices)) + engine.echo_tail(cfg) + 0.1 + engine.HALL_SECONDS) * engine.SR))
+    kicks = [v["t"] for v in voices if v.get("kick")]
+    ducking = engine.duck_curve(size, kicks + [k + length for k in kicks])
+    tail = ducking[frames:]
+    ducking[:len(tail)] = np.maximum(ducking[:len(tail)], tail[:frames])
+    names, stems = [], []
+    for index, tr in enumerate(song["tracks"]):
+        mix = engine.Mix(size)
+        add_voices(mix, [v for v in voices if v["track"] == index], True, None, ducking)
+        stems.append(engine.chain_clean(mix.dry, mix.send, mix.verb, cfg, frames))
+        names.append(tr.get("name") or f"{tr['inst']}_{index + 1}")
+    peak = float(np.abs(sum(stems)).max())
+    scale = 0.9 / peak if peak > 0.9 else 1.0
+    return names, [s * scale for s in stems]
 
 
 # ---- sound effects -----------------------------------------------------------------------------------------------

@@ -20,23 +20,31 @@ What is done, what is waiting on the owner, and what is next. A new session read
   want". Built on them the same day: the approved list in code, the kept recordings, song ideas and five styles
   (`tools/audio/styles.py`), the measuring tool, the two skills (`acen-songs`, `song-versions`), takes B, C and
   D, and take B in four other styles.
-- **His answers so far to the song pages** (2026-12-03, `docs/decisions.md`): no song chosen yet; take B "could
-  work for the game" once the drums are fixed. Settled: songs start on a solid beat with a simple melody,
-  chords later on the dark sweep, a bridge without drums; each drum track minimal; the break 3 semitones down;
-  ambient and down-tempo work; drum and bass at 160; trance and techno styles added. The first-stage effects are
+- **His answers so far to the song pages** (2026-12-03, `docs/decisions.md`): the songs are close ("perfect
+  except the snare", "very good. It just needs mixing"); he does the mix himself, on mixing pages; he wants a
+  vault of several songs in every style, each marked candidate, rework or scrap. The first-stage effects are
   all chosen.
-- **Waiting on the owner:** "Chimera Wing music: the Shogunate drum kits, Techno, new songs" (https://claude.ai/artifact/WCkHtW8jhPYB9yM4DmcynH): five
-  drum kits on trial, the hat for progressive and trance, takes B, E and F, and take B as progressive, trance,
-  techno and drum and bass. One song each is needed for the top-down and side-view stages.
+- **Waiting on the owner:** five mixing pages, one a song idea, each in seven styles (35 songs). For each song a
+  verdict and a mix; on trial are the snip and click snares, air and the choir. Also asked: whether the two drum
+  rhythms belong in the 86 BPM down-tempo style too (they are in breakbeat and drum and bass).
+  - Take B: https://claude.ai/artifact/Eq8CLvdY5cvoyNy264yzE5
+  - Take E: https://claude.ai/artifact/WJycQD621iPDmro5dW7kuG
+  - Take F: https://claude.ai/artifact/LSvup9GkEaVJ7Xf8WhhsB9
+  - Take G: https://claude.ai/artifact/PUe1kTHz2jcnXjMUw6YPQa
+  - Take H: https://claude.ai/artifact/2cKqSkRyir92uKMkvbCnrM
 - **Then, in Phase B, in this order:**
-  1. Record his answers in `docs/decisions.md`. Move the kits he approves from `hifi.WAITING` to `APPROVED`
-     and take the others out; set the hat he picks; more takes if no song is chosen (`acen-songs` skill).
+  1. Record his verdicts and words in `docs/decisions.md`; write his levels into each idea's `mix`; approve or
+     remove the sounds on trial; rework what he marks; delete what he scraps. Which two candidates are the
+     top-down and side-view stage songs is his call (the exit check needs those two).
   2. Stage start, clear and fail jingles in the chosen songs' keys (a one-shot style in `styles.py`), on a page.
   3. `tools/audio/install.py` (approved instruments only) and `test/unit/test_audio_assets.gd`; install the
      chosen songs and the chosen effects into `assets/audio/`, mark them `approved` in the registry.
-  4. Clean-up once songs are chosen (decision B27): remove the second instrument group, `drive`, and the
-     turned-down clean instruments with their tests; delete the takes he did not pick.
-  5. Walk the exit check item by item; stop. Do not start Phase C.
+  4. Clean-up (decision B27): remove the second instrument group, `drive`, and the turned-down clean
+     instruments with their tests. The song pages before the mixer (`phase-b-songs*.json`) no longer build
+     and are records only.
+  5. The Python suite grew from 94 to 269 seconds with the vault (rendering every breakbeat song to measure it):
+     cache renders by a hash of the song file, or measure one song a style.
+  6. Walk the exit check item by item; stop. Do not start Phase C.
 
 ## Open
 

@@ -28,9 +28,19 @@ Read first, every time:
   snare; hat; shaker; conga; clap); the depth is the tracks together. No fills, no snare rolls, no ghost notes
   (a fill made take D sound "more like U2 Bloody Sunday than an EDM song"). A section ends by the kick and
   snare stopping for half a bar.
-- **Recorded drums alone "sound too much like a live drummer".** The kits he liked are The Last Shogunate's:
-  a synthesized body under the recording, claps and hats shaped from noise, light saturation. The kits built
-  that way here are `hifi.KIT_PARTS`; check `docs/decisions.md` for which he has approved.
+- **Recorded drums alone "sound too much like a live drummer".** Of five kits built the way The Last
+  Shogunate's were he kept one, the break kit (`kick_dnb`, `snare_dnb`, `hat_dnb`), and wants it used across
+  genres: "Each kit can work in other scenarios." A layered snare or clap sounded to him like "an echo/chorus
+  effect": a snare is one tight sound, "almost like a click", or "a scissor cut". Techno has no snare at all.
+- **A song starts clean:** "a clean bass line and bass kick and then lead into the hats and snare when
+  appropriate". Never the tail of a cymbal: every style opens with four bars of kick and bass alone and ends
+  with one (`a.only(OPENING, ...)`), so nothing rings over the loop's restart.
+- **Two drum rhythms on two kits** in the songs near 100 BPM and in drum and bass: one starts, the other blends
+  in, a break with no beats, the second comes back alone, both together, and the loop restarts on the first.
+  Never where the kick is on every beat (house, progressive, trance, techno).
+- **Chords complement a melody; they are never by themselves.** The Acen piano trick: the piano walks the tune
+  in single notes, then plays the same phrase with chords added, then the key changes altogether. It is
+  `trick=True` on an idea and works in every style. **Do not use it on every song**: on about two in five.
 - He turned takes C and D down as "wrong direction" without saying why. What they shared and take B lacks: a
   major or riff-led idea with gaps in the bass (C), a tune in short equal notes (D). Take B, which "could work
   for the game", is minor, on a constant rolling sub, with a tune of long and short notes. Start from that.
@@ -47,18 +57,36 @@ Read first, every time:
   drum pattern from them or from any other song. No sampled audio. If a line you wrote turns out to match one
   you know, change it.
 
-## How a song is made
+## How a session of this skill goes: it always ends on mixer pages
 
-1. Write `tools/audio/arrangements/<id>.py`: an `IDEA = Idea(...)` and `def songs(): return [breakbeat(IDEA)]`.
-   The id is small letters with underscores. `take_d.py` is the model.
-2. `python tools/audio/compose.py --all` writes `data/audio/songs/<id>.json` (never edit that file). It refuses
-   an idea that breaks a rule and says which.
-3. `python tools/audio/measure.py data/audio/songs/<id>.json` must print no PROBLEM line.
+He cannot use a song you mixed, because you cannot hear; and he builds a library, not one song at a time ("We
+kept a vault of all unused assets to pull from"). So every run of this skill produces:
+
+- **several different songs**: three to five new ideas with a range of homes, tempos, bass shapes, melodies
+  and melody instruments (grand, vibes, glock, soft lead: not the same one twice running);
+- **each in every style** (`versions(IDEA)`: breakbeat, down-tempo, ambient, progressive, trance, techno,
+  drum and bass), unless he asked for one genre, in which case four or five ideas in that genre;
+- **on mixer pages**, one page an idea (`python tools/review/build_mix_page.py`; model description:
+  `tools/review/pages/mix-take_b.json`), where he sets every track's level and marks each song **candidate for
+  the game, rework or scrap**.
+
+Steps:
+
+1. For each idea write `tools/audio/arrangements/<id>.py`: an `IDEA = Idea(...)` and
+   `def songs(): return versions(IDEA)`. The id is small letters with underscores. `take_g.py` is the model.
+2. `python tools/audio/compose.py --all` writes `data/audio/songs/<id>.json` and `<id>_<style>.json` (never
+   edit those). It refuses an idea that breaks a rule and says which.
+3. `python tools/audio/measure.py --all` must print no PROBLEM line.
 4. `python tools/test_fast.py test/tools` (a test fails if two ideas are too alike).
-5. Put the takes on a page (`tools/review/build_audio_page.py`; description in `tools/review/pages/`), publish
-   it privately, give him the link. Say on the page that nobody has heard the take: you cannot hear.
-6. Record his answer and his words in `docs/decisions.md`. Delete the arrangements and song files of takes he
-   turned down. Only then install what he picked.
+5. Build the mixer pages and publish each folder's files: `index.html` and one sound file a song under
+   `stems/` (`files.json` lists them; about 90 MB an idea, so two publish calls: a call takes 64 MB).
+   Open one locally first (`python -m http.server` in the page's folder) and press "Load and play". Give him the links. Say on the page what
+   is on trial and that nobody has heard any of it.
+6. Record his verdicts and words in `docs/decisions.md`. Put his levels into the idea:
+   `mix={"breakbeat": {"shakes": 0.5, "claps": 0}}` (percent / 100; 0 removes the track), rebuild, and the song
+   is mixed. Scrapped songs: delete the arrangement (or drop the style from `versions`). Reworks: change and
+   bring back. Candidates and everything unused stay in `data/audio/songs/`: that is the vault.
+7. Only a song he has chosen for a place in the game is installed.
 
 ## Writing the idea
 
@@ -89,15 +117,18 @@ for all): home note, major or minor, tempo, bass shape, chord rhythm, chords.
 - **beat:** two bars of kick (`K`) and snare (`S`) lanes, minimal: snare on steps 5 and 13; kick on step 1 and
   one to three syncopated places, four a bar at most. The second bar varies the first by one kick. Write a new
   one for every song.
-- **sounds:** the drum kit (`"kit": "kit_boom"` or `"kit_dust"`, while those are approved or on trial; else a
-  `kick` and a `snare`), the moving bass and the melody instrument for this song, from the approved list. Vary them
+- **trick:** `True` for the piano trick, on some songs only. It suits a tune of clear separate notes.
+- **sounds:** the `kick` and `snare` of the song's second drum rhythm (recorded ones: the first rhythm is
+  always the break kit), the moving `bass`, and the `melody` instrument, which carries the tune in every
+  style. All from the approved list. Vary them
   between songs. He found the saw lead "too edgy" at the top of a full mix: prefer `lead_soft`, vibes or glock.
 
-What the breakbeat style does with it (64 bars, about two and a quarter minutes, a seamless loop): the beat,
-a long sub and the tune thinned to its main notes from bar one; the rolling sub; the main section with the
-whole tune, then the sweeping chords and conga; a bridge on the turn with no drums (pads, bells, mallets); the
-beat and bass back with claps; the main section again with the answer, then the tune with everything.
-Something arrives or leaves every eight bars. The drums are pitched down.
+What the breakbeat style does with it (64 bars, about two and a quarter minutes, a seamless loop): four bars
+of kick and sub; the first rhythm with the tune thinned to its main notes; the second rhythm blends in under
+the rolling sub; the main section with the whole tune and the dark sweep, then conga and claps; a bridge on the
+turn with no drums (pads, air, choir, bells); the second rhythm back alone with the bass; both again with the
+answer; the last eight bars (a tone up, with the trick); a last bar of kick and bass. The drums are pitched
+3 semitones down.
 
 ## When the style itself must change
 
@@ -106,8 +137,11 @@ function to `tools/audio/styles.py` beside the others rather than writing one so
 that kind then costs twenty lines too. Rules for any style:
 
 - Approved instruments, no `drive`, every bass track `duck` 0.5 to 0.7 and no echo on bass or kick.
-- Four drum tracks or more from one kit `hifi.kit_name(kick, snare)`, one job each, two letters at most on a
-  track. The kick is on bar one, step one. A bridge of 8 bars or more has no drums. No fills or rolls.
+- Four drum tracks or more, one job each, two letters at most on a track, named for what they are (`kick`,
+  `snare`, `hats`: the names are what he sees on the mixer). The kick is on bar one, step one; the first four
+  bars and the last are kick and bass alone. A bridge of 8 bars or more has no drums. No fills or rolls.
+- Every sound that is on trial, and anything he might not want (air, choir, shaker, claps), on a track of its
+  own, so he can mute it.
 - Chords held on a sweep or pad, never struck on the piano.
 - The sub stays between E1 and D sharp 2 (`styles.low`); nothing else below C3.
 - Something arrives or leaves every 8 bars; `measure.py` says when it does not.
@@ -115,6 +149,14 @@ that kind then costs twenty lines too. Rules for any style:
 - Pan what doubles apart (piano right, pad left, bells far left); bass, kick, snare and tune stay centre.
   Echo and reverb on tune, keys and bells; reverb on pads; none on bass.
 - Jingles (stage start, clear, fail): `loop=False`, 4 to 8 bars, in the stage song's key, no rolling bass.
+
+## Sizing a sound from his references
+
+When he describes a sound ("a scissor cut", "almost like a click") and points at his music, measure it there
+before building it: decode a dozen tracks with ffmpeg, find the beat, and compare the bars' beats to isolate
+the sound (how the snares were sized: 30 to 130 ms long, 800 Hz to 3.2 kHz). His folders: the five training
+tracks in `C:\Users\matth\Downloads\Training Music`; `G:\My Music\Matt 2022.*` with `Techno`, `Prog` and
+`Tech House` inside. Measure traits across many tracks; copy nothing from any one.
 
 ## Checking without ears
 

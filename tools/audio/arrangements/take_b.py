@@ -13,7 +13,8 @@ IDEA = Idea(
     riff="..x..x....x..x..",
     beat=(dict(K="x......x..x.....", S="....x.......x..."),
           dict(K="x......x..x..x..", S="....x.......x...")),
-    sounds={"kit": "kit_boom", "bass": "bass_pluck", "melody": "lead_soft"})
+    trick=True,
+    sounds={"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_soft"})
 
 
 def songs() -> list[dict]:

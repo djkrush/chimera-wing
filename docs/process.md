@@ -76,7 +76,9 @@ instruments, echo and output chain; the same data always gives the same samples.
    (`tools/audio/arrangements/<id>.py`: a song idea, played by a style from `tools/audio/styles.py`) with the
    `acen-songs` skill, and its other moods with the `song-versions` skill; `python tools/audio/compose.py --all`
    writes the song files, which are never edited by hand (a test compares them); `python tools/audio/measure.py`
-   must report no problem.
+   must report no problem. Songs go to the owner on a mixing page (`python tools/review/build_mix_page.py`):
+   he sets every track's level, gives each song a verdict (candidate, rework, scrap), and his levels are
+   written into the idea's `mix`. Songs he does not use stay in `data/audio/songs/` as the vault.
 2. Bring it to the owner on a page: a description with `takes` (`tools/review/build_audio_page.py`; its header
    has the format), published like any approval page. Page descriptions are kept in `tools/review/pages/`.
 3. Only what he chooses is rendered into `assets/audio/` and marked `approved` in the registry.

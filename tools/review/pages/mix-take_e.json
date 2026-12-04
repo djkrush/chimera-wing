@@ -1,0 +1,46 @@
+{
+ "title": "Chimera Wing mixer: Take E in seven styles",
+ "intro": "This is a mixing page: every track of every song has its own level slider, a Mute and a Solo. Press \"Load and play\" on a song (it takes a few seconds: all its tracks are loaded), move the sliders while it plays, pick a verdict, and at the end press \"Copy my answers\" and paste into the chat. I then set the mix to your numbers. Your settings are remembered if you close the page.\n\nThe mixer plays each track in mono at its place left to right, so it sounds a little narrower than the finished song will. Levels are what matter here. 100% is my starting guess; 0 or Mute removes a track.\n\nE minor, 112 BPM. A tune that falls bar by bar and lifts at the end, on vibraphone, over a rolling sub. No piano trick.\n\nOn trial, not approved by you, and each on a track of its own so you can mute it: the snip snare (progressive), the click snare (trance), air, and the choir. The snares follow what I measured in your progressive and techno folders: the backbeat sound there lasts 30 to 130 ms and sits between 800 Hz and 3.2 kHz, and half the techno tracks have none.\n\nI cannot hear. Nobody has listened to any of this. Nothing costs money.",
+ "choices": [
+  "Candidate for the game",
+  "Rework",
+  "Scrap"
+ ],
+ "songs": [
+  {
+   "song": "data/audio/songs/take_e.json",
+   "heading": "Take E: Breakbeat",
+   "text": "The main style. Two drum rhythms on two kits, pitched 3 down: the first starts, the second (kick2, snare2, hats2) blends in at bar 9, both to bar 32, a bridge with no drums, the second alone from bar 41, both from bar 49. The first four bars and the last are kick and bass alone."
+  },
+  {
+   "song": "data/audio/songs/take_e_downtempo.json",
+   "heading": "Take E: Down-tempo",
+   "text": "You said this style works; the only change is that it now opens and ends on kick and sub alone."
+  },
+  {
+   "song": "data/audio/songs/take_e_ambient.json",
+   "heading": "Take E: Ambient",
+   "text": "You said this style works; unchanged."
+  },
+  {
+   "song": "data/audio/songs/take_e_progressive.json",
+   "heading": "Take E: Progressive",
+   "text": "The break kit's kick, the new snip snare (on trial), the house hat. No second rhythm."
+  },
+  {
+   "song": "data/audio/songs/take_e_trance.json",
+   "heading": "Take E: Trance",
+   "text": "The break kit's kick, the new click snare (on trial), your drum-machine hat 9 semitones down. No second rhythm."
+  },
+  {
+   "song": "data/audio/songs/take_e_techno.json",
+   "heading": "Take E: Techno",
+   "text": "No snare or clap. Deep kick, metallic hats. No second rhythm."
+  },
+  {
+   "song": "data/audio/songs/take_e_dnb.json",
+   "heading": "Take E: Drum and bass",
+   "text": "160 BPM. Two drum rhythms: the break kit starts, a recorded kit (kick2, snare2, hats2) blends in at bar 17; a bridge with no drums; the second alone from bar 65, both from bar 73."
+  }
+ ]
+}

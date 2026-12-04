@@ -17,8 +17,8 @@ def song():
     a = Arrangement("small", "Small", bpm=104, echo=ECHO_104, swing=0.1, level=0.5)
     a.section("one", ["E", "A"])
     a.track("kit_deep_crisp", lambda b: lanes(K="x.......x.......", S="....x.......x..."), vol=0.8)
-    a.track("sub_round", lambda b: f"{b.chord}1:12 R:4" if b.first else None, vol=0.6, duck=0.6)
-    a.track("grand", lambda b: None)
+    a.track("sub_round", lambda b: f"{b.chord}1:12 R:4" if b.first else None, vol=0.6, duck=0.6, name="sub")
+    a.track("grand", lambda b: None, name="piano")
     return a.build()
 '''
 TWO = SMALL.replace("def song():", "def one(song_id):").replace('"small"', "song_id") + '''
@@ -134,6 +134,23 @@ class Arranging(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, f"'{name}.*not an instrument the owner approved", msg=inst):
                 a.build()
 
+    def test_a_mix_scales_tracks_by_name_and_only_keeps_bars_to_the_named_tracks(self) -> None:
+        def song(mix: dict) -> dict:
+            a = Arrangement("x", "X", 104, compose.ECHO_104)
+            a.mix = mix
+            a.section("one", ["E", "E", "E"])
+            a.only({0, -1}, {"kick"})
+            a.track("kit_deep_crisp", lambda b: "K:16", vol=0.8, name="kick")
+            a.track("kit_deep_crisp", lambda b: "H:16", vol=0.5, name="hats")
+            a.track("sub_round", lambda b: "E1:16", vol=0.6, name="sub")
+            return a.build()
+        plain = song({})
+        self.assertEqual([t["notes"] for t in plain["tracks"]], [["K:16"] * 3, ["R:16", "H:16", "R:16"], ["R:16", "E1:16", "R:16"]])
+        mixed = song({"hats": 0.5, "sub": 0})
+        self.assertEqual([(t["name"], t["vol"]) for t in mixed["tracks"]], [("kick", 0.8), ("hats", 0.25)])
+        with self.assertRaisesRegex(ValueError, "the mix names tracks that do not exist: \\['tuba'\\]"):
+            song({"tuba": 1})
+
     def test_a_new_song_goes_through_the_clean_chain(self) -> None:
         a = Arrangement("x", "X", 104, compose.ECHO_104)
         a.section("one", ["E"])
@@ -145,7 +162,7 @@ class Arranging(unittest.TestCase):
     def test_an_instrument_on_trial_may_be_used_in_a_take(self) -> None:
         a = Arrangement("x", "X", 104, compose.ECHO_104)
         a.section("one", ["E"])
-        a.track("kit_techno", lambda b: "K+S:4 H:4 O:8", pitch=-5)
+        a.track("kit_dnb_snip", lambda b: "K+S:4 I:4 j:8", pitch=-5)
         self.assertEqual(compose.unapproved(a.build()), [])
 
 
@@ -157,6 +174,7 @@ class Command(unittest.TestCase):
             (song,) = compose.load(tmp / "small.py")
             self.assertEqual(render.song_problems(song, "small"), [])
             self.assertEqual((song["swing"], len(song["tracks"])), (0.1, 2))          # the silent track is left out
+            self.assertEqual([t["name"] for t in song["tracks"]], ["lambda", "sub"])  # a track is named after its function
             self.assertEqual([t["vol"] for t in song["tracks"]], [0.4, 0.3])          # level scales every track
             self.assertEqual(song["tracks"][1]["notes"], ["E1:12 R:4", "R:16"])
             text = compose.text_of(song)

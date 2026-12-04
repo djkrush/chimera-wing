@@ -21,7 +21,7 @@ import render
 BANDS = {"sub": (30, 80), "bass": (80, 250), "lowmid": (250, 1000), "mid": (1000, 4000), "high": (4000, 20000)}
 BLOCK_BARS = 8
 PEAK_LOW, PEAK_HIGH = 0.5, 0.95
-SAME_DB = 0.5          # two blocks whose every band is within this are "the same"
+SAME_DB = 0.3          # two blocks whose every band is within this are "the same"
 
 
 def db(x: float) -> float:

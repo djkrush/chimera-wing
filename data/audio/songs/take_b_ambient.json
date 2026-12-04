@@ -1,5 +1,5 @@
 {"version": 1, "id": "take_b_ambient", "title": "Take B (Ambient)", "bpm": 71, "loop": true, "chain": "clean", "echo": {"delay": 0.1585, "fb": 0.5, "mix": 0.4, "tone": 2600}, "tracks": [
-  {"inst": "pad_warm", "vol": 0.338, "pan": -0.2, "verb": 0.6, "gate": 1, "notes": [
+  {"inst": "pad_warm", "name": "warm", "vol": 0.338, "pan": -0.2, "verb": 0.6, "gate": 1, "notes": [
     "A3+C4+E4:16",
     "A3+C4+E4:16",
     "F3+A3+C4:16",
@@ -41,7 +41,7 @@
     "E3+G3+B3:16",
     "E3+G3+B3:16"
   ]},
-  {"inst": "pad_saw", "vol": 0.13, "pan": 0.3, "verb": 0.6, "gate": 1, "notes": [
+  {"inst": "pad_saw", "name": "strings", "vol": 0.13, "pan": 0.3, "verb": 0.6, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -83,7 +83,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "sub_round", "vol": 0.65, "gate": 1, "notes": [
+  {"inst": "sub_round", "name": "sub", "vol": 0.65, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -125,7 +125,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "vibes", "vol": 0.416, "echo": 0.5, "verb": 0.5, "notes": [
+  {"inst": "vibes", "name": "tune", "vol": 0.416, "echo": 0.5, "verb": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -167,7 +167,7 @@
     "E5:16",
     "B4:16"
   ]},
-  {"inst": "glock", "vol": 0.208, "pan": -0.4, "echo": 0.6, "verb": 0.6, "notes": [
+  {"inst": "glock", "name": "bells", "vol": 0.208, "pan": -0.4, "echo": 0.6, "verb": 0.6, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -209,7 +209,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "grand", "vol": 0.26, "pan": 0.3, "echo": 0.4, "verb": 0.6, "gate": 1, "notes": [
+  {"inst": "grand", "name": "piano", "vol": 0.26, "pan": 0.3, "echo": 0.4, "verb": 0.6, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -251,7 +251,7 @@
     "E3:4:70 B3:4:70 G4:4:70 B3:4:70",
     "G3:4:70 B3:4:70 E4:4:70 R:4"
   ]},
-  {"inst": "kit_real_fat", "vol": 0.26, "verb": 0.4, "notes": [
+  {"inst": "kit_real_fat", "name": "shakes", "vol": 0.26, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",

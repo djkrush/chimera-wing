@@ -255,21 +255,39 @@ class Arrangement:
             self.head["swing"] = swing
         self.bars: list[Bar] = []
         self.tracks: list[tuple[dict, object]] = []
+        self.mix: dict[str, float] = {}          # track name: a multiplier on its volume (0 leaves the track out)
+        self.alone: tuple[set, set] = (set(), set())
+
+    def only(self, bars: set, names: set) -> None:
+        """In these bars of the song (counted from 0; -1 is the last) only the named tracks play. How a song
+        opens on kick and bass and ends on them, so that nothing rings over the loop's restart."""
+        self.alone = (set(bars), set(names))
 
     def section(self, sec: str, chords: list) -> None:
         for i, c in enumerate(chords):
             self.bars.append(Bar(sec, i, len(chords), c, len(self.bars)))
 
     def track(self, inst: str, fn, **options) -> None:
-        options = {**options, "vol": round(options.get("vol", render.DEFAULT_TRACK_VOL) * self.level, 4)}
-        self.tracks.append(({"inst": inst, **options}, fn))
+        """A track is named after its function unless `name` says otherwise; the name is what a mixing page
+        shows and what `mix` refers to."""
+        name = options.pop("name", None) or getattr(fn, "__name__", "track").strip("<>")
+        vol = options.get("vol", render.DEFAULT_TRACK_VOL) * self.level * self.mix.get(name, 1.0)
+        self.tracks.append(({"inst": inst, "name": name, **options, "vol": round(vol, 4)}, fn))
 
     def build(self) -> dict:
         tracks = []
+        names = [options["name"] for options, _ in self.tracks]
+        unknown = sorted(set(self.mix) - set(names))
+        if unknown or len(set(names)) != len(names):
+            raise ValueError(f"{self.head['id']}: " + (f"the mix names tracks that do not exist: {unknown} (there are: {names})" if unknown
+                                                    else f"two tracks share a name: {names}"))
         for options, fn in self.tracks:
+            if options["vol"] <= 0:
+                continue
             notes = []
             for bar in self.bars:
-                text = fn(bar) or rest()
+                quiet = (bar.k in self.alone[0] or bar.k - len(self.bars) in self.alone[0]) and options["name"] not in self.alone[1]
+                text = (None if quiet else fn(bar)) or rest()
                 if steps_of(text) != BAR:
                     raise ValueError(f"{options['inst']}, {bar.sec} bar {bar.i + 1}: {steps_of(text)} steps, not {BAR}: {text}")
                 notes.append(text)
