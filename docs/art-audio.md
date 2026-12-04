@@ -42,7 +42,8 @@ the owner on an approval page before it goes in.
 - **Starting art** comes from the browser game: the CHIMERA in three forms from above (with banking frames) and
   from the side, and every enemy from above and from the side. It is in `assets/placeholder/` (2026-12-03) and is placeholder until approved. Shots,
   explosions, engine flames and bosses were drawn by that game as it ran and are made new.
-- **Paid art:** cost and balance on the page before any request; RD Lite first.
+- **Paid art:** cost and balance on the page before any request; RD Lite first. A Retro Diffusion picture
+  is one of a kind: another view or form of the same ship is a new request that may not match.
 
 ## The sound
 

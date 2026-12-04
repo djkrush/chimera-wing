@@ -115,9 +115,9 @@ class Page(unittest.TestCase):
 
     def test_the_phase_c_description_is_complete(self) -> None:
         desc = json.loads((ROOT / "tools/review/pages/phase-c-art.json").read_text(encoding="utf-8"))
-        self.assertEqual([t["id"] for t in desc["takes"]], ["T1", "T2", "T3"])
+        self.assertEqual([t["id"] for t in desc["takes"]], ["T1", "T2", "T3a", "T3b", "T3c", "T3d"])
         paid = desc["takes"][2]["text"]
-        self.assertIn("Estimated cost", paid)
+        self.assertIn("Cost: $0.20", paid)
         self.assertIn("Balance", paid)
         layout = json.loads((ROOT / desc["font"]["layout"]).read_text(encoding="utf-8"))
         for line in desc["font"]["sample"]:

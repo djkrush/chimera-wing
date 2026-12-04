@@ -72,8 +72,13 @@ agrees. Retro Diffusion: RD Lite first; RD Core or RD Pro only where a picture f
 - **Blender:** `tools/art/blender_find.py` finds it; a take is a script that runs outside and inside Blender, as
   `tools/art/blender_chimera_test.py` does.
 - **Retro Diffusion:** `python tools/art/rd.py balance | estimate <request.json> | make <request.json> --out
-  <folder> --yes`. The key is the environment variable `RD_API_KEY`, never a file and never pasted into the chat.
-  `--yes` is passed only after the owner has seen the cost and the balance on a page and agreed.
+  <folder> --yes | fetch <task id> --out <folder> --name <name> | recent`. The tool reads the key only from the
+  environment variable `RD_API_KEY`; a session fills it for one command from the file `~/.config/retrodiffusion/api_key` in his home folder (where The Last Shogunate keeps it; never in a repository), and never
+  prints it or pastes it anywhere. `--yes` is passed only after the owner has seen the cost and the balance on a
+  page and agreed. The service answers a request with a task id and is then polled: **an accepted job is paid for
+  and is never sent again**; if polling stops, `fetch` saves it free, and `recent` finds a lost id.
+- **Retro Diffusion pictures arrive as pixel art with their own outline:** convert them with `--ramps 5` and no
+  `--outline` (check the color count first), or the outline is doubled.
 - **An approved picture** is installed outside `assets/placeholder/` and marked `approved`; a test fails if a
   placeholder sits elsewhere or an approved picture sits there.
 

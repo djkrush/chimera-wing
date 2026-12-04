@@ -65,7 +65,7 @@ A planet is four missions (`docs/GDD.md`).
   and fix it. A failing test stops a push; it never holds up the owner's playtest: give him the build first.
 - **Git.** Work on `develop`; commit as you go; **push `develop` only when `tools/test.sh` ends RESULT: PASS**.
   `main` holds the browser game (tag `js-final`) and moves only on the owner's word. Never commit secrets (the
-  Retro Diffusion key lives in an environment variable); check the staged diff before every commit. Other
+  Retro Diffusion key lives outside every repository, in `~/.config/retrodiffusion/api_key`); check the staged diff before every commit. Other
   sessions work in `.claude/worktrees/<topic>` on `feature/<topic>` and merge by fast-forward.
 - **Kept current in every phase:** `CHANGELOG.md`, `docs/roadmap.md`, `README.md`, `docs/tech-design.md`,
   `docs/decisions.md`, `docs/research/shooters.md`, `data/art/registry.json`. `README.md` is the owner's map of
@@ -87,7 +87,9 @@ A planet is four missions (`docs/GDD.md`).
   rules (`--check` reports); `python tools/legacy_export/import.py` re-brings the browser game's art into
   `assets/placeholder/`; a page of takes `python tools/review/build_art_takes.py <description.json>`.
 - Paid art: `python tools/art/rd.py balance | estimate <request.json>` are free; `make ... --yes` spends, and
-  `--yes` is passed only after the owner's yes to the cost and balance on a page. The key is `RD_API_KEY`.
+  `--yes` is passed only after the owner's yes to the cost and balance on a page. The tool reads the key from
+  `RD_API_KEY`; give it for one command: `RD_API_KEY="$(tr -d '\r\n' < ~/.config/retrodiffusion/api_key)" python
+  tools/art/rd.py balance`. Never print the key. A job that was accepted is paid: never send it again, use `fetch`.
 - New music uses only instruments the owner approved (`hifi.APPROVED`, `docs/decisions.md`); `compose.py` refuses others.
 - A song is an idea in `tools/audio/arrangements/<id>.py` (skill `acen-songs`) played by a style in
   `tools/audio/styles.py`; other moods of it are versions (skill `song-versions`). `python tools/audio/compose.py

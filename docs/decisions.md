@@ -621,3 +621,15 @@ Nothing has been spent.
   were to help him pick is picked and `RD_API_KEY` is still not set. Claude's reading: the money is not spent
   unless he says he still wants to see them. Asked in chat.
 - The font answer is unchanged (approved).
+
+## 2026-12-04: Phase C, the Retro Diffusion pictures made
+
+> The Last Shogunate project installed the Retro Diffusion MCP and should know where the key is stored locally
+> on thisPC
+
+Claude's reading: with his standing yes to four pictures once the balance is on the page, this was the go-ahead.
+The key is in `~/.config/retrodiffusion/api_key`. The page was republished with the service's estimate ($0.20) and
+the balance ($10.98) before the request; then the four RD Lite pictures were made. **Spent: $0.20. Balance after:
+$10.78.** One request, one charge (the tool misread the service's first answer; the job was found and saved at no
+cost, nothing was sent twice). The four are on the page as takes 3a to 3d. **The route stays Blender unless he
+picks again on the page.**

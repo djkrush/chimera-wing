@@ -3,6 +3,8 @@
   python tools/art/rd.py balance                              what is left on the account (free)
   python tools/art/rd.py estimate <request.json>              what a request would cost (free)
   python tools/art/rd.py make <request.json> --out <folder> --yes     make it (spends)
+  python tools/art/rd.py fetch <task id> --out <folder> --name <name> save a job already paid for (free)
+  python tools/art/rd.py recent                               the account's last jobs (free)
 
 The key is read from the environment variable RD_API_KEY and from nowhere else: never a file, never an
 argument, and it is never written out. `make` refuses without --yes, and a session passes --yes only after the
@@ -17,10 +19,13 @@ The prompt describes the subject only; the style does the rendering.
 `make` writes <folder>/<name>_<n>.png as the service returned it and <folder>/<name>.json, the record: the
 request, the cost, the balance afterward and the date. The picture then goes through tools/art/snes_convert.py.
 
-The service: https://api.retrodiffusion.ai/v2 (POST /inferences, with "check_cost" for an estimate; GET
-/inferences/credits), the key in the X-RD-Token header. The names of the fields in its answers are read
-tolerantly (COST_KEYS, BALANCE_KEYS) and were not yet checked against a live answer when this was written:
-the first real use prints the answer's field names if one is missing.
+The service: https://api.retrodiffusion.ai/v2, the key in the X-RD-Token header. POST /inferences with
+"check_cost" answers with the cost; without it, it answers with a task id, which is printed at once and then
+polled (GET /inferences/tasks/<id>) until the job has succeeded or failed. **A job that was accepted is paid
+for: it is never sent again.** If polling is cut off, `fetch <task id>` saves it at no cost; `recent` lists
+the account's jobs if the id was lost. Pictures come inline or as short-lived links; the links are renewed
+from GET /inferences/requests/<id> for the 24 hours the service keeps a job's pictures. Checked against the
+live service on 2026-12-04.
 """
 import argparse
 import base64
@@ -28,6 +33,7 @@ import datetime
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -95,24 +101,80 @@ def estimate(request: dict, env: dict[str, str], send=http) -> float:
     return float(first(send("POST", API + "/inferences", headers(key_from(env)), body), COST_KEYS, "cost"))
 
 
-def make(request: dict, out: Path, name: str, env: dict[str, str], yes: bool, send=http, today: str | None = None) -> dict:
-    """Makes the pictures and writes them with their record. Returns the record. Sends nothing without `yes`."""
-    if not yes:
-        raise RdError("this spends money: nothing was sent. Pass --yes only after the owner has agreed to the cost")
-    asked = checked(request)
-    answer = send("POST", API + "/inferences", headers(key_from(env)), json.dumps(asked).encode("utf-8"))
-    images = first(answer, IMAGE_KEYS, "pictures")
+def download(url: str) -> bytes:
+    """A picture from one of the service's links (no key is sent). Tests put their own function in its place."""
+    with urllib.request.urlopen(url, timeout=120) as answer:
+        return answer.read()
+
+
+def poll(task_id: str, key: str, send=http, wait=time.sleep, tries: int = 150) -> dict:
+    """Waits for an accepted job and returns its result. Never sends the job again."""
+    for _ in range(tries):
+        wait(2)
+        task = send("GET", f"{API}/inferences/tasks/{task_id}", headers(key), None)
+        if task.get("status") == "succeeded":
+            return task.get("result") or {}
+        if task.get("status") == "failed":
+            raise RdError(f"job {task_id} failed: {json.dumps(task.get('error'))[:300]}")
+    raise RdError(f"job {task_id} is still running; it is paid for, so do not make it again: "
+                  f"python tools/art/rd.py fetch {task_id} --out <folder> --name <name>")
+
+
+def pictures(result: dict, task_id: str | None, key: str, send=http, get=download) -> list[bytes]:
+    """A finished job's pictures: inline, or from its links, or from links renewed by the service's log."""
+    inline = result.get("base64_images") or []
+    if inline:
+        return [base64.b64decode(image.split(",", 1)[-1]) for image in inline]
+    urls = list(result.get("output_urls") or [])
+    if not urls and task_id:
+        log = send("GET", f"{API}/inferences/requests/{task_id}", headers(key), None)
+        urls = [o["url"] for o in sorted(log.get("outputs") or [], key=lambda o: o.get("position", 0)) if o.get("url")]
+    if not urls:
+        raise RdError(f"the job's answer has no pictures; it has: {', '.join(sorted(result)) or 'nothing'}")
+    return [get(url) for url in urls]
+
+
+def record_job(result: dict, blobs: list[bytes], out: Path, name: str, asked: dict | None, task_id: str | None,
+               today: str | None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     files = []
-    for i, image in enumerate(images):
-        target = out / f"{name}_{i}.png"
-        target.write_bytes(base64.b64decode(image.split(",", 1)[-1]))
-        files.append(target.name)
-    record = {"request": asked, "files": files, "cost": first(answer, COST_KEYS, "cost"),
-              "balance_after": next((answer[k] for k in BALANCE_KEYS if k in answer), None),
+    for i, blob in enumerate(blobs):
+        (out / f"{name}_{i}.png").write_bytes(blob)
+        files.append(f"{name}_{i}.png")
+    record = {"request": asked, "task_id": task_id, "files": files,
+              "cost": next((result[k] for k in COST_KEYS if k in result), None),
+              "balance_after": next((result[k] for k in BALANCE_KEYS if k in result), None),
               "date": today or datetime.date.today().isoformat()}
     (out / f"{name}.json").write_bytes((json.dumps(record, indent=1) + "\n").encode("utf-8"))
     return record
+
+
+def make(request: dict, out: Path, name: str, env: dict[str, str], yes: bool, send=http, today: str | None = None,
+         get=download, wait=time.sleep) -> dict:
+    """Makes the pictures and writes them with their record. Returns the record. Sends nothing without `yes`."""
+    if not yes:
+        raise RdError("this spends money: nothing was sent. Pass --yes only after the owner has agreed to the cost")
+    asked, key = checked(request), key_from(env)
+    answer = send("POST", API + "/inferences", headers(key), json.dumps(asked).encode("utf-8"))
+    task_id = answer.get("task_id")
+    if task_id:                                    # accepted and paid for: say so before anything can go wrong
+        print(f"task {task_id} accepted; if this stops, save it with: python tools/art/rd.py fetch {task_id} --out {out} --name {name}", flush=True)
+        answer = poll(task_id, key, send, wait)
+    return record_job(answer, pictures(answer, task_id or answer.get("request_id"), key, send, get), out, name, asked, task_id, today)
+
+
+def fetch(task_id: str, out: Path, name: str, env: dict[str, str], send=http, today: str | None = None,
+          get=download, wait=time.sleep) -> dict:
+    """Saves a job that is already paid for. Costs nothing."""
+    key = key_from(env)
+    result = poll(task_id, key, send, wait)
+    return record_job(result, pictures(result, task_id, key, send, get), out, name, None, task_id, today)
+
+
+def recent(env: dict[str, str], send=http, count: int = 10) -> list[str]:
+    jobs = send("GET", f"{API}/inferences/requests?limit={count}", headers(key_from(env)), None).get("items", [])
+    return [f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(j.get('created_at', 0)))}  {j.get('request_id')}  "
+            f"{j.get('status', '')}  ${j.get('balance_cost') or 0}  {(j.get('request') or {}).get('prompt_style', '')}" for j in jobs]
 
 
 def main(argv: list[str] | None = None, env: dict[str, str] | None = None, send=http) -> int:
@@ -126,17 +188,29 @@ def main(argv: list[str] | None = None, env: dict[str, str] | None = None, send=
     mk.add_argument("request", type=Path)
     mk.add_argument("--out", type=Path, required=True)
     mk.add_argument("--yes", action="store_true", help="the owner has agreed to the cost")
+    ft = sub.add_parser("fetch")
+    ft.add_argument("task_id")
+    ft.add_argument("--out", type=Path, required=True)
+    ft.add_argument("--name", required=True)
+    sub.add_parser("recent")
     a = ap.parse_args(argv)
     try:
         if a.what == "balance":
             print(f"balance: ${balance(env, send):.2f}")
+            return 0
+        if a.what == "recent":
+            print("\n".join(recent(env, send)) or "no jobs")
+            return 0
+        if a.what == "fetch":
+            record = fetch(a.task_id, a.out, a.name, env, send)
+            print(f"{len(record['files'])} pictures in {a.out}; cost {record['cost']}")
             return 0
         request = json.loads(a.request.read_text(encoding="utf-8"))
         if a.what == "estimate":
             print(f"estimated cost: ${estimate(request, env, send):.2f}; balance: ${balance(env, send):.2f}")
             return 0
         record = make(request, a.out, a.request.stem, env, a.yes, send)
-        print(f"{len(record['files'])} pictures in {a.out}; cost ${float(record['cost']):.2f}; balance after: {record['balance_after']}")
+        print(f"{len(record['files'])} pictures in {a.out}; cost {record['cost']}; balance after: {record['balance_after']}")
         return 0
     except RdError as e:
         print(f"Retro Diffusion: {e}")

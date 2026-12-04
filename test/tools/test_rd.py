@@ -20,18 +20,33 @@ PNG = base64.b64encode(b"\x89PNG\r\n\x1a\nfake").decode("ascii")
 
 
 class Service:
-    """Stands in for the network: records what was sent and answers like the service."""
-    def __init__(self) -> None:
+    """Stands in for the network: records what was sent and answers as the live service does (a job is
+    accepted with a task id, then polled; pictures come inline, as links, or from the request log)."""
+    def __init__(self, inline: bool = True, polls: int = 2) -> None:
         self.calls: list[tuple[str, str, dict, dict | None]] = []
+        self.inline, self.polls, self.asked = inline, polls, 1
 
     def __call__(self, method: str, url: str, headers: dict, body: bytes | None) -> dict:
         sent = json.loads(body.decode("utf-8")) if body else None
         self.calls.append((method, url, headers, sent))
         if url.endswith("/credits"):
             return {"credits": 4.5}
+        if "/inferences/tasks/" in url:
+            self.polls -= 1
+            if self.polls > 0:
+                return {"status": "running"}
+            result = {"balance_cost": 0.05 * self.asked, "remaining_balance": 4.45}
+            result["base64_images" if self.inline else "output_urls"] = ([PNG] if self.inline else ["https://files/x.png"]) * self.asked
+            return {"status": "succeeded", "result": result}
+        if "/inferences/requests/" in url:
+            return {"outputs": [{"position": 1, "url": "https://files/b.png"}, {"position": 0, "url": "https://files/a.png"}]}
+        if url.endswith("/inferences/requests?limit=10"):
+            return {"items": [{"request_id": "job-1", "status": "succeeded", "balance_cost": 0.2, "created_at": 0,
+                               "request": {"prompt_style": "rd_lite__topdown"}}]}
         if sent.get("check_cost"):
             return {"balance_cost": 0.05}
-        return {"balance_cost": 0.05, "remaining_balance": 4.45, "base64_images": [PNG] * sent.get("num_images", 1)}
+        self.asked = sent.get("num_images", 1)
+        return {"task_id": "job-1", "status": "queued", "message": "accepted", "request_id": "job-1"}
 
 
 def run(argv: list[str], env: dict, service: Service) -> tuple[int, str]:
@@ -73,19 +88,61 @@ class Rd(unittest.TestCase):
             self.assertEqual(service.calls, [])
             self.assertFalse((Path(tmp) / "out").exists())
 
-    def test_make_writes_the_pictures_and_a_record_without_the_key(self) -> None:
+    def test_make_sends_the_job_once_polls_it_and_writes_a_record_without_the_key(self) -> None:
         service = Service()
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"
-            record = rd.make({**REQUEST, "num_images": 2}, out, "take", ENV, True, service, today="2026-12-03")
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                record = rd.make({**REQUEST, "num_images": 2}, out, "take", ENV, True, service, today="2026-12-04", wait=lambda s: None)
+            self.assertIn("task job-1 accepted", said.getvalue(), "the id is printed before anything can go wrong")
             self.assertEqual(record["files"], ["take_0.png", "take_1.png"])
             self.assertEqual((out / "take_0.png").read_bytes(), base64.b64decode(PNG))
             written = (out / "take.json").read_text(encoding="utf-8")
             self.assertNotIn(KEY, written)
-            self.assertEqual(json.loads(written), {"request": {**REQUEST, "num_images": 2}, "files": ["take_0.png", "take_1.png"],
-                                                   "cost": 0.05, "balance_after": 4.45, "date": "2026-12-03"})
-        self.assertNotIn("check_cost", service.calls[0][3])
-        self.assertNotIn(KEY, json.dumps(service.calls[0][3]), "the key travels in the header only")
+            self.assertEqual(json.loads(written), {"request": {**REQUEST, "num_images": 2}, "task_id": "job-1", "files": ["take_0.png", "take_1.png"],
+                                                   "cost": 0.1, "balance_after": 4.45, "date": "2026-12-04"})
+        posts = [c for c in service.calls if c[0] == "POST"]
+        self.assertEqual(len(posts), 1, "a paid job is sent exactly once")
+        self.assertNotIn("check_cost", posts[0][3])
+        self.assertNotIn(KEY, json.dumps(posts[0][3]), "the key travels in the header only")
+        self.assertEqual(sum(1 for c in service.calls if "/inferences/tasks/job-1" in c[1]), 2)
+
+    def test_pictures_given_as_links_are_downloaded_without_the_key(self) -> None:
+        service = Service(inline=False)
+        got: list[str] = []
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            record = rd.make(REQUEST, Path(tmp), "take", ENV, True, service, wait=lambda s: None,
+                             get=lambda url: got.append(url) or b"png")
+            self.assertEqual((Path(tmp) / "take_0.png").read_bytes(), b"png")
+        self.assertEqual(got, ["https://files/x.png"])
+        self.assertEqual(record["cost"], 0.05)
+
+    def test_fetch_saves_a_paid_job_and_sends_no_new_one(self) -> None:
+        service = Service(polls=1)
+        with tempfile.TemporaryDirectory() as tmp:
+            record = rd.fetch("job-1", Path(tmp), "take", ENV, service, today="2026-12-04", wait=lambda s: None)
+            self.assertEqual(record["files"], ["take_0.png"])
+            self.assertIsNone(record["request"])
+        self.assertEqual([c[0] for c in service.calls], ["GET"])
+
+    def test_links_are_renewed_from_the_request_log_in_order(self) -> None:
+        got: list[str] = []
+        rd.pictures({}, "job-1", KEY, Service(), lambda url: got.append(url) or b"")
+        self.assertEqual(got, ["https://files/a.png", "https://files/b.png"])
+
+    def test_a_job_that_fails_or_never_ends_is_reported_and_never_resent(self) -> None:
+        with self.assertRaisesRegex(rd.RdError, "failed"):
+            rd.poll("job-1", KEY, lambda *a: {"status": "failed", "error": {"why": "x"}}, wait=lambda s: None)
+        service = Service(polls=99)
+        with self.assertRaisesRegex(rd.RdError, "do not make it again.*fetch job-1"):
+            rd.poll("job-1", KEY, service, wait=lambda s: None, tries=3)
+        self.assertTrue(all(c[0] == "GET" for c in service.calls))
+
+    def test_recent_lists_the_accounts_jobs(self) -> None:
+        code, text = run(["recent"], ENV, Service())
+        self.assertEqual(code, 0)
+        self.assertIn("job-1  succeeded  $0.2  rd_lite__topdown", text)
 
     def test_a_request_with_missing_or_unknown_fields_is_refused_before_sending(self) -> None:
         service = Service()

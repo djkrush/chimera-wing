@@ -189,6 +189,8 @@ owner. 7. On his yes: the Retro Diffusion take, the page again. 8. His picks int
   ramp-snapped: it passes the alpha and 15-bit steps only. Each of its materials is a 5-step ramp already.
 - Godot's texture import writes neighbor colors into absent pixels by default; that default is now off for the
   project (`process/fix_alpha_border`), so a loaded picture is exactly the file.
-- The Retro Diffusion balance cannot be read in this session: `RD_API_KEY` is not set on this PC. The page says
+- (Overtaken on 2026-12-04: the key was found in `~/.config/retrodiffusion/api_key`, the pictures were made, and
+  the service turned out to answer with a job to poll, not with pictures: tech design C16 to C18.) The Retro
+  Diffusion balance cannot be read in this session: `RD_API_KEY` is not set on this PC. The page says
   so, states the published RD Lite price (5 cents a picture), and the take waits for the key, the balance on the
   page, and the owner's yes.

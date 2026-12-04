@@ -4,8 +4,11 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-04: Phase C, the art test (done: the route is Blender, the font is the browser game's)
 
-- **Matt picked Blender** for ships and enemies, on the page with the Blender take and the existing sprite. The
-  Retro Diffusion take was never made and nothing was spent.
+- **Matt picked Blender** for ships and enemies, on the page with the Blender take and the existing sprite.
+- **The Retro Diffusion pictures were made afterward, at his word:** four RD Lite pictures, $0.20, balance $10.98
+  before and $10.78 after; on the page as takes 3a to 3d. Blender stands unless he picks again.
+- **`tools/art/rd.py` now matches the live service:** a request becomes a job that is polled; `fetch` saves a
+  paid job at no cost and `recent` lists the account's jobs. A paid job is never sent twice.
 - **Exit check, walked again:** he has picked the route on the one page: yes, Blender, with two of the three
   takes in front of him (the third was offered with its cost and he chose without it). He has approved or
   rejected the font: approved. Both recorded: yes (`docs/decisions.md`).
@@ -37,7 +40,7 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
   frames are not 15-bit as the browser game makes them (snapped on import); the existing Fighter has 33 colors.
 - **Upkeep on the way:** `docs/tech-design.md` held two copies of itself and is one again; textures now import
   with no color written into absent pixels (`project.godot`); the roadmap's Phase B rows are closed.
-- Engineering decisions: `docs/tech-design.md` section 16, C1 to C15.
+- Engineering decisions: `docs/tech-design.md` section 16, C1 to C18.
 
 ## 2026-12-03: Phase B, sound (done: exit check met, everything chosen and installed)
 

@@ -18,21 +18,24 @@ What is done, what is waiting on the owner, and what is next. A new session read
   sprites in `assets/placeholder/` (all placeholders, to be replaced by Blender art or approved one by one), the
   Blender take (`tools/art/blender_chimera_test.py`, the pattern for Phase F's models), the Retro Diffusion
   tool (`tools/art/rd.py`) and the takes page builder (`tools/review/build_art_takes.py`).
-- **Retro Diffusion: nothing was made or spent.** He picked the route without the third take. `rd.py` has never
-  met the live service (no `RD_API_KEY` on his PC); if a paid take is ever wanted, check the tool's reading of
-  the service's answers on the first free `estimate`.
+- **Retro Diffusion:** four RD Lite pictures were made on 2026-12-04 at his word ($0.20; balance after $10.78)
+  and are on the page as takes 3a to 3d. He picked Blender before seeing them; **the route stays Blender unless
+  he picks again on the page**. The key is in `~/.config/retrodiffusion/api_key` (how to use it: `CLAUDE.md`).
 - **Next: Phase D**, not started. It begins with its phase plan.
 - **To check before writing new music styles:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a
   half sixteenths below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with
   it, so it is not changed; raise it with him first.
 - **For Phase D's music player:** play a song from the start of its file and let Godot loop it (the import
   file holds the loop offset); never start a loop from the middle without a short fade.
-- **Upkeep still listed (Claude's, not the owner's; neither was quick, so Phase C left them):**
+- **Upkeep still listed (Claude's, not the owner's):**
   1. Clean-up (decision B27): remove the breakbeat and drum and bass style code and their tests (retired
      2026-12-03; down-tempo stays while take G's is a candidate), the second instrument group, `drive`, and the
      turned-down clean instruments with their tests. The song pages before the mixer (`phase-b-songs*.json`)
      no longer build and are records only.
   2. The Python suite takes about 200 seconds, most of it rendering: cache renders by a hash of the song file.
+  3. The converter puts dark saturated pixels (a navy canopy) in the gray family when asked for four ramps: main
+     colors are founded only on pixels of brightness 48 or more (`snes_convert.SURE_BRIGHT`). Fix and test it
+     before Phase F's Blender art (decision C18).
 
 ## Open
 
@@ -40,7 +43,7 @@ Waiting on the owner (O1 and O2, the instruments and the first songs and effects
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
-| O3 | Whether he still wants to see the four Retro Diffusion pictures (about $0.20) now that the route is Blender. Unless he says yes, nothing is made | Chat | No deadline |
+| O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
 | O4 | The second gun for each form; the special's details and uses | Phase E page | Phase E |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
