@@ -77,3 +77,16 @@ func test_the_huds_form_and_armor_lines() -> void:
 	assert_eq(Hud.armor_line(ship), "ARMOR IN 10")
 	ship.mend = 61
 	assert_eq(Hud.armor_line(ship), "ARMOR IN 2")
+
+
+func test_the_build_line_shown_on_pause_and_on_the_loadout_screen() -> void:
+	var chars: String = AssetMap.font(AssetMap.read()).get("chars", "")
+	var clean: String = Hud.build_line({"commit": "a05068d", "dirty": false, "date": "2026-12-04 05:41"}, false)
+	assert_eq(clean, "BUILD A05068D 2026-12-04 05:41")
+	var dirty: String = Hud.build_line({"commit": "a05068d", "dirty": true, "date": "2026-12-04 05:41"}, false)
+	assert_eq(dirty, "BUILD A05068D+ 2026-12-04 05:41", "made from uncommitted changes")
+	assert_eq(Hud.build_line({"commit": "a05068d"}, true), "BUILD: FROM SOURCE", "the stamp on disk is the last export's, not this run's")
+	assert_eq(Hud.build_line({}, false), "BUILD: NO STAMP")
+	for line: String in [clean, dirty, "BUILD: FROM SOURCE", "BUILD: NO STAMP"]:
+		assert_eq(BitmapText.missing(line, chars), "", line)
+		assert_lte(line.length(), 32, line)

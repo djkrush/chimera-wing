@@ -22,6 +22,7 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | Run the game from source | `.\play.cmd` |
 | Run one stage | `.\play.cmd <stage id>`: `fixture_ship` (three forms; `.\play.cmd` starts it anyway) or `fixture_min` (the first proving stage) |
 | Choose each form's gun | The LOADOUT screen before the stage: up and down pick a form, left and right its gun, fire (Z, or B on the pad) flies. It comes back after every stage. There is no hangar yet |
+| Find the build number | Pause (Enter, or Start on the pad): it is under PAUSE, and at the foot of the LOADOUT screen, as `BUILD <commit> <date>` |
 | Change form in flight | Select on the pad, C on the keyboard: Fighter, Guardian, Battloid, Fighter |
 | Watch the bot fly it | `.\tools\godot.cmd --path . -- --bot` (add `--guns twin,spread,laser` to name the Fighter's, Guardian's and Battloid's gun) |
 | Run the last build | Double-click `Play Chimera Wing.cmd` |

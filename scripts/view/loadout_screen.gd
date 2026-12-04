@@ -83,4 +83,5 @@ func _draw() -> void:
 			draw_rect(Rect2(12, y - 4, 232, 28), StageView.STAR_DIM, false)
 		text.draw(self, lines[0], 24, y)
 		text.draw(self, lines[1], 40, y + 12)
-	text.draw_centered(self, HELP, 128, 196)
+	text.draw_centered(self, HELP, 128, 190)
+	text.draw_centered(self, Hud.build_line(Settings.build_stamp(), Settings.from_source()), 128, 208)

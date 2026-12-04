@@ -42,6 +42,8 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 	var font: Dictionary = AssetMap.font(map)
 	hud.text = BitmapText.new(font, load("res://" + String(font.get("image", ""))) as Texture2D if font.has("image") else null)
 	hud.sim = sim
+	hud.stamp = Settings.build_stamp()
+	hud.from_source = Settings.from_source()
 	hud.gun_names = gun_names(data)
 	add_child(hud)
 	sound = SoundPlayer.new()

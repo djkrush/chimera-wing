@@ -20,10 +20,21 @@ var text: BitmapText = BitmapText.new()
 var sim: Simulation = null
 var paused: bool = false
 var fault: bool = false
+## The build's stamp (Settings.build_stamp) and whether the game runs from source; shown while paused.
+var stamp: Dictionary = {}
+var from_source: bool = false
 ## gun id -> the name shown.
 var gun_names: Dictionary = {}
 ## Ticks left to show the "saved" note.
 var note_ticks: int = 0
+
+
+## The build number as shown: "BUILD A05068D 2026-12-04 05:41", with a + after the commit when the build was made
+## from uncommitted changes. From source there is no build.
+static func build_line(build: Dictionary, source: bool) -> String:
+	if source or String(build.get("commit", "")) == "":
+		return "BUILD: FROM SOURCE" if source else "BUILD: NO STAMP"
+	return "BUILD %s%s %s" % [String(build["commit"]).to_upper(), "+" if build.get("dirty", false) else "", String(build.get("date", ""))]
 
 
 ## "FIGHTER: TWIN CANNON".
@@ -57,3 +68,4 @@ func _draw() -> void:
 		text.draw_centered(self, AGAIN, 128, 112)
 	elif paused:
 		text.draw_centered(self, PAUSE, 128, 100)
+		text.draw_centered(self, build_line(stamp, from_source), 128, 120)
