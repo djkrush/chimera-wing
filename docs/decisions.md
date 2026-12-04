@@ -568,3 +568,9 @@ with the riff's first note started on the beat and held (installed as the main m
 The 16-bar port is deleted; the 32-bar form is now `title`. Two causes found and fixed: the old riff was written a
 sixteenth after every beat (moved a sixteenth earlier), and the song's echo was one and a half sixteenths long
 (now exactly one). Installed; with him to confirm (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ).
+
+## 2026-12-03: Phase B, the main menu song approved
+
+> title: Use it for the main menu
+
+No level changes. `assets/audio/music/title.ogg` is the main menu song. Nothing of Phase B waits on him.

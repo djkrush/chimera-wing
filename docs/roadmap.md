@@ -44,9 +44,7 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Also installed (2026-12-03):** the main menu song (the browser game's title, ported) and the browser game's
   own stage start, victory and game over jingles, which he preferred to new ones. Looping songs are installed as
   a first pass from silence followed by the loop (he heard a click at the start of a loop played from its top).
-- **Waiting on the owner (not part of the exit check):** that the menu song (the old title's bars as 32 bars with
-  a build-up and a breakdown, its piano riff moved onto the beat) is now in time
-  (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ).
+- **Nothing of Phase B waits on the owner.** He approved the main menu song on 2026-12-03 ("Use it for the main menu").
 - **To check next session:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a half sixteenths
   below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with it, so it is
   not changed; raise it with him before writing new styles. Air and the choir are approved;

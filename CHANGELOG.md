@@ -2,7 +2,7 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
-## 2026-12-03: Phase B, sound (exit check met; the menu song and jingles are with Matt)
+## 2026-12-03: Phase B, sound (done: exit check met, everything chosen and installed)
 
 - **The first planet's music is chosen and installed:** Progressive B for top-down stages, Trance E for
   side-view stages, Ambient G for the carrier's menus; with the seventeen chosen effects they are in
