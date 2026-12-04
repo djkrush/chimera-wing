@@ -35,8 +35,24 @@ class BlenderShip(unittest.TestCase):
         for pose in blender_ship.POSES.values():
             self.assertEqual(set(pose), keys)
         half = blender_ship.mix(blender_ship.POSES["fighter"], blender_ship.POSES["battloid"], 0.5)
-        self.assertEqual(half["head"], 0.5)
+        self.assertEqual(half["sweep"], 20.0)
         self.assertEqual(blender_ship.mix(blender_ship.POSES["fighter"], blender_ship.POSES["guardian"], 0.0), blender_ship.POSES["fighter"])
+
+    def test_no_part_grows_from_nothing_the_wings_only_turn(self) -> None:
+        for pose in blender_ship.POSES.values():
+            self.assertNotIn("wing", pose)
+            self.assertNotIn("head", pose)
+        self.assertLess(blender_ship.POSES["guardian"]["sweep"], blender_ship.POSES["fighter"]["sweep"])
+        self.assertGreater(blender_ship.POSES["battloid"]["sweep"], blender_ship.POSES["fighter"]["sweep"])
+
+    def test_the_moving_change_goes_round_all_three_forms(self) -> None:
+        import ship_anim
+        order = ship_anim.change_order()
+        self.assertEqual([n for n, rest in order if rest], [f"chimera_{f}_top" for f in blender_ship.FORMS])
+        self.assertEqual(len(order), 3 * (1 + blender_ship.MORPH_STEPS))
+        names = {name for name, _pose, _bank in blender_ship.frames()}
+        self.assertTrue({n for n, _rest in order} <= names)
+        self.assertTrue({f"chimera_{f}_top{end}" for f in blender_ship.FORMS for end, _ms in ship_anim.BANKING} <= names)
 
     def test_banking_left_is_the_mirror_of_banking_right(self) -> None:
         self.assertEqual(blender_ship.BANKS["bank_l1"], -blender_ship.BANKS["bank_r1"])

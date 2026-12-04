@@ -30,6 +30,9 @@ restart has it. Where each idea stands in the restart is in `docs/roadmap.md`.
   [Retro Arcade Memories](https://retroarcadememories.wordpress.com/arcade-games-reviews/1943-the-battle-of-midway/).
   Through search extracts only (the sites refuse automated readers): StrategyWiki's Gameplay, Items and
   Walkthrough pages, the Shmups Wiki page.
+  The board itself: [fredrequin/fpga_1943](https://github.com/fredrequin/fpga_1943), the owner's link (2026-12-04),
+  a copy in `C:\Projects\1943` outside the repository: the arcade hardware rebuilt in Verilog (GPL v3). It runs the
+  original ROMs, which it does not include, so it holds no waves, boss programs or rules.
 
 ## Not yet researched
 
@@ -94,6 +97,19 @@ requirement makes the player attack and not only dodge; ships that "explode in s
 be read" are the highlight. Criticism: too long and repetitive (ships look alike, stages repeat from the seventh;
 1943 Kai was cut to ten); late stages fill the screen with too little room; too many planes during ship fights;
 the base fire rate needs mashing on the NES (every gun of ours fires held).
+
+**What the board could draw** (from the Verilog of fpga_1943; file names are that repository's). It tells us what
+the game was built inside, not how its stages were designed.
+
+| Fact | Where | For us |
+|---|---|---|
+| Screen 224 x 256, upright, about 59.8 frames a second | `hdl/gpu/gpu_vbeam.v`, `gpu_scandoubler.v` | Our 256 x 224 is the same picture on its side: wider, and shorter up the screen, so an enemy entering at the top reaches the ship sooner than in 1943. A wave copied from it needs slower entries or an edge warning |
+| 128 sprites, each 16 x 16 in 16 colors; a big plane or a ship's gun is several | `hdl/gpu/gpu_sprites.v` | Our caps (40 targets, 300 bullets) are well above what one 1943 screen held: its crowding came from few, large things |
+| Two scrolling layers of 32 x 32 tiles, each stage one strip a screen wide and 2,048 tiles long; only the upper layer can also shift sideways | `hdl/gpu/gpu_tilemap.v`, `gpu_top.v` | A warship is most likely upper-layer tiles scrolled over the sea, with sprites for its guns: the hull is backdrop, the guns are targets. That is our boss format's split (parts are targets; the body is drawn). Not proof of how its guns fire |
+| Some sprites draw under the upper layer | `hdl/gpu/gpu_sprites.v`, `gpu_colormux.v` | Planes passing under cloud or a hull: an effect for Phase G or later, the owner's call |
+| A text layer of 8 x 8 characters in 4 colors, always on top | `hdl/gpu/gpu_charmap.v` | The HUD was text cells; its screenshot shows scores along the top, and along the bottom a segmented energy bar and the weapon's name with its seconds left |
+
+Still unsourced after this: the turrets' firing patterns and the wave lists (they are in the ROMs).
 
 ### Side-view stages (U.N. Squadron, Carrier Air Wing)
 

@@ -716,3 +716,20 @@ On build 40C13CD (the vulcan, the faster spread, the stronger shotgun), in chat:
   has been played inside a real Earth mission.
 - Not answered, carried to Phase F: what "deadfire missiles" means; the sounds of the three second guns and the
   plate (O9).
+
+## 2026-12-04: the CHIMERA's first Blender take turned down; his references
+
+On the page "the CHIMERA by the Blender route" (first take), in chat, with six reference pictures of Robotech's
+three-form fighter (kept on his machine, not in the repository):
+
+> I don't like the ship designs at the moment and I really don't like the battleoid design. I also want to see the
+> fighter animated on the approval page. I don't want to approve individual frames but the whole package. Here are
+> references from robotech where they had a similar fighter with three modes. I like the swept wings back in
+> fighter mode and the swept wings forward for hybrid and the battleoid as well. The proposed battleoid doesn't
+> look like it could have been transformed into from the other forms.
+
+- **Outcome: revise** (round 1). The ship is judged as one package, shown moving, never frame by frame.
+- **Fighter:** swing wings swept back. **Guardian:** the same wings swung forward. **Battloid:** must read as the
+  same machine transformed.
+- Claude's reading, his to correct: the Battloid is now seen from above and behind like the other two, so the
+  Fighter's back plate, fins, wings and legs stay in sight and become its backpack, folded wings and legs.

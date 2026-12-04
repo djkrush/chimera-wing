@@ -49,8 +49,9 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Also with him, to answer when he likes:** the sounds owed (O9), "Chimera Wing: the sounds of the second guns
   and the armor plate" (https://claude.ai/artifact/RuKvuaWgeLeuSMEZ2AM3Ly), two takes each in `data/audio/sfx.json`
   (`vulcanA/B`, `helixA/B`, `shotgunA/B`, `plateA/B`); and the ship's art, "Chimera Wing: the CHIMERA by the
-  Blender route" (https://claude.ai/artifact/HcgMxUfMNyGSBuHz53k8P7): three forms, banking frames, six
-  in-between frames (`tools/art/blender_ship.py`, output in `tools/out/art/ship/`, nothing installed).
+  Blender route" (https://claude.ai/artifact/HcgMxUfMNyGSBuHz53k8P7): second take 2026-12-04 after his
+  references (swing wings, a Battloid seen from behind built of the same parts), shown moving and judged as one
+  package (`tools/art/blender_ship.py`, `tools/art/ship_anim.py`, output in `tools/out/art/ship/`, nothing installed).
 - **Built while he reads** (none of it depends on his answers): the boss format and fire steps on a test boss
   (`fixture_boss`), the HUD's layout and panels with placeholder marks, the stage list with the gun and boss
   switches, frame capture, the stage shortcuts tool, the journal reader, the playtest report page and its skill,

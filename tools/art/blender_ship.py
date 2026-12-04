@@ -9,13 +9,15 @@ file to render every frame large, and takes each to the game's rules with the co
 blocks, ramps, outline). Inside Blender it builds and renders. Output, in tools/out/art/ship/ unless told:
   chimera_<form>_top.png                        level flight
   chimera_<form>_top_bank_l1, _l2, _r1, _r2     banking left and right, two steps
-  chimera_morph_<from>_<to>_1, _2               two frames between two forms, in changing order
+  chimera_morph_<from>_<to>_1 .. _4             the frames between two forms, in changing order
 Nothing here is installed: the frames go to the owner on an approval page first (docs/designs/phase-f.md
 section 9).
 
 The model is in sprite pixels: one unit is one pixel, the nose points up the picture (+Y), the light comes from
-the top left. The Battloid is drawn as the browser game drew it: standing, seen from the front, head up the
-picture.
+the top left. The shapes follow the owner's references (docs/decisions.md, 2026-12-04): swing wings swept back in
+the Fighter and swung forward in the Guardian, legs that are the engine nacelles, arms and head tucked under the
+body. The Battloid is seen as the others are, from above and behind: head up the picture, the back plate now its
+backpack with the wings folded on it, the same legs trailing.
 """
 import math
 import sys
@@ -26,30 +28,32 @@ OVERSIZE = 8
 RAMPS = 5
 FORMS = ("fighter", "guardian", "battloid")
 BANKS = {"bank_l1": -20.0, "bank_l2": -40.0, "bank_r1": 20.0, "bank_r2": 40.0}
-MORPH_STEPS = 2
-COLORS = {"white": "#d8e0f0", "lgray": "#a0a8b8", "gray": "#687080", "sky": "#3cbcfc", "red": "#f83800", "dark": "#303848"}
+MORPH_STEPS = 4
+COLORS = {"white": "#d8e0f0", "lgray": "#a0a8b8", "gray": "#687080", "sky": "#3cbcfc", "red": "#f83800", "dark": "#303848", "yellow": "#f8b800"}
 
-# A pose: where the shared parts are. Every value is a number, so two poses can be mixed.
-#   nose        how far the nose reaches forward of the shoulders (the Battloid folds it down onto its chest)
-#   body_y      where the shoulders are, up the picture
-#   wing        the wings' span as a share of the Fighter's; wing_y their place along the body
-#   fin         the tail fins and tailplanes, as a share
-#   leg_x, leg_y, leg_turn, leg_len   the two nacelles, which are the legs: how far apart, where they start,
-#               how far they splay outward (degrees), how long
-#   foot        the feet, as a share
-#   arm         the arms, as a share; arm_x, arm_y where the shoulder is; arm_turn their swing (0 points forward,
-#               180 hangs down); gun the gun pod in the right hand, as a share
-#   head        the head, as a share; chest the wide shoulder block, as a share
+# A pose: where the shared parts are. Every value is a number, so two poses can be mixed, and no part grows from
+# nothing: a part a form does not show is tucked under another (the arms and the head under the body in the
+# Fighter, the nose under the chest in the Battloid).
+#   nose        how far the nose reaches forward of the chest (it folds down under the Battloid's chest)
+#   chest       the chest plate's half width; chest_y its place along the body
+#   pack_y      where the back plate (the Battloid's backpack) starts; fin how far the tail fins stand up
+#   sweep       the swing wings' turn about their pivots in degrees: 0 swept back, below 0 swung forward, above 0
+#               folded back; wing_x, wing_y where the pivot is
+#   leg_x, leg_y, leg_turn, leg_len   the two engine nacelles, which are the legs: where the hip is, how far they
+#               splay outward (degrees), how long they look from above; foot how far the nozzles open into feet
+#   arm_x, arm_y, arm_turn   the arms: where the shoulder is, and their swing (0 points forward, 180 back)
+#   gun         how far the gun pod is out of its place under the body
+#   head_y      where the head is (under the chest until the Battloid raises it)
 POSES = {
-    "fighter": {"nose": 15.0, "body_y": 0.0, "wing": 1.0, "wing_y": 0.0, "fin": 1.0, "leg_x": 4.2, "leg_y": 0.5, "leg_turn": 0.0,
-                "leg_len": 15.0, "foot": 0.0, "arm": 0.0, "arm_x": 3.0, "arm_y": 0.0, "arm_turn": 0.0, "gun": 0.0, "head": 0.0,
-                "chest": 0.0},
-    "guardian": {"nose": 15.0, "body_y": 1.0, "wing": 1.0, "wing_y": 1.0, "fin": 1.0, "leg_x": 6.2, "leg_y": -3.0, "leg_turn": 24.0,
-                 "leg_len": 13.5, "foot": 1.0, "arm": 1.0, "arm_x": 5.6, "arm_y": 0.5, "arm_turn": 8.0, "gun": 1.0, "head": 0.0,
-                 "chest": 0.0},
-    "battloid": {"nose": 4.5, "body_y": 4.0, "wing": 0.3, "wing_y": 4.5, "fin": 0.0, "leg_x": 3.4, "leg_y": -1.0, "leg_turn": 4.0,
-                 "leg_len": 13.0, "foot": 1.0, "arm": 1.0, "arm_x": 8.2, "arm_y": 6.0, "arm_turn": 172.0, "gun": 1.0, "head": 1.0,
-                 "chest": 1.0},
+    "fighter": {"nose": 11.0, "chest": 4.3, "chest_y": 0.0, "pack_y": -0.5, "fin": 1.0, "sweep": 0.0, "wing_x": 4.2, "wing_y": -1.0,
+                "leg_x": 3.7, "leg_y": 2.5, "leg_turn": 0.0, "leg_len": 17.5, "foot": 0.0, "arm_x": 1.5, "arm_y": 3.5, "arm_turn": 180.0,
+                "gun": 0.0, "head_y": 2.6},
+    "guardian": {"nose": 11.0, "chest": 4.3, "chest_y": 0.0, "pack_y": -0.5, "fin": 1.0, "sweep": -28.0, "wing_x": 4.2, "wing_y": -1.0,
+                 "leg_x": 4.6, "leg_y": 1.5, "leg_turn": 24.0, "leg_len": 11.5, "foot": 1.0, "arm_x": 6.0, "arm_y": 2.0, "arm_turn": 10.0,
+                 "gun": 1.0, "head_y": 2.6},
+    "battloid": {"nose": 0.0, "chest": 7.0, "chest_y": 2.0, "pack_y": 6.5, "fin": 0.3, "sweep": 40.0, "wing_x": 2.6, "wing_y": 4.0,
+                 "leg_x": 3.3, "leg_y": -2.0, "leg_turn": 3.0, "leg_len": 13.5, "foot": 1.0, "arm_x": 8.7, "arm_y": 6.0, "arm_turn": 176.0,
+                 "gun": 1.0, "head_y": 9.6},
 }
 
 try:
@@ -147,81 +151,85 @@ class Model:
 
 def build(pose: dict) -> Model:
     m = Model()
-    by, nose = pose["body_y"], pose["nose"]
-    # the body: nose at the top of the picture, widening to the shoulders; the canopy rides the nose
-    m.move = (0.0, by, 0.0)
-    m.loft([(nose + 0.2, 0.25, 0.2, 1.0), (nose * 0.8, 0.9, 0.7, 1.0), (nose * 0.53, 1.6, 1.3, 1.0), (nose * 0.2, 2.3, 1.6, 1.0),
-            (-4.0, 2.6, 1.6, 1.0), (-8.0 + 4.0 * pose["chest"], 2.2, 1.3, 1.0)], "white")
-    m.loft([(nose * 0.7, 0.3, 0.3, 1.9), (nose * 0.6, 1.0, 0.8, 2.0), (nose * 0.43, 1.15, 0.95, 2.1), (nose * 0.3, 0.5, 0.4, 2.0)], "sky")
-    if pose["chest"] < 0.5:
-        m.loft([(3.5, 0.9, 0.7, 2.0), (-8.0, 0.7, 0.5, 1.9)], "lgray", sides=6)
-        m.slab([(-0.5, -1.0), (0.5, -1.0), (0.5, -5.0), (-0.5, -5.0)], 2.3, 2.75, "red")
-    # the Battloid's chest: a wide shoulder block with the intakes as its collar, and the hips under it
-    c = pose["chest"]
-    if c > 0.05:
-        m.box(0.0, 2.2, 0.6, 2.6 + 4.6 * c, 1.9, 1.5, "white", bevel=0.6)
-        m.box(0.0, -1.2, 0.5, 2.2 + 2.0 * c, 1.6, 1.3, "lgray", bevel=0.5)
-        m.box(0.0, -3.6, 0.4, 1.6 + 1.6 * c, 1.0, 1.1, "gray", bevel=0.3)
-        m.slab([(-0.6, 0.6), (0.6, 0.6), (0.6, -2.4), (-0.6, -2.4)], 1.9, 2.2, "red")
-    # the head: a block with a visor and one antenna
-    h = pose["head"]
-    if h > 0.05:
-        m.box(0.0, 6.2 * h + 1.5, 1.4, 1.7 * h, 1.7 * h, 1.3, "white", bevel=0.5)
-        m.box(0.0, 5.8 * h + 1.5, 2.3, 1.1 * h, 0.45, 0.5, "sky")
-        m.box(0.0, 8.6 * h + 1.5, 1.2, 0.3, 1.2 * h, 0.4, "lgray")
-    # the wings: swept, with a ridge along the chord so the front and back faces shade apart; they fold to stubs
-    w = pose["wing"]
+    nose, cy, s = pose["nose"], pose["chest_y"], pose["chest"]
+    # the spine everything hangs from, and the hips between the legs
+    m.loft([(cy + 5.0, 2.0, 1.2, 0.2), (pose["leg_y"] - 3.0, 1.9, 1.1, 0.0)], "gray")
+    m.box(0.0, pose["leg_y"] - 1.0, -0.8, pose["leg_x"], 1.3, 1.0, "gray", bevel=0.3)
+    # the nose and its canopy; it shortens as it folds down under the chest
+    if nose > 1.0:
+        m.move = (0.0, cy + 5.0, 0.0)
+        m.loft([(nose + 0.2, 0.2, 0.2, 0.9), (nose * 0.78, 0.8, 0.65, 0.9), (nose * 0.5, 1.5, 1.2, 1.0), (nose * 0.2, 2.0, 1.5, 1.0),
+                (-0.5, 2.2, 1.5, 1.0)], "white")
+        m.loft([(nose * 0.66, 0.3, 0.3, 1.8), (nose * 0.54, 0.95, 0.8, 1.95), (nose * 0.36, 1.1, 0.9, 2.0), (nose * 0.2, 0.5, 0.4, 1.9)], "sky")
+        m.loft([(nose * 0.9, 0.5, 0.35, 1.25), (nose * 0.8, 0.75, 0.5, 1.3)], "dark", sides=6)
+    # the head: under the chest until the Battloid raises it; two lasers forward, a sensor on top
+    m.move = (0.0, pose["head_y"], 0.0)
+    m.box(0.0, 0.0, 0.5, 1.6, 1.5, 1.2, "white", bevel=0.5)
+    m.box(0.0, 0.3, 1.5, 0.7, 0.6, 0.4, "red")
+    for side in (-0.9, 0.9):
+        m.box(side, 2.2, 0.3, 0.3, 1.2, 0.3, "lgray")
+    # the chest plate: the Fighter's shoulders, the Battloid's wide chest
+    m.move = (0.0, cy, 0.0)
+    outline = [(-2.3, 5.6), (2.3, 5.6), (s, 3.4), (s, -0.6), (-s, -0.6), (-s, 3.4)]
+    m.slab(outline, 0.0, 2.2, "white", ridge=[(-1.8, 5.2, 2.2), (1.8, 5.2, 2.2), (s - 0.6, 3.2, 2.2), (s - 0.6, -0.2, 2.2),
+                                              (-s + 0.6, -0.2, 2.2), (-s + 0.6, 3.2, 2.2)])
+    m.slab([(-s + 0.9, 2.6), (s - 0.9, 2.6), (s - 0.9, 1.7), (-s + 0.9, 1.7)], 2.2, 2.45, "dark")
+    m.slab([(-0.7, 1.7), (0.7, 1.7), (0.7, 0.9), (-0.7, 0.9)], 2.2, 2.5, "yellow")
+    # the back plate, which is the Battloid's backpack, with its red stripe
+    py = pose["pack_y"]
+    m.move = (0.0, py, 0.0)
+    m.box(0.0, -4.5, 1.7, 3.0, 4.5, 1.0, "lgray", bevel=0.6)
+    m.slab([(-0.6, -0.8), (0.6, -0.8), (0.6, -8.0), (-0.6, -8.0)], 2.7, 2.95, "red")
+    m.box(0.0, -8.4, 2.0, 2.0, 0.5, 0.9, "gray")
     for sign in (1, -1):
         m.sign = sign
-        m.move = (0.0, by + pose["wing_y"] - 1.0, -0.4 * (1.0 - w))
-        tip = 2.2 + 13.0 * w
-        m.slab([(2.2, 2.5), (2.2 + 2.8 * w, 1.2), (tip, -7.0 * w - 1.4 * (1 - w)), (tip, -8.6 * w - 2.6 * (1 - w)), (2.2, -8.6 * w - 2.6 * (1 - w))],
-               -0.3, 0.5, "white", ridge=[(2.2, 2.5, 0.5), (2.2 + 2.8 * w, 1.2 - 4.0 * w, 1.3), (tip, -7.8 * w - 1.8 * (1 - w), 0.4),
-                                          (tip, -8.6 * w - 2.6 * (1 - w), 0.1), (2.2, -8.6 * w - 2.6 * (1 - w), 0.5)])
-        m.slab([(tip - 2.2 * w - 0.6, -5.4 * w - 1.0 * (1 - w)), (tip + 0.2, -7.2 * w - 1.5 * (1 - w)), (tip + 0.2, -8.7 * w - 2.7 * (1 - w)),
-                (tip - 2.2 * w - 0.6, -8.7 * w - 2.7 * (1 - w))], -0.2, 0.9, "red")
-        if w > 0.95:
-            m.slab([(5.2, -8.0), (12.6, -8.0), (12.6, -8.9), (5.2, -8.9)], -0.2, 0.75, "gray")
-            m.slab([(2.0, 4.6), (3.9, 3.4), (3.9, 0.4), (2.0, 0.4)], -0.6, 1.5, "dark")
-        # the tailplanes and the canted fins, which fold away
+        # a tail fin, canted outward; it folds flat onto the backpack
         f = pose["fin"]
-        if f > 0.05:
-            m.move = (0.0, by, 0.0)
-            m.slab([(5.6, -10.5), (5.6 + 4.8 * f, -13.6), (5.6 + 4.8 * f, -15.0), (5.6, -15.0)], 0.0, 0.5, "white",
-                   ridge=[(5.6, -10.5, 0.4), (5.6 + 4.8 * f, -13.6, 0.2), (5.6 + 4.8 * f, -15.0, 0.1), (5.6, -15.0, 1.0)])
-            top = 1.4 + 3.8 * f
-            fin = [(4.0, -7.5, 1.4), (4.6, -7.5, 1.4), (4.9, -14.6, 1.4), (4.3, -14.6, 1.4),
-                   (4.0 + 2.6 * f, -11.0, top), (4.4 + 2.6 * f, -11.0, top), (4.6 + 2.6 * f, -14.4, top), (4.2 + 2.6 * f, -14.4, top)]
-            m.add(fin, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "white")
-        # a leg: the engine nacelle, with its nozzle, which is the foot
-        m.move = (pose["leg_x"], by + pose["leg_y"], 0.0)
-        m.turn = -pose["leg_turn"]
-        length, foot = pose["leg_len"], pose["foot"]
-        knee = -length * 0.45
-        m.loft([(0.0, 1.5, 1.2, 0.4), (knee, 1.9 + 0.3 * foot, 1.5, 0.5), (-length + 2.2, 1.8, 1.4, 0.4)], "lgray")
-        m.box(0.0, knee, 1.6, 1.0, 0.8, 0.5, "white", bevel=0.2)
-        m.loft([(-length + 2.2, 1.4 + 1.0 * foot, 1.1 + 0.4 * foot, 0.4), (-length, 1.1 + 1.7 * foot, 0.9 + 0.5 * foot, 0.4)], "dark")
+        m.move = (0.0, py, 0.0)
+        top = 2.7 + 3.6 * f
+        out = 2.4 * f
+        fin = [(2.2, -4.6, 2.7), (2.8, -4.6, 2.7), (3.0, -9.6, 2.7), (2.4, -9.6, 2.7),
+               (2.4 + out, -7.4, top), (2.8 + out, -7.4, top), (3.0 + out, -10.4, top), (2.6 + out, -10.4, top)]
+        m.add(fin, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "white")
+        m.add([(x, y, z + 0.05) for x, y, z in fin[4:]], [(0, 1, 2, 3)], "dark")
+        # a swing wing: one stiff shape turned about its pivot
+        m.move = (pose["wing_x"], pose["wing_y"], 0.0)
+        m.turn = -pose["sweep"]
+        m.slab([(-0.8, 2.6), (1.6, 1.6), (8.8, -6.6), (8.8, -9.2), (-0.8, -3.4)], 0.3, 0.9, "white",
+               ridge=[(-0.8, 2.6, 0.9), (1.6, -0.6, 1.5), (8.8, -7.6, 0.8), (8.8, -9.2, 0.5), (-0.8, -3.4, 0.9)])
+        m.slab([(6.6, -4.6), (8.9, -6.7), (8.9, -9.3), (6.6, -7.3)], 0.35, 1.25, "red")
+        m.slab([(3.4, -1.2), (4.4, -2.2), (4.4, -5.3), (3.4, -4.6)], 0.35, 1.5, "dark")
         m.turn = 0.0
-        # an arm: upper arm, forearm and fist, swung from the shoulder; the right hand holds the gun pod
-        a = pose["arm"]
-        if a > 0.05:
-            m.move = (pose["arm_x"], by + pose["arm_y"], -0.2)
-            m.turn = -pose["arm_turn"]
-            m.box(0.0, 0.0, 0.9, 1.6 * a, 1.6 * a, 1.2, "white", bevel=0.5)
-            m.box(0.0, 3.4 * a, 0.5, 1.1 * a, 2.2 * a, 1.0, "lgray", bevel=0.3)
-            m.box(0.0, 6.8 * a, 0.5, 1.3 * a, 1.5 * a, 1.1, "white", bevel=0.3)
-            m.box(0.0, 8.9 * a, 0.4, 0.9 * a, 0.8 * a, 0.8, "gray")
+        # a leg: the engine nacelle, intake at the hip, nozzle at the end, which opens into the foot
+        m.move = (pose["leg_x"], pose["leg_y"], 0.0)
+        m.turn = pose["leg_turn"]
+        length, foot = pose["leg_len"], pose["foot"]
+        knee = -length * 0.5
+        m.loft([(0.9, 1.2, 0.9, -1.0), (0.0, 1.5, 1.2, -1.0)], "dark")
+        m.loft([(0.0, 1.5, 1.2, -1.0), (knee, 1.75, 1.35, -1.0), (-length + 2.6, 1.55, 1.2, -1.0)], "white")
+        m.box(0.0, knee - 0.4, 0.2, 1.3, 0.7, 0.35, "lgray")
+        m.box(0.0, -length + 3.6, 0.1, 1.1, 0.5, 0.3, "yellow")
+        m.loft([(-length + 2.6, 1.3 + 0.7 * foot, 1.0 + 0.3 * foot, -1.0), (-length, 1.0 + 1.5 * foot, 0.8 + 0.5 * foot, -1.0)], "dark")
+        m.turn = 0.0
+        # an arm: shoulder, forearm, fist, swung from the shoulder; tucked under the body in the Fighter
+        m.move = (pose["arm_x"], pose["arm_y"], 0.0)
+        m.turn = -pose["arm_turn"]
+        m.box(0.0, 0.0, -0.6, 1.5, 1.6, 0.9, "white", bevel=0.4)
+        m.box(0.0, 3.2, -0.8, 1.0, 2.0, 0.8, "lgray", bevel=0.3)
+        m.box(0.0, 6.3, -0.8, 1.2, 1.4, 0.85, "white", bevel=0.3)
+        m.box(0.0, 8.2, -0.9, 0.8, 0.7, 0.7, "gray")
+        m.turn = 0.0
+        if sign == 1:
+            # the gun pod: under the body's middle in the Fighter, in the right hand otherwise, always pointing forward
             g = pose["gun"]
-            if sign == 1 and g > 0.05:
-                # the pod lies along the forearm and points up the picture whichever way the arm hangs
-                m.box(1.4, 8.6 * a, 1.4, 0.75, 1.2, 0.7, "dark")
-                m.turn = 0.0
-                hand = (-math.sin(math.radians(-pose["arm_turn"])) * 8.6 * a, math.cos(math.radians(-pose["arm_turn"])) * 8.6 * a)
-                m.move = (pose["arm_x"] + hand[0] + 1.5, by + pose["arm_y"] + hand[1], 0.6)
-                m.box(0.0, 3.0 * g, 0.9, 0.7, 5.0 * g, 0.7, "dark", bevel=0.15)
-                m.box(0.0, 8.6 * g, 0.9, 0.4, 0.9 * g, 0.4, "gray")
-            m.turn = 0.0
+            turn = math.radians(-pose["arm_turn"])
+            hand = (pose["arm_x"] - math.sin(turn) * 8.2 + 1.3, pose["arm_y"] + math.cos(turn) * 8.2 - 4.2)
+            rest = (0.0, pose["chest_y"] - 5.0)
+            m.move = (rest[0] + (hand[0] - rest[0]) * g, rest[1] + (hand[1] - rest[1]) * g, 0.0)
+            m.box(0.0, 3.0, -0.9 + 0.9 * g, 0.7, 5.0, 0.65, "dark", bevel=0.15)
+            m.box(0.0, 8.6, -0.9 + 0.9 * g, 0.4, 0.9, 0.4, "gray")
     m.sign = 1
+    m.move = (0.0, 0.0, 0.0)
     return m
 
 

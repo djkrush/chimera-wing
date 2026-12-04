@@ -1,166 +1,38 @@
 {
- "title": "Chimera Wing: the CHIMERA by the Blender route",
- "intro": "The ship's own pictures, made the way you picked in Phase C: one model built by a script in Blender, rendered from above and taken to the game's rules (15-bit color, 5-step ramps, an outline, no soft pixels). Nothing here is in the game yet; the game still shows the browser game's sprites as placeholders. Blender costs nothing.\n\nAll three forms are one model: the same nose, wings, legs and arms in three poses. That is what lets the change of form be drawn as real in-between frames, which you asked for, instead of the squash the build shows now.\n\nEach picture is shown at its true size and four times larger. This is a first take of each. Say what is wrong with a shape, a color or a pose and I will change the model.\n\nThe Battloid is drawn as the browser game drew it: standing, seen from the front.",
+ "title": "Chimera Wing: the CHIMERA by the Blender route, second take",
+ "intro": "The ship rebuilt after your references. It is one model, and no part appears from nothing: the wings are stiff and only swing about their pivots, the legs are the engine nacelles, and the arms, head and gun pod sit tucked under the body until a form brings them out.\n\nFighter: wings swept back. Guardian: the same wings swung forward, legs down and splayed, arms out ahead with the gun pod. Battloid: seen from above and behind like the other two, so you can follow the parts: the back plate becomes the backpack with the wings folded onto it and the fins laid flat, the nose folds under the chest, the head rises, the same legs trail.\n\nIt is one package with one answer. Nothing is in the game yet, and Blender costs nothing. Every picture is at the game's size and four times larger.",
  "cards": [
   {
-   "id": "A0",
-   "heading": "The three forms in a frame of the game",
-   "text": "Pasted into a frame captured from the build, side by side, at the size they would be in play.",
+   "id": "A1",
+   "heading": "The CHIMERA: the whole package",
+   "text": "First the three forms at rest. Then all three banking right and left as the stick moves. Then the change of form round all three at the game's speed (four frames between forms, three ticks each), and the same slowed so you can follow each part.\n\nOne thing I chose that is yours to overrule: the Battloid is seen from behind, not from the front as the browser game drew it. From the front it shows a chest and face the Fighter never shows, which is why the first take looked like a different machine.",
    "images": [
+    {
+     "path": "../../../tools/out/art/ship/chimera_forms.png",
+     "caption": "Fighter, Guardian, Battloid"
+    },
+    {
+     "path": "../../../tools/out/art/ship/chimera_flying.gif",
+     "caption": "Banking"
+    },
+    {
+     "path": "../../../tools/out/art/ship/chimera_change.gif",
+     "caption": "The change of form, game speed"
+    },
+    {
+     "path": "../../../tools/out/art/ship/chimera_change_slow.gif",
+     "caption": "The change of form, slowed"
+    },
     {
      "path": "../../../tools/out/art/ship/in_game.png",
-     "caption": "Fighter, Guardian, Battloid"
+     "caption": "In a frame of the game"
     }
    ],
    "choices": [
-    "Approve",
+    "Approve the package",
     "Revise (see my note)",
-    "Leave out: keep the placeholder for now"
-   ]
-  },
-  {
-   "id": "A1",
-   "heading": "The Fighter",
-   "text": "The take you saw on the Phase C page, with its banking frames: the model rolled 20 and 40 degrees.",
-   "images": [
-    {
-     "path": "../../../tools/out/art/ship/chimera_fighter_top.png",
-     "caption": "Level"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_fighter_top_bank_l2.png",
-     "caption": "Hard left"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_fighter_top_bank_l1.png",
-     "caption": "Left"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_fighter_top_bank_r1.png",
-     "caption": "Right"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_fighter_top_bank_r2.png",
-     "caption": "Hard right"
-    },
-    {
-     "path": "../../../assets/placeholder/ships/chimera_fighter_top.png",
-     "caption": "The placeholder it would replace"
-    }
-   ],
-   "choices": [
-    "Approve",
-    "Revise (see my note)",
-    "Leave out: keep the placeholder for now"
-   ]
-  },
-  {
-   "id": "A2",
-   "heading": "The Guardian",
-   "text": "The Fighter with its legs swung down and splayed, feet out, and its arms forward at the sides; the gun pod is in the right hand. Known weakness: from straight above the wings hide much of the legs.",
-   "images": [
-    {
-     "path": "../../../tools/out/art/ship/chimera_guardian_top.png",
-     "caption": "Level"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_guardian_top_bank_l2.png",
-     "caption": "Hard left"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_guardian_top_bank_l1.png",
-     "caption": "Left"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_guardian_top_bank_r1.png",
-     "caption": "Right"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_guardian_top_bank_r2.png",
-     "caption": "Hard right"
-    },
-    {
-     "path": "../../../assets/placeholder/ships/chimera_guardian_top.png",
-     "caption": "The placeholder it would replace"
-    }
-   ],
-   "choices": [
-    "Approve",
-    "Revise (see my note)",
-    "Leave out: keep the placeholder for now"
-   ]
-  },
-  {
-   "id": "A3",
-   "heading": "The Battloid",
-   "text": "Nose folded onto the chest, wings folded to stubs behind the shoulders, head up, arms hanging, legs down. It leans half as far as the others when it banks.",
-   "images": [
-    {
-     "path": "../../../tools/out/art/ship/chimera_battloid_top.png",
-     "caption": "Level"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_battloid_top_bank_l2.png",
-     "caption": "Hard left"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_battloid_top_bank_l1.png",
-     "caption": "Left"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_battloid_top_bank_r1.png",
-     "caption": "Right"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_battloid_top_bank_r2.png",
-     "caption": "Hard right"
-    },
-    {
-     "path": "../../../assets/placeholder/ships/chimera_battloid_top.png",
-     "caption": "The placeholder it would replace"
-    }
-   ],
-   "choices": [
-    "Approve",
-    "Revise (see my note)",
-    "Leave out: keep the placeholder for now"
-   ]
-  },
-  {
-   "id": "A4",
-   "heading": "The change of form: the in-between frames",
-   "text": "Two frames between each pair of forms, in changing order: Fighter to Guardian, Guardian to Battloid, Battloid to Fighter. In the game a change is shown over 12 ticks: the old form, these two, the new form, three ticks each. The play rule does not change: the form, its speed and its gun still change at once.",
-   "images": [
-    {
-     "path": "../../../tools/out/art/ship/chimera_morph_fighter_guardian_1.png",
-     "caption": "Fighter to Guardian, frame 1"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_morph_fighter_guardian_2.png",
-     "caption": "Fighter to Guardian, frame 2"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_morph_guardian_battloid_1.png",
-     "caption": "Guardian to Battloid, frame 1"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_morph_guardian_battloid_2.png",
-     "caption": "Guardian to Battloid, frame 2"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_morph_battloid_fighter_1.png",
-     "caption": "Battloid to Fighter, frame 1"
-    },
-    {
-     "path": "../../../tools/out/art/ship/chimera_morph_battloid_fighter_2.png",
-     "caption": "Battloid to Fighter, frame 2"
-    }
-   ],
-   "choices": [
-    "Approve",
-    "Revise (see my note)",
-    "More frames, a slower change",
-    "Leave out: keep the squash for now"
+    "Right direction, but show the Battloid from the front",
+    "Leave out: keep the placeholders for now"
    ]
   }
  ]
