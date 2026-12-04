@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+NOTES = "Playtest Notes.md"
 STAMP = "data/play/build.json"
 
 
@@ -31,11 +32,17 @@ def data_hash(root: Path) -> str:
     return h.hexdigest()[:16]
 
 
+def dirty(porcelain: str) -> bool:
+    """True when `git status --porcelain` lists a change to anything but the owner's notes file, which is not
+    part of the game and which every build adds a heading to."""
+    return any(line.strip() and line.strip().split(maxsplit=1)[-1].strip('"') != NOTES for line in porcelain.splitlines())
+
+
 def stamp(root: Path = ROOT, now: datetime.datetime | None = None) -> dict:
     version = json.loads((root / "data/play/journal_version.json").read_text(encoding="utf-8"))["version"]
     return {
         "commit": git(root, "rev-parse", "--short", "HEAD") or "unknown",
-        "dirty": bool(git(root, "status", "--porcelain")),
+        "dirty": dirty(git(root, "status", "--porcelain")),
         "date": (now or datetime.datetime.now()).strftime("%Y-%m-%d %H:%M"),
         "branch": git(root, "rev-parse", "--abbrev-ref", "HEAD") or "unknown",
         "journal_version": int(version),

@@ -4,6 +4,9 @@ export/windows/, and copies it to play/build/ ("Play Chimera Wing.cmd" runs it f
   python tools/export_build.py           build
   python tools/export_build.py --check   build, then start the build for two seconds to prove that it starts
 
+Each new build also gets its heading in "Playtest Notes.md" (newest first, under "## Notes"), so the owner
+writes under it and never types a build number. The heading carries what the game shows under PAUSE.
+
 Stops with a plain message if the export templates are missing or the game is running (Windows locks a
 running program's file, so the copy would fail half way).
 """
@@ -21,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EXE = "ChimeraWing.exe"
 OUT = ROOT / "export/windows"
 PLAY = ROOT / "play/build"
+NOTES = build_stamp.NOTES
+NOTES_UNDER = "## Notes"
 
 
 def templates_dir() -> Path:
@@ -34,6 +39,28 @@ def game_running() -> bool:
     out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {EXE}", "/FO", "CSV", "/NH"],
                          capture_output=True, text=True).stdout
     return EXE.lower() in out.lower()
+
+
+def notes_heading(stamp: dict) -> str:
+    """A build's heading in the notes file: the build line the game shows under PAUSE."""
+    return f"### Build {str(stamp['commit']).upper()}{'+' if stamp.get('dirty') else ''}, {stamp['date']}"
+
+
+def add_notes_heading(root: Path, stamp: dict) -> bool:
+    """Puts the build's heading first under "## Notes" in the notes file. Nothing is written when the file or
+    that section is missing, or when this commit's build already has a heading; returns whether it wrote."""
+    path = root / NOTES
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8")
+    heading = notes_heading(stamp)
+    lines = text.split("\n")
+    if NOTES_UNDER not in lines or any(line.startswith(heading.rsplit(",", 1)[0] + ",") for line in lines):
+        return False
+    at = lines.index(NOTES_UNDER) + 1
+    lines[at:at] = ["", heading] if at < len(lines) and lines[at] == "" else ["", heading, ""]
+    path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    return True
 
 
 def main() -> int:
@@ -61,6 +88,8 @@ def main() -> int:
     print(f"Built {target.relative_to(ROOT).as_posix()} ({target.stat().st_size // 1024} KB) from "
           f"{stamp['branch']} {stamp['commit']}{' (uncommitted changes)' if stamp['dirty'] else ''}; "
           f"copied to {PLAY.relative_to(ROOT).as_posix()}/")
+    if add_notes_heading(ROOT, stamp):
+        print(f'Added "{notes_heading(stamp)}" to {NOTES}')
     if "--check" in sys.argv:
         try:
             code = subprocess.run([str(PLAY / EXE), "--quit-after", "120"], timeout=60).returncode

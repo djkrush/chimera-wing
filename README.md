@@ -33,7 +33,7 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 
 | What | Where |
 |---|---|
-| Notes on a build | `Playtest Notes.md` (any form; press F in the game to flag a moment in the journal) |
+| Notes on a build | `Playtest Notes.md`, under that build's heading: making a build adds the heading for you (any form; press F in the game to flag a moment in the journal) |
 | A moment worth keeping | Press F9 in the game: the flight so far is saved as a recording (`play\build\recordings\`, or `tools\out\recordings\` from source) that Claude can replay exactly |
 | Choices on a page Claude sends | Pick on the page, press "Copy my answers", paste into the chat |
 
