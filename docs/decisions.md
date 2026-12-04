@@ -605,3 +605,19 @@ Nothing has been spent.
   pictures are made in the same step, without asking again, unless the estimate is above $0.20 or the balance
   is short; then he is asked.
 - **The art route is not picked.** He picks after seeing the Retro Diffusion pictures.
+
+## 2026-12-04: Phase C, the art route is Blender
+
+> T3: Yes: four pictures to choose from (about $0.20), once the balance is on this page
+> R: Blender
+> F: Approve: this is the game's font
+
+(His second paste from the page. R changed from "Wait: I will pick after seeing take 3" to "Blender".)
+
+- **Ships and enemies are made in Blender** from Phase F on: a model by script, rendered and taken to the rules
+  by the converter. He picked on the page showing the Blender take and the existing sprite; the Retro Diffusion
+  take was never made.
+- **The Retro Diffusion pictures are on hold, nothing spent.** His T3 answer still reads yes, but the route they
+  were to help him pick is picked and `RD_API_KEY` is still not set. Claude's reading: the money is not spent
+  unless he says he still wants to see them. Asked in chat.
+- The font answer is unchanged (approved).

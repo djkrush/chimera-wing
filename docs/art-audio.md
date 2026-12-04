@@ -31,8 +31,9 @@ the owner on an approval page before it goes in.
 
 ## How art is made
 
-- **The route for ships and enemies is chosen by test** (Phase C): the CHIMERA Fighter from Blender, the
-  browser game's sprite, and one Retro Diffusion take, side by side at sprite size.
+- **Ships and enemies are made in Blender** (the owner's pick, 2026-12-04, from the Phase C test): a model built
+  by script, rendered from above or from the side, and taken to the rules by the converter
+  (`tools/art/blender_chimera_test.py` is the pattern).
 - **Effects** (explosions, shots, shield and special effects) are made in Blender whatever the route.
 - **Backdrops** (starfield, banded sky, scrolling ground) are drawn by the game.
 - **Every picture goes through the converter** (`tools/art/snes_convert.py`): colors to 15-bit, shades snapped

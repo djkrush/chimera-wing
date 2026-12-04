@@ -243,7 +243,8 @@ list directly and write their results under `tools/out/`.
 *   **The art test (Phase C).** The CHIMERA Fighter, top-down, three ways on one page at sprite size and
     inside a screenshot: built in Blender from simple shapes by a script and rendered down; the browser game's
     existing sprite; and one Retro Diffusion take on RD Lite. The page states the Retro Diffusion cost and
-    balance before anything is spent. The owner's pick sets the route for ships and enemies.
+    balance before anything is spent. The owner's pick sets the route for ships and enemies: **Blender**
+    (2026-12-04; the Retro Diffusion take was not made).
 *   **Effects** (explosions, shots, shield and special effects) are made in Blender whatever the route.
 *   **Backdrops** (starfield, banded sky, scrolling ground) are drawn by the game.
 *   **The converter** (`tools/art/snes_convert.py`) takes any picture to the game's rules: reduced by whole

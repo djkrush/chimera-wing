@@ -2,7 +2,13 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
-## 2026-12-03: Phase C, the art test (built; the font approved; the route waits on the Retro Diffusion pictures)
+## 2026-12-04: Phase C, the art test (done: the route is Blender, the font is the browser game's)
+
+- **Matt picked Blender** for ships and enemies, on the page with the Blender take and the existing sprite. The
+  Retro Diffusion take was never made and nothing was spent.
+- **Exit check, walked again:** he has picked the route on the one page: yes, Blender, with two of the three
+  takes in front of him (the third was offered with its cost and he chose without it). He has approved or
+  rejected the font: approved. Both recorded: yes (`docs/decisions.md`).
 
 - **Matt's answers, 2026-12-04:** the font is approved and installed (`assets/font/font.png`); yes to four Retro
   Diffusion pictures (about $0.20) once the balance is on the page; he picks the route after seeing them. The
@@ -11,7 +17,7 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 - **With Matt:** "Chimera Wing: the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x): the CHIMERA Fighter from Blender and the
   existing sprite, each alone and in a browser-game screenshot at x1 and x4; the Retro Diffusion take's cost,
   not made; the font.
-- **Exit check, item by item:** the owner has picked between the three takes on one page: not yet (two takes are
+- **Exit check as it stood on 2026-12-03:** the owner has picked between the three takes on one page: not yet (two takes are
   on the page; he agreed to the third and will pick after seeing it; it waits for a key on his PC, so the balance
   can be read). He has approved or rejected the font: yes, approved. Both recorded: the font yes, the route when
   he picks (`docs/decisions.md`).

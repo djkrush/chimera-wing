@@ -11,25 +11,17 @@ What is done, what is waiting on the owner, and what is next. A new session read
   (side-view stages) for planet 1, Ambient G for the carrier's menus, the main menu song (the browser game's title,
   ported), the browser game's three jingles, seventeen effects. The vault holds 26 candidate songs. New songs are
   ambient, progressive, trance or techno, on approved instruments only; he does every mix on a mixing page.
-- **Phase C, the art test, is built and waits on a key** (2026-12-03; plan `docs/designs/phase-c.md`). Built:
-  the converter (`tools/art/snes_convert.py`), the import of the browser game's art
-  (`tools/legacy_export/import.py`), 46 sprites in `assets/placeholder/` (all placeholders), the
-  Blender take, the Retro Diffusion tool (`tools/art/rd.py`, nothing spent), and the page builder
-  (`tools/review/build_art_takes.py`).
-- **With him:** the page "Chimera Wing: the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x). It shows the Blender take and the
-  existing sprite; the Retro Diffusion take is not made.
-- **His answers** (2026-12-04, `docs/decisions.md`): the font is approved and installed (`assets/font/font.png`);
-  yes to four Retro Diffusion pictures (about $0.20) once the balance is on the page; he picks the route after
-  seeing them. **What it waits on: `RD_API_KEY` set on his PC**, so the balance can be read.
-- **The next session, in order:**
-  1. Once he has set `RD_API_KEY`: set `num_images` to 4 in `tools/review/pages/phase-c-rd-take.json`, run
-     `python tools/art/rd.py estimate` on it, and put the real cost and balance in
-     `tools/review/pages/phase-c-art.json` (card T3). If the estimate is $0.20 or less and the balance covers it,
-     his yes of 2026-12-04 stands: `rd.py make ... --yes`, convert each result (`snes_convert.py --ramps 4
-     --outline`), show the four as takes, rebuild, republish the same artifact. Otherwise ask him first.
-  2. Write his route pick, with his words and the date, into `docs/decisions.md`; close O3 below.
-  3. Walk Phase C's exit check in `CHANGELOG.md`, then stop for him. Phase D does not start in that session
-     unless he says so.
+- **Phase C, the art test, is done** (2026-12-04; plan `docs/designs/phase-c.md`). **The art route is Blender**
+  and **the font is the browser game's** (`assets/font/font.png`, approved): his picks on the page "Chimera Wing:
+  the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x), in `docs/decisions.md`. Built: the converter
+  (`tools/art/snes_convert.py`), the import of the browser game's art (`tools/legacy_export/import.py`), 46
+  sprites in `assets/placeholder/` (all placeholders, to be replaced by Blender art or approved one by one), the
+  Blender take (`tools/art/blender_chimera_test.py`, the pattern for Phase F's models), the Retro Diffusion
+  tool (`tools/art/rd.py`) and the takes page builder (`tools/review/build_art_takes.py`).
+- **Retro Diffusion: nothing was made or spent.** He picked the route without the third take. `rd.py` has never
+  met the live service (no `RD_API_KEY` on his PC); if a paid take is ever wanted, check the tool's reading of
+  the service's answers on the first free `estimate`.
+- **Next: Phase D**, not started. It begins with its phase plan.
 - **To check before writing new music styles:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a
   half sixteenths below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with
   it, so it is not changed; raise it with him first.
@@ -48,7 +40,7 @@ Waiting on the owner (O1 and O2, the instruments and the first songs and effects
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
-| O3 | Set `RD_API_KEY` on his PC (the font is approved and the four Retro Diffusion pictures agreed, 2026-12-04); then the art route (Blender, the existing sprites, Retro Diffusion) once he has seen them | The page "Chimera Wing: the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x) | Now: Phase C's exit check waits on it. The route is needed before Phase F's art |
+| O3 | Whether he still wants to see the four Retro Diffusion pictures (about $0.20) now that the route is Blender. Unless he says yes, nothing is made | Chat | No deadline |
 | O4 | The second gun for each form; the special's details and uses | Phase E page | Phase E |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
@@ -70,7 +62,7 @@ Claude's, not yet done:
 |---|---|---|
 | A | Foundations: close out the browser game, project, documents, approval pages | **Done 2026-12-03** |
 | B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Done 2026-12-03** |
-| C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Built 2026-12-03; the page is with the owner** |
+| C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Done 2026-12-04**: Blender; the browser game's font |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | |
 | E | The ship: three forms, a second gun per form chosen, one special | |
 | F | Top-down mode, signed off | |
