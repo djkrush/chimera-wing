@@ -38,6 +38,11 @@ class Stems(unittest.TestCase):
         at_kick = slice(int(0.5 * 48000) + 480, int(0.5 * 48000) + 1920)
         self.assertLess(float(np.abs(ducked[1][:, at_kick]).max()), float(np.abs(plain[1][:, at_kick]).max()) * 0.7)
 
+    def test_a_song_shorter_than_its_own_tail_still_gives_stems(self) -> None:
+        short = dict(SONG, tracks=[dict(tr, notes=tr["notes"][:1]) for tr in SONG["tracks"]])
+        _, stems = render.render_stems(short)
+        self.assertEqual(stems[0].shape[1], 2 * 48000)
+
     def test_stems_are_for_clean_loops(self) -> None:
         with self.assertRaisesRegex(ValueError, "looping songs on the clean chain"):
             render.render_stems(dict(SONG, loop=False))

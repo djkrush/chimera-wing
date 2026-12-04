@@ -256,6 +256,7 @@ class Arrangement:
         self.bars: list[Bar] = []
         self.tracks: list[tuple[dict, object]] = []
         self.mix: dict[str, float] = {}          # track name: a multiplier on its volume (0 leaves the track out)
+        self.usual: dict[str, float] = {}        # the same, for tracks the mix does not name; a name with no track is ignored
         self.alone: tuple[set, set] = (set(), set())
 
     def only(self, bars: set, names: set) -> None:
@@ -271,7 +272,7 @@ class Arrangement:
         """A track is named after its function unless `name` says otherwise; the name is what a mixing page
         shows and what `mix` refers to."""
         name = options.pop("name", None) or getattr(fn, "__name__", "track").strip("<>")
-        vol = options.get("vol", render.DEFAULT_TRACK_VOL) * self.level * self.mix.get(name, 1.0)
+        vol = options.get("vol", render.DEFAULT_TRACK_VOL) * self.level * self.mix.get(name, self.usual.get(name, 1.0))
         self.tracks.append(({"inst": inst, "name": name, **options, "vol": round(vol, 4)}, fn))
 
     def build(self) -> dict:
@@ -301,15 +302,15 @@ class Arrangement:
 
 
 def load(path: Path) -> list[dict]:
-    """Runs an arrangement file and returns its songs: what `songs()` gives, or the one song of `song()`. The
-    first is named as the file is; the others are its versions, `<file>_<style>`."""
+    """Runs an arrangement file and returns its songs: what `songs()` gives, or the one song of `song()`. Each
+    is named as the file is, or `<file>_<style>` for a version."""
     spec = importlib.util.spec_from_file_location(f"arrangement_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     songs = module.songs() if hasattr(module, "songs") else [module.song()]
     ids = [s["id"] for s in songs]
-    if not ids or ids[0] != path.stem or any(not i.startswith(path.stem + "_") for i in ids[1:]) or len(set(ids)) != len(ids):
-        raise ValueError(f"{path.name}: its songs are {ids}; the first must be '{path.stem}' and the rest '{path.stem}_<style>'")
+    if not ids or any(i != path.stem and not i.startswith(path.stem + "_") for i in ids) or len(set(ids)) != len(ids):
+        raise ValueError(f"{path.name}: its songs are {ids}; each must be '{path.stem}' or '{path.stem}_<style>'")
     return songs
 
 

@@ -24,17 +24,22 @@ What is done, what is waiting on the owner, and what is next. A new session read
   except the snare", "very good. It just needs mixing"); he does the mix himself, on mixing pages; he wants a
   vault of several songs in every style, each marked candidate, rework or scrap. The first-stage effects are
   all chosen.
-- **Waiting on the owner:** five mixing pages, one a song idea, each in seven styles (35 songs). For each song a
-  verdict and a mix; on trial are the snip and click snares, air and the choir. Also asked: whether the two drum
-  rhythms belong in the 86 BPM down-tempo style too (they are in breakbeat and drum and bass).
-  - Take B: https://claude.ai/artifact/Eq8CLvdY5cvoyNy264yzE5
-  - Take E: https://claude.ai/artifact/WJycQD621iPDmro5dW7kuG
-  - Take F: https://claude.ai/artifact/LSvup9GkEaVJ7Xf8WhhsB9
-  - Take G: https://claude.ai/artifact/PUe1kTHz2jcnXjMUw6YPQa
-  - Take H: https://claude.ai/artifact/2cKqSkRyir92uKMkvbCnrM
+- **His verdicts on the first 35 songs** (2026-12-03, `docs/decisions.md`): 18 candidates (ambient 4,
+  progressive 5, trance 4, techno 4, down-tempo 1), 6 reworks (every surviving breakbeat and drum and bass
+  song), 11 scrapped and deleted. His mixes are in each idea's `mix`. His notes: the second drum rhythm must be
+  a very different rhythm, as loud as the first, and line up perfectly; the intro was too slow (start with the
+  bass in full swing, end on the same loop); the songs sound alike because they share instruments (try piano
+  for bells, several pianos).
+- **Waiting on the owner:** three mixing pages (20 songs): a verdict and a mix for each.
+  - The six reworks: https://claude.ai/artifact/GJ5Nqh6u7RbLX81oUv9Hsm
+  - Take I, new, in seven styles: https://claude.ai/artifact/R5w5BdHrWJW8bMQ7KENsJh
+  - Take J, new, in seven styles: https://claude.ai/artifact/C8EuCtu69TQvkaij5VQ5JT
+  Also asked: what was wrong with the down-tempo songs (four of five scrapped without a note); whether the snip
+  snare, the click snare, air and the choir are approved; which candidates are the top-down and side-view
+  stage songs (or whether those must be breakbeat songs, of which there is no candidate yet).
 - **Then, in Phase B, in this order:**
-  1. Record his verdicts and words in `docs/decisions.md`; write his levels into each idea's `mix`; approve or
-     remove the sounds on trial; rework what he marks; delete what he scraps. Which two candidates are the
+  1. Each round of pages: record his verdicts and words in `docs/decisions.md`; write his levels into each
+     idea's `mix`; approve or remove the sounds on trial; rework what he marks; delete what he scraps. Which two candidates are the
      top-down and side-view stage songs is his call (the exit check needs those two).
   2. Stage start, clear and fail jingles in the chosen songs' keys (a one-shot style in `styles.py`), on a page.
   3. `tools/audio/install.py` (approved instruments only) and `test/unit/test_audio_assets.gd`; install the

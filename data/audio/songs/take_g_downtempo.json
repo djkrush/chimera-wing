@@ -521,7 +521,7 @@
     "A3+C4+F4:16",
     "R:16"
   ]},
-  {"inst": "vibes", "name": "tune", "vol": 0.3, "echo": 0.4, "verb": 0.4, "notes": [
+  {"inst": "vibes", "name": "tune", "vol": 0.195, "echo": 0.4, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",

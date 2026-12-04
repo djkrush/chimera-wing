@@ -665,7 +665,7 @@
     "G3+A#3+D#4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.132, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0396, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -813,7 +813,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "lead_soft", "name": "tune", "vol": 0.264, "echo": 0.35, "verb": 0.3, "notes": [
+  {"inst": "lead_soft", "name": "tune", "vol": 0.1452, "echo": 0.35, "verb": 0.3, "notes": [
     "R:16",
     "R:16",
     "R:16",

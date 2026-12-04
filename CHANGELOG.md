@@ -4,6 +4,12 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-03: Phase B, sound (under way)
 
+- **Matt's verdicts on the first 35 songs:** 18 candidates for the game (ambient 4, progressive 5, trance 4,
+  techno 4, down-tempo 1), 6 to rework, 11 scrapped and deleted; his mixes are in the songs. Built in answer: the
+  second drum rhythm is now a different beat, as loud as the first and locked to it; breakbeat and drum and bass
+  songs start with the bass in full swing and end on the same four bars; an idea can name its instruments by
+  part, so songs stop sounding alike (pianos in place of bells); two new piano-led songs, takes I and J. With
+  Matt: [the six reworks](https://claude.ai/artifact/GJ5Nqh6u7RbLX81oUv9Hsm), [Take I](https://claude.ai/artifact/R5w5BdHrWJW8bMQ7KENsJh), [Take J](https://claude.ai/artifact/C8EuCtu69TQvkaij5VQ5JT).
 - **The mixing page** (`tools/review/build_mix_page.py`): Matt sets the level of every track of a song and mutes
   what he does not want, because Claude cannot hear. **The vault's first 35 songs**: five ideas (takes B, E, F, G,
   H), each as breakbeat, down-tempo, ambient, progressive, trance, techno and drum and bass, on five mixing

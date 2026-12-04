@@ -443,7 +443,7 @@
     "R:2 D3:1 D4:1 R:1 D3:1 D3:1 R:2 D4:1 R:1 D3:1 R:1 D3:1 D4:1 D3:1",
     "R:2 A2:1 A3:1 R:1 A2:1 A2:1 R:2 A3:1 R:1 A2:1 R:1 A2:1 A3:1 A2:1"
   ]},
-  {"inst": "grand", "name": "piano", "vol": 0.308, "pan": 0.2, "echo": 0.35, "verb": 0.4, "notes": [
+  {"inst": "grand", "name": "piano", "vol": 0.4158, "pan": 0.2, "echo": 0.35, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -665,7 +665,7 @@
     "F#3+A3+D4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.132, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0264, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -813,7 +813,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "name": "tune", "vol": 0.264, "echo": 0.35, "verb": 0.3, "notes": [
+  {"inst": "glock", "name": "tune", "vol": 0.1188, "echo": 0.35, "verb": 0.3, "notes": [
     "R:16",
     "R:16",
     "R:16",

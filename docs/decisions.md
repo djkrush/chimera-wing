@@ -394,8 +394,59 @@ not the 86 BPM down-tempo style he had said works; that style keeps one rhythm. 
 melody); percussion `ghost`, `hh`, `hh_soft`, `hh_open`, `shaker`, `tamb`, `conga`, `handclap`, `hh_edm`,
 `hh_edm_open`, `hat_dnb`, `hat_house`, `ohat_house`, `hat_metal`, `ohat_metal`.
 
-## 2026-12-03: Phase B, the vault's first five songs, on mixer pages (waiting)
+## 2026-12-03: Phase B, the vault's first five songs: his verdicts and mixes
 
-Five mixer pages, one a song idea, each with its seven styles (descriptions `tools/review/pages/mix-take_<x>.json`);
-the links are in `docs/roadmap.md` "Now". His verdicts (candidate, rework, scrap) and mixes go here, and the
-mixes into each idea's `mix`.
+Five mixer pages, one a song idea, each with its seven styles (35 songs). His words, above his pasted answers:
+
+> When doing two drum lines the second drum rhythm needs to have a very different rhythm to the original. Many of
+> these songs sound like they have a very quiet second beat that you don't notice until it is by itself and then
+> it is too quiet and when the main beat comes back in it just overtakes the second beat completely. Also since
+> every song uses the same instruments they all sound very similar. I recommend trying the piano instead of the
+> bells and even using multiple piano tracks.
+
+His note on the breakbeat songs of takes B, E and G and on the drum and bass of takes E and F:
+
+> Very close. The intro is too slow. The end of the song is what the intro should sound like with the bass
+> already in full swing. End each song with the same loop that the song uses in the start.
+
+His note on the drum and bass of takes B and H:
+
+> Close but the two drum lines don't line up perfectly. The drums must line up perfectly or it will sound like a
+> DJ in a trainwreck mix scenario.
+
+| Song | Breakbeat | Down-tempo | Ambient | Progressive | Trance | Techno | Drum and bass |
+|---|---|---|---|---|---|---|---|
+| Take B | Rework | Scrap | **Candidate** | **Candidate** | **Candidate** | **Candidate** | Rework |
+| Take E | no verdict (the "very close" note): treated as Rework | Scrap | **Candidate** | **Candidate** | **Candidate** | **Candidate** | Rework |
+| Take F | Scrap | Scrap | Scrap | **Candidate** | **Candidate** | Scrap | Scrap |
+| Take G | Rework | **Candidate** | **Candidate** | **Candidate** | **Candidate** | **Candidate** | Scrap |
+| Take H | Scrap | Scrap | **Candidate** | **Candidate** | Scrap | **Candidate** | Rework |
+
+Eighteen candidates for the game: ambient 4, progressive 5, trance 4, techno 4, down-tempo 1. None yet in
+breakbeat or drum and bass. The eleven scrapped songs are deleted (`versions(IDEA, [...])` names what is kept).
+
+His mixes, in percent of the level on the page (now each idea's `mix`):
+
+- take_b: `snare2=140 hats2=0 air=0 mallets=85`; ambient `shakes=120 tune=60 bells=95 piano=160`; progressive
+  `hats=70 shakes=45 air=45 tune=65 bells=80`; trance `shakes=80 plucks=80 air=35 mallets=95 tune=70 bells=85`;
+  techno `figure=130 air=35 tune=60`; dnb `tune=0`. (Scrapped down-tempo: `tune=70`.)
+- take_e: `snare2=185 hats2=165 air=30`; progressive `shakes=75 piano=90 air=20 tune=65 bells=95`; trance
+  `plucks=75 air=40 mallets=80 tune=80 bells=80`; techno `hats=145 air=30 tune=55 bells=75`; dnb `kick2=0`.
+- take_f: progressive `air=30 tune=55`; trance `snare=130 hats=135 air=30 tune=70`. (Scrapped techno: `hats=135 air=30`.)
+- take_g: `air=30 mallets=0`; down-tempo `tune=65`; ambient `tune=50 bells=40`; progressive `air=20`; trance
+  `shakes=50 air=20 tune=10`; techno `hats=130 air=25`.
+- take_h: ambient `tune=55 bells=65 piano=190`; progressive `piano=135 air=20 tune=45`; techno `hats=145
+  shakes=80 tune=70`; dnb `tune=75`. (Scrapped trance: `plucks=70 air=20 mallets=65 tune=80`.)
+
+The sounds on trial (snip snare, click snare, air, choir) are in songs he marked Candidate with the snares left
+at or above their level and the air turned down, never off except once; he has not said "approved" of any, so
+they stay on trial (`hifi.WAITING`) and he is asked.
+
+**What Claude read from the mixes** (an interpretation, not his words): he turned the air down to 20 to 45% in
+nearly every song, every tune not on the piano to 45 to 80%, and the techno hats up to 130 to 145%. New songs
+now start there (`styles.USUAL`).
+
+**Built in answer, the same day** (a second round of mixer pages, waiting):
+- Reworks: [the six reworks](https://claude.ai/artifact/GJ5Nqh6u7RbLX81oUv9Hsm): breakbeat of takes B, E, G and drum and bass of takes B, E, H.
+- New songs, piano-led, each in seven styles: [Take I](https://claude.ai/artifact/R5w5BdHrWJW8bMQ7KENsJh) (G minor, the tune and the repeating notes on two
+  pianos), [Take J](https://claude.ai/artifact/C8EuCtu69TQvkaij5VQ5JT) (D major, vibraphone tune, piano answer and the piano trick).

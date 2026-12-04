@@ -147,7 +147,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "kit_dnb_snip", "name": "hats", "vol": 0.44, "notes": [
+  {"inst": "kit_dnb_snip", "name": "hats", "vol": 0.308, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -221,7 +221,7 @@
     "R:1 R:1 J:1 R:1 R:1 R:1 J:1 R:1 R:1 R:1 J:1 R:1 R:1 R:1 J:1 R:1",
     "R:16"
   ]},
-  {"inst": "kit_dnb_snip", "name": "shakes", "vol": 0.385, "notes": [
+  {"inst": "kit_dnb_snip", "name": "shakes", "vol": 0.1733, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -665,7 +665,7 @@
     "B3+D4+G4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.132, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0594, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -813,7 +813,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "lead_soft", "name": "tune", "vol": 0.264, "echo": 0.35, "verb": 0.3, "notes": [
+  {"inst": "lead_soft", "name": "tune", "vol": 0.1716, "echo": 0.35, "verb": 0.3, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -887,7 +887,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "name": "bells", "vol": 0.165, "pan": 0.4, "echo": 0.5, "verb": 0.4, "notes": [
+  {"inst": "glock", "name": "bells", "vol": 0.132, "pan": 0.4, "echo": 0.5, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",

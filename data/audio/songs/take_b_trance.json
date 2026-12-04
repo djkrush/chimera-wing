@@ -327,7 +327,7 @@
     "R:1 R:1 E:1 R:1 R:1 R:1 E:1 R:1 R:1 R:1 E:1 R:1 R:1 R:1 E:1 R:1",
     "R:16"
   ]},
-  {"inst": "kit_dnb_click", "name": "shakes", "vol": 0.315, "notes": [
+  {"inst": "kit_dnb_click", "name": "shakes", "vol": 0.252, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -573,7 +573,7 @@
     "R:1 G2:1 G3:1 G2:1 R:1 G2:1 G3:1 G2:1 R:1 G3:1 G2:1 G2:1 R:1 G3:1 G2:1 G3:1",
     "R:1 E3:1 E2:1 E2:1 R:1 E2:1 E2:1 E2:1 R:1 E2:1 E2:1 E3:1 R:1 E2:1 E3:1 E2:1"
   ]},
-  {"inst": "vibes", "name": "plucks", "vol": 0.21, "pan": 0.25, "echo": 0.5, "verb": 0.3, "notes": [
+  {"inst": "vibes", "name": "plucks", "vol": 0.168, "pan": 0.25, "echo": 0.5, "verb": 0.3, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -819,7 +819,7 @@
     "B3+D4+G4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.126, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0441, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -983,7 +983,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "vibes", "name": "mallets", "vol": 0.294, "echo": 0.4, "verb": 0.5, "notes": [
+  {"inst": "vibes", "name": "mallets", "vol": 0.2793, "echo": 0.4, "verb": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -1065,7 +1065,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "lead_soft", "name": "tune", "vol": 0.273, "echo": 0.4, "verb": 0.35, "notes": [
+  {"inst": "lead_soft", "name": "tune", "vol": 0.1911, "echo": 0.4, "verb": 0.35, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -1147,7 +1147,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "name": "bells", "vol": 0.147, "pan": -0.4, "echo": 0.5, "verb": 0.5, "notes": [
+  {"inst": "glock", "name": "bells", "vol": 0.125, "pan": -0.4, "echo": 0.5, "verb": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",

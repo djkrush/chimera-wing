@@ -57,6 +57,7 @@ class Ideas(unittest.TestCase):
                 (dict(sounds={"melody": "piano_fm"}), "sounds['melody']"),
                 (dict(sounds={"kick": "kick_synth"}), "sounds['kick']"), (dict(sounds={"melody": "pad_saw"}), "sounds['melody']"),
                 (dict(sounds={"tuba": "grand"}), "sounds['tuba']"), (dict(mix={"polka": {}}), "mix['polka']"),
+                (dict(sounds={"polka/answer": "grand"}), "sounds['polka/answer']"), (dict(sounds={"dnb/answer": "pad_warm"}), "sounds['dnb/answer']"),
                 (dict(mix={"techno": {"kick": 9}}), "mix['techno']")):
             bad = dataclasses.replace(IDEA, **change).problems()
             self.assertTrue(any(want in p for p in bad), f"{change}: {bad}")
@@ -130,6 +131,59 @@ class Styles(unittest.TestCase):
             self.assertGreaterEqual(len(quiet), 6, f"{name}: a bridge without drums")
             self.assertGreater(min(quiet), 15, name)
 
+    def test_the_two_rhythm_songs_start_with_the_bass_in_full_swing_and_end_on_the_same_four_bars(self) -> None:
+        for name in ("breakbeat", "dnb"):
+            song = self.songs[name]
+            for tr in song["tracks"]:
+                self.assertEqual(tr["notes"][-4:], tr["notes"][:4], f"{name} {tr['name']}: the loop's end is its start")
+            playing = {tr["name"] for tr in song["tracks"] if tr["notes"][0] != "R:16"}
+            self.assertEqual(playing, {"kick", "sub", "bass"}, name)
+            sub = next(tr for tr in song["tracks"] if tr["name"] == "sub")
+            self.assertGreaterEqual(len(sub["notes"][0].split()), 6, f"{name}: the sub moves from the first bar")
+            first_snare = next(i for i, bar in enumerate(next(tr for tr in song["tracks"] if tr["name"] == "snare")["notes"]) if bar != "R:16")
+            self.assertEqual(first_snare, 4, f"{name}: the beat is whole by the fifth bar")
+
+    def test_the_second_rhythm_is_another_rhythm_as_loud_and_lines_up(self) -> None:
+        self.assertEqual(styles.flams((dict(K="x......x........", S="....x.......x..."),), ("x.....x.........", "........x.......")), 1)     # kicks on 7 and 8
+        self.assertEqual(styles.flams((dict(K="x.....x.........", S="....x.......x..."),), ("x.....x.........", "........x.......")), 0)
+        self.assertEqual(styles.flams((dict(K="x...............", S="....x.......x..x"),), ("x...............", "x...............")), 1)     # a snare on 16 and one on 1
+        for kicks, snares in styles.RHYTHM_TWO:
+            self.assertFalse({4, 12} & {i for i, ch in enumerate(snares) if ch != "."}, "the first rhythm has the backbeat; the second must not")
+            self.assertFalse([i for i, ch in enumerate(kicks + snares) if ch != "." and i % 2], "every hit on an eighth note")
+        for name in ("breakbeat", "dnb"):
+            tracks = {tr["name"]: tr for tr in self.songs[name]["tracks"]}
+            both = next(i for i, bar in enumerate(tracks["snare2"]["notes"]) if bar != "R:16" and tracks["snare"]["notes"][i] != "R:16")
+            self.assertNotEqual(tracks["snare"]["notes"][both], tracks["snare2"]["notes"][both], name)
+            self.assertNotEqual(tracks["hats"]["notes"][both].replace("D", "H"), tracks["hats2"]["notes"][both], name)
+            for part in ("kick", "snare"):
+                self.assertGreaterEqual(tracks[part + "2"]["vol"], 0.85 * tracks[part]["vol"], f"{name}: {part}2 is as loud")
+        for idea in repository_ideas():
+            self.assertEqual(styles.flams(idea.beat, styles.second_rhythm(idea, idea.beat)), 0, idea.id)
+
+    def test_an_idea_names_its_instruments_for_every_style_or_for_one(self) -> None:
+        idea = dataclasses.replace(IDEA, sounds={"answer": "grand", "dnb/answer": "vibes", "figure": "grand", "downtempo/melody": "grand"})
+        for name, fn in styles.STYLES.items():
+            tracks = {tr["name"]: tr["inst"] for tr in fn(idea)["tracks"]}
+            self.assertNotIn("bells", tracks, name)
+            self.assertEqual(tracks.get("answer_vibes" if name == "dnb" else "answer_piano"), "vibes" if name == "dnb" else "grand", name)
+            if name not in ("downtempo", "ambient"):
+                self.assertEqual(tracks["figure_piano"], "grand", name)
+        self.assertEqual({tr["name"]: tr["inst"] for tr in styles.downtempo(idea)["tracks"]}["tune"], "grand")
+        self.assertEqual({tr["name"]: tr["inst"] for tr in self.songs["downtempo"]["tracks"]}["tune"], "vibes")
+        self.assertEqual({tr["name"]: tr["inst"] for tr in self.songs["trance"]["tracks"]}["bells"], "glock")
+
+    def test_a_new_song_starts_where_the_owners_mixes_usually_end(self) -> None:
+        def vols(song: dict) -> dict:
+            return {tr["name"]: tr["vol"] for tr in song["tracks"]}
+        told = vols(styles.techno(dataclasses.replace(IDEA, mix={"techno": {"air": 1.0, "tune": 1.0, "hats": 1.0}})))
+        usual = vols(self.songs["techno"])
+        self.assertAlmostEqual(usual["air"], told["air"] * styles.USUAL["air"], places=3)
+        self.assertAlmostEqual(usual["tune"], told["tune"] * styles.USUAL_TUNE, places=3)
+        self.assertAlmostEqual(usual["hats"], told["hats"] * 1.4, places=3)
+        self.assertEqual(usual["kick"], told["kick"])
+        piano = vols(styles.techno(dataclasses.replace(IDEA, sounds={"melody": "grand"})))
+        self.assertAlmostEqual(piano["tune"], told["tune"], places=3)          # he leaves a piano tune where it is
+
     def test_two_rhythms_only_where_the_kick_is_not_on_every_beat(self) -> None:
         for name in DRUM_STYLES:
             names = {tr["name"] for tr in self.songs[name]["tracks"]}
@@ -195,9 +249,12 @@ class Styles(unittest.TestCase):
         self.assertNotEqual(styles.breakbeat(IDEA)["tracks"], styles.breakbeat(other)["tracks"])
         self.assertEqual(compose.text_of(styles.dnb(IDEA)), compose.text_of(styles.dnb(IDEA)))
 
-    def test_versions_are_the_breakbeat_song_and_the_styles_asked_for(self) -> None:
-        self.assertEqual([s["id"] for s in styles.versions(IDEA, ["ambient"])], ["probe", "probe_ambient"])
+    def test_versions_are_the_styles_asked_for(self) -> None:
+        self.assertEqual([s["id"] for s in styles.versions(IDEA, ["ambient", "breakbeat"])], ["probe", "probe_ambient"])
+        self.assertEqual([s["id"] for s in styles.versions(IDEA, ["techno"])], ["probe_techno"])          # the rest scrapped
         self.assertEqual(len(styles.versions(IDEA)), 7)
+        with self.assertRaisesRegex(ValueError, "no such style"):
+            styles.versions(IDEA, ["polka"])
 
 
 class Repository(unittest.TestCase):
@@ -243,7 +300,7 @@ class Measuring(unittest.TestCase):
 
     def test_the_repositorys_songs_have_no_problems(self) -> None:
         for path in sorted(render.SONG_DIR.glob("*.json")):
-            if "_" in path.stem.removeprefix("take_"):          # the versions are measured for the page, not on every run
+            if path.stem not in ("take_b", "take_g"):           # two are measured on every run; all of them for a page
                 continue
             self.assertEqual(measure.measure(render.load_song(path))[1], [], path.stem)
 

@@ -186,7 +186,7 @@ class Command(unittest.TestCase):
             (tmp / "left_over.json").write_bytes(text)                               # a song file nothing makes
             self.assertEqual(compose.stale(tmp, tmp), ["left_over"])
             (tmp / "other.py").write_text(SMALL, encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "the first must be 'other'"):
+            with self.assertRaisesRegex(ValueError, "each must be 'other' or 'other_<style>'"):
                 compose.load(tmp / "other.py")
 
     def test_an_arrangement_may_give_a_song_and_its_versions(self) -> None:
@@ -196,7 +196,7 @@ class Command(unittest.TestCase):
             self.assertEqual([s["id"] for s in compose.load(tmp / "small.py")], ["small", "small_slow"])
             self.assertEqual(compose.stale(tmp, tmp), ["small", "small_slow"])
             (tmp / "small.py").write_text(TWO.replace("small_slow", "slow"), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "the rest 'small_<style>'"):
+            with self.assertRaisesRegex(ValueError, "each must be 'small' or 'small_<style>'"):
                 compose.load(tmp / "small.py")
 
     def test_the_repositorys_song_files_are_what_their_arrangements_give(self) -> None:

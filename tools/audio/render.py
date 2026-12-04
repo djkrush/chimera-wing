@@ -301,7 +301,7 @@ def render_song(song: dict, once: bool = False, keep_tail: bool = False, offset:
         ducking = engine.duck_curve(mix.dry.shape[1], kicks + ([k + length for k in kicks] if looped else []))
         if looped:           # a kick near the loop's end still ducks the start
             tail = ducking[frames:]
-            ducking[:len(tail)] = np.maximum(ducking[:len(tail)], tail[:frames])
+            ducking[:min(len(tail), frames)] = np.maximum(ducking[:min(len(tail), frames)], tail[:frames])
     add_voices(mix, voices, True, {i: tr["drive"] for i, tr in enumerate(song["tracks"]) if tr.get("drive")}, ducking)
     if clean:
         out = engine.chain_clean(mix.dry, mix.send, mix.verb, cfg, frames if looped else None)
@@ -328,7 +328,7 @@ def render_stems(song: dict) -> tuple[list[str], list[np.ndarray]]:
     kicks = [v["t"] for v in voices if v.get("kick")]
     ducking = engine.duck_curve(size, kicks + [k + length for k in kicks])
     tail = ducking[frames:]
-    ducking[:len(tail)] = np.maximum(ducking[:len(tail)], tail[:frames])
+    ducking[:min(len(tail), frames)] = np.maximum(ducking[:min(len(tail), frames)], tail[:frames])
     names, stems = [], []
     for index, tr in enumerate(song["tracks"]):
         mix = engine.Mix(size)

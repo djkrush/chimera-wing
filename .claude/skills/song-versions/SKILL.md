@@ -19,8 +19,8 @@ In the idea's file `tools/audio/arrangements/<id>.py`:
 
 ```python
 def songs() -> list[dict]:
-    return versions(IDEA)                           # the song and all six versions
-    # return versions(IDEA, ["ambient", "dnb"])     # or only some
+    return versions(IDEA)                           # the idea in all seven styles
+    # return versions(IDEA, ["breakbeat", "ambient", "dnb"])     # or only the styles named (what he scrapped is left out)
 ```
 
 `python tools/audio/compose.py --all` writes `data/audio/songs/<id>.json` and `<id>_<style>.json`. Then
@@ -31,13 +31,13 @@ the idea is rewritten by hand for a version; if a version needs a different tune
 
 | Style | Tempo | Drums | The tune | The bass | For |
 |---|---|---|---|---|---|
-| `breakbeat` | the idea's, 104 to 121 | two rhythms on two kits: the idea's beat on the break kit, a second on a recorded kit; pitched 3 down | on the idea's melody instrument | the idea's shape on the sub, doubled above | stages |
+| `breakbeat` | the idea's, 104 to 121 | two rhythms on two kits: the idea's beat on the break kit, a second, very different and as loud, on a recorded kit; pitched 3 down; opens and ends on four bars of kick and full bass | on the idea's melody instrument | the idea's shape on the sub, doubled above | stages |
 | `downtempo` | four fifths of it, 84 to 96, swung | a slow beat, real kick, deep snare, pitched down a little | vibes; thinned at first | long sub; the shape at half density on a soft square bass | briefings, the carrier, a calm stretch |
 | `ambient` | two thirds of it, 68 to 80 | none: a soft shaker and hat in the middle | half speed on vibes, bells answering | one held sub note a bar | the map, story screens, an ending |
 | `progressive` | 122 to 126 | the break kit's kick on every beat, a tight snip of a snare, the house hat between | first whole in the bridge on piano, then on the soft lead | sub between the kicks; the shape with the kick's steps left out | long flights, a boss approach |
 | `trance` | 128 | the break kit's kick on every beat, a click of a snare, a drum-machine hat 9 semitones down | whole in the bridge on vibes, then on the soft lead | three notes after every kick, from the shape | a launch, a victory run, a wide-open stage |
 | `techno` | 130 | a deep kick on every beat, no snare or clap, metallic hats | whole in the bridge, then on top; a repeating figure made of its notes runs through | a note on every sixteenth between the kicks | a fortress, a boss, machinery |
-| `dnb` | 160 (80 at half time) | two rhythms on two kits: a two-step beat on the break kit, a second on a recorded kit | half speed, so it is sung near the breakbeat song's pace | the shape at half density on the sub | bosses, escapes, a timed run |
+| `dnb` | 160 (80 at half time) | two rhythms on two kits: a two-step beat on the break kit, a second, very different and as loud, on a recorded kit; opens and ends on four bars of kick and full bass | half speed, so it is sung near the breakbeat song's pace | the shape at half density on the sub | bosses, escapes, a timed run |
 
 His verdicts so far (`docs/decisions.md`, 2026-12-03): ambient "works"; progressive "works", "almost perfect";
 down-tempo "works"; drum and bass was wrong at 172 and is now 160, and its drums "don't fit the style" on a

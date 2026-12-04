@@ -163,7 +163,7 @@
     "K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "name": "hats", "vol": 0.48, "notes": [
+  {"inst": "kit_deep_crisp", "name": "hats", "vol": 0.624, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -819,7 +819,7 @@
     "F3+A3+D4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.144, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.036, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",

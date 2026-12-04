@@ -13,8 +13,10 @@ IDEA = Idea(
     riff="..x...x..x..x...",
     beat=(dict(K="x.........x.x...", S="....x.......x..."),
           dict(K="x..x......x.....", S="....x.......x...")),
-    sounds={"kick": "kick_deep", "snare": "snare_fat", "bass": "bass_fm", "melody": "lead_soft"})
+    sounds={"kick": "kick_deep", "snare": "snare_fat", "bass": "bass_fm", "melody": "lead_soft"},
+    mix={"progressive": {"air": 0.3, "tune": 0.55},                                                 # candidate
+         "trance": {"snare": 1.3, "hats": 1.35, "air": 0.3, "tune": 0.7}})                          # candidate
 
 
 def songs() -> list[dict]:
-    return versions(IDEA)
+    return versions(IDEA, ["progressive", "trance"])      # the other five: scrapped

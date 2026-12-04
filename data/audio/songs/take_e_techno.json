@@ -81,7 +81,7 @@
     "K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "name": "hats", "vol": 0.48, "notes": [
+  {"inst": "kit_deep_crisp", "name": "hats", "vol": 0.696, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -737,7 +737,7 @@
     "G3+B3+E4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.144, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0432, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -819,7 +819,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "vibes", "name": "tune", "vol": 0.288, "echo": 0.4, "verb": 0.35, "notes": [
+  {"inst": "vibes", "name": "tune", "vol": 0.1584, "echo": 0.4, "verb": 0.35, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -901,7 +901,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "name": "bells", "vol": 0.168, "pan": -0.4, "echo": 0.5, "verb": 0.5, "notes": [
+  {"inst": "glock", "name": "bells", "vol": 0.126, "pan": -0.4, "echo": 0.5, "verb": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",

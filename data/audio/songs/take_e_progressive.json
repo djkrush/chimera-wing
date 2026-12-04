@@ -221,7 +221,7 @@
     "R:1 R:1 J:1 R:1 R:1 R:1 J:1 R:1 R:1 R:1 J:1 R:1 R:1 R:1 J:1 R:1",
     "R:16"
   ]},
-  {"inst": "kit_dnb_snip", "name": "shakes", "vol": 0.385, "notes": [
+  {"inst": "kit_dnb_snip", "name": "shakes", "vol": 0.2888, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -443,7 +443,7 @@
     "R:1 C3:1 C3:1 C4:1 R:1 C3:1 C4:1 C3:1 R:1 C3:1 C3:1 C4:1 R:1 C3:1 C4:1 C3:1",
     "R:1 D3:1 D3:1 D4:1 R:1 D3:1 D4:1 D3:1 R:1 D4:1 D3:1 D4:1 R:1 D3:1 D4:1 D4:1"
   ]},
-  {"inst": "grand", "name": "piano", "vol": 0.308, "pan": 0.2, "echo": 0.35, "verb": 0.4, "notes": [
+  {"inst": "grand", "name": "piano", "vol": 0.2772, "pan": 0.2, "echo": 0.35, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -665,7 +665,7 @@
     "E3+G3+C4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.132, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0264, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -813,7 +813,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "vibes", "name": "tune", "vol": 0.264, "echo": 0.35, "verb": 0.3, "notes": [
+  {"inst": "vibes", "name": "tune", "vol": 0.1716, "echo": 0.35, "verb": 0.3, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -887,7 +887,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "name": "bells", "vol": 0.165, "pan": 0.4, "echo": 0.5, "verb": 0.4, "notes": [
+  {"inst": "glock", "name": "bells", "vol": 0.1568, "pan": 0.4, "echo": 0.5, "verb": 0.4, "notes": [
     "R:16",
     "R:16",
     "R:16",

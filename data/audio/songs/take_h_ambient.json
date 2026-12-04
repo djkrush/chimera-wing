@@ -125,7 +125,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "vibes", "name": "tune", "vol": 0.416, "echo": 0.5, "verb": 0.5, "notes": [
+  {"inst": "vibes", "name": "tune", "vol": 0.2288, "echo": 0.5, "verb": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -167,7 +167,7 @@
     "E5:16",
     "A4:16"
   ]},
-  {"inst": "glock", "name": "bells", "vol": 0.208, "pan": -0.4, "echo": 0.6, "verb": 0.6, "notes": [
+  {"inst": "glock", "name": "bells", "vol": 0.1352, "pan": -0.4, "echo": 0.6, "verb": 0.6, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -209,7 +209,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "grand", "name": "piano", "vol": 0.26, "pan": 0.3, "echo": 0.4, "verb": 0.6, "gate": 1, "notes": [
+  {"inst": "grand", "name": "piano", "vol": 0.494, "pan": 0.3, "echo": 0.4, "verb": 0.6, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",

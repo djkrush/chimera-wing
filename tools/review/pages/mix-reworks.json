@@ -1,0 +1,41 @@
+{
+ "title": "Chimera Wing mixer: the six reworks",
+ "intro": "This is a mixing page: every track of every song has its own level slider, a Mute and a Solo. Press \"Load and play\" on a song, move the sliders while it plays, pick a verdict, and at the end press \"Copy my answers\" and paste into the chat. Your settings are remembered if you close the page.\n\nThe mixer plays each track in mono at its place left to right, so it sounds a little narrower than the finished song will. 100% is where the track is now; 0 or Mute removes it.\n\nThese are the six songs you marked Rework (and Take E's breakbeat, which had your note but no verdict), changed in three ways.\n\n1. The start and the end. The song opens with the kick and the full bass line, four bars, and ends on the same four bars.\n\n2. The two drum rhythms. The second rhythm is now a different beat (its snare is never on beats 2 and 4, where the first rhythm's is; its hat plays in pairs) and as loud as the first. Every one of its hits is on an eighth note, and none is a sixteenth away from the same drum of the first rhythm, which is what made the two sound out of time. The hits themselves were already in time: I measured each kit's drums starting within one millisecond of the beat.\n\n3. The instruments. Where a second line was on bells it is now on the grand piano (the track called answer_piano), and Take E's repeating notes are a second piano (figure_piano).\n\nYour levels from the last page are kept, except for the second rhythm's tracks, which start again at 100% of their new, louder level.\n\nStill on trial, not approved by you: the snip snare (progressive), the click snare (trance), air, and the choir.\n\nI cannot hear. Nobody has listened to any of this. Nothing costs money.",
+ "choices": [
+  "Candidate for the game",
+  "Rework",
+  "Scrap"
+ ],
+ "songs": [
+  {
+   "song": "data/audio/songs/take_b.json",
+   "heading": "Take B: Breakbeat",
+   "text": "Breakbeat, reworked. The song opens with the kick and the full bass line, four bars, and ends on the same four bars. The beat is whole from bar 5 and the second rhythm (kick2, snare2, hats2) comes in at bar 9, four bars sooner than before; it plays alone from bar 37 and with the first from bar 45. Your mix kept: air off, mallets 85%. Piano trick; with the answer on piano it has two pianos."
+  },
+  {
+   "song": "data/audio/songs/take_e.json",
+   "heading": "Take E: Breakbeat",
+   "text": "Breakbeat, reworked. The song opens with the kick and the full bass line, four bars, and ends on the same four bars. The beat is whole from bar 5 and the second rhythm (kick2, snare2, hats2) comes in at bar 9, four bars sooner than before; it plays alone from bar 37 and with the first from bar 45. Your mix kept: air 30%. Two pianos: the answer and the repeating notes."
+  },
+  {
+   "song": "data/audio/songs/take_g.json",
+   "heading": "Take G: Breakbeat",
+   "text": "Breakbeat, reworked. The song opens with the kick and the full bass line, four bars, and ends on the same four bars. The beat is whole from bar 5 and the second rhythm (kick2, snare2, hats2) comes in at bar 9, four bars sooner than before; it plays alone from bar 37 and with the first from bar 45. Your mix kept: air 30%, mallets off. The tune, the piano trick and the answer are all on the grand piano."
+  },
+  {
+   "song": "data/audio/songs/take_b_dnb.json",
+   "heading": "Take B: Drum and bass",
+   "text": "Drum and bass, reworked. The song opens with the kick and the full bass line, four bars, and ends on the same four bars. The beat is whole from bar 5 and the drop is at bar 9, eight bars sooner than before. The second rhythm comes in at the drop, plays alone from bar 57 and with the first from bar 65. The moving bass now plays all through. You had turned the tune on the soft lead off, so the tune is now on the grand piano, with the piano trick and the answer: three pianos."
+  },
+  {
+   "song": "data/audio/songs/take_e_dnb.json",
+   "heading": "Take E: Drum and bass",
+   "text": "Drum and bass, reworked. The song opens with the kick and the full bass line, four bars, and ends on the same four bars. The beat is whole from bar 5 and the drop is at bar 9, eight bars sooner than before. The second rhythm comes in at the drop, plays alone from bar 57 and with the first from bar 65. The moving bass now plays all through. You had turned the second kick off; it is back at full level in its new pattern, for you to judge again."
+  },
+  {
+   "song": "data/audio/songs/take_h_dnb.json",
+   "heading": "Take H: Drum and bass",
+   "text": "Drum and bass, reworked. The song opens with the kick and the full bass line, four bars, and ends on the same four bars. The beat is whole from bar 5 and the drop is at bar 9, eight bars sooner than before. The second rhythm comes in at the drop, plays alone from bar 57 and with the first from bar 65. The moving bass now plays all through. Your mix kept: tune 75%."
+  }
+ ]
+}

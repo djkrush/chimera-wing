@@ -1,5 +1,5 @@
 """Take B, redone on the approved instruments: A minor at 108 BPM, the rolling sub the owner called "very good"
-under Am F G Em, a breakdown that turns to A major. Its versions show the styles."""
+under Am F G Em, a breakdown that turns to A major. Uses the piano trick."""
 from styles import *
 
 IDEA = Idea(
@@ -14,8 +14,16 @@ IDEA = Idea(
     beat=(dict(K="x......x..x.....", S="....x.......x..."),
           dict(K="x......x..x..x..", S="....x.......x...")),
     trick=True,
-    sounds={"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_soft"})
+    sounds={"kick": "kick_deep", "snare": "snare_crisp", "bass": "bass_pluck", "melody": "lead_soft",
+            "breakbeat/answer": "grand", "dnb/answer": "grand", "dnb/melody": "grand"},      # the reworks: piano where the bells were;
+                                 # he muted the drum and bass tune on the soft lead, so the piano plays it
+    mix={"breakbeat": {"air": 0, "mallets": 0.85, "tune": 1.0},                                     # rework
+         "ambient": {"shakes": 1.2, "tune": 0.6, "bells": 0.95, "piano": 1.6},                      # candidate
+         "progressive": {"hats": 0.7, "shakes": 0.45, "air": 0.45, "tune": 0.65, "bells": 0.8},     # candidate
+         "trance": {"shakes": 0.8, "plucks": 0.8, "air": 0.35, "mallets": 0.95, "tune": 0.7, "bells": 0.85},      # candidate
+         "techno": {"figure": 1.3, "air": 0.35, "tune": 0.6, "hats": 1.0},                          # candidate
+         })                                                                                         # dnb: rework
 
 
 def songs() -> list[dict]:
-    return versions(IDEA)
+    return versions(IDEA, ["breakbeat", "ambient", "progressive", "trance", "techno", "dnb"])      # down-tempo: scrapped

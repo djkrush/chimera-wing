@@ -34,10 +34,17 @@ Read first, every time:
   effect": a snare is one tight sound, "almost like a click", or "a scissor cut". Techno has no snare at all.
 - **A song starts clean:** "a clean bass line and bass kick and then lead into the hats and snare when
   appropriate". Never the tail of a cymbal: every style opens with four bars of kick and bass alone and ends
-  with one (`a.only(OPENING, ...)`), so nothing rings over the loop's restart.
+  with one (`a.only(OPENING, ...)`), so nothing rings over the loop's restart. Of breakbeat and drum and bass
+  he then said "The intro is too slow. The end of the song is what the intro should sound like with the bass
+  already in full swing. End each song with the same loop that the song uses in the start": those two open on
+  kick and the whole bass line and end on the same four bars (`LOOP`).
 - **Two drum rhythms on two kits** in the songs near 100 BPM and in drum and bass: one starts, the other blends
   in, a break with no beats, the second comes back alone, both together, and the loop restarts on the first.
-  Never where the kick is on every beat (house, progressive, trance, techno).
+  Never where the kick is on every beat (house, progressive, trance, techno). The second "needs to have a very
+  different rhythm to the original", be as loud (a quiet one "you don't notice until it is by itself"), and
+  "the drums must line up perfectly or it will sound like a DJ in a trainwreck mix": `styles.second_rhythm`
+  picks from `RHYTHM_TWO` (no snare on beats 2 and 4, every hit on an eighth) a pattern with no kick or snare
+  a sixteenth from the same drum of the first rhythm.
 - **Chords complement a melody; they are never by themselves.** The Acen piano trick: the piano walks the tune
   in single notes, then plays the same phrase with chords added, then the key changes altogether. It is
   `trick=True` on an idea and works in every style. **Do not use it on every song**: on about two in five.
@@ -63,17 +70,22 @@ He cannot use a song you mixed, because you cannot hear; and he builds a library
 kept a vault of all unused assets to pull from"). So every run of this skill produces:
 
 - **several different songs**: three to five new ideas with a range of homes, tempos, bass shapes, melodies
-  and melody instruments (grand, vibes, glock, soft lead: not the same one twice running);
+  and instruments. He said the first five "all sound very similar" because they shared instruments, and asked
+  for piano instead of bells and for several pianos: give each idea its own `sounds` for the tune (`melody`),
+  the answering line (`answer`) and the repeating notes (`figure`), and do not repeat a set;
 - **each in every style** (`versions(IDEA)`: breakbeat, down-tempo, ambient, progressive, trance, techno,
   drum and bass), unless he asked for one genre, in which case four or five ideas in that genre;
 - **on mixer pages**, one page an idea (`python tools/review/build_mix_page.py`; model description:
-  `tools/review/pages/mix-take_b.json`), where he sets every track's level and marks each song **candidate for
+  `tools/review/pages/mix-take_i.json`), where he sets every track's level and marks each song **candidate for
   the game, rework or scrap**.
 
 Steps:
 
 1. For each idea write `tools/audio/arrangements/<id>.py`: an `IDEA = Idea(...)` and
-   `def songs(): return versions(IDEA)`. The id is small letters with underscores. `take_g.py` is the model.
+   `def songs(): return versions(IDEA)`. The id is small letters with underscores. `take_i.py` is the model.
+   After his verdicts, name the styles he kept (`versions(IDEA, ["ambient", "techno"])`), delete the scrapped
+   song files, and write his levels into `mix`. A song he marked Candidate is never changed again except by
+   his word: change a rework through a per-style key (`"dnb/answer": "grand"`) so its candidates stay as he heard them.
 2. `python tools/audio/compose.py --all` writes `data/audio/songs/<id>.json` and `<id>_<style>.json` (never
    edit those). It refuses an idea that breaks a rule and says which.
 3. `python tools/audio/measure.py --all` must print no PROBLEM line.
@@ -124,10 +136,10 @@ for all): home note, major or minor, tempo, bass shape, chord rhythm, chords.
   between songs. He found the saw lead "too edgy" at the top of a full mix: prefer `lead_soft`, vibes or glock.
 
 What the breakbeat style does with it (64 bars, about two and a quarter minutes, a seamless loop): four bars
-of kick and sub; the first rhythm with the tune thinned to its main notes; the second rhythm blends in under
-the rolling sub; the main section with the whole tune and the dark sweep, then conga and claps; a bridge on the
+of kick and the whole bass line; the first rhythm with the tune thinned to its main notes; the second rhythm
+blends in; the main section with the whole tune and the dark sweep, then conga and claps; a bridge on the
 turn with no drums (pads, air, choir, bells); the second rhythm back alone with the bass; both again with the
-answer; the last eight bars (a tone up, with the trick); a last bar of kick and bass. The drums are pitched
+answer; eight bars a tone up (with the trick); the opening four bars again. The drums are pitched
 3 semitones down.
 
 ## When the style itself must change

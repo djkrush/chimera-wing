@@ -81,7 +81,7 @@
     "K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1",
     "K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1 K:1 R:1 R:1 R:1"
   ]},
-  {"inst": "kit_deep_crisp", "name": "hats", "vol": 0.48, "notes": [
+  {"inst": "kit_deep_crisp", "name": "hats", "vol": 0.696, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -245,7 +245,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "kit_deep_crisp", "name": "shakes", "vol": 0.36, "notes": [
+  {"inst": "kit_deep_crisp", "name": "shakes", "vol": 0.288, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -819,7 +819,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "glock", "name": "tune", "vol": 0.288, "echo": 0.4, "verb": 0.35, "notes": [
+  {"inst": "glock", "name": "tune", "vol": 0.2016, "echo": 0.4, "verb": 0.35, "notes": [
     "R:16",
     "R:16",
     "R:16",

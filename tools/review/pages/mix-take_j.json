@@ -1,0 +1,46 @@
+{
+ "title": "Chimera Wing mixer: Take J in seven styles",
+ "intro": "This is a mixing page: every track of every song has its own level slider, a Mute and a Solo. Press \"Load and play\" on a song, move the sliders while it plays, pick a verdict, and at the end press \"Copy my answers\" and paste into the chat. Your settings are remembered if you close the page.\n\nThe mixer plays each track in mono at its place left to right, so it sounds a little narrower than the finished song will. 100% is where the track is now; 0 or Mute removes it.\n\nA new song, in all seven styles. Take J is D major at 116 BPM, the first song in a major key. The tune is on vibraphone, the answering line on the grand piano (answer_piano), and it uses the piano trick, so most styles have two pianos. The repeating notes are bells (figure_glock).\n\nIt starts from your usual levels: on the last pages you turned the air down to about 30% nearly every time, every tune that was not on the piano to about 70%, and the techno hats up to about 140%, so new songs now begin there. The second rhythm is now a different beat (its snare is never on beats 2 and 4, where the first rhythm's is; its hat plays in pairs) and as loud as the first. Every one of its hits is on an eighth note, and none is a sixteenth away from the same drum of the first rhythm, which is what made the two sound out of time. The hits themselves were already in time: I measured each kit's drums starting within one millisecond of the beat.\n\nStill on trial, not approved by you: the snip snare (progressive), the click snare (trance), air, and the choir.\n\nI cannot hear. Nobody has listened to any of this. Nothing costs money.",
+ "choices": [
+  "Candidate for the game",
+  "Rework",
+  "Scrap"
+ ],
+ "songs": [
+  {
+   "song": "data/audio/songs/take_j.json",
+   "heading": "Take J: Breakbeat",
+   "text": "Two drum rhythms on two kits, pitched 3 down. The song opens with the kick and the full bass line, four bars, and ends on the same four bars."
+  },
+  {
+   "song": "data/audio/songs/take_j_downtempo.json",
+   "heading": "Take J: Down-tempo",
+   "text": "One slow rhythm. You scrapped four of the five down-tempo songs without a note, so this is the same style with this song's instruments."
+  },
+  {
+   "song": "data/audio/songs/take_j_ambient.json",
+   "heading": "Take J: Ambient",
+   "text": "No drums."
+  },
+  {
+   "song": "data/audio/songs/take_j_progressive.json",
+   "heading": "Take J: Progressive",
+   "text": "Steady kick, the snip snare, the house hat."
+  },
+  {
+   "song": "data/audio/songs/take_j_trance.json",
+   "heading": "Take J: Trance",
+   "text": "Steady kick, the click snare, the drum-machine hat 9 down."
+  },
+  {
+   "song": "data/audio/songs/take_j_techno.json",
+   "heading": "Take J: Techno",
+   "text": "Steady deep kick, metallic hats, no snare."
+  },
+  {
+   "song": "data/audio/songs/take_j_dnb.json",
+   "heading": "Take J: Drum and bass",
+   "text": "160 BPM, two drum rhythms. The song opens with the kick and the full bass line, four bars, and ends on the same four bars."
+  }
+ ]
+}

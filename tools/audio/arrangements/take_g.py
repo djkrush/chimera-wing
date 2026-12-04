@@ -14,8 +14,15 @@ IDEA = Idea(
     beat=(dict(K="x.....x.....x...", S="....x.......x..."),
           dict(K="x.....x...x.x...", S="....x.......x...")),
     trick=True,
-    sounds={"kick": "kick_deep", "snare": "snare_fat", "bass": "bass_pluck", "melody": "grand"})
+    sounds={"kick": "kick_deep", "snare": "snare_fat", "bass": "bass_pluck", "melody": "grand",
+            "breakbeat/answer": "grand"},                             # the rework: piano where the bells were
+    mix={"breakbeat": {"air": 0.3, "mallets": 0},                                                   # rework
+         "downtempo": {"tune": 0.65},                                                               # candidate
+         "ambient": {"tune": 0.5, "bells": 0.4},                                                    # candidate
+         "progressive": {"air": 0.2},                                                               # candidate
+         "trance": {"shakes": 0.5, "air": 0.2, "tune": 0.1},                                        # candidate
+         "techno": {"hats": 1.3, "air": 0.25}})                                                     # candidate
 
 
 def songs() -> list[dict]:
-    return versions(IDEA)
+    return versions(IDEA, ["breakbeat", "downtempo", "ambient", "progressive", "trance", "techno"])      # drum and bass: scrapped

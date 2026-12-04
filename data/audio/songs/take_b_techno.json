@@ -573,7 +573,7 @@
     "R:1 A2:1 A3:1 A2:1 R:1 A2:1 A3:1 A2:1 R:1 A3:1 A2:1 A2:1 R:1 A3:1 A2:1 A3:1",
     "R:1 A3:1 A2:1 A2:1 R:1 A2:1 A2:1 A2:1 R:1 A2:1 A2:1 A3:1 R:1 A2:1 A3:1 A2:1"
   ]},
-  {"inst": "lead_soft", "name": "figure", "vol": 0.144, "pan": 0.3, "echo": 0.5, "verb": 0.3, "gate": 0.5, "notes": [
+  {"inst": "lead_soft", "name": "figure", "vol": 0.1872, "pan": 0.3, "echo": 0.5, "verb": 0.3, "gate": 0.5, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -819,7 +819,7 @@
     "C4+E4+A4:16",
     "R:16"
   ]},
-  {"inst": "air", "name": "air", "vol": 0.144, "verb": 0.5, "gate": 1, "notes": [
+  {"inst": "air", "name": "air", "vol": 0.0504, "verb": 0.5, "gate": 1, "notes": [
     "R:16",
     "R:16",
     "R:16",
@@ -901,7 +901,7 @@
     "R:16",
     "R:16"
   ]},
-  {"inst": "lead_soft", "name": "tune", "vol": 0.288, "echo": 0.4, "verb": 0.35, "notes": [
+  {"inst": "lead_soft", "name": "tune", "vol": 0.1728, "echo": 0.4, "verb": 0.35, "notes": [
     "R:16",
     "R:16",
     "R:16",
