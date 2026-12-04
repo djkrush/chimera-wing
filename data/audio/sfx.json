@@ -101,6 +101,30 @@
     "bomb": { "voices": [
       { "inst": "boom", "hz": 300, "dur": 1.8, "slide": 110, "vol": 1, "echo": 0.5 },
       { "inst": "timp", "hz": 44, "dur": 1.6, "vol": 0.9 },
-      { "inst": "sine", "hz": 90, "dur": 0.9, "slide": 30, "vol": 0.5 } ] }
+      { "inst": "sine", "hz": 90, "dur": 0.9, "slide": 30, "vol": 0.5 } ] },
+    "vulcanA": { "voices": [
+      { "inst": "sq12", "hz": 2400, "dur": 0.035, "slide": 1400, "vol": 0.22 } ] },
+    "vulcanB": { "voices": [
+      { "inst": "noise", "hz": 3000, "dur": 0.03, "vol": 0.14 },
+      { "inst": "sq25", "hz": 900, "dur": 0.04, "slide": 500, "vol": 0.2 } ] },
+    "helixA": { "voices": [
+      { "inst": "sine", "hz": 700, "dur": 0.12, "slide": 1400, "vol": 0.22 },
+      { "inst": "sine", "hz": 1400, "dur": 0.12, "slide": 700, "vol": 0.22 } ] },
+    "helixB": { "voices": [
+      { "inst": "saw", "hz": 900, "dur": 0.12, "slide": 500, "vol": 0.2, "vib": 0.08 } ] },
+    "shotgunA": { "voices": [
+      { "inst": "noise", "hz": 1800, "dur": 0.12, "slide": 400, "vol": 0.35 },
+      { "inst": "kick", "hz": 300, "dur": 0.12, "vol": 0.4 } ] },
+    "shotgunB": { "voices": [
+      { "inst": "noise", "hz": 900, "dur": 0.18, "slide": 200, "vol": 0.35 },
+      { "inst": "boom", "hz": 500, "dur": 0.2, "slide": 200, "vol": 0.45 } ] },
+    "plateA": { "voices": [
+      { "inst": "noise", "hz": 3000, "dur": 0.08, "vol": 0.35 },
+      { "inst": "bell", "hz": 1400, "dur": 0.35, "slide": 500, "vol": 0.35 },
+      { "inst": "bell", "hz": 2100, "dur": 0.25, "delay": 0.04, "vol": 0.2 } ] },
+    "plateB": { "voices": [
+      { "inst": "sq50", "hz": 300, "dur": 0.08, "slide": 80, "vol": 0.3 },
+      { "inst": "noise", "hz": 1500, "dur": 0.2, "slide": 300, "vol": 0.3 },
+      { "inst": "bell", "hz": 700, "dur": 0.4, "slide": 200, "vol": 0.3 } ] }
   }
 }
