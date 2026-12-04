@@ -56,7 +56,8 @@ A planet is four missions (`docs/GDD.md`).
   approval page (`tools/review/build_page.py`), publish it as a private artifact, give him the link, and write
   his choice, his words and the date into `docs/decisions.md`. Only the picked take is installed, and marked
   `approved` in `data/art/registry.json`; until then, placeholders. State the cost and the balance on the page
-  before any paid take (Retro Diffusion: RD Lite first).
+  before any paid take (Retro Diffusion: RD Lite first). Art pages: skill `art-approval-page` (anything that moves is
+  shown moving, and a thing with all its frames is one package with one answer).
 - **A stage's plan is approved before the stage is built:** the waves in order, the boss, and which ideas from
   which shooters it uses (read `docs/research/shooters.md` first; research a model game the notes lack).
 - **Sign-off** (`docs/process.md`): approved, revise or left out; a check-in page after the third revise round.
