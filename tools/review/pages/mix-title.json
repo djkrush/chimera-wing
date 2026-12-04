@@ -1,21 +1,16 @@
 {
- "title": "Chimera Wing mixer: the main menu song, two ways",
+ "title": "Chimera Wing mixer: the main menu song, on the beat",
  "choices": [
   "Use it for the main menu",
   "Rework",
   "Scrap"
  ],
- "intro": "You said \"The piano melody still starts off beat. Play a longer note of the first piano note of the melody to blend it into the rest of the song beginning. Or just use these same instruments to make a very similar song with the appropriate build up and break down and loop points.\" Both are here; pick one.\n\nIn both, the piano's first note now starts on the beat with the hit and is held into the riff. The hit is still on its own track.\n\nThe first is installed as the main menu now; if you pick the second I swap it. I cannot hear. Nothing costs money.",
+ "intro": "You said \"The bass notes and the intro piano are off by half a beat. That has been the whole issue with getting this song ready. Make sure all instruments are playing on tempo and starting on the correct down beat.\"\n\nYou were right, and I found two causes. First, the old song's piano riff was written between the beats: every note sat a sixteenth after the beat, and with no drums to say where the beat is, it sounded late against the bass. The riff is now moved a sixteenth earlier, so its first note is on the downbeat and every note is on the beat or the half beat. Second, the echo was one and a half sixteenths long, so every piano note repeated between the sixteenths, out of time. It is now exactly one sixteenth, and quieter on the piano.\n\nI checked by numbers: every note of every track starts on the grid (the bells play all sixteen sixteenths, from the downbeat), and each instrument sounds within 2 thousandths of a second of its note's start. The strings and the choir swell in slowly by nature.\n\nThis is the longer song (the one you marked Rework); the 37-second one is deleted. It is installed as the main menu. I cannot hear. Nothing costs money.",
  "songs": [
   {
    "song": "data/audio/songs/title.json",
-   "heading": "1. The old song, first note on the beat",
-   "text": "16 bars, 37 seconds. The only change from last time is the piano's first note: it starts on the first beat and is held into the riff."
-  },
-  {
-   "song": "data/audio/songs/title_long.json",
-   "heading": "2. The same bars as a longer song with a build-up and a breakdown",
-   "text": "32 bars, 74 seconds, the old song's own bars and the same instruments in a new order. Bar 1: strings and the piano riff alone. Bar 5: the bass comes in. Bar 9: the climb, with choir and bells. Bar 13: the theme. Bar 17: the second climb. Bar 21: breakdown, the theme over strings and choir with no bass and no riff. Bar 25: everything. Bar 29: down to riff and bass, which lead back to the top. A piano hit marks bars 1, 13 and 25."
+   "heading": "The main menu song",
+   "text": "32 bars, 74 seconds. Bar 1: strings and the piano riff, on the beat. Bar 5: the bass. Bar 9: the climb, with choir and bells. Bar 13: the theme. Bar 17: the second climb. Bar 21: breakdown. Bar 25: everything. Bar 29: down to riff and bass, back to the top. A piano hit marks bars 1, 13 and 25."
   }
  ]
 }

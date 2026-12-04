@@ -558,3 +558,13 @@ Done the same day:
 Both built and with him on one page (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ): `title`, the old song
 with the riff's first note started on the beat and held (installed as the main menu meanwhile), and
 `title_long`, the old song's bars and instruments as 32 bars with a build-up and a breakdown.
+
+## 2026-12-03: Phase B, the menu song on the beat
+
+> title: Scrap. title_long: Rework | The bass notes and the intro piano are off by half a beat. That has been the
+> whole issue with getting this song ready. Make sure all instruments are playing on tempo and starting on the
+> correct down beat
+
+The 16-bar port is deleted; the 32-bar form is now `title`. Two causes found and fixed: the old riff was written a
+sixteenth after every beat (moved a sixteenth earlier), and the song's echo was one and a half sixteenths long
+(now exactly one). Installed; with him to confirm (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ).

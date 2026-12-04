@@ -1,10 +1,10 @@
 """The main menu's song: the browser game's title song (legacy/js/audio.js, `title`), which the owner said "did
 work pretty well" and asked to have ported or remixed (2026-12-03).
 
-`title` is the port: the old song's own notes, bar for bar (D and C sharp, the climb through F sharp, the theme,
-the climb again), on approved instruments: strings on the warm pad, the choir, the offbeat piano riff, the bell
-shimmer, the sub and the lead. Its timpani and orchestra hit have no approved instrument and are left out; a
-piano chord on the loop's first beat is added at the owner's word.
+`title` is the old song's own bars (OLD: D and C sharp, the climb through F sharp, the theme, the climb again)
+on approved instruments, laid out as 32 bars with a build-up and a breakdown (FORM). What is not the old song:
+its timpani and orchestra hit have no approved instrument and are left out; the piano riff is moved a
+sixteenth earlier so that it is on the beat; a piano chord marks the first beat of the loop and of each theme.
 The remixes are the same theme as an idea in the styles in use; the idea's answer is new (the old climb's tune
 does not fit under the theme's chords)."""
 from compose import *
@@ -137,7 +137,7 @@ IDEA = Idea(
 
 TRACKS = (("strings", "pad_warm", dict(vol=0.26, pan=-0.25, verb=0.5, gate=1)),
           ("choir", "choir_ah", dict(vol=0.12, pan=0.25, verb=0.6, gate=1)),
-          ("piano", "grand", dict(vol=0.3, pan=0.35, echo=0.5, verb=0.3)),
+          ("piano", "grand", dict(vol=0.3, pan=0.35, echo=0.25, verb=0.3)),
           ("bells", "glock", dict(vol=0.12, pan=-0.45, echo=0.6, verb=0.4)),
           ("sub", "sub_round", dict(vol=0.5, gate=1)),
           ("tune", "lead_soft", dict(vol=0.24, echo=0.4, verb=0.3, vib=0.006)))
@@ -145,26 +145,15 @@ HIT = "D2+D3+A3+D4+F#4:8 R:8"      # "a piano hit to solidify the beginning and 
 
 
 def on_the_beat(bar: str) -> str:
-    """The offbeat piano riff's bar with its first note started on the beat and held to the second: "The piano
-    melody still starts off beat. Play a longer note of the first piano note" (the owner, 2026-12-03)."""
+    """The old piano riff's bar moved a sixteenth earlier, so that its notes fall on the beat and the half beat
+    and the first is on the downbeat. In the browser game the riff sat between the beats; with no drums to say
+    where the beat is, the owner heard the piano and the bass as "off by half a beat" (2026-12-03)."""
     items = parts(bar)
-    if len(items) > 2 and items[0][0] == "R" and items[2][0] == "R":
-        items = [(items[1][0], items[0][1] + items[1][1] + items[2][1], "")] + items[3:]
-    return join(items)
+    return join(items[1:] + [items[0]]) if items and items[0] == ("R", 1, "") else bar
 
 
-def port() -> dict:
-    """The old song bar for bar, 16 bars, with the piano hit and the riff's first note on the beat."""
-    a = Arrangement("title", "Title (the old song, ported)", bpm=104, echo=echo_at(104, 3, fb=0.4, mix=0.3))
-    a.section("all", [None] * 16)
-    for name_, inst, opts in TRACKS:
-        a.track(inst, lambda b, n=name_: on_the_beat(OLD[n][b.k]) if (n, b.k) == ("piano", 0) else OLD[n][b.k], name=name_, **opts)
-    a.track("grand", lambda b: HIT if b.k == 0 else None, name="hit", vol=0.45, verb=0.4, gate=1)
-    return a.build()
-
-
-# The same bars and instruments laid out as a longer song with a build-up and a breakdown (the owner's second
-# offer: "use these same instruments to make a very similar song with the appropriate build up and break down
+# The old song's bars and instruments laid out as a longer song with a build-up and a breakdown (the owner scrapped
+# the bar-for-bar port and asked: "use these same instruments to make a very similar song with the appropriate build up and break down
 # and loop points"). Each section: its name, the old song's first bar it plays, and the tracks that play.
 FORM = (("open", 0, {"strings", "piano"}),                                   # the riff over strings: the loop starts thin
         ("intro", 0, {"strings", "piano", "sub"}),                           # the bass arrives
@@ -177,7 +166,9 @@ FORM = (("open", 0, {"strings", "piano"}),                                   # t
 
 
 def long_form() -> dict:
-    a = Arrangement("title_long", "Title (the old song, with a build-up and a breakdown)", bpm=104, echo=echo_at(104, 3, fb=0.4, mix=0.3))
+    # The echo is exactly one sixteenth long (the old song's was too): a three-sixteenth echo, halved to fit the
+    # tool's longest delay, would repeat every note between the sixteenths, out of time.
+    a = Arrangement("title", "Title", bpm=104, echo={"delay": round(15 / 104, 4), "fb": 0.3, "mix": 0.3, "tone": 3000})
     plan = {}
     for sec, first, playing in FORM:
         a.section(sec, [None] * 4)
@@ -190,7 +181,7 @@ def long_form() -> dict:
         text = OLD[n][first + b.i]
         if n == "bells" and b.in_("theme2"):                   # the shimmer over the theme's own chords
             text = shift(OLD["bells"][4], {0: -4, 1: -5, 2: -4, 3: -5}[b.i])
-        return on_the_beat(text) if n == "piano" and b.i == 0 else text
+        return on_the_beat(text) if n == "piano" else text
 
     for name_, inst, opts in TRACKS:
         a.track(inst, lambda b, n=name_: bar_of(n, b), name=name_, **opts)
@@ -199,4 +190,4 @@ def long_form() -> dict:
 
 
 def songs() -> list[dict]:
-    return [port(), long_form()] + versions(IDEA, ["progressive", "trance"])      # ambient: scrapped
+    return [long_form()] + versions(IDEA, ["progressive", "trance"])      # ambient: scrapped

@@ -154,8 +154,13 @@ def install(doc: dict, sfx: dict, assets: Path = ASSETS, registry: Path = REGIST
     reg = json.loads(registry.read_text(encoding="utf-8"))
     registry.write_bytes((json.dumps(registry_with(reg, files), indent=1) + "\n").encode("utf-8"))
     if godot:
+        set_loops(doc, assets, songs)              # a song installed before: its import file is there to correct
         godot_import()
-        if set_loops(doc, assets, songs):
+        changed = set_loops(doc, assets, songs)    # a new song: Godot has just written its import file
+        if changed:
+            for imported in changed:               # Godot does not always import again for a changed import file alone
+                for stamp in (ROOT / ".godot/imported").glob(imported.name.removesuffix(".import") + "-*.md5"):
+                    stamp.unlink()
             godot_import()
     return log
 
