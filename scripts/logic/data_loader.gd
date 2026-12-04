@@ -8,6 +8,7 @@ const GUNS: String = "res://data/ship/guns.json"
 const ENEMIES: String = "res://data/enemies/enemies.json"
 const PATHS: String = "res://data/enemies/paths.json"
 const PATTERNS: String = "res://data/enemies/patterns.json"
+const BOSSES: String = "res://data/bosses/bosses.json"
 const STAGE: String = "res://data/stages/%s.json"
 
 
@@ -32,6 +33,7 @@ static func stage_data(stage_id: String) -> SimData:
 	data.enemies = read(ENEMIES)
 	data.paths = read(PATHS)
 	data.patterns = read(PATTERNS)
+	data.bosses = read(BOSSES)
 	data.stage = read(STAGE % stage_id) if stage_id.is_valid_filename() else {}
 	data.stage_id = stage_id
 	return data

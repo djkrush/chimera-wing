@@ -16,12 +16,24 @@ var enemies: Dictionary = {}
 var paths: Dictionary = {}
 ## The pattern file: { "kinds": {...}, "patterns": {...} }.
 var patterns: Dictionary = {}
+## The boss file: { "programs": {...}, "bosses": {...} }.
+var bosses: Dictionary = {}
 var stage: Dictionary = {}
 var stage_id: String = ""
 
 
 static func _pair(value: Variant) -> bool:
 	return value is Array and (value as Array).size() == 2
+
+
+## The stage's boss id; "" for a stage with none.
+func boss_id() -> String:
+	return stage.get("boss", "")
+
+
+## The stage's boss as data; empty for a stage with none.
+func boss_def() -> Dictionary:
+	return (bosses.get("bosses", {}) as Dictionary).get(boss_id(), {})
 
 
 ## The forms a hull has a gun for, in changing order.
@@ -122,6 +134,14 @@ func problems(hull_id: String) -> PackedStringArray:
 	for id: String in paths:
 		out.append_array(SimPath.problems(id, paths[id]))
 	out.append_array(SimPattern.problems(patterns))
+	out.append_array(SimBoss.problems(bosses, patterns.get("kinds", {})))
+	var boss: String = boss_id()
+	if boss != "" and boss_def().is_empty():
+		out.append("stage %s: no boss %s" % [stage_id, boss])
+	if (boss != "") != (stage.get("ends", "") == "boss_beaten"):
+		out.append("stage %s: ends is boss_beaten exactly when the stage names a boss" % stage_id)
+	if (boss_def().get("parts", {}) as Dictionary).size() >= maxi(1, int(caps.get("targets", 0))):
+		out.append("stage %s: the boss's parts must leave room in the target pool" % stage_id)
 	if not hulls.has(hull_id):
 		out.append("no hull %s" % hull_id)
 		return out

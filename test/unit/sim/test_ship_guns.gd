@@ -158,7 +158,7 @@ func test_with_no_pick_every_form_flies_its_first_gun() -> void:
 	assert_eq(d.guns_of("chimera", "fighter"), ["twin", "pod"] as Array[String])
 	assert_eq(d.loadout("chimera"), {"fighter": "twin", "guardian": "spread"})
 	var s: Simulation = Simulation.new(d, SimRng.new(1))
-	assert_eq(s.events.lines[0], "0 stage_start unit top_down 1 chimera twin spread - 3")
+	assert_eq(s.events.lines[0], "0 stage_start unit top_down 1 chimera twin spread - 3 -")
 	assert_eq([s.gun_of("fighter"), s.gun_of("battloid")], ["twin", ""])
 
 
@@ -166,7 +166,7 @@ func test_a_pick_is_flown_named_at_the_start_and_credited_with_its_kills() -> vo
 	var d: SimData = _two_guns()
 	d.stage["timeline"] = [SimFixture.entry(1, [128, 70])]
 	var s: Simulation = Simulation.new(d, SimRng.new(1), "chimera", -1, {"fighter": "pod"})
-	assert_eq(s.events.lines[0], "0 stage_start unit top_down 1 chimera pod spread - 3")
+	assert_eq(s.events.lines[0], "0 stage_start unit top_down 1 chimera pod spread - 3 -")
 	s.step(FIRE)
 	assert_eq(s.player_bullets.size(), 1)
 	assert_eq([(s.player_bullets.items[0] as SimBullet).gun, (s.player_bullets.items[0] as SimBullet).damage, s.ship.wait], ["pod", 3, 20])

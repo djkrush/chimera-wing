@@ -17,7 +17,7 @@ static func names() -> Array[String]:
 ## Runs a stored recording through a bare simulation; returns its event text.
 static func replay(name: String) -> String:
 	var record: Recording = Recording.parse(FileAccess.get_file_as_string(FOLDER.path_join(name + ".rec")))
-	var sim: Simulation = Simulation.new(DataLoader.stage_data(record.stage), SimRng.new(record.seed_value), record.hull, record.shields, record.picks())
+	var sim: Simulation = Simulation.new(DataLoader.stage_data(record.stage), SimRng.new(record.seed_value), record.hull, record.shields, record.picks(), record.boss != "-")
 	var bot: ReplayBot = ReplayBot.new(record.inputs)
 	for i: int in record.inputs.size():
 		sim.step(bot.next(sim))

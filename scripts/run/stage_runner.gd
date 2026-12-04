@@ -21,7 +21,8 @@ var _told: bool = false
 ## Builds the stage. `source` is whoever flies: anything with next(sim) -> int; the keyboard and pad when null.
 ## Returns what is wrong with the data, as sentences; empty when the stage is ready.
 ## `picks` is the gun for each form (form -> gun id); a form without one flies the hull's first gun for it.
-func setup(stage_id: String, seed_value: int, source: Variant = null, hull: String = "chimera", shields: int = -1, picks: Dictionary = {}) -> PackedStringArray:
+## A stage with a boss is flown with it unless `with_boss` is false.
+func setup(stage_id: String, seed_value: int, source: Variant = null, hull: String = "chimera", shields: int = -1, picks: Dictionary = {}, with_boss: bool = true) -> PackedStringArray:
 	var data: SimData = DataLoader.stage_data(stage_id)
 	var faults: PackedStringArray = data.problems(hull)
 	hud = Hud.new()
@@ -29,7 +30,7 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 		hud.fault = true
 		add_child(hud)
 		return faults
-	sim = Simulation.new(data, SimRng.new(seed_value), hull, shields, picks)
+	sim = Simulation.new(data, SimRng.new(seed_value), hull, shields, picks, with_boss)
 	_source = source if source != null else InputReader.new()
 	record.journal = Settings.journal_version()
 	record.seed_value = seed_value

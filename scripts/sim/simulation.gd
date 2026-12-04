@@ -34,16 +34,27 @@ var loadout: Dictionary = {}
 ## hurt and not destroyed, each [across, forward].
 var blasts: Array = []
 var struck: Array = []
+## Where a shot stopped on a protected boss part this tick, each [across, forward].
+var blocked: Array = []
+## Points of everything destroyed by a gun or the special.
+var score: int = 0
+## The stage's boss once it has started; null before, and always when the flight is without it.
+var boss: SimBoss = null
+## The boss this flight is flown with: its id, or "" for none.
+var boss_id: String = ""
 
 var _mode: String = ""
 var _hull: Dictionary = {}
 var _before: int = 0
 var _special: Dictionary = {}
+## Places in the target pool kept for the boss's parts.
+var _reserve: int = 0
 
 
 ## `p_data` must have no problems for `hull_id` (SimData.problems). `shields` of 0 or more overrides the hull's.
 ## `picks` names a gun for any form (form -> gun id); a form without a pick the hull lists flies its first gun.
-func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields: int = -1, picks: Dictionary = {}) -> void:
+## A stage with a boss is flown with it unless `with_boss` is false.
+func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields: int = -1, picks: Dictionary = {}, with_boss: bool = true) -> void:
 	data = p_data
 	rng = p_rng
 	stage = SimStage.new(data.stage)
@@ -64,8 +75,10 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	_special = _hull.get("special", {})
 	ship.specials = int(_special.get("uses", 0))
 	_take_form(ship.forms[0] if not ship.forms.is_empty() else "")
+	boss_id = data.boss_id() if with_boss else ""
+	_reserve = (data.boss_def().get("parts", {}) as Dictionary).size() if boss_id != "" else 0
 	events.add(0, "stage_start", [data.stage_id, _mode, rng.state, hull_id, _gun_or_dash("fighter"),
-			_gun_or_dash("guardian"), _gun_or_dash("battloid"), ship.shields])
+			_gun_or_dash("guardian"), _gun_or_dash("battloid"), ship.shields, boss_id if boss_id != "" else "-"])
 
 
 ## The gun a form is flown with on this flight; "" when the hull has none for it.
@@ -94,6 +107,7 @@ func step(record: int) -> void:
 	tick += 1
 	blasts.clear()
 	struck.clear()
+	blocked.clear()
 	var now: int = SimInput.clean(record)
 	_spawn()
 	_fly_ship(now)
@@ -104,7 +118,9 @@ func step(record: int) -> void:
 	enemy_bullets.sweep()
 	targets.sweep()
 	most_bullets = maxi(most_bullets, player_bullets.size() + enemy_bullets.size())
-	if not ended and stage.cleared(tick, targets.size()):
+	if not ended and boss_id == "" and stage.cleared(tick, targets.size()):
+		_end("cleared")
+	if not ended and boss != null and boss.done:
 		_end("cleared")
 	if tick % STATE_EVERY == 0:
 		events.add(tick, "state", [rng.state, roundi(ship.x), roundi(ship.y), player_bullets.size(),
@@ -118,11 +134,15 @@ func step(record: int) -> void:
 func _end(how: String) -> void:
 	ended = true
 	result = how
-	events.add(tick, "stage_end", [how, tick, hits, kills, spawned])
+	events.add(tick, "stage_end", [how, tick, hits, kills, spawned, score])
 
 
 func _spawn() -> void:
 	for due: Dictionary in stage.spawns_at(tick):
+		# A boss's parts always have room: the timeline may not fill the places kept for them.
+		if not targets.has_room(1 + _reserve):
+			targets.refused += 1
+			continue
 		var enemy: Dictionary = data.enemies[due["type"]]
 		var target: SimTarget = SimTarget.new()
 		target.type = due["type"]
@@ -144,6 +164,75 @@ func _spawn() -> void:
 		if targets.add(target):
 			spawned += 1
 			events.add(tick, "spawn", [target.type, roundi(target.x), roundi(target.y)])
+	if boss_id != "" and boss == null and stage.cleared(tick, targets.size()):
+		_start_boss()
+
+
+## The boss starts flying in; its parts take their places in the target list, protected until it arrives.
+func _start_boss() -> void:
+	boss = SimBoss.new(boss_id, data.boss_def())
+	var programs: Dictionary = data.bosses.get("programs", {})
+	var parts: Dictionary = boss.def.get("parts", {})
+	for part_id: String in parts:
+		var part: Dictionary = parts[part_id]
+		var target: SimTarget = SimTarget.new()
+		target.type = boss_id
+		target.part = part_id
+		target.start_x = float(part["at"][0])
+		target.start_y = float(part["at"][1])
+		target.x = boss.x + target.start_x
+		target.y = boss.y + target.start_y
+		target.hp = int(part["hp"])
+		target.hp_max = target.hp
+		target.hw = float(part["hit"][0])
+		target.hh = float(part["hit"][1])
+		target.points = int(part.get("points", 0))
+		target.program = programs.get(part.get("program", ""), {})
+		target.offset = int(part.get("offset", 0))
+		for other: Variant in (part.get("waits_on", []) as Array):
+			target.waits_on.append(String(other))
+		target.protected = true
+		targets.add(target)
+		boss.parts.append(target)
+	events.add(tick, "boss_start", [boss_id])
+
+
+## The boss flies; each part that can fires the steps its program has on this tick. While it breaks up nothing
+## fires, and when that is over the stage is cleared.
+func _fly_boss() -> void:
+	if boss.dying >= 0:
+		boss.dying -= 1
+		if boss.dying < 0:
+			boss.done = true
+		return
+	boss.move()
+	if not boss.holding():
+		return
+	for part: SimTarget in boss.parts:
+		if not part.alive or part.protected or part.program.is_empty():
+			continue
+		for due: Array in SimBoss.steps_due(part.program, part.offset, boss.clock):
+			var step: Dictionary = due[0]
+			var kind: Dictionary = data.patterns["kinds"][step["kind"]]
+			for velocity: Array in SimBoss.volley(step, part.x, part.y, ship.x, ship.y, due[1]):
+				var bullet: SimBullet = SimBullet.new()
+				bullet.kind = step["kind"]
+				bullet.x = part.x
+				bullet.y = part.y
+				bullet.vx = velocity[0]
+				bullet.vy = velocity[1]
+				bullet.hw = float(kind["hit"][0])
+				bullet.hh = float(kind["hit"][1])
+				enemy_bullets.add(bullet)
+
+
+## The last part is gone: every enemy bullet is removed and the boss breaks up; the ship cannot be hit meanwhile.
+func _boss_beaten() -> void:
+	events.add(tick, "boss_end", [boss.id, boss.clock])
+	for bullet: SimBullet in enemy_bullets.items:
+		bullet.alive = false
+	boss.dying = int(boss.def.get("dying_ticks", 0))
+	ship.invulnerable = maxi(ship.invulnerable, boss.dying + 1)
 
 
 func _fly_ship(now: int) -> void:
@@ -191,7 +280,7 @@ func _use_special() -> void:
 			cleared += 1
 	var hurt: int = 0
 	for target: SimTarget in targets.items:
-		if target.alive and not SimTopDown.off_field(target.x, target.y, 0.0):
+		if target.alive and not target.protected and not SimTopDown.off_field(target.x, target.y, 0.0):
 			hurt += 1
 			_hurt(target, int(_special.get("damage", 0)), "special", target.x, target.y)
 	events.add(tick, "special", [ship.specials, cleared, hurt])
@@ -243,8 +332,12 @@ func _fire_gun() -> void:
 
 
 func _fly_targets() -> void:
+	if boss != null:
+		_fly_boss()
 	for target: SimTarget in targets.items:
 		target.age += 1
+		if target.part != "":
+			continue
 		target.x = target.start_x + SimPath.across(target.path, target.age)
 		target.y = target.start_y + SimPath.forward(target.path, target.age)
 		if SimTopDown.off_field(target.x, target.y, SimTopDown.TARGET_PAST):
@@ -283,12 +376,23 @@ func _fly_bullets() -> void:
 
 
 ## Damage to a target at a point: a kill is an event; a target that survives is marked for the drawing.
+## A protected boss part takes nothing: the shot is marked as stopped there. A part destroyed is a `boss_part`
+## event, not a kill, and the last one beats the boss.
 func _hurt(target: SimTarget, amount: int, by: String, x: float, y: float) -> void:
-	if target.take(amount):
+	if target.protected:
+		blocked.append([x, y])
+		return
+	if not target.take(amount):
+		struck.append([x, y])
+		return
+	score += target.points
+	if target.part == "":
 		kills += 1
 		events.add(tick, "kill", [target.type, by])
-	else:
-		struck.append([x, y])
+		return
+	events.add(tick, "boss_part", [target.type, target.part, by])
+	if boss != null and boss.left() == 0 and not boss.beaten():
+		_boss_beaten()
 
 
 ## A bullet that ends on a target or by its life: it is gone, and its blast, if it has one, goes off where it is.
@@ -324,7 +428,8 @@ func _hits() -> void:
 			_ship_hit(bullet.kind)
 			return
 	for target: SimTarget in targets.items:
-		if target.alive and SimCollide.boxes(target.x, target.y, target.hw, target.hh, ship.x, ship.y, ship.hw, ship.hh):
+		# The ship flies over a boss: its parts do not ram.
+		if target.alive and target.part == "" and SimCollide.boxes(target.x, target.y, target.hw, target.hh, ship.x, ship.y, ship.hw, ship.hh):
 			target.alive = false
 			kills += 1
 			events.add(tick, "kill", [target.type, "ram"])

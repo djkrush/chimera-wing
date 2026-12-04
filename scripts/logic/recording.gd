@@ -1,11 +1,12 @@
 class_name Recording
 extends RefCounted
 ## A recording: the journal version, the seed, the stage, the starting ship, the gun of each form, and one input
-## byte a tick. As text, five header lines and then one two-digit hex number per line:
-##   journal 2 / seed 1 / stage fixture_min / ship chimera fighter 3 / guns twin spread laser
-## The guns are the Fighter's, the Guardian's and the Battloid's, `-` for a form the hull has no gun for.
+## byte a tick. As text, six header lines and then one two-digit hex number per line:
+##   journal 3 / seed 1 / stage fixture_min / ship chimera fighter 3 / guns twin spread laser / boss -
+## The guns are the Fighter's, the Guardian's and the Battloid's, `-` for a form the hull has no gun for. The boss
+## is the one the flight was flown with, `-` for none (a stage without one, or flown without it).
 
-const HEADER: int = 5
+const HEADER: int = 6
 
 var journal: int = 0
 var seed_value: int = 1
@@ -15,6 +16,8 @@ var form: String = ""
 var shields: int = 0
 ## The gun flown in each form, in SimData.FORMS order; "-" for none.
 var guns: PackedStringArray = PackedStringArray(["-", "-", "-"])
+## The boss the flight was flown with; "-" for none.
+var boss: String = "-"
 var inputs: PackedByteArray = PackedByteArray()
 ## What was wrong with the text this was parsed from, as sentences.
 var faults: PackedStringArray = PackedStringArray()
@@ -22,7 +25,7 @@ var faults: PackedStringArray = PackedStringArray()
 
 func to_text() -> String:
 	var lines: PackedStringArray = PackedStringArray(["journal %d" % journal, "seed %d" % seed_value, "stage %s" % stage,
-			"ship %s %s %d" % [hull, form, shields], "guns " + " ".join(guns)])
+			"ship %s %s %d" % [hull, form, shields], "guns " + " ".join(guns), "boss " + boss])
 	for record: int in inputs:
 		lines.append("%02x" % record)
 	return "\n".join(lines) + "\n"
@@ -45,13 +48,14 @@ func take_start(sim: Simulation) -> void:
 	guns = PackedStringArray()
 	for each: String in SimData.FORMS:
 		guns.append(sim.gun_of(each) if sim.gun_of(each) != "" else "-")
+	boss = sim.boss_id if sim.boss_id != "" else "-"
 
 
 static func parse(text: String) -> Recording:
 	var out: Recording = Recording.new()
 	var lines: PackedStringArray = text.replace("\r", "").strip_edges().split("\n")
 	if lines.size() < HEADER:
-		out.faults.append("a recording has five header lines")
+		out.faults.append("a recording has six header lines")
 		return out
 	var head: Array[PackedStringArray] = []
 	for i: int in HEADER:
@@ -78,6 +82,10 @@ static func parse(text: String) -> Recording:
 		out.faults.append("line 5 must be: guns <fighter's> <guardian's> <battloid's>")
 	else:
 		out.guns = head[4].slice(1)
+	if head[5].size() != 2 or head[5][0] != "boss":
+		out.faults.append("line 6 must be: boss <id or ->")
+	else:
+		out.boss = head[5][1]
 	for i: int in range(HEADER, lines.size()):
 		var line: String = lines[i]
 		if line.length() != 2 or not line.is_valid_hex_number() or line.hex_to_int() > SimInput.ALL:

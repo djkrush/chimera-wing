@@ -1,0 +1,109 @@
+{
+ "programs": {
+  "aim_then_fan": {
+   "cycle": 300,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "aimed",
+     "kind": "aim",
+     "count": 2,
+     "spread": 0.12,
+     "speed": 1.6
+    },
+    {
+     "t": 120,
+     "fire": "fan",
+     "kind": "straight",
+     "count": 5,
+     "spread": 0.22,
+     "speed": 1.4
+    }
+   ]
+  },
+  "rings": {
+   "cycle": 220,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "ring",
+     "kind": "straight",
+     "count": 8,
+     "speed": 1.2,
+     "turn": 0.2
+    }
+   ]
+  }
+ },
+ "bosses": {
+  "test_boss": {
+   "name": "TEST BOSS",
+   "enter": {
+    "from": [
+     128,
+     260
+    ],
+    "to": [
+     128,
+     176
+    ],
+    "ticks": 150
+   },
+   "hold": {
+    "sway": [
+     48,
+     480
+    ]
+   },
+   "dying_ticks": 120,
+   "parts": {
+    "gun_left": {
+     "at": [
+      -30,
+      -4
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 60,
+     "points": 500,
+     "program": "aim_then_fan",
+     "offset": 0
+    },
+    "gun_right": {
+     "at": [
+      30,
+      -4
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 60,
+     "points": 500,
+     "program": "aim_then_fan",
+     "offset": 8
+    },
+    "core": {
+     "at": [
+      0,
+      6
+     ],
+     "hit": [
+      10,
+      10
+     ],
+     "hp": 160,
+     "points": 3000,
+     "program": "rings",
+     "offset": 0,
+     "waits_on": [
+      "gun_left",
+      "gun_right"
+     ]
+    }
+   }
+  }
+ }
+}

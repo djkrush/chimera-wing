@@ -1,0 +1,55 @@
+0 stage_start fixture_boss top_down 1 chimera vulcan helix shotgun 3 test_boss
+60 spawn fighter 50 236
+60 state 2383559219 128 28 9 0 1
+80 spawn fighter 102 236
+100 spawn fighter 154 236
+112 form guardian
+120 spawn fighter 206 236
+120 state 2013870833 52 28 12 0 4
+162 kill fighter helix
+172 kill fighter helix
+173 form battloid
+177 form fighter
+180 state 2013870833 55 28 11 3 2
+240 spawn fighter 128 236
+240 state 723163348 175 28 8 3 3
+247 kill fighter vulcan
+254 spawn fighter 128 236
+262 form guardian
+268 spawn fighter 128 236
+282 spawn fighter 128 236
+300 state 3703987156 151 28 12 5 5
+346 kill fighter helix
+360 state 3703987156 94 28 10 5 4
+420 state 3703987156 25 28 8 6 3
+423 form battloid
+425 form fighter
+449 hit aim fighter 2
+451 boss_start test_boss
+480 state 3427210004 28 28 10 2 3
+509 form guardian
+511 form battloid
+540 state 1684823864 28 66 7 0 3
+600 state 1684823864 28 103 7 2 3
+660 state 1684823864 106 103 8 4 3
+720 state 1684823864 145 103 3 7 3
+765 armor straight battloid 0
+780 state 1684823864 134 103 4 9 3
+833 boss_part test_boss gun_left shotgun
+840 state 1684823864 113 103 4 8 2
+900 state 1684823864 125 103 4 0 2
+900 sum 280 224 396 339 4 1 20
+960 state 1684823864 134 103 6 2 2
+994 boss_part test_boss gun_right shotgun
+1020 state 1684823864 93 111 5 0 1
+1080 state 1684823864 117 111 5 8 1
+1140 state 1684823864 160 111 5 5 1
+1200 state 1684823864 175 111 5 2 1
+1260 state 1684823864 164 111 5 8 1
+1320 state 1684823864 160 111 6 6 1
+1374 boss_part test_boss core shotgun
+1374 boss_end test_boss 774
+1375 form fighter
+1380 state 1684823864 99 97 6 0 0
+1440 state 3638119192 99 30 10 0 0
+1495 stage_end cleared 1495 1 4 8 4400

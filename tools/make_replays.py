@@ -19,10 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import godot_path
 
-# (stage, seed, guns): guns is "" for each form's first gun, or "<fighter's>,<guardian's>,<battloid's>".
+# (stage, seed, guns): guns is "" for each form's first gun, or "<fighter's>,<guardian's>,<battloid's>"; with
+# NO_BOSS as a last word ("noboss" alone, or after the guns and a comma) a stage with a boss is flown without it.
 SECOND_GUNS = "vulcan,helix,shotgun"
-REPLAYS: tuple[tuple[str, int, str], ...] = (tuple((stage, seed, "") for stage in ("fixture_min", "fixture_ship") for seed in (1, 2, 3))
-                                             + tuple(("fixture_ship", seed, SECOND_GUNS) for seed in (1, 2, 3)))
+NO_BOSS = "noboss"
+REPLAYS: tuple[tuple[str, int, str], ...] = (tuple((stage, seed, "") for stage in ("fixture_min", "fixture_ship", "fixture_boss") for seed in (1, 2, 3))
+                                             + tuple(("fixture_ship", seed, SECOND_GUNS) for seed in (1, 2, 3))
+                                             + (("fixture_boss", 1, SECOND_GUNS), ("fixture_boss", 1, NO_BOSS)))
 STORE = ROOT / "test/replays"
 
 
@@ -31,8 +34,11 @@ def name(stage: str, seed: int, guns: str = "") -> str:
 
 
 def command(godot: str, stage: str, seed: int, out: Path, guns: str = "") -> list[str]:
-    return [godot, "--headless", "--path", str(ROOT), "-s", "tools/bot_run.gd", "--", "--stage", stage, "--seed", str(seed),
-            "--out", str(out), "--name", name(stage, seed, guns)] + (["--guns", guns] if guns else [])
+    words = [w for w in guns.split(",") if w]
+    picked = ",".join(w for w in words if w != NO_BOSS)
+    return ([godot, "--headless", "--path", str(ROOT), "-s", "tools/bot_run.gd", "--", "--stage", stage, "--seed", str(seed),
+             "--out", str(out), "--name", name(stage, seed, guns)] + (["--guns", picked] if picked else [])
+            + (["--boss", "off"] if NO_BOSS in words else []))
 
 
 def fly(stage: str, seed: int, out: Path, guns: str = "") -> str:

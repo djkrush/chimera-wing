@@ -50,3 +50,20 @@ static func names(s: Simulation) -> Array[String]:
 		if name != "state":
 			out.append(name)
 	return out
+
+
+## data() with a boss: one gun (hp 4) and a core (hp 6) that waits on it; it arrives in 10 ticks at (128, 150)
+## and sits still. The timeline is one fighter at tick 1 that leaves at once, so the boss starts on tick 2.
+static func boss_data() -> SimData:
+	var d: SimData = data()
+	d.bosses = {"programs": {
+			"pair": {"cycle": 50, "steps": [{"t": 5, "fire": "aimed", "kind": "aim", "count": 2, "spread": 0.2, "speed": 2.0}]},
+			"fan": {"cycle": 50, "steps": [{"t": 0, "fire": "fan", "kind": "straight", "count": 3, "spread": 0.5, "speed": 1.0}]},
+			"ring": {"cycle": 40, "steps": [{"t": 0, "fire": "ring", "kind": "straight", "count": 4, "speed": 1.0, "turn": 0.5}]}},
+			"bosses": {"picket": {"name": "PICKET", "enter": {"from": [128, 250], "to": [128, 150], "ticks": 10}, "dying_ticks": 3,
+			"parts": {"gun": {"at": [-20, 0], "hit": [6, 6], "hp": 4, "points": 500, "program": "pair", "offset": 0},
+			"core": {"at": [0, 4], "hit": [8, 8], "hp": 6, "points": 3000, "program": "ring", "offset": 0, "waits_on": ["gun"]}}}}}
+	d.stage["timeline"] = [{"t": 1, "spawn": "fighter", "count": 1, "gap": 0, "at": [128, 400], "step": [0, 0], "path": "still", "pattern": ""}]
+	d.stage["boss"] = "picket"
+	d.stage["ends"] = "boss_beaten"
+	return d

@@ -1,4 +1,4 @@
-0 stage_start fixture_ship top_down 2 chimera vulcan helix shotgun 3
+0 stage_start fixture_ship top_down 2 chimera vulcan helix shotgun 3 -
 60 state 806719899 128 28 9 0 0
 90 spawn fighter 40 236
 110 spawn fighter 84 236
@@ -74,4 +74,4 @@
 1420 kill fighter shotgun
 1440 state 2704450589 193 28 5 4 1
 1459 kill fighter vulcan
-1459 stage_end cleared 1459 0 15 19
+1459 stage_end cleared 1459 0 15 19 2400

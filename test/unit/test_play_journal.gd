@@ -32,7 +32,7 @@ func test_an_event_line_becomes_named_fields() -> void:
 
 func test_it_writes_start_the_events_a_flag_and_quit_each_with_a_clock_time() -> void:
 	PlayJournal.open(ProjectSettings.globalize_path(PATH))
-	PlayJournal.feed(PackedStringArray(["0 stage_start fixture_min top_down 1 chimera twin - - 3", "120 spawn fighter 56 236"]), 0)
+	PlayJournal.feed(PackedStringArray(["0 stage_start fixture_min top_down 1 chimera twin - - 3 -", "120 spawn fighter 56 236"]), 0)
 	PlayJournal.feed(PackedStringArray(["skipped", "220 kill fighter twin"]), 1)
 	PlayJournal.flag(230, "fixture_min", "", "")
 	PlayJournal.close()

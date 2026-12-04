@@ -3,7 +3,8 @@ extends RefCounted
 ## A stage's timeline: what spawns on each tick, and when everything has spawned. An entry spawns `count` of one
 ## enemy, one every `gap` ticks from tick `t`, the first at `at` and each next one `step` further.
 
-const ENDS: Array[String] = ["all_spawned_gone"]
+## `boss_beaten` belongs to a stage with a boss; flown without it, that stage ends as `all_spawned_gone`.
+const ENDS: Array[String] = ["all_spawned_gone", "boss_beaten"]
 
 var timeline: Array = []
 var ends: String = ""
@@ -48,6 +49,7 @@ func all_spawned(tick: int) -> bool:
 	return tick >= _last_tick
 
 
-## True when the stage's end rule is met.
+## True when everything the timeline spawns has come and gone: the end of a stage with no boss, and the moment
+## a boss starts.
 func cleared(tick: int, live_targets: int) -> bool:
-	return ends == "all_spawned_gone" and all_spawned(tick) and live_targets == 0
+	return ENDS.has(ends) and all_spawned(tick) and live_targets == 0

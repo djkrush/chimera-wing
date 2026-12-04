@@ -5,7 +5,7 @@ extends RefCounted
 
 ## Every event's fields, in order. The journal uses the names; a replay compares the text.
 const FIELDS: Dictionary = {
-	"stage_start": ["stage", "mode", "seed", "hull", "gun_fighter", "gun_guardian", "gun_battloid", "shields"],
+	"stage_start": ["stage", "mode", "seed", "hull", "gun_fighter", "gun_guardian", "gun_battloid", "shields", "boss"],
 	"spawn": ["type", "across", "forward"],
 	"form": ["form"],
 	"hit": ["by", "form", "shields"],
@@ -14,7 +14,10 @@ const FIELDS: Dictionary = {
 	"special": ["left", "bullets_cleared", "targets_hurt"],
 	"state": ["rng", "across", "forward", "player_bullets", "enemy_bullets", "targets"],
 	"sum": ["ticks_fighter", "ticks_guardian", "ticks_battloid", "shots", "kills", "hits", "most_bullets"],
-	"stage_end": ["result", "ticks", "hits", "kills", "spawned"],
+	"stage_end": ["result", "ticks", "hits", "kills", "spawned", "score"],
+	"boss_start": ["boss"],
+	"boss_part": ["boss", "part", "by"],
+	"boss_end": ["boss", "ticks"],
 }
 
 var lines: PackedStringArray = PackedStringArray()

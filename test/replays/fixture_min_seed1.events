@@ -1,4 +1,4 @@
-0 stage_start fixture_min top_down 1 chimera twin spread laser 3
+0 stage_start fixture_min top_down 1 chimera twin spread laser 3 -
 60 state 1 128 28 6 0 0
 120 spawn fighter 56 236
 120 state 270369 128 28 4 0 1
@@ -52,4 +52,4 @@
 1057 form battloid
 1061 form fighter
 1080 state 82049198 30 28 10 5 1
-1088 stage_end cleared 1088 2 7 14
+1088 stage_end cleared 1088 2 7 14 700

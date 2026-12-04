@@ -1,4 +1,4 @@
-0 stage_start fixture_ship top_down 2 chimera twin spread laser 3
+0 stage_start fixture_ship top_down 2 chimera twin spread laser 3 -
 60 state 2 128 28 6 0 0
 90 spawn fighter 40 236
 110 spawn fighter 84 236
@@ -80,4 +80,4 @@
 1429 kill fighter twin
 1440 state 444256053 175 29 6 3 1
 1467 kill fighter twin
-1467 stage_end cleared 1467 2 18 19
+1467 stage_end cleared 1467 2 18 19 2700

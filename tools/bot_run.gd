@@ -4,6 +4,7 @@ extends SceneTree
 ##   tools/godot.sh --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1
 ##       [--bot policy] [--out tools/out/bot] [--name <file name without extension>] [--shields N]
 ##       [--guns <fighter's>,<guardian's>,<battloid's>]   (a form left empty or `-` flies its first gun)
+##       [--boss off]   (a stage with a boss, flown without it)
 ##
 ## Writes <out>/<name>.rec and <out>/<name>.events and prints one line:
 ##   BOT <stage> seed <n>: <cleared|failed|unfinished> in <ticks> ticks, <hits> hits, <kills> of <spawned>
@@ -19,7 +20,7 @@ func _init() -> void:
 
 
 func _options(args: PackedStringArray) -> Dictionary:
-	var out: Dictionary = {"stage": "fixture_min", "seed": "1", "bot": "policy", "out": DEFAULT_OUT, "name": "", "shields": "-1", "guns": ""}
+	var out: Dictionary = {"stage": "fixture_min", "seed": "1", "bot": "policy", "out": DEFAULT_OUT, "name": "", "shields": "-1", "guns": "", "boss": "on"}
 	var i: int = 0
 	while i + 1 < args.size():
 		if args[i].begins_with("--") and out.has(args[i].substr(2)):
@@ -40,7 +41,7 @@ func _run(options: Dictionary) -> int:
 	if options["bot"] != "policy":
 		print("BOT unknown bot %s" % options["bot"])
 		return 1
-	var sim: Simulation = Simulation.new(data, SimRng.new(seed_value), hull, String(options["shields"]).to_int(), _picks(options["guns"]))
+	var sim: Simulation = Simulation.new(data, SimRng.new(seed_value), hull, String(options["shields"]).to_int(), _picks(options["guns"]), options["boss"] != "off")
 	var bot: PolicyBot = PolicyBot.new(seed_value)
 	var record: Recording = Recording.new()
 	record.journal = int(DataLoader.read(JOURNAL_VERSION).get("version", 0))

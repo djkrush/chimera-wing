@@ -24,10 +24,10 @@ func test_an_unknown_event_or_a_wrong_field_count_is_a_fault_and_not_a_line() ->
 
 
 func test_every_event_of_the_plan_has_its_fields() -> void:
-	assert_eq(SimEvents.FIELDS.keys(), ["stage_start", "spawn", "form", "hit", "armor", "kill", "special", "state", "sum", "stage_end"])
-	assert_eq(SimEvents.FIELDS["stage_start"].size(), 8)
+	assert_eq(SimEvents.FIELDS.keys(), ["stage_start", "spawn", "form", "hit", "armor", "kill", "special", "state", "sum", "stage_end", "boss_start", "boss_part", "boss_end"])
+	assert_eq(SimEvents.FIELDS["stage_start"].size(), 9)
 	assert_eq(SimEvents.FIELDS["sum"].size(), 7)
-	assert_eq(SimEvents.FIELDS["stage_end"], ["result", "ticks", "hits", "kills", "spawned"])
+	assert_eq(SimEvents.FIELDS["stage_end"], ["result", "ticks", "hits", "kills", "spawned", "score"])
 
 
 func test_a_line_parses_back_to_named_fields() -> void:

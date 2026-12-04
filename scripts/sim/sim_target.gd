@@ -22,6 +22,14 @@ var path: Dictionary = {}
 var pattern: Dictionary = {}
 ## The age at which its pattern first fires; -1 with no pattern.
 var first_fire: int = -1
+## A boss's part: its id within the boss ("" for anything else; then `type` is the boss's id), the program it
+## fires by with its offset, and the parts it waits on. While `protected` it cannot be hurt and does not fire.
+## For a part, start_x and start_y are its place relative to the boss.
+var part: String = ""
+var program: Dictionary = {}
+var offset: int = 0
+var waits_on: Array[String] = []
+var protected: bool = false
 
 
 ## Takes damage; true when that destroyed it.

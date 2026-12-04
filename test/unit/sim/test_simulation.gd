@@ -6,7 +6,7 @@ const FIRE: int = SimInput.FIRE
 
 func test_it_starts_with_a_stage_start_line_and_the_ship_at_the_modes_start() -> void:
 	var s: Simulation = SimFixture.sim([SimFixture.entry(10, [128, 200])], 7)
-	assert_eq(s.events.lines[0], "0 stage_start unit top_down 7 chimera twin - - 3")
+	assert_eq(s.events.lines[0], "0 stage_start unit top_down 7 chimera twin - - 3 -")
 	assert_eq([s.ship.x, s.ship.y], [128.0, 28.0])
 	assert_eq([s.ship.form, s.ship.speed, s.ship.hw, s.ship.hh, s.ship.shields], ["fighter", 2.0, 4.0, 5.0, 3])
 	assert_eq(s.tick, 0)
@@ -108,7 +108,7 @@ func test_a_target_follows_its_path_and_leaves_past_the_field() -> void:
 	s.step(0)
 	assert_eq(s.targets.size(), 0)
 	assert_eq(SimFixture.names(s), ["stage_start", "spawn", "stage_end"] as Array[String])
-	assert_string_ends_with(s.events.lines[-1], "27 stage_end cleared 27 0 0 1")
+	assert_string_ends_with(s.events.lines[-1], "27 stage_end cleared 27 0 0 1 0")
 
 
 func test_a_pattern_fires_from_its_first_tick_and_stops_when_the_ammo_is_gone() -> void:
@@ -166,7 +166,7 @@ func test_the_fourth_hit_fails_the_mission_and_the_simulation_stops() -> void:
 	assert_eq(s.result, "failed")
 	assert_false(s.ship.alive)
 	assert_eq(s.events.lines[-2], "31 hit fighter fighter 0")
-	assert_eq(s.events.lines[-1], "31 stage_end failed 31 4 4 4")
+	assert_eq(s.events.lines[-1], "31 stage_end failed 31 4 4 4 0")
 	var lines: int = s.events.size()
 	SimFixture.steps(s, 50, FIRE)
 	assert_eq([s.tick, s.events.size()], [31, lines], "nothing moves after the end")

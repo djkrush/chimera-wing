@@ -108,6 +108,8 @@ func _dodge(sim: Simulation) -> int:
 			soonest = k
 			from_x = bullet.x + bullet.vx * k
 	for target: SimTarget in sim.targets.items:
+		if target.part != "":
+			continue
 		var vx: float = SimPath.across(target.path, target.age + 1) - SimPath.across(target.path, target.age)
 		var vy: float = SimPath.forward(target.path, target.age + 1) - SimPath.forward(target.path, target.age)
 		var k: int = ticks_to_touch(ship, target.x, target.y, vx, vy, target.hw, target.hh)
@@ -128,7 +130,7 @@ func _nearest_ahead(sim: Simulation) -> SimTarget:
 	var best: SimTarget = null
 	var best_distance: float = INF
 	for target: SimTarget in sim.targets.items:
-		if target.y <= sim.ship.y:
+		if target.y <= sim.ship.y or target.protected:
 			continue
 		var distance: float = absf(target.x - sim.ship.x) + (target.y - sim.ship.y) * 0.5
 		if distance < best_distance:

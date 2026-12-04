@@ -1,8 +1,9 @@
-journal 2
+journal 3
 seed 2
 stage fixture_min
 ship chimera fighter 3
 guns twin spread laser
+boss -
 10
 10
 10

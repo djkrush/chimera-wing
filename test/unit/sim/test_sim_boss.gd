@@ -1,0 +1,216 @@
+extends GutTest
+## The boss: arrival, parts, programs and fire steps, protection, and being beaten
+## (docs/designs/phase-f.md sections 3 and 4).
+
+
+func _sim(with_boss: bool = true) -> Simulation:
+	return Simulation.new(SimFixture.boss_data(), SimRng.new(1), "chimera", -1, {}, with_boss)
+
+
+func _part(s: Simulation, id: String) -> SimTarget:
+	for target: SimTarget in s.targets.items:
+		if target.part == id:
+			return target
+	return null
+
+
+func test_the_shipped_and_fixture_boss_data_have_no_faults() -> void:
+	assert_eq(SimFixture.boss_data().problems("chimera"), PackedStringArray())
+
+
+func test_the_boss_starts_when_the_timeline_is_spent_and_flies_in_protected() -> void:
+	var s: Simulation = _sim()
+	assert_string_ends_with(s.events.lines[0], " picket")
+	SimFixture.steps(s, 2)
+	assert_not_null(s.boss)
+	assert_has(s.events.lines, "2 boss_start picket")
+	assert_eq(s.targets.size(), 2)
+	assert_true(_part(s, "gun").protected, "nothing can be hurt while it flies in")
+	SimFixture.steps(s, 8)
+	assert_eq(s.boss.clock, -1)
+	s.step(0)
+	assert_eq([s.boss.clock, s.boss.x, s.boss.y], [0, 128.0, 150.0])
+	assert_eq([_part(s, "gun").x, _part(s, "gun").y], [108.0, 150.0], "a part sits at the boss plus its own place")
+	assert_false(_part(s, "gun").protected)
+	assert_true(_part(s, "core").protected, "the core waits on the gun")
+
+
+func test_it_sways_while_it_holds() -> void:
+	var d: SimData = SimFixture.boss_data()
+	d.bosses["bosses"]["picket"]["hold"] = {"sway": [40, 400]}
+	var s: Simulation = Simulation.new(d, SimRng.new(1))
+	SimFixture.steps(s, 11 + 100)
+	assert_almost_eq(s.boss.x, 168.0, 0.001, "a quarter of the turn: full sway")
+	assert_eq(s.boss.y, 150.0)
+
+
+func test_a_program_fires_its_steps_on_fixed_ticks_of_the_boss_clock() -> void:
+	assert_eq(SimBoss.steps_due({"cycle": 50, "steps": [{"t": 5}]}, 0, 4).size(), 0)
+	assert_eq(SimBoss.steps_due({"cycle": 50, "steps": [{"t": 5}]}, 0, 5).size(), 1)
+	assert_eq(SimBoss.steps_due({"cycle": 50, "steps": [{"t": 5}]}, 0, 105)[0][1], 2, "the third cycle is number 2")
+	assert_eq(SimBoss.steps_due({"cycle": 50, "steps": [{"t": 5}]}, 8, 5).size(), 0, "an offset part fires later")
+	assert_eq(SimBoss.steps_due({"cycle": 50, "steps": [{"t": 5}]}, 8, 13).size(), 1)
+
+
+func test_aimed_fans_about_the_line_to_the_ship() -> void:
+	var step: Dictionary = {"fire": "aimed", "count": 2, "spread": 0.2, "speed": 2.0}
+	var shots: Array = SimBoss.volley(step, 100.0, 150.0, 100.0, 50.0, 0)
+	assert_eq(shots.size(), 2)
+	assert_almost_eq(float(shots[0][0]), -sin(0.1) * 2.0, 0.0001)
+	assert_almost_eq(float(shots[0][1]), -cos(0.1) * 2.0, 0.0001)
+	assert_almost_eq(float(shots[1][0]), sin(0.1) * 2.0, 0.0001)
+	var one: Array = SimBoss.volley({"fire": "aimed", "count": 1, "speed": 2.0}, 100.0, 150.0, 200.0, 150.0, 0)
+	assert_almost_eq(float(one[0][0]), 2.0, 0.0001, "the ship level with it, across: the shot flies across")
+	assert_almost_eq(float(one[0][1]), 0.0, 0.0001)
+
+
+func test_a_fan_is_fixed_and_a_ring_turns_each_cycle() -> void:
+	var fan: Array = SimBoss.volley({"fire": "fan", "count": 3, "spread": 0.5, "speed": 1.0}, 10.0, 10.0, 200.0, 0.0, 0)
+	assert_almost_eq(float(fan[1][0]), 0.0, 0.0001, "the middle shot flies straight down the field wherever the ship is")
+	assert_almost_eq(float(fan[1][1]), -1.0, 0.0001)
+	assert_almost_eq(float(fan[2][0]), sin(0.5), 0.0001)
+	var ring: Array = SimBoss.volley({"fire": "ring", "count": 4, "speed": 1.0, "turn": 0.5}, 0.0, 0.0, 0.0, 0.0, 0)
+	assert_eq(ring.size(), 4)
+	assert_almost_eq(float(ring[1][0]), 1.0, 0.0001, "four round: down, across, up, across")
+	var turned: Array = SimBoss.volley({"fire": "ring", "count": 4, "speed": 1.0, "turn": 0.5}, 0.0, 0.0, 0.0, 0.0, 2)
+	assert_almost_eq(float(turned[0][0]), sin(1.0), 0.0001, "the third ring is turned two steps")
+
+
+func test_parts_fire_by_their_programs_and_a_protected_part_does_not() -> void:
+	var s: Simulation = _sim()
+	SimFixture.steps(s, 11)
+	assert_eq(s.enemy_bullets.size(), 0, "the core's ring is due at clock 0, but the core is protected")
+	SimFixture.steps(s, 5)
+	assert_eq(s.enemy_bullets.size(), 2, "the gun's aimed pair at clock 5")
+	assert_eq((s.enemy_bullets.items[0] as SimBullet).kind, "aim")
+	var shot: SimBullet = s.enemy_bullets.items[0]
+	assert_almost_eq(sqrt(shot.vx * shot.vx + shot.vy * shot.vy), 2.0, 0.0001)
+	assert_almost_eq(shot.x - shot.vx, 108.0, 0.0001, "it left from the gun, and has moved once")
+
+
+func test_a_boss_draws_no_random_number() -> void:
+	var s: Simulation = _sim()
+	SimFixture.steps(s, 2)
+	var before: int = s.rng.state
+	SimFixture.steps(s, 400)
+	assert_eq(s.rng.state, before)
+	assert_gt(s.enemy_bullets.size() + s.enemy_bullets.refused + s.hits, 0, "and it did fire")
+
+
+func test_a_protected_part_takes_nothing_and_stops_the_shot() -> void:
+	var s: Simulation = _sim()
+	SimFixture.steps(s, 11)
+	var core: SimTarget = _part(s, "core")
+	s._hurt(core, 100, "twin", core.x, core.y)
+	assert_eq(core.hp, 6)
+	assert_eq(s.blocked.size(), 1)
+	assert_eq(s.struck.size(), 0)
+
+
+func test_the_special_does_nothing_to_a_protected_part() -> void:
+	var d: SimData = SimFixture.boss_data()
+	d.hulls["chimera"]["special"] = {"kind": "bomb", "uses": 1, "damage": 3, "safe_ticks": 5, "wait_ticks": 5}
+	var s: Simulation = Simulation.new(d, SimRng.new(1))
+	SimFixture.steps(s, 11)
+	s.step(SimInput.SPECIAL)
+	assert_eq([_part(s, "gun").hp, _part(s, "core").hp], [1, 6])
+	assert_string_ends_with(s.events.lines[-1], " special 0 0 1")
+
+
+func test_parts_fall_in_order_and_the_last_beats_the_boss() -> void:
+	var s: Simulation = _sim()
+	SimFixture.steps(s, 11)
+	var gun: SimTarget = _part(s, "gun")
+	var core: SimTarget = _part(s, "core")
+	s._hurt(gun, 4, "laser", gun.x, gun.y)
+	assert_has(s.events.lines, "11 boss_part picket gun laser")
+	assert_eq([s.score, s.kills], [500, 0], "a part pays its points and is not a kill")
+	s.step(0)
+	assert_false(core.protected, "the gun is gone: the core opens")
+	SimFixture.steps(s, 45)
+	assert_gt(s.enemy_bullets.size(), 0, "and fires its rings")
+	s._hurt(core, 6, "laser", core.x, core.y)
+	assert_has(s.events.lines, "%d boss_end picket %d" % [s.tick, s.boss.clock])
+	s.step(0)
+	assert_eq(s.enemy_bullets.size(), 0, "every enemy bullet is removed")
+	assert_gt(s.ship.invulnerable, 0)
+	assert_false(s.ended)
+	SimFixture.steps(s, 3)
+	assert_true(s.ended)
+	assert_string_ends_with(s.events.lines[-1], " stage_end cleared %d 0 0 1 3500" % s.tick)
+
+
+func test_the_boss_never_leaves() -> void:
+	var s: Simulation = _sim()
+	SimFixture.steps(s, 11)
+	s.ship.invulnerable = 100000
+	SimFixture.steps(s, 20000)
+	assert_false(s.ended)
+	assert_eq(s.targets.size(), 2)
+	assert_eq([s.boss.x, s.boss.y], [128.0, 150.0])
+
+
+func test_parts_do_not_ram_the_ship() -> void:
+	var s: Simulation = _sim()
+	SimFixture.steps(s, 11)
+	s.ship.x = 108.0
+	s.ship.y = 150.0
+	s.step(0)
+	assert_eq(s.hits, 0)
+	assert_true(_part(s, "gun").alive)
+
+
+func test_flown_without_its_boss_the_stage_ends_when_the_planes_are_gone() -> void:
+	var s: Simulation = _sim(false)
+	assert_eq(s.events.lines[0].split(" ")[-1], "-")
+	SimFixture.steps(s, 3)
+	assert_null(s.boss)
+	assert_true(s.ended)
+	assert_eq(s.result, "cleared")
+
+
+func test_the_timeline_cannot_take_the_places_kept_for_the_parts() -> void:
+	var d: SimData = SimFixture.boss_data()
+	d.stage["caps"]["targets"] = 4
+	d.stage["timeline"] = [SimFixture.entry(1, [40, 200], "still", "", 4)]
+	var s: Simulation = Simulation.new(d, SimRng.new(1))
+	s.step(0)
+	assert_eq(s.targets.size(), 2, "four places, two kept for the gun and the core")
+	assert_eq(s.targets.refused, 2)
+
+
+func test_data_faults_are_named() -> void:
+	var d: SimData = SimFixture.boss_data()
+	d.bosses["bosses"]["picket"]["parts"]["gun"]["waits_on"] = ["core"]
+	assert_true(_has(d.problems("chimera"), "loop"))
+	d = SimFixture.boss_data()
+	d.bosses["bosses"]["picket"]["parts"]["core"]["waits_on"] = ["wing"]
+	assert_true(_has(d.problems("chimera"), "which the boss does not have"))
+	d = SimFixture.boss_data()
+	d.bosses["programs"]["pair"]["steps"][0]["fire"] = "random"
+	assert_true(_has(d.problems("chimera"), "fire must be one of"))
+	d = SimFixture.boss_data()
+	d.bosses["programs"]["pair"]["steps"][0]["wobble"] = 1
+	assert_true(_has(d.problems("chimera"), "no field wobble"))
+	d = SimFixture.boss_data()
+	d.bosses["programs"]["pair"]["steps"][0]["kind"] = "plasma"
+	assert_true(_has(d.problems("chimera"), "no bullet kind plasma"))
+	d = SimFixture.boss_data()
+	d.stage["boss"] = "nobody"
+	assert_true(_has(d.problems("chimera"), "no boss nobody"))
+	d = SimFixture.boss_data()
+	d.stage["ends"] = "all_spawned_gone"
+	assert_true(_has(d.problems("chimera"), "boss_beaten exactly when"))
+	d = SimFixture.boss_data()
+	d.stage["caps"]["targets"] = 2
+	assert_true(_has(d.problems("chimera"), "leave room"))
+	d = SimFixture.boss_data()
+	d.bosses["bosses"]["picket"]["parts"] = {}
+	assert_true(_has(d.problems("chimera"), "has no parts"))
+
+
+func _has(faults: PackedStringArray, words: String) -> bool:
+	for fault: String in faults:
+		if fault.contains(words):
+			return true
+	return false
