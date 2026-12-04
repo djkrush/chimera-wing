@@ -1,0 +1,94 @@
+{
+ "title": "Chimera Wing: the art route and the font",
+ "intro": "Phase C's one page. Two things are yours to decide here: how ships and enemies are made from now on, and whether the browser game's font is the new game's font.\n\nThe test is the CHIMERA Fighter seen from above, made three ways. Each is shown alone and pasted into a screenshot of the browser game, at x1 and x4. The screenshot is cut to 256 x 224, the new game's screen, so the ship is the size on screen it will really be. Two takes exist; the third, Retro Diffusion, costs money and is not made: its card asks you first.\n\nWhatever you pick, effects (explosions, shots, shields) are made in Blender and backdrops are drawn by the game, as the design says. Nothing on this page has cost anything.",
+ "screenshot": "tools/out/art/legacy/screenshot.png",
+ "takes": [
+  {
+   "id": "T1",
+   "heading": "Take 1: Blender",
+   "text": "A 3D model built by a script from simple shapes (fuselage, canopy, swept wings, twin canted tails, two engine nacelles), lit from the top left, rendered straight down, then reduced to 31 x 31, snapped to four 5-step ramps and outlined by the converter. 23 colors.\n\nThis is a first model from one session, with no hand touch-up. What the route gives: banking frames, the side view and all three forms come from one model with the same lighting, and effects are already Blender. What it costs: every ship and enemy needs a model, and detail smaller than about two pixels does not survive the reduction.",
+   "image": "tools/out/art/takes/blender.png"
+  },
+  {
+   "id": "T2",
+   "heading": "Take 2: the existing sprite",
+   "text": "The browser game's own Fighter, brought across unchanged. It is drawn as rows of letters and shaded by the game's own bevel rule. 33 colors: five materials, each with its own 5-step ramp, and tinted outlines.\n\nWhat the route gives: every ship and enemy of Earth already exists this way (they are all in the new project now as placeholders), and a new one is quick to draw. What it costs: the look is the browser game's look, and banking frames are made by squeezing the picture, not drawn.",
+   "image": "assets/placeholder/ships/chimera_fighter_top.png"
+  },
+  {
+   "id": "T3",
+   "heading": "Take 3: Retro Diffusion (not made: it costs money)",
+   "text": "Your answer on 2026-12-04: yes, four pictures (about $0.20), once the balance is on this page. The key is still not set on this PC, so the balance cannot be read yet and nothing has been made or spent.\n\nEstimated cost: $0.05 for one picture on RD Lite, Retro Diffusion's flat price for an RD Lite picture of any size. The service's own free estimate will replace this figure when it can be read.\n\nBalance: not known. This PC has no Retro Diffusion key in the environment variable RD_API_KEY, so the service refused to tell me the balance. I will not make the take until the balance is on this page and you have said yes.\n\nWhat would be asked for: one 32 x 32 picture, style rd_lite__topdown, background removed, then passed through the same converter as take 1. The prompt: \"a white transforming jet fighter spacecraft seen from directly above, nose pointing up, swept wings, twin canted tail fins, two engine nacelles at the back, a blue canopy, a red stripe down the spine and red wingtips, clean 1980s anime variable-fighter design with crisp mechanical panel detail, on a plain black background\".\n\nTo go ahead: create a key at retrodiffusion.ai (Dev tools), set it in your own PowerShell with  setx RD_API_KEY \"your key\"  and start a new Claude session. Do not paste the key into the chat. I then put the real balance and estimate here, and make the take only on your yes.",
+   "image": null,
+   "choices": [
+    "Yes: one picture (about $0.05), once the balance is on this page",
+    "Yes: four pictures to choose from (about $0.20), once the balance is on this page",
+    "No: skip Retro Diffusion, I will pick between takes 1 and 2"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "R",
+   "heading": "The art route for ships and enemies",
+   "text": "Your pick sets how every ship and enemy is made from Phase F on. You can pick now, or wait for take 3.",
+   "choices": [
+    "Blender",
+    "The existing sprites (drawn as letter rows, as the browser game did)",
+    "Retro Diffusion",
+    "Wait: I will pick after seeing take 3"
+   ]
+  },
+  {
+   "id": "P",
+   "heading": "For information: the starting art is across",
+   "text": "These came out of the browser game by one command and are in the new project as placeholders. None is approved; each needs your approval, or a replacement, before a stage is signed off. The banking frames came out with colors outside the 15-bit rule and were snapped to it.",
+   "table": {
+    "columns": [
+     "What",
+     "Pictures"
+    ],
+    "rows": [
+     [
+      "CHIMERA Fighter, Guardian, Battloid from above",
+      "3"
+     ],
+     [
+      "Their banking frames (left and right, half and full)",
+      "12"
+     ],
+     [
+      "The three forms from the side",
+      "3"
+     ],
+     [
+      "Earth's seven enemies (fighter, bomber, methyl, gunship, sniper, heavy, sam), above and side, two engine frames",
+      "28"
+     ],
+     [
+      "The font sheet",
+      "1"
+     ]
+    ]
+   }
+  }
+ ],
+ "font": {
+  "id": "F",
+  "heading": "The font",
+  "text": "Approved by you on 2026-12-04: this is the game's font, installed and marked approved.\n\nThe browser game's font, drawn onto a sheet: 54 characters, uppercase only, each 5 x 7 dots inside a dark outline, shaded light at the top and darker at the bottom. A character takes 8 pixels, so a line of the new 256-wide screen holds 32.\n\nApprove it and it becomes the new game's font. Reject it and I bring other fonts on a page. Until then it is a placeholder.",
+  "layout": "data/art/font.json",
+  "sample": [
+   "CHIMERA WING",
+   "MISSION 1: EARTH ORBIT",
+   "SHIELDS 3   SCORE 0012400",
+   "VOSS: \"YOU'RE TOO LATE!\"",
+   "0123456789 +-=/%?! (A) [B]"
+  ],
+  "choices": [
+   "Approve: this is the game's font",
+   "Reject: bring me other fonts",
+   "Revise (say what in the note)"
+  ]
+ }
+}

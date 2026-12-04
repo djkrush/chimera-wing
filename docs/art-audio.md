@@ -35,10 +35,11 @@ the owner on an approval page before it goes in.
   browser game's sprite, and one Retro Diffusion take, side by side at sprite size.
 - **Effects** (explosions, shots, shield and special effects) are made in Blender whatever the route.
 - **Backdrops** (starfield, banded sky, scrolling ground) are drawn by the game.
-- **Every picture goes through the converter:** colors to 15-bit, shades snapped to a 5-step ramp built from
-  the picture's own main colors, pixels under half transparent removed, the rest made solid.
+- **Every picture goes through the converter** (`tools/art/snes_convert.py`): colors to 15-bit, shades snapped
+  to a 5-step ramp built from the picture's own main colors (four ramps a picture unless told, six at most),
+  pixels under half transparent removed, the rest made solid.
 - **Starting art** comes from the browser game: the CHIMERA in three forms from above (with banking frames) and
-  from the side, and every enemy from above and from the side. It is placeholder until approved. Shots,
+  from the side, and every enemy from above and from the side. It is in `assets/placeholder/` (2026-12-03) and is placeholder until approved. Shots,
   explosions, engine flames and bosses were drawn by that game as it ran and are made new.
 - **Paid art:** cost and balance on the page before any request; RD Lite first.
 

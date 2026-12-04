@@ -83,6 +83,11 @@ A planet is four missions (`docs/GDD.md`).
   `Play Chimera Wing.cmd` runs that build. `python tools/build_stamp.py --print` shows the stamp.
 - Approval page: `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`.
 - Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`).
+- Art: `python tools/art/snes_convert.py <in> <out> [--to WxH] [--ramps N] [--outline]` takes a picture to the
+  rules (`--check` reports); `python tools/legacy_export/import.py` re-brings the browser game's art into
+  `assets/placeholder/`; a page of takes `python tools/review/build_art_takes.py <description.json>`.
+- Paid art: `python tools/art/rd.py balance | estimate <request.json>` are free; `make ... --yes` spends, and
+  `--yes` is passed only after the owner's yes to the cost and balance on a page. The key is `RD_API_KEY`.
 - New music uses only instruments the owner approved (`hifi.APPROVED`, `docs/decisions.md`); `compose.py` refuses others.
 - A song is an idea in `tools/audio/arrangements/<id>.py` (skill `acen-songs`) played by a style in
   `tools/audio/styles.py`; other moods of it are versions (skill `song-versions`). `python tools/audio/compose.py
@@ -100,7 +105,8 @@ A planet is four missions (`docs/GDD.md`).
 `scripts/run/`, `scenes/`; from Phase D `scripts/sim/` (the simulation: no nodes), `scripts/view/` (drawing),
 `scripts/bot/`. `data/` is JSON the game loads (`data/play/journal_version.json` is the one place the journal's
 version lives; `data/play/build.json` is the build stamp, not in git); `data/audio/` is the sound tool's source
-(`sfx.json`, `songs/<id>.json`: `docs/designs/phase-b.md`), rendered into `assets/audio/` only once chosen. Tests: `test/unit/`, `test/integration/`,
+(`sfx.json`, `songs/<id>.json`: `docs/designs/phase-b.md`), rendered into `assets/audio/` only once chosen;
+`assets/placeholder/` is the browser game's art, each picture a placeholder until approved (then it moves out). Tests: `test/unit/`, `test/integration/`,
 `test/replays/`, `test/bots/` (GUT) and `test/tools/` (Python `unittest`). `tools/out/` is tool output, never in
 git. `legacy/`, `export/`, `play/build/` and `tools/out/` each hold a `.gdignore`.
 
@@ -142,3 +148,5 @@ git. `legacy/`, `export/`, `play/build/` and `tools/out/` each hold a `.gdignore
 - `export/`, `play/build/` and `tools/out/` are ignored as `folder/*` with `!folder/.gdignore`, so their
   `.gdignore` stays in git; ignoring the folder itself would lose it.
 - A running `ChimeraWing.exe` locks its file: `tools/export_build.py` stops and says so.
+- Textures import with `process/fix_alpha_border` off, so a loaded picture is exactly its file; after adding
+  pictures run `tools/godot.sh --headless --import` and commit the `.import` files.

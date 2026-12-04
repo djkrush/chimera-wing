@@ -46,6 +46,7 @@ CHANGED_MAP: list[tuple[str, tuple[str, ...]]] = [
     ("Playtest Notes.md", ()),
     ("scripts/sim/", ("test/unit", "test/integration", "test/replays")),
     ("data/", ("test/unit", "test/integration", "test/replays", "test/tools")),
+    ("assets/", ("test/unit", "test/tools")),
     ("scripts/view/", ("test/integration",)),
     ("scenes/", ("test/integration",)),
     ("tools/", ("test/tools",)),

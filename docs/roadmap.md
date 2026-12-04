@@ -4,70 +4,51 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 ## Now
 
-- **Phase A is done** (2026-12-03; the owner confirmed the idea placement the same day): the browser game is closed out at `js-final` and moved to `legacy/`; the
-  Godot project, the test command, the build, the approval-page builder and the documents exist.
-- **Phase B, sound, is under way** (started 2026-12-03; plan `docs/designs/phase-b.md`, section 10 for what
-  changed after the first page). Built: the sound tool (`tools/audio/`), which matches the browser game sample
-  for sample; the study of the owner's five reference songs (`docs/research/acen-study.md`); the Acen song skill
-  (`.claude/skills/acen-songs/SKILL.md`); ten new instruments; arrangements (`tools/audio/compose.py`).
-- **The owner's answers so far** (`docs/decisions.md`): the tool plays effects and songs as the browser game
-  did; the old music is "not good enough"; the first three new takes had the wrong sound (distorted bass and
-  kick, poor thin drums, a bad melody instrument). He approves every instrument, wants nothing of the old
-  game's sound quality in the music, liked take B's rolling sub, and wants the bass to duck under the kick and
-  the drums layered.
-- **His instrument picks** (2026-12-03, `docs/decisions.md`): two kicks, three snares, the round sub
-  ("perfect"), three moving basses, six melody instruments, three for chords; the layered clip is "the quality I
-  want". Built on them the same day: the approved list in code, the kept recordings, song ideas and five styles
-  (`tools/audio/styles.py`), the measuring tool, the two skills (`acen-songs`, `song-versions`), takes B, C and
-  D, and take B in four other styles.
-- **His answers so far to the song pages** (2026-12-03, `docs/decisions.md`): the songs are close ("perfect
-  except the snare", "very good. It just needs mixing"); he does the mix himself, on mixing pages; he wants a
-  vault of several songs in every style, each marked candidate, rework or scrap. The first-stage effects are
-  all chosen.
-- **His verdicts on the first 35 songs** (2026-12-03, `docs/decisions.md`): 18 candidates (ambient 4,
-  progressive 5, trance 4, techno 4, down-tempo 1), 6 reworks (every surviving breakbeat and drum and bass
-  song), 11 scrapped and deleted. His mixes are in each idea's `mix`. His notes: the second drum rhythm must be
-  a very different rhythm, as loud as the first, and line up perfectly; the intro was too slow (start with the
-  bass in full swing, end on the same loop); the songs sound alike because they share instruments (try piano
-  for bells, several pianos).
-- **His verdicts on the second round** (20 songs, `docs/decisions.md`): 6 more candidates (takes I and J in
-  ambient, progressive, and take I in trance and techno); all six reworks and every other breakbeat, down-tempo
-  and drum and bass song scrapped. **The vault: 24 candidates** (ambient 6, progressive 7, trance 5, techno 5,
-  down-tempo 1). No breakbeat or drum and bass song has survived two rounds.
-- **His word the same day:** stop making breakbeat and down-tempo songs; ambient, progressive, trance and techno
-  are the styles. Both are off the skills; drum and bass is retired with them (`styles.RETIRED`).
-- **Chosen and installed (2026-12-03):** Progressive B for the top-down stages and Trance E for the side-view
-  stages of planet 1, Ambient G for the carrier's menu screens; the seventeen effects. The snip and click snares
-  are approved. `python tools/audio/install.py --check` holds `assets/audio/` to `data/audio/chosen.json`.
-- **Phase B's exit check is met** (walked in `CHANGELOG.md`): effects and the two stage songs chosen on pages,
-  installed and approved; the fixed short song renders to the same samples twice.
-- **Also installed (2026-12-03):** the main menu song (the browser game's title, ported) and the browser game's
-  own stage start, victory and game over jingles, which he preferred to new ones. Looping songs are installed as
-  a first pass from silence followed by the loop (he heard a click at the start of a loop played from its top).
-- **Nothing of Phase B waits on the owner.** He approved the main menu song on 2026-12-03 ("Use it for the main menu").
-- **To check next session:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a half sixteenths
-  below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with it, so it is
-  not changed; raise it with him before writing new styles. Air and the choir are approved;
-  drum and bass is retired (his word, 2026-12-03).
+- **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
+  project, the test command, the build, the approval-page builder and the documents exist.
+- **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in
+  `CHANGELOG.md` and `docs/decisions.md`). Installed and approved: Progressive B (top-down stages) and Trance E
+  (side-view stages) for planet 1, Ambient G for the carrier's menus, the main menu song (the browser game's title,
+  ported), the browser game's three jingles, seventeen effects. The vault holds 26 candidate songs. New songs are
+  ambient, progressive, trance or techno, on approved instruments only; he does every mix on a mixing page.
+- **Phase C, the art test, is built and waits on a key** (2026-12-03; plan `docs/designs/phase-c.md`). Built:
+  the converter (`tools/art/snes_convert.py`), the import of the browser game's art
+  (`tools/legacy_export/import.py`), 46 sprites in `assets/placeholder/` (all placeholders), the
+  Blender take, the Retro Diffusion tool (`tools/art/rd.py`, nothing spent), and the page builder
+  (`tools/review/build_art_takes.py`).
+- **With him:** the page "Chimera Wing: the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x). It shows the Blender take and the
+  existing sprite; the Retro Diffusion take is not made.
+- **His answers** (2026-12-04, `docs/decisions.md`): the font is approved and installed (`assets/font/font.png`);
+  yes to four Retro Diffusion pictures (about $0.20) once the balance is on the page; he picks the route after
+  seeing them. **What it waits on: `RD_API_KEY` set on his PC**, so the balance can be read.
+- **The next session, in order:**
+  1. Once he has set `RD_API_KEY`: set `num_images` to 4 in `tools/review/pages/phase-c-rd-take.json`, run
+     `python tools/art/rd.py estimate` on it, and put the real cost and balance in
+     `tools/review/pages/phase-c-art.json` (card T3). If the estimate is $0.20 or less and the balance covers it,
+     his yes of 2026-12-04 stands: `rd.py make ... --yes`, convert each result (`snes_convert.py --ramps 4
+     --outline`), show the four as takes, rebuild, republish the same artifact. Otherwise ask him first.
+  2. Write his route pick, with his words and the date, into `docs/decisions.md`; close O3 below.
+  3. Walk Phase C's exit check in `CHANGELOG.md`, then stop for him. Phase D does not start in that session
+     unless he says so.
+- **To check before writing new music styles:** `compose.echo_at(bpm)` halves a three-sixteenth echo to one and a
+  half sixteenths below 188 BPM, so echoes fall between the sixteenths in every style. He approved 26 songs with
+  it, so it is not changed; raise it with him first.
 - **For Phase D's music player:** play a song from the start of its file and let Godot loop it (the import
   file holds the loop offset); never start a loop from the middle without a short fade.
-- **Left for the next session (upkeep, not the owner's):**
+- **Upkeep still listed (Claude's, not the owner's; neither was quick, so Phase C left them):**
   1. Clean-up (decision B27): remove the breakbeat and drum and bass style code and their tests (retired
      2026-12-03; down-tempo stays while take G's is a candidate), the second instrument group, `drive`, and the
      turned-down clean instruments with their tests. The song pages before the mixer (`phase-b-songs*.json`)
      no longer build and are records only.
   2. The Python suite takes about 200 seconds, most of it rendering: cache renders by a hash of the song file.
-- **Next: Phase C**, not started. It begins with its phase plan.
 
 ## Open
 
-Waiting on the owner:
+Waiting on the owner (O1 and O2, the instruments and the first songs and effects, were answered in Phase B):
 
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
-| O1 | Which instruments the music may use | The page "Chimera Wing music: choose the instruments" | Now: Phase B waits on it |
-| O2 | The first songs, and the first sound effects | Phase B pages, after O1 | Before Phase F's sign-off |
-| O3 | The art route (Blender, the existing sprites, Retro Diffusion), and the font | Phase C page | Before Phase F's art |
+| O3 | Set `RD_API_KEY` on his PC (the font is approved and the four Retro Diffusion pictures agreed, 2026-12-04); then the art route (Blender, the existing sprites, Retro Diffusion) once he has seen them | The page "Chimera Wing: the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x) | Now: Phase C's exit check waits on it. The route is needed before Phase F's art |
 | O4 | The second gun for each form; the special's details and uses | Phase E page | Phase E |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
@@ -88,8 +69,8 @@ Claude's, not yet done:
 | Phase | What | Status |
 |---|---|---|
 | A | Foundations: close out the browser game, project, documents, approval pages | **Done 2026-12-03** |
-| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Under way**: tool, study and skill built; instruments with the owner for approval |
-| C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | |
+| B | Sound: the offline sound tool, sound effects, the Acen song skill, first songs chosen | **Done 2026-12-03** |
+| C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Built 2026-12-03; the page is with the owner** |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | |
 | E | The ship: three forms, a second gun per form chosen, one special | |
 | F | Top-down mode, signed off | |

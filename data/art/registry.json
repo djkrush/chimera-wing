@@ -96,6 +96,194 @@
   "assets/audio/sfx/whoosh.wav": {
    "status": "approved",
    "note": "Near miss (the owner, 2026-12-03)"
+  },
+  "assets/font/font.png": {
+   "status": "approved",
+   "note": "The game's font: the browser game's, 54 characters, layout in data/art/font.json (the owner, 2026-12-04)"
+  },
+  "assets/placeholder/enemies/bomber_side_0.png": {
+   "status": "placeholder",
+   "note": "Enemy bomber from the side, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/bomber_side_1.png": {
+   "status": "placeholder",
+   "note": "Enemy bomber from the side, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/bomber_top_0.png": {
+   "status": "placeholder",
+   "note": "Enemy bomber from above, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/bomber_top_1.png": {
+   "status": "placeholder",
+   "note": "Enemy bomber from above, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/fighter_side_0.png": {
+   "status": "placeholder",
+   "note": "Enemy fighter from the side, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/fighter_side_1.png": {
+   "status": "placeholder",
+   "note": "Enemy fighter from the side, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/fighter_top_0.png": {
+   "status": "placeholder",
+   "note": "Enemy fighter from above, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/fighter_top_1.png": {
+   "status": "placeholder",
+   "note": "Enemy fighter from above, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/gunship_side_0.png": {
+   "status": "placeholder",
+   "note": "Enemy gunship from the side, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/gunship_side_1.png": {
+   "status": "placeholder",
+   "note": "Enemy gunship from the side, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/gunship_top_0.png": {
+   "status": "placeholder",
+   "note": "Enemy gunship from above, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/gunship_top_1.png": {
+   "status": "placeholder",
+   "note": "Enemy gunship from above, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/heavy_side_0.png": {
+   "status": "placeholder",
+   "note": "Enemy heavy from the side, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/heavy_side_1.png": {
+   "status": "placeholder",
+   "note": "Enemy heavy from the side, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/heavy_top_0.png": {
+   "status": "placeholder",
+   "note": "Enemy heavy from above, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/heavy_top_1.png": {
+   "status": "placeholder",
+   "note": "Enemy heavy from above, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/methyl_side_0.png": {
+   "status": "placeholder",
+   "note": "Enemy methyl from the side, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/methyl_side_1.png": {
+   "status": "placeholder",
+   "note": "Enemy methyl from the side, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/methyl_top_0.png": {
+   "status": "placeholder",
+   "note": "Enemy methyl from above, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/methyl_top_1.png": {
+   "status": "placeholder",
+   "note": "Enemy methyl from above, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sam_side_0.png": {
+   "status": "placeholder",
+   "note": "Enemy sam from the side, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sam_side_1.png": {
+   "status": "placeholder",
+   "note": "Enemy sam from the side, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sam_top_0.png": {
+   "status": "placeholder",
+   "note": "Enemy sam from above, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sam_top_1.png": {
+   "status": "placeholder",
+   "note": "Enemy sam from above, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sniper_side_0.png": {
+   "status": "placeholder",
+   "note": "Enemy sniper from the side, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sniper_side_1.png": {
+   "status": "placeholder",
+   "note": "Enemy sniper from the side, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sniper_top_0.png": {
+   "status": "placeholder",
+   "note": "Enemy sniper from above, engine frame 0 (the browser game's sprite)"
+  },
+  "assets/placeholder/enemies/sniper_top_1.png": {
+   "status": "placeholder",
+   "note": "Enemy sniper from above, engine frame 1 (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_battloid_side.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid from the side (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_battloid_top.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid from above (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_battloid_top_bank_l1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid banking left, half (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_battloid_top_bank_l2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid banking left, full (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_battloid_top_bank_r1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid banking right, half (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_battloid_top_bank_r2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid banking right, full (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_fighter_side.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Fighter from the side (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_fighter_top.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Fighter from above (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_fighter_top_bank_l1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Fighter banking left, half (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_fighter_top_bank_l2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Fighter banking left, full (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_fighter_top_bank_r1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Fighter banking right, half (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_fighter_top_bank_r2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Fighter banking right, full (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_guardian_side.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Guardian from the side (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_guardian_top.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Guardian from above (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_guardian_top_bank_l1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Guardian banking left, half (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_guardian_top_bank_l2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Guardian banking left, full (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_guardian_top_bank_r1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Guardian banking right, half (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_guardian_top_bank_r2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Guardian banking right, full (the browser game's sprite)"
   }
  }
 }

@@ -59,6 +59,12 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/godot_path.py` | Where Godot is and which version, for the Python tools. Claude | `python tools\godot_path.py` |
 | `tools/review/build_page.py` | Builds an approval page (pictures at x1 and x4, sounds, tables, choices) from a short description. Claude publishes it and sends you the link | `python tools\review\build_page.py <description.json>` |
 | `tools/art/registry.py` | Lists every picture and sound the game loads, with its status: placeholder or approved | `python tools\art\registry.py` |
+| `tools/legacy_export/import.py`, `tools/legacy_export/export.js` | Brings the browser game's finished pictures across as the new game's starting art: opens it in a hidden Chrome and writes the CHIMERA, Earth's enemies and the font into `assets\placeholder\`, all marked placeholder, plus a screenshot for approval pages. Claude | `python tools\legacy_export\import.py` |
+| `tools/art/snes_convert.py` | The converter: takes any picture to the game's rules (15-bit colors, 5-step shading ramps, no partly transparent pixels), with an outline if asked; `--check` says whether a picture keeps the rules. Claude | `python tools\art\snes_convert.py in.png out.png --to 32x32 --outline` |
+| `tools/art/blender_chimera_test.py` | Makes the Blender take of the CHIMERA Fighter for the art test: builds the model by script, renders it from above, converts it. Claude | `python tools\art\blender_chimera_test.py` |
+| `tools/art/blender_find.py` | Where Blender is on this PC (it is not on PATH). Claude | `python tools\art\blender_find.py` |
+| `tools/art/rd.py` | Retro Diffusion, the only tool that can spend money. `balance` and `estimate` are free; `make` needs `--yes`, which Claude passes only after you have seen the cost and the balance on a page and agreed. Reads your key from the environment variable `RD_API_KEY` | `python tools\art\rd.py balance` |
+| `tools/review/build_art_takes.py` | Builds an approval page of art takes: each take alone and pasted into a screenshot at x1 and x4, and a font card. Claude publishes it and sends you the link | `python tools\review\build_art_takes.py tools\review\pages\phase-c-art.json` |
 | `tools/audio/render.py` | The sound tool: turns a song file or a sound effect into an audio file under `tools\out\audio\`. `check` tests every sound data file against the rules. Claude | `python tools\audio\render.py song <song.json>`, `python tools\audio\render.py sfx shoot`, `python tools\audio\render.py check` |
 | `tools/audio/compose.py` | Turns each song idea (a short Python file in `tools/audio/arrangements/`, one per song) into its song files in `data\audio\songs\`: the song and any versions. Refuses an instrument you have not approved. Claude | `python tools\audio\compose.py --all` |
 | `tools/audio/styles.py` | What a song idea is, and the styles that play one: ambient, progressive, trance and techno (breakbeat, down-tempo and drum and bass are retired) (no command of its own). Claude | |
@@ -77,6 +83,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 |---|---|
 | `legacy\` | The browser game, unchanged |
 | `docs\` | The design, roadmap, decisions, rules, research |
+| `assets\` | What the game loads: `audio\` (the sounds you chose), `font\` (the font you approved) and `placeholder\` (the browser game's art, standing in until you approve or replace each picture) |
 | `scenes\`, `scripts\`, `data\` | The Godot game. `data\audio\` holds the songs and sound effects as note data, which the sound tool turns into audio |
 | `test\` | Tests: `unit`, `integration`, `replays`, `bots` (Godot) and `tools` (Python) |
 | `tools\` | The tools above; `tools\out\` is their output and is not in git |
@@ -86,7 +93,9 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 ## What this PC needs
 
 Godot 4.7.2 with its Windows export templates, Python 3 with numpy and Pillow, ffmpeg, Blender. All were
-present on 2026-12-03. Capturing the browser game's sound also uses Chrome or Edge.
+present on 2026-12-03. Capturing the browser game's sound and bringing its pictures across also use Chrome or Edge. A Retro Diffusion
+take needs your key in the environment variable `RD_API_KEY` (in PowerShell: `setx RD_API_KEY "your key"`, then
+a new Claude session); it is never kept in a file here.
 
 ## Branches
 

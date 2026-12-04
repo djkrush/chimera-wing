@@ -1,0 +1,10 @@
+{
+ "image": "assets/font/font.png",
+ "cell": [
+  8,
+  10
+ ],
+ "columns": 16,
+ "advance": 8,
+ "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:-'/()+=><\"%[]"
+}

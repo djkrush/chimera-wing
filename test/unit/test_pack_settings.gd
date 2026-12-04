@@ -26,10 +26,11 @@ func test_each_setting_has_its_value() -> void:
 		assert_eq(ProjectSettings.get_setting(key), WANT[key], key)
 
 
-func test_textures_import_uncompressed_without_mipmaps() -> void:
+func test_textures_import_exactly_as_drawn() -> void:
 	var defaults: Dictionary = ProjectSettings.get_setting("importer_defaults/texture", {})
 	assert_eq(defaults.get("compress/mode"), 0, "compress/mode")
 	assert_eq(defaults.get("mipmaps/generate"), false, "mipmaps/generate")
+	assert_eq(defaults.get("process/fix_alpha_border"), false, "process/fix_alpha_border: no color is written into absent pixels")
 
 
 func test_gut_is_enabled() -> void:

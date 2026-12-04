@@ -60,6 +60,23 @@ with its reason, and in the session's report.
 Paid takes: the page first states the estimated cost and the balance and asks. The take is made only after he
 agrees. Retro Diffusion: RD Lite first; RD Core or RD Pro only where a picture falls short.
 
+## Art
+
+- **Bringing the browser game's art across:** `python tools/legacy_export/import.py` (a hidden browser; nothing in
+  `legacy/` is edited). Pictures land in `assets/placeholder/` as `placeholder`; `--enemies a,b` brings other types.
+- **The converter:** `python tools/art/snes_convert.py <in> <out> [--to WxH] [--ramps N] [--outline]`; every new
+  picture goes through it. `--check` reports a picture that is not 15-bit or not solid-or-absent. The ramp rule
+  is `docs/designs/phase-c.md` section 3.
+- **A page of takes:** a description in `tools/review/pages/` and `python tools/review/build_art_takes.py
+  <description.json>`: each take alone and pasted into a screenshot cut to 256 x 224, and a font card.
+- **Blender:** `tools/art/blender_find.py` finds it; a take is a script that runs outside and inside Blender, as
+  `tools/art/blender_chimera_test.py` does.
+- **Retro Diffusion:** `python tools/art/rd.py balance | estimate <request.json> | make <request.json> --out
+  <folder> --yes`. The key is the environment variable `RD_API_KEY`, never a file and never pasted into the chat.
+  `--yes` is passed only after the owner has seen the cost and the balance on a page and agreed.
+- **An approved picture** is installed outside `assets/placeholder/` and marked `approved`; a test fails if a
+  placeholder sits elsewhere or an approved picture sits there.
+
 ## The art registry
 
 `data/art/registry.json` lists every picture and sound the game loads, by path, with a status: `placeholder` or

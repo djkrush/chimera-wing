@@ -42,7 +42,8 @@ enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 
 texture={
 "compress/mode": 0,
-"mipmaps/generate": false
+"mipmaps/generate": false,
+"process/fix_alpha_border": false
 }
 
 [physics]

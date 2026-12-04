@@ -574,3 +574,34 @@ sixteenth after every beat (moved a sixteenth earlier), and the song's echo was 
 > title: Use it for the main menu
 
 No level changes. `assets/audio/music/title.ogg` is the main menu song. Nothing of Phase B waits on him.
+
+## 2026-12-03: Phase C, the art route and the font (asked)
+
+The page "Chimera Wing: the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x) asks him for: the art route for
+ships and enemies (Blender, the existing sprites, Retro Diffusion, or wait for the third take); whether to pay for
+the Retro Diffusion take (about $0.05 for one RD Lite picture, or about $0.20 for four; the balance is not known
+because `RD_API_KEY` is not set on his PC); and the font (approve, reject, revise). His instruction for the phase,
+2026-12-03:
+
+> The Retro Diffusion take costs money: show me the estimated cost and the balance on the page and wait for my
+> yes before making it. RD Lite first. Nothing else in Phase C costs money; if you think something should, ask
+> first.
+
+Nothing has been spent.
+
+## 2026-12-04: Phase C, the font approved; four Retro Diffusion pictures agreed; the route waits
+
+> T3: Yes: four pictures to choose from (about $0.20), once the balance is on this page
+> R: Wait: I will pick after seeing take 3
+> F: Approve: this is the game's font
+
+(His answers pasted from the page; T1, T2 and P had no choice to make.)
+
+- **The font is the browser game's font.** Installed as `assets/font/font.png` (layout `data/art/font.json`),
+  `approved` in the registry.
+- **Retro Diffusion: yes to four RD Lite pictures, about $0.20, on the condition that the balance is on the page
+  first.** Not made: `RD_API_KEY` is still not set on his PC, so the balance cannot be read. Claude's reading of
+  his answer: once the key is set, the balance and the service's own estimate go on the page and the four
+  pictures are made in the same step, without asking again, unless the estimate is above $0.20 or the balance
+  is short; then he is asked.
+- **The art route is not picked.** He picks after seeing the Retro Diffusion pictures.

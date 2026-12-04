@@ -1,0 +1,9 @@
+{
+ "prompt": "a white transforming jet fighter spacecraft seen from directly above, nose pointing up, swept wings, twin canted tail fins, two engine nacelles at the back, a blue canopy, a red stripe down the spine and red wingtips, clean 1980s anime variable-fighter design with crisp mechanical panel detail, on a plain black background",
+ "prompt_style": "rd_lite__topdown",
+ "width": 32,
+ "height": 32,
+ "num_images": 1,
+ "seed": 1,
+ "remove_bg": true
+}

@@ -2,6 +2,37 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
+## 2026-12-03: Phase C, the art test (built; the font approved; the route waits on the Retro Diffusion pictures)
+
+- **Matt's answers, 2026-12-04:** the font is approved and installed (`assets/font/font.png`); yes to four Retro
+  Diffusion pictures (about $0.20) once the balance is on the page; he picks the route after seeing them. The
+  pictures wait on `RD_API_KEY` being set on his PC.
+
+- **With Matt:** "Chimera Wing: the art route and the font" (https://claude.ai/artifact/DuACSctLzsMbq5qzmwZe9x): the CHIMERA Fighter from Blender and the
+  existing sprite, each alone and in a browser-game screenshot at x1 and x4; the Retro Diffusion take's cost,
+  not made; the font.
+- **Exit check, item by item:** the owner has picked between the three takes on one page: not yet (two takes are
+  on the page; he agreed to the third and will pick after seeing it; it waits for a key on his PC, so the balance
+  can be read). He has approved or rejected the font: yes, approved. Both recorded: the font yes, the route when
+  he picks (`docs/decisions.md`).
+- **The starting art is across:** `python tools/legacy_export/import.py` opens the browser game in a hidden
+  browser and writes the CHIMERA (three forms from above, twelve banking frames, three side views), Earth's seven
+  enemies (above and side, two engine frames) and the font sheet into `assets/placeholder/`: 46 sprites, all
+  `placeholder` in the registry, and the font.
+- **The converter**, `tools/art/snes_convert.py`: any picture to 15-bit, 5-step ramps, solid or absent, with an
+  outline on request; `--check` faults a picture that breaks the rules, and a test runs it on every picture in
+  `assets/`.
+- **The Blender take:** `python tools/art/blender_chimera_test.py` builds the Fighter from simple shapes, renders
+  it from above and converts it to 33 x 33.
+- **Retro Diffusion:** `tools/art/rd.py` reads the key only from `RD_API_KEY`, and `make` refuses without
+  `--yes`. Nothing was requested and nothing spent. The key is not set on this PC, so the balance is unknown.
+- **The page builder:** `tools/review/build_art_takes.py`.
+- **The phase plan**, `docs/designs/phase-c.md`, with what the code proved wrong in the design's notes: banking
+  frames are not 15-bit as the browser game makes them (snapped on import); the existing Fighter has 33 colors.
+- **Upkeep on the way:** `docs/tech-design.md` held two copies of itself and is one again; textures now import
+  with no color written into absent pixels (`project.godot`); the roadmap's Phase B rows are closed.
+- Engineering decisions: `docs/tech-design.md` section 16, C1 to C15.
+
 ## 2026-12-03: Phase B, sound (done: exit check met, everything chosen and installed)
 
 - **The first planet's music is chosen and installed:** Progressive B for top-down stages, Trance E for
