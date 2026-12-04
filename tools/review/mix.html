@@ -83,11 +83,12 @@ function applyGains() { if (current) current.song.tracks.forEach((t, i) => { if 
 function play() {
   const c = current; stop();
   c.sources = c.song.tracks.map((t, i) => {
-    const src = ctx.createBufferSource(); src.buffer = c.buffers[i]; src.loop = true; src.loopStart = 0; src.loopEnd = c.song.seconds;
+    const src = ctx.createBufferSource(); src.buffer = c.buffers[i]; src.loop = true; src.loopStart = c.zero; src.loopEnd = c.zero + c.song.seconds;
     src.connect(c.gains[i]); return src;
   });
   const at = ctx.currentTime + 0.08;
-  for (const s of c.sources) s.start(at, c.offset);
+  master.gain.cancelScheduledValues(0); master.gain.setValueAtTime(0, at); master.gain.linearRampToValueAtTime(0.9, at + 0.03);   // no click when starting mid-sound
+  for (const s of c.sources) s.start(at, c.zero + c.offset);
   c.startedAt = at; c.playing = true; c.ui.play.textContent = "Pause";
 }
 async function load(song, ui) {
@@ -98,12 +99,16 @@ async function load(song, ui) {
   const res = await fetch(song.file);
   if (!res.ok) throw new Error(song.file + ": " + res.status);
   const all = await res.arrayBuffer(), buffers = [];
+  const click = (await ctx.decodeAudioData(all.slice(song.pilot.at, song.pilot.at + song.pilot.size))).getChannelData(0);
+  let zero = 0;                                   // where the loop starts in every track: the pilot's loudest sample
+  for (let i = 1; i < click.length; i++) if (Math.abs(click[i]) > Math.abs(click[zero])) zero = i;
+  zero /= ctx.sampleRate;
   for (let i = 0; i < song.tracks.length; i++) {
     ui.load.textContent = "Loading " + (i + 1) + " of " + song.tracks.length;
     buffers.push(await ctx.decodeAudioData(all.slice(song.tracks[i].at, song.tracks[i].at + song.tracks[i].size)));
   }
   const gains = song.tracks.map(t => { const g = ctx.createGain(); const p = ctx.createStereoPanner(); p.pan.value = t.pan; g.connect(p); p.connect(master); return g; });
-  current = { song, buffers, gains, sources: [], offset: 0, playing: false, solo: new Set(), ui };
+  current = { song, buffers, gains, zero, sources: [], offset: 0, playing: false, solo: new Set(), ui };
   applyGains();
   ui.load.textContent = "Loaded"; ui.box.classList.add("open"); ui.mixer.hidden = false;
   current.timer = setInterval(() => {

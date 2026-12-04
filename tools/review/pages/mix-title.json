@@ -1,32 +1,16 @@
 {
- "title": "Chimera Wing mixer: the main menu song",
+ "title": "Chimera Wing mixer: the main menu song, start and loop fixed",
  "choices": [
   "Use it for the main menu",
-  "Candidate, not the menu",
   "Rework",
   "Scrap"
  ],
- "intro": "This is a mixing page: every track has its own level slider, a Mute and a Solo. Press \"Load and play\" on a song, move the sliders while it plays, pick a verdict, then press \"Copy my answers\" and paste into the chat.\n\nYou asked for the browser game's title song, ported or remixed, as the main menu. Here it is four ways. Pick one for the main menu.\n\nThe first is the port: the old song's own notes, bar for bar, on your approved instruments. The other three are remixes: the old theme played by the three styles you kept.\n\nTwo things are not the old song. Its timpani and orchestra hit have no approved instrument, so the port leaves them out. And in the remixes the answering phrase is new, because the old climb's tune does not fit under the theme's chords; the theme itself is note for note.\n\nAir and the choir are still on trial. I cannot hear. Nobody has listened to any of this. Nothing costs money.",
+ "intro": "You said the port should be the main menu but \"it starts with a clip. It needs to start smooth and loop smooth.\" I found two faults, both mine, and neither in the song.\n\n1. The mixer page. Its tracks are MP3 files, and MP3 decoding put a few hundredths of a second of silence at the front of every track, so every song on every mixer page had a small gap each time it looped. Songs that end on a kick hid it; this one, all held notes, did not. The page now finds the exact start of the loop and loops there.\n\n2. A looping file begins with the echo of its own end, so played from its first sample it starts with a click. The page now fades in over 3 hundredths of a second when you press play. In the game, every looping song is now installed as a first pass that starts from silence and then runs into the loop, so it starts clean with no fade.\n\nThe song's notes and instruments are unchanged. It is installed as the main menu; say if it still is not right and I take it out.\n\nI cannot hear. I checked the loop by numbers and that the page plays in Chrome. Nothing costs money.",
  "songs": [
   {
    "song": "data/audio/songs/title.json",
    "heading": "The port",
-   "text": "The old title, 16 bars at 104 BPM, 37 seconds, looping: strings (warm pad), choir, the offbeat piano riff, the bell shimmer, the sub and the lead. No drums, as in the old game."
-  },
-  {
-   "song": "data/audio/songs/title_ambient.json",
-   "heading": "Remix: Ambient",
-   "text": "No drums. The theme at half speed on vibraphone, bells answering, slow piano notes."
-  },
-  {
-   "song": "data/audio/songs/title_progressive.json",
-   "heading": "Remix: Progressive",
-   "text": "Steady kick, the snip snare. The theme is first heard whole on the piano in the bridge, then on the soft lead; the repeating notes are a piano."
-  },
-  {
-   "song": "data/audio/songs/title_trance.json",
-   "heading": "Remix: Trance",
-   "text": "128 BPM, the click snare. The old offbeat piano riff's rhythm drives the piano figure."
+   "text": "The old title, 16 bars at 104 BPM, 37 seconds. Let it play past 0:37 to hear the loop point."
   }
  ]
 }

@@ -314,6 +314,16 @@ def render_song(song: dict, once: bool = False, keep_tail: bool = False, offset:
     return out if keep_tail else trim(out)
 
 
+def render_intro_loop(song: dict) -> tuple[np.ndarray, float]:
+    """A looping song as the game plays it: a first pass that starts from silence, then the seamless loop, in one
+    array, and the second at which the loop starts (Godot's loop offset). The loop alone begins with the echo
+    and reverb of its own end, so played from its first sample it starts with a click and with the end's tail;
+    the first pass has neither, and runs into the loop without a join because it ends as the loop does."""
+    loop = render_song(song)
+    first = render_song(song, once=True, keep_tail=True)[:, :loop.shape[1]]
+    return np.concatenate([first, loop], axis=1), loop.shape[1] / engine.SR
+
+
 def render_stems(song: dict) -> tuple[list[str], list[np.ndarray]]:
     """A looping clean-chain song as one seamless loop a track: (names, stereo arrays). The stems add up to the
     song (the chain is linear and the bass ducks under the whole song's kicks, not its own stem's); all are

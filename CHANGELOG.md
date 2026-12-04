@@ -12,7 +12,10 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
   (mixer pages; his words in `docs/decisions.md`). The chosen files are in `assets/audio/` and marked approved:
   yes (`test/unit/test_audio_assets.gd`, `test/tools/test_audio_install.py`). A fixed short song renders to the
   same samples twice: yes (`test/tools/test_audio_render.py`, two separate processes).
-- **With Matt:** [the main menu song](https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ) (the old title ported and remixed) and [the stage jingles](https://claude.ai/artifact/BhMpZAxM4NWDeCZQtgAMay).
+- **The main menu song and the jingles are chosen and installed too:** the browser game's title, ported onto
+  approved instruments, and its own three jingles (he preferred them to new ones). Looping songs now start
+  from silence and run into their loop; the mixing page loops without the small gap it had.
+- **With Matt, earlier:** [the main menu song](https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ) (the old title ported and remixed) and [the stage jingles](https://claude.ai/artifact/BhMpZAxM4NWDeCZQtgAMay).
 - **Matt's verdicts on the second mixer round:** six more candidates (24 in the vault: ambient 6, progressive 7,
   trance 5, techno 5, down-tempo 1); every breakbeat, down-tempo and drum and bass song of both rounds but one
   is scrapped and deleted. On his word, breakbeat and down-tempo are retired (drum and bass with them): new

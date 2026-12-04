@@ -128,7 +128,10 @@ IDEA = Idea(
     bass=("L...L..HL...L.H.", "L...L..HL..FL.H."),
     riff=".x.x.x.x.x.x.x.x",
     beat=(dict(K="x.......x.......", S="....x.......x..."), dict(K="x.......x.x.....", S="....x.......x...")),
-    sounds={"melody": "lead_soft", "answer": "glock", "figure": "grand"})
+    sounds={"melody": "lead_soft", "answer": "glock", "figure": "grand"},
+    # His mixes of 2026-12-03 (percent of the page times styles.USUAL): both remixes are candidates, not the menu.
+    mix={"progressive": {"shakes": 0.65, "air": 0.09, "tune": 0.455},
+         "trance": {"shakes": 0.3, "figure_piano": 0, "air": 0.075, "choir": 0.65, "mallets": 0.4, "tune": 0.455, "bells": 0.55}})
 
 
 def port() -> dict:
@@ -145,4 +148,4 @@ def port() -> dict:
 
 
 def songs() -> list[dict]:
-    return [port()] + versions(IDEA, ["ambient", "progressive", "trance"])
+    return [port()] + versions(IDEA, ["progressive", "trance"])      # ambient: scrapped

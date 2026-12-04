@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "id": "stage",
+ "title": "The browser game's 'stage'",
+ "step": 0.11,
+ "loop": false,
+ "echo": {
+  "delay": 0.144,
+  "fb": 0.5,
+  "mix": 0.4,
+  "tone": 3000
+ },
+ "tracks": [
+  {
+   "inst": "brass",
+   "vol": 0.3,
+   "echo": 0.3,
+   "notes": [
+    "C#5:2 C#5:1 C#5:1 F#5:4 E5:2 F#5:2 G#5:4",
+    "A#5:16"
+   ]
+  },
+  {
+   "inst": "strings",
+   "vol": 0.18,
+   "gate": 1,
+   "notes": [
+    "F#3+C#4+F#4:8 E3+B3+E4:8",
+    "F#3+A#3+C#4+F#4:16"
+   ]
+  },
+  {
+   "inst": "orch",
+   "vol": 0.45,
+   "echo": 0.4,
+   "notes": [
+    "F#3:8 E3:8",
+    "F#3:4 R:12"
+   ]
+  },
+  {
+   "inst": "timp",
+   "vol": 0.5,
+   "notes": [
+    "F#2:1 F#2:1 F#2:1 F#2:1 R:4 E2:4 R:4",
+    "F#2:4 R:12"
+   ]
+  },
+  {
+   "inst": "sub",
+   "vol": 0.45,
+   "notes": [
+    "F#2:8 E2:8",
+    "F#2:16"
+   ]
+  },
+  {
+   "inst": "kit",
+   "vol": 0.7,
+   "notes": [
+    "K+C:1 R:15",
+    "K+C:1 R:15"
+   ]
+  }
+ ]
+}

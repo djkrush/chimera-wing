@@ -1,6 +1,14 @@
 {
  "version": 1,
  "assets": {
+  "assets/audio/music/gameover.ogg": {
+   "status": "approved",
+   "note": "Mission failed: the browser game's jingle (the owner, 2026-12-03)"
+  },
+  "assets/audio/music/stage.ogg": {
+   "status": "approved",
+   "note": "Stage start: the browser game's jingle (the owner, 2026-12-03)"
+  },
   "assets/audio/music/take_b_progressive.ogg": {
    "status": "approved",
    "note": "Top-down stages, planet 1 (Progressive B; the owner, 2026-12-03)"
@@ -12,6 +20,14 @@
   "assets/audio/music/take_g_ambient.ogg": {
    "status": "approved",
    "note": "The carrier's menu screens, where the briefings take place (Ambient G; the owner, 2026-12-03)"
+  },
+  "assets/audio/music/title.ogg": {
+   "status": "approved",
+   "note": "The main menu: the browser game's title song ported (the owner, 2026-12-03)"
+  },
+  "assets/audio/music/victory.ogg": {
+   "status": "approved",
+   "note": "Stage clear: the browser game's jingle (the owner, 2026-12-03)"
   },
   "assets/audio/sfx/armor.wav": {
    "status": "approved",

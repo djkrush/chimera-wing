@@ -75,10 +75,11 @@ code remains only until it is removed; do not make songs in them, and read what 
 
 ## Jingles and installing
 
-A stage's start, clear and fail one-shots are `jingles(IDEA)` in its song's arrangement file: made from the
-idea, so they are in its key. They go to him on an ordinary sound page (`tools/review/build_audio_page.py`).
-When he chooses a song or a jingle, add it to `data/audio/chosen.json` with what it is for and run
-`python tools/audio/install.py`; never copy a file into `assets/audio/` by hand.
+The stage start, clear and fail jingles are the browser game's own (`data/audio/legacy/`): he heard new ones in
+the stage songs' keys and said "I like the originals more. The are punchy and to the point." Do not rewrite them.
+When he chooses a song, add it to `data/audio/chosen.json` with what it is for and run
+`python tools/audio/install.py`; never copy a file into `assets/audio/` by hand. A looping song is installed as
+a first pass from silence followed by the loop, so it starts clean ("It needs to start smooth and loop smooth").
 
 ## How a session of this skill goes: it always ends on mixer pages
 

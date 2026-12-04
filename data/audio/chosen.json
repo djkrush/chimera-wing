@@ -12,6 +12,25 @@
   {
    "song": "take_g_ambient",
    "use": "The carrier's menu screens, where the briefings take place (Ambient G; the owner, 2026-12-03)"
+  },
+  {
+   "song": "title",
+   "use": "The main menu: the browser game's title song ported (the owner, 2026-12-03)"
+  },
+  {
+   "song": "stage",
+   "legacy": true,
+   "use": "Stage start: the browser game's jingle (the owner, 2026-12-03)"
+  },
+  {
+   "song": "victory",
+   "legacy": true,
+   "use": "Stage clear: the browser game's jingle (the owner, 2026-12-03)"
+  },
+  {
+   "song": "gameover",
+   "legacy": true,
+   "use": "Mission failed: the browser game's jingle (the owner, 2026-12-03)"
   }
  ],
  "sfx": [

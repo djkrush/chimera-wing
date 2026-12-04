@@ -518,3 +518,23 @@ Waiting, for the main menu and the jingles:
   and orchestra hit, which have no approved instrument), and remixed as ambient, progressive and trance.
 - [Stage start, clear and fail jingles](https://claude.ai/artifact/BhMpZAxM4NWDeCZQtgAMay) in A minor (for Progressive B) and E minor (for Trance E), made
   from each song's own tune; the old game's three jingles beside them.
+
+## 2026-12-03: Phase B, the main menu song and the jingles
+
+His pasted answers:
+
+- title (the port): Rework. "This should be the main menu but it starts with a clip. It needs to start smooth and
+  loop smooth."
+- title_ambient: Scrap. title_progressive: "Candidate, not the menu", `shakes=65 air=30 tune=65`. title_trance:
+  "Candidate, not the menu", `shakes=30 figure_piano=0 air=25 choir=65 mallets=40 tune=65 bells=55`.
+- The jingles in the stage songs' keys, both sets: "I like the originals more. The are punchy and to the point.
+  Use the originals instead of these".
+
+Done the same day:
+- **The main menu is the ported title** (`assets/audio/music/title.ogg`). The clip was not in the song: a looping
+  file begins with the echo of its own end, and the mixer page's MP3 tracks had 35 ms of silence at the front, a
+  gap at every loop on every mixer page so far. Every looping song is now installed as a first pass from silence
+  followed by the loop, and the mixer finds the loop's true start. He is asked to confirm on [the page](https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ).
+- **The jingles are the browser game's own** stage start, victory and game over (`data/audio/legacy/`, installed as
+  `stage.ogg`, `victory.ogg`, `gameover.ogg`); the new ones are deleted.
+- The vault has 26 candidates (the title's progressive and trance remixes added).

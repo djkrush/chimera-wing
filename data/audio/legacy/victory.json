@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "id": "victory",
+ "title": "The browser game's 'victory'",
+ "step": 0.1,
+ "loop": false,
+ "echo": {
+  "delay": 0.128,
+  "fb": 0.35,
+  "mix": 0.3,
+  "tone": 3500
+ },
+ "tracks": [
+  {
+   "inst": "lead",
+   "vol": 0.26,
+   "echo": 0.3,
+   "vib": 0.006,
+   "notes": [
+    "B4:2 E5:2 G#5:2 B5:6 A5:2 G#5:2",
+    "F#5:2 G#5:2 A5:2 B5:4 C#6:2 D#6:2 E6:14 R:4"
+   ]
+  },
+  {
+   "inst": "piano",
+   "vol": 0.28,
+   "echo": 0.3,
+   "notes": [
+    "E4+G#4+B4:4 R:2 E4+G#4+B4:2 R:4 E4+A4+C#5:4",
+    "B3+D#4+F#4:4 R:2 B3+D#4+F#4:2 R:8",
+    "G#4+B4+E5:16"
+   ]
+  },
+  {
+   "inst": "strings",
+   "vol": 0.18,
+   "gate": 1,
+   "notes": [
+    "E3+B3+G#4:16",
+    "B2+F#3+D#4:16",
+    "E3+B3+E4+G#4:16"
+   ]
+  },
+  {
+   "inst": "sub",
+   "vol": 0.45,
+   "notes": [
+    "E2:16",
+    "B1:16",
+    "E2:16"
+   ]
+  },
+  {
+   "inst": "orch",
+   "vol": 0.45,
+   "echo": 0.4,
+   "notes": [
+    "E3:4 R:12",
+    "R:16",
+    "E3:4 R:12"
+   ]
+  },
+  {
+   "inst": "kit",
+   "vol": 0.7,
+   "notes": [
+    "K+C:1 R:15",
+    "R:12 S:1 S:1 S:1 S:1",
+    "K+C:1 R:15"
+   ]
+  },
+  {
+   "inst": "bell",
+   "vol": 0.18,
+   "echo": 0.6,
+   "notes": [
+    "R:32",
+    "E6:2 G#6:2 B6:2 E7:10"
+   ]
+  }
+ ]
+}

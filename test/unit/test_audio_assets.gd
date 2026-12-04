@@ -5,6 +5,7 @@ extends GutTest
 const REGISTRY: String = "res://data/art/registry.json"
 const CHOSEN: String = "res://data/audio/chosen.json"
 const SONGS: String = "res://data/audio/songs/%s.json"
+const LEGACY: String = "res://data/audio/legacy/%s.json"
 
 
 func _json(path: String) -> Dictionary:
@@ -43,7 +44,10 @@ func test_every_chosen_song_is_installed_and_a_looping_song_loops() -> void:
 		var stream: AudioStreamOggVorbis = load("res://" + path) as AudioStreamOggVorbis
 		assert_not_null(stream, path)
 		if stream != null:
-			assert_eq(stream.loop, bool(_json(SONGS % id).get("loop", false)), path + ": loop")
+			var loops: bool = bool(_json((LEGACY if entry.get("legacy", false) else SONGS) % id).get("loop", false))
+			assert_eq(stream.loop, loops, path + ": loop")
+			if loops:        # the file is a first pass from silence, then the loop
+				assert_almost_eq(stream.loop_offset, stream.get_length() / 2.0, 0.01, path + ": loop offset")
 
 
 func test_every_chosen_effect_is_installed() -> void:

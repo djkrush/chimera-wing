@@ -41,13 +41,13 @@ What is done, what is waiting on the owner, and what is next. A new session read
   are approved. `python tools/audio/install.py --check` holds `assets/audio/` to `data/audio/chosen.json`.
 - **Phase B's exit check is met** (walked in `CHANGELOG.md`): effects and the two stage songs chosen on pages,
   installed and approved; the fixed short song renders to the same samples twice.
-- **Waiting on the owner (not part of the exit check):**
-  - The main menu song, four ways (the old title ported, and three remixes): https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ
-  - Stage start, clear and fail jingles in the two stage songs' keys: https://claude.ai/artifact/BhMpZAxM4NWDeCZQtgAMay
-  - Whether air and the choir are approved for new songs; whether drum and bass is retired with breakbeat and
-    down-tempo.
-  When he answers: add his picks to `data/audio/chosen.json`, run `python tools/audio/install.py`, record his
-  words, delete what he scraps.
+- **Also installed (2026-12-03):** the main menu song (the browser game's title, ported) and the browser game's
+  own stage start, victory and game over jingles, which he preferred to new ones. Looping songs are installed as
+  a first pass from silence followed by the loop (he heard a click at the start of a loop played from its top).
+- **Waiting on the owner (not part of the exit check):** that the menu song now starts and loops smoothly
+  (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ); whether air and the choir are approved for new songs; whether drum and bass is retired too.
+- **For Phase D's music player:** play a song from the start of its file and let Godot loop it (the import
+  file holds the loop offset); never start a loop from the middle without a short fade.
 - **Left for the next session (upkeep, not the owner's):**
   1. Clean-up (decision B27): remove the breakbeat and drum and bass style code and their tests (retired
      2026-12-03; down-tempo stays while take G's is a candidate), the second instrument group, `drive`, and the

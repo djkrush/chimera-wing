@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/take_b_progressive.ogg-684ad6a66b220d990d3bd6
 [params]
 
 loop=true
-loop_offset=0
+loop_offset=140.4878
 bpm=0
 beat_count=0
 bar_beats=4

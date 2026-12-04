@@ -6,13 +6,17 @@
 
 data/audio/chosen.json is the record of his choices (docs/decisions.md has his words):
   { "version": 1,
-    "music": [ { "song": "take_b_progressive", "use": "top-down stages, planet 1" } ],     a looping song or a one-shot
+    "music": [ { "song": "take_b_progressive", "use": "top-down stages, planet 1" },       a looping song or a one-shot
+               { "song": "stage", "legacy": true, "use": "stage start" } ],                one of the browser game's own
+                                                                                           songs (data/audio/legacy/)
     "sfx":   [ { "sfx": "shoot", "use": "Fighter twin cannon" } ] }
 
 A song goes to assets/audio/music/<id>.ogg (Ogg Vorbis, 48 kHz, stereo), an effect to assets/audio/sfx/<name>.wav
 (one file a variant). Only a song whose every instrument he approved or has on trial in that song is installed
-(compose.unapproved); nothing is installed that he has not chosen. A looping song's Godot import file gets
-loop=true: Godot writes the import file, this tool sets the flag and has Godot import again.
+(compose.unapproved); a `legacy` song is the browser game's, in its old sound, as the effects are. Nothing is
+installed that he has not chosen. A looping song's file is a first pass from silence followed by the loop
+(render.render_intro_loop), so it starts clean; its Godot import file gets loop=true and loop_offset: Godot
+writes the import file, this tool sets the two values and has Godot import again.
 """
 import argparse
 import json
@@ -30,11 +34,20 @@ import render
 CHOSEN = ROOT / "data/audio/chosen.json"
 ASSETS = ROOT / "assets/audio"
 REGISTRY = ROOT / "data/art/registry.json"
+LEGACY = ROOT / "data/audio/legacy"
 PREFIX = "assets/audio/"
 
 
 class InstallError(Exception):
     pass
+
+
+def song_of(entry: dict, songs: Path, legacy: Path = LEGACY) -> dict:
+    return render.load_song((legacy if entry.get("legacy") else songs) / f"{entry['song']}.json")
+
+
+def loop_offset(song: dict) -> float:
+    return round(render.song_steps(song) * render.step_of(song), 4)
 
 
 def load_chosen(path: Path = CHOSEN, songs: Path = render.SONG_DIR, sfx: dict | None = None) -> dict:
@@ -50,10 +63,10 @@ def load_chosen(path: Path = CHOSEN, songs: Path = render.SONG_DIR, sfx: dict | 
                 bad.append(f"{kind}: every entry needs '{key}' and 'use' ({entry})")
             elif (kind, name) in seen:
                 bad.append(f"{kind}: '{name}' is listed twice")
-            elif kind == "music" and not (songs / f"{name}.json").is_file():
-                bad.append(f"music: there is no song '{name}' in {songs.name}/")
-            elif kind == "music" and compose.unapproved(render.load_song(songs / f"{name}.json")):
-                bad.append(f"music: '{name}' uses instruments the owner has not approved: {compose.unapproved(render.load_song(songs / f'{name}.json'))}")
+            elif kind == "music" and not ((LEGACY if entry.get("legacy") else songs) / f"{name}.json").is_file():
+                bad.append(f"music: there is no song '{name}' in {'data/audio/legacy' if entry.get('legacy') else songs.name}/")
+            elif kind == "music" and not entry.get("legacy") and compose.unapproved(song_of(entry, songs)):
+                bad.append(f"music: '{name}' uses instruments the owner has not approved: {compose.unapproved(song_of(entry, songs))}")
             elif kind == "sfx" and name not in sfx["sfx"]:
                 bad.append(f"sfx: there is no effect '{name}' in sfx.json")
             seen.add((kind, name))
@@ -64,7 +77,7 @@ def load_chosen(path: Path = CHOSEN, songs: Path = render.SONG_DIR, sfx: dict | 
 
 def wanted(doc: dict, sfx: dict) -> dict[str, tuple]:
     """Every file the manifest asks for: path under assets/audio/ -> (kind, name, variant, use)."""
-    out = {f"music/{e['song']}.ogg": ("music", e["song"], 0, e["use"]) for e in doc.get("music", [])}
+    out = {f"music/{e['song']}.ogg": ("music", e, 0, e["use"]) for e in doc.get("music", [])}
     for e in doc.get("sfx", []):
         for stem, variant in render.sfx_files(sfx, e["sfx"]):
             out[f"sfx/{stem}.wav"] = ("sfx", e["sfx"], variant, e["use"])
@@ -92,20 +105,23 @@ def problems(doc: dict, sfx: dict, assets: Path = ASSETS, registry: Path = REGIS
         out.append(f"{registry.name} does not list exactly the chosen sounds as approved")
     for rel, (kind, name, _, _) in files.items():
         imported = assets / (rel + ".import")
-        if kind == "music" and rel in have and render.load_song(songs / f"{name}.json")["loop"]:
-            if not imported.is_file() or "loop=true" not in imported.read_text(encoding="utf-8"):
-                out.append(f"{PREFIX}{rel} is a looping song and its import file does not say loop=true")
+        if kind == "music" and rel in have and song_of(name, songs)["loop"]:
+            text = imported.read_text(encoding="utf-8") if imported.is_file() else ""
+            if "loop=true" not in text or f"loop_offset={loop_offset(song_of(name, songs))}\n" not in text:
+                out.append(f"{PREFIX}{rel} is a looping song and its import file does not say loop=true and loop_offset={loop_offset(song_of(name, songs))}")
     return out
 
 
 def set_loops(doc: dict, assets: Path, songs: Path) -> list[Path]:
-    """Sets loop=true in the import file of every looping song; returns the import files changed."""
+    """Sets loop=true and the loop offset in the import file of every looping song; returns the files changed."""
     changed = []
     for e in doc.get("music", []):
         imported = assets / f"music/{e['song']}.ogg.import"
-        if render.load_song(songs / f"{e['song']}.json")["loop"] and imported.is_file():
+        song = song_of(e, songs)
+        if song["loop"] and imported.is_file():
             text = imported.read_text(encoding="utf-8")
-            new = re.sub(r"^loop=false$", "loop=true", text, flags=re.M)
+            new = re.sub(r"^loop=(false|true)$", "loop=true", text, flags=re.M)
+            new = re.sub(r"^loop_offset=.*$", f"loop_offset={loop_offset(song)}", new, flags=re.M)
             if new != text:
                 imported.write_bytes(new.encode("utf-8"))
                 changed.append(imported)
@@ -127,7 +143,11 @@ def install(doc: dict, sfx: dict, assets: Path = ASSETS, registry: Path = REGIST
         log.append(f"removed {PREFIX}{rel}")
     for rel, (kind, name, variant, _) in files.items():
         target = assets / rel
-        x = render.render_song(render.load_song(songs / f"{name}.json")) if kind == "music" else render.render_sfx(sfx, name, variant)
+        if kind == "music":
+            song = song_of(name, songs)
+            x = render.render_intro_loop(song)[0] if song["loop"] else render.render_song(song)
+        else:
+            x = render.render_sfx(sfx, name, variant)
         target.parent.mkdir(parents=True, exist_ok=True)
         render.write(x, target) if kind == "music" else render.write_wav(x, target)
         log.append(f"{PREFIX}{rel} ({x.shape[1] / 48000:.2f} s)")

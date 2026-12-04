@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "id": "gameover",
+ "title": "The browser game's 'gameover'",
+ "step": 0.17,
+ "loop": false,
+ "echo": {
+  "delay": 0.144,
+  "fb": 0.5,
+  "mix": 0.4,
+  "tone": 3000
+ },
+ "tracks": [
+  {
+   "inst": "strings",
+   "vol": 0.2,
+   "gate": 1,
+   "notes": [
+    "D3+A3+F#4:16",
+    "C#3+G#3+F4:16",
+    "F#3+A3+C#4:32"
+   ]
+  },
+  {
+   "inst": "choir",
+   "vol": 0.15,
+   "echo": 0.5,
+   "gate": 1,
+   "notes": [
+    "D4+F#4:16",
+    "C#4+F4:16",
+    "C#4+F#4:32"
+   ]
+  },
+  {
+   "inst": "lead",
+   "vol": 0.22,
+   "echo": 0.5,
+   "vib": 0.008,
+   "notes": [
+    "A5:4 G#5:4 F#5:4 E5:4",
+    "F5:6 C#5:2 G#5:8",
+    "F#5:32"
+   ]
+  },
+  {
+   "inst": "sub",
+   "vol": 0.45,
+   "notes": [
+    "D2:16",
+    "C#2:16",
+    "F#1:32"
+   ]
+  },
+  {
+   "inst": "timp",
+   "vol": 0.5,
+   "notes": [
+    "R:28 C#2:1 C#2:1 C#2:1 C#2:1",
+    "F#2:16",
+    "R:16"
+   ]
+  }
+ ]
+}

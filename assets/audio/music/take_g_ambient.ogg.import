@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/take_g_ambient.ogg-83b4b4e7f6fa89fa1e3e5786ef
 [params]
 
 loop=true
-loop_offset=0
+loop_offset=131.5068
 bpm=0
 beat_count=0
 bar_beats=4

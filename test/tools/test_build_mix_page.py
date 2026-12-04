@@ -1,6 +1,7 @@
 """The mixing page (tools/review/build_mix_page.py) and the stems it is made of (render.render_stems)."""
 import json
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -66,12 +67,27 @@ class Page(unittest.TestCase):
             self.assertEqual([(t["name"], t["group"], t["pan"]) for t in song["tracks"]],
                              [("kick", "Drums", 0.0), ("sub", "Bass", 0.0), ("tune", "Everything else", 0.4)])
             packed = (page.parent / song["file"]).read_bytes()
-            self.assertEqual(sum(t["size"] for t in song["tracks"]), len(packed))
+            self.assertEqual(song["pilot"]["at"], 0)
+            self.assertEqual(song["pilot"]["size"] + sum(t["size"] for t in song["tracks"]), len(packed))
             for t in song["tracks"]:
                 self.assertGreater(t["size"], 2000, t["name"])
                 self.assertIn(packed[t["at"]], (0xFF, ord("I")), t["name"])          # every track starts on an MP3 frame or tag
             listed = json.loads((page.parent / "files.json").read_text(encoding="utf-8"))
             self.assertEqual(sorted(f["as"] for f in listed), ["index.html", "stems/tiny.mp3"])
+
+    def test_a_track_is_the_loop_with_its_other_end_on_each_side_and_the_pilot_marks_its_start(self) -> None:
+        x = np.arange(2 * 48000, dtype=float).reshape(1, -1).repeat(2, axis=0)
+        w = build_mix_page.wrapped(x)
+        p = int(build_mix_page.PAD * 48000)
+        self.assertEqual(w.shape[1], x.shape[1] + 2 * p)
+        self.assertEqual((w[0, 0], w[0, p], w[0, -1]), (x[0, -p], x[0, 0], x[0, p - 1]))
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "mp3", "-i", "-", "-f", "f32le", "-ac", "1", "-"],
+                             input=build_mix_page.pilot(), capture_output=True, check=True).stdout
+        click = np.abs(np.frombuffer(raw, "<f4"))
+        self.assertTrue(build_mix_page.PAD <= click.argmax() / build_mix_page.RATE < build_mix_page.PAD + 0.08)       # the click, late by the decoder's own delay at most
+        html = build_mix_page.TEMPLATE.read_text(encoding="utf-8")
+        self.assertIn("src.loopStart = c.zero", html)
+        self.assertIn("song.pilot.at", html)
 
     def test_what_is_missing_is_said(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

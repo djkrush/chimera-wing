@@ -40,7 +40,7 @@ import compose
 import hifi
 from compose import *
 
-__all__ = ["Idea", "versions", "jingles", "breakbeat", "downtempo", "ambient", "progressive", "trance", "techno", "dnb", "STYLES"]
+__all__ = ["Idea", "versions", "breakbeat", "downtempo", "ambient", "progressive", "trance", "techno", "dnb", "STYLES"]
 
 REFERENCE_HOMES = ("F#", "F", "A#")       # the training tracks' home notes: a new song uses another
 CHORD = re.compile(r"^([A-G]#?)(maj7|sus4|sus2|m7|m|7|)$")
@@ -982,6 +982,9 @@ def dnb(idea: Idea) -> dict:
     return a.build()
 
 
+# "Stop making downtempo and breakbeat songs. The progressive, trance, techno, and ambient are the only ones that
+# work other than the ones I already approved" (the owner, 2026-12-03). Drum and bass never had a candidate either.
+RETIRED = ("breakbeat", "downtempo", "dnb")
 # "Stop making downtempo and breakbeat songs. The progressive, trance, techno, and ambient are the only ones that
 # work other than the ones I already approved" (the owner, 2026-12-03). Drum and bass never had a candidate either.
 RETIRED = ("breakbeat", "downtempo", "dnb")

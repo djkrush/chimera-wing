@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/take_e_trance.ogg-4daa9d4e3380a56c86b863cd676
 [params]
 
 loop=true
-loop_offset=0
+loop_offset=150.0
 bpm=0
 beat_count=0
 bar_beats=4
