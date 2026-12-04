@@ -44,8 +44,9 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Also installed (2026-12-03):** the main menu song (the browser game's title, ported) and the browser game's
   own stage start, victory and game over jingles, which he preferred to new ones. Looping songs are installed as
   a first pass from silence followed by the loop (he heard a click at the start of a loop played from its top).
-- **Waiting on the owner (not part of the exit check):** that the menu song is right with the piano hit he asked
-  for on its first beat (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ). Air and the choir are approved;
+- **Waiting on the owner (not part of the exit check):** which menu song he wants: the old title with its first
+  piano note on the beat (installed), or the same bars as a longer song with a build-up and a breakdown,
+  `title_long` (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ). Delete the one he does not pick. Air and the choir are approved;
   drum and bass is retired (his word, 2026-12-03).
 - **For Phase D's music player:** play a song from the start of its file and let Godot loop it (the import
   file holds the loop offset); never start a loop from the middle without a short fade.

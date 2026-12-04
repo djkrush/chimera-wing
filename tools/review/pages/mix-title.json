@@ -1,16 +1,21 @@
 {
- "title": "Chimera Wing mixer: the main menu song with a piano hit",
+ "title": "Chimera Wing mixer: the main menu song, two ways",
  "choices": [
   "Use it for the main menu",
   "Rework",
   "Scrap"
  ],
- "intro": "You said the menu song \"starts at the end of one chord and the beginning of another. It should start with a piano hit to solidify the beginning and the loop.\"\n\nIt now has one: the home chord, low and full, on the grand piano on the first beat of the loop. It is on its own track, called hit, so you can set its level. Nothing else is changed.\n\nWhat you heard at the start is the end of the last chord still ringing when the loop comes round. In the game the song starts from silence the first time, so that only happens at the loop point, under the hit.\n\nIt is installed as the main menu with the hit. I cannot hear. Nothing costs money.",
+ "intro": "You said \"The piano melody still starts off beat. Play a longer note of the first piano note of the melody to blend it into the rest of the song beginning. Or just use these same instruments to make a very similar song with the appropriate build up and break down and loop points.\" Both are here; pick one.\n\nIn both, the piano's first note now starts on the beat with the hit and is held into the riff. The hit is still on its own track.\n\nThe first is installed as the main menu now; if you pick the second I swap it. I cannot hear. Nothing costs money.",
  "songs": [
   {
    "song": "data/audio/songs/title.json",
-   "heading": "The port",
-   "text": "The old title, 16 bars at 104 BPM, 37 seconds, with the piano hit on the first beat. Let it play past 0:37 to hear the loop point."
+   "heading": "1. The old song, first note on the beat",
+   "text": "16 bars, 37 seconds. The only change from last time is the piano's first note: it starts on the first beat and is held into the riff."
+  },
+  {
+   "song": "data/audio/songs/title_long.json",
+   "heading": "2. The same bars as a longer song with a build-up and a breakdown",
+   "text": "32 bars, 74 seconds, the old song's own bars and the same instruments in a new order. Bar 1: strings and the piano riff alone. Bar 5: the bass comes in. Bar 9: the climb, with choir and bells. Bar 13: the theme. Bar 17: the second climb. Bar 21: breakdown, the theme over strings and choir with no bass and no riff. Bar 25: everything. Bar 29: down to riff and bass, which lead back to the top. A piano hit marks bars 1, 13 and 25."
   }
  ]
 }

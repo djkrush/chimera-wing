@@ -548,3 +548,13 @@ Done the same day:
   `hit`; installed, and with him to confirm (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ).
 - `air` and `choir_ah` are approved (`hifi.APPROVED`, "Ambient layer"). Nothing is on trial.
 - Drum and bass is retired, as breakbeat and down-tempo are.
+
+## 2026-12-03: Phase B, the menu song's first piano note
+
+> title: Rework | The piano melody still starts off beat. Play a longer note of the first piano note of the melody
+> to blend it into the rest of the song beginning. Or just use these same instruments to make a very similar
+> song with the appropriate build up and break down and loop points
+
+Both built and with him on one page (https://claude.ai/artifact/8kQhjZmb6tDogBLhv9b2SJ): `title`, the old song
+with the riff's first note started on the beat and held (installed as the main menu meanwhile), and
+`title_long`, the old song's bars and instruments as 32 bars with a build-up and a breakdown.
