@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 1B680DD, 2026-12-04 06:29
+
 ### Build 0B56BB6, 2026-12-04 06:05
 
 * There shouldn't be tanks in space because or top-down views because they cannot be shot-down with the fighter.
