@@ -1,0 +1,308 @@
+{
+ "title": "Chimera Wing: the top-down stage's plan",
+ "intro": "Phase F builds the first real stage: top-down, in the manner of 1942 and 1943, with the HUD and a simple boss. This page is its plan, and the plan is your call. Nothing on it is built yet, nothing costs money, and no picture or sound is picked here: the ship, the enemies, the boss, the effects and the sounds each come to you on their own pages.\n\nYour rules are kept throughout: nothing is earned in flight; D-pad, B, A, Select and Start only; no ground targets; every enemy is a machine; boss guns fire by fixed programs; bosses never escape; the science is real.\n\nTimes are from the start of the stage. Hit points are on the scale where the Fighter's twin cannon does 2 a bolt and the plain enemy fighter has 4. Every number is a starting number, tuned by your play.\n\nWhile you read I am building what does not depend on your answers: the boss format on a test boss, the HUD's layout, the stage list with the gun switches, and the tools. The phase plan is docs/designs/phase-f.md; what I learned about 1943 is in docs/research/shooters.md.",
+ "cards": [
+  {
+   "id": "S1",
+   "heading": "The stage in outline",
+   "text": "A patrol in orbit over Earth: space, the starfield backdrop, Progressive B (the song you approved for planet 1's top-down stages).\n\nAbout 4 minutes 40 seconds with its boss: 3 minutes 50 of planes in eight waves, then the boss alone. It is a proving stage for the mode, not yet one of Earth's four missions; those are assembled in Phase K.\n\nThe shape is 1943's: a stage in two halves, the air fight and then the ship. One thing 1943 does is deliberately not copied: its planes keep coming during the ship fight, and reviewers say that waters the ship fight down. Here the boss is fought alone.\n\nEach wave is built to give one form its job, so the stage asks for all three: the Fighter for single planes ahead, the Guardian for crowds, the Battloid for the heavy and the boss.",
+   "table": {
+    "columns": [
+     "Part",
+     "Time",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "Waves 1 to 3",
+      "0:00 to 1:25",
+      "Light planes; the first crowd; the red squadron"
+     ],
+     [
+      "Waves 4 to 6",
+      "1:25 to 3:00",
+      "Snipers that park; planes from behind; gunships"
+     ],
+     [
+      "Wave 7",
+      "3:00 to 3:45",
+      "The heavy: it stays, takes many hits and keeps shooting"
+     ],
+     [
+      "The boss",
+      "3:55 to about 4:40",
+      "Two guns and a core"
+     ]
+    ]
+   },
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "S2",
+   "heading": "The waves in order",
+   "text": "About 70 planes. \"Asks for\" is the form the wave is built around; any form can fly any wave.",
+   "table": {
+    "columns": [
+     "#",
+     "Time",
+     "What comes",
+     "Asks for",
+     "The idea, and where it is from"
+    ],
+    "rows": [
+     [
+      "1",
+      "0:05",
+      "Three pairs of fighters cross from the sides, one pair after another; then a V of five drops in from the top, breaks outward and climbs away",
+      "Fighter",
+      "Small planes crossing in groups; the V that breaks away (1942, from the kavros remake's source)"
+     ],
+     [
+      "2",
+      "0:35",
+      "Three columns of four fighters come down side by side across the whole width; behind them two bombers fly slowly down, each dropping a curtain of straight shots",
+      "Guardian",
+      "A crowd for the spread (your role table). Medium planes that fly slowly (1943's three sizes of plane)"
+     ],
+     [
+      "3",
+      "1:10",
+      "The red squadron: five red fighters in a line, following their leader across on a wave. Offered below as F9",
+      "Fighter",
+      "Red squadron (1942 and 1943)"
+     ],
+     [
+      "4",
+      "1:25",
+      "Three snipers slide down to spots in the top band, stop, fire aimed bursts of three, and leave after 8 seconds; two fighter pairs cross under them",
+      "Fighter or Battloid",
+      "Park-and-snipe plane; enemies that stay and keep shooting (1942; your playtest note 26)"
+     ],
+     [
+      "5",
+      "2:05",
+      "Three fighters come from behind: an arrow blinks at the bottom edge under each for a second first; they climb past and each fires once from above you. Offered below as F10. Then a V of five from the top",
+      "Fighter",
+      "Attacks from behind, with a warning (1942; 1943 sends planes from every side)"
+     ],
+     [
+      "6",
+      "2:30",
+      "Two gunships dive in on a diagonal, level out and cross slowly, firing aimed pairs; a column of fighters with each. If you take F33, the fighters here are the gold ones",
+      "Guardian",
+      "The mid-weight gunship (kavros 1942)"
+     ],
+     [
+      "7",
+      "3:00",
+      "The heavy comes down into the top band with four fighters as escort. It stays 20 seconds, firing a five-shot fan, then a curtain, in turn. If it is not destroyed it leaves (it is traffic, not a boss)",
+      "Battloid",
+      "The heavy that lingers (kavros 1942; 1943's large plane that fires a fan; your note 26)"
+     ],
+     [
+      "-",
+      "3:45",
+      "Ten quiet seconds",
+      "",
+      "A breath before the boss"
+     ],
+     [
+      "Boss",
+      "3:55",
+      "See S4",
+      "Battloid",
+      ""
+     ]
+    ]
+   },
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "S3",
+   "heading": "The enemies",
+   "text": "All machines, and all types the browser game had on Earth. The pictures are the browser game's, here only so you can tell which is which: they are placeholders, and the real ones come to you on an art page made by the Blender route.\n\nEvery plane carries a fixed number of shots (a fire budget, from the kavros 1942 source), so a player who only dodges is not buried.",
+   "images": [
+    {
+     "path": "../../../assets/placeholder/enemies/fighter_top_0.png",
+     "caption": "Fighter (placeholder)"
+    },
+    {
+     "path": "../../../assets/placeholder/enemies/bomber_top_0.png",
+     "caption": "Bomber (placeholder)"
+    },
+    {
+     "path": "../../../assets/placeholder/enemies/sniper_top_0.png",
+     "caption": "Sniper (placeholder)"
+    },
+    {
+     "path": "../../../assets/placeholder/enemies/gunship_top_0.png",
+     "caption": "Gunship (placeholder)"
+    },
+    {
+     "path": "../../../assets/placeholder/enemies/heavy_top_0.png",
+     "caption": "Heavy (placeholder)"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "S3b",
+   "heading": "The enemies' numbers",
+   "table": {
+    "columns": [
+     "Enemy",
+     "Weight",
+     "Hit points",
+     "How it flies",
+     "What it fires",
+     "Shots carried"
+    ],
+    "rows": [
+     [
+      "Fighter",
+      "Light",
+      "4 (two twin-cannon bolts)",
+      "Fast: crosses, dives in a V, climbs from behind",
+      "One aimed shot",
+      "3"
+     ],
+     [
+      "Bomber",
+      "Medium",
+      "12",
+      "Slowly, straight down",
+      "A curtain: three straight shots side by side",
+      "9"
+     ],
+     [
+      "Sniper",
+      "Medium",
+      "10",
+      "Slides in, parks, leaves",
+      "Aimed bursts of three",
+      "9"
+     ],
+     [
+      "Gunship",
+      "Medium",
+      "16",
+      "Dives in on a diagonal, levels out, crosses",
+      "Aimed pairs",
+      "8"
+     ],
+     [
+      "Heavy",
+      "Heavy",
+      "48 (six laser bolts)",
+      "Comes into the top band and stays 20 seconds",
+      "A five-shot fan, then a curtain of five, in turn",
+      "No limit while it stays"
+     ]
+    ]
+   },
+   "text": "Two kinds of enemy bullet, told apart by color (the idea is from Typhoon Force, and you kept it in the browser game): aimed shots, which fly at where you were when they were fired, and straight shots, which fly down the screen. The sign-off needs an enemy for each kind the stage uses, and the stage has several for each.",
+   "choices": [
+    "Two kinds: aimed and straight",
+    "Add a third kind for the heavy: a shell that bursts into three",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "S4",
+   "heading": "The simple boss: two guns and a core",
+   "text": "A picket frigate: a small warship, the first thing guarding the way to Earth's real battleship (which has its own plan in Phase I). It comes down from the top, stops in the top third of the screen and slides slowly from side to side, so its guns cannot simply be lined up (1943's ships do the same). You fly over it; it does not ram. Its name is shown as it arrives.\n\nProposed name: METHYL PICKET. The science behind the name: DNA methyltransferases are the enzymes that add methyl groups to DNA, and methyl marks on a gene's promoter are associated with that gene being switched off. A picket that keeps things shut. The name is your call.\n\nIts guns fire by a fixed program off the boss's own clock, never a random wait, so the fight can be learned (your rule; the programs are the browser game's turret programs). The second gun runs the same program a little later, so the two fire in a ripple.\n\nThe core cannot be hurt while a gun still stands: shots that reach it stop with a dull spark, and the bomb does nothing to it. When both guns are down it opens (a weak point that opens, from Darius Twin, which you kept). It never escapes: it stays until it is destroyed or you are. When the last part goes, every bullet on screen is cleared and the ship breaks up over two seconds.\n\nWhat I could not find in writing about 1943 is how its turrets fire; so nothing here claims to copy them.",
+   "table": {
+    "columns": [
+     "Part",
+     "Hit points",
+     "Its program",
+     "Points"
+    ],
+    "rows": [
+     [
+      "Left gun",
+      "60",
+      "Every 5 seconds: an aimed pair; 2 seconds later a fixed fan of five straight down",
+      "500"
+     ],
+     [
+      "Right gun",
+      "60",
+      "The same, an eighth of a second later",
+      "500"
+     ],
+     [
+      "Core",
+      "160 (protected until both guns are down)",
+      "Every 3.7 seconds: a ring of eight, each ring turned a step from the last",
+      "3000"
+     ]
+    ]
+   },
+   "choices": [
+    "Approve",
+    "Approve with another name (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "F9",
+   "heading": "Offered: the red squadron (F9)",
+   "text": "Wave 3: five red fighters in a line. Shoot down all five and the squadron pays 1,000 points with SQUADRON BONUS on screen. Miss one and it pays nothing extra.\n\nIn 1942 and 1943 the red formation drops a power-up, and in the browser game it dropped a shield cell. Here it pays points only, because nothing is earned in flight. Whether points should ever buy anything is a Phase L question.",
+   "choices": [
+    "Take it",
+    "Leave it out",
+    "Change it (see my note)"
+   ]
+  },
+  {
+   "id": "F10",
+   "heading": "Offered: attacks from behind, with edge warnings (F10)",
+   "text": "Wave 5: three fighters enter from the bottom edge. For 50 ticks before each, an arrow blinks at the bottom edge where it will come in. They climb past you and fire once from above. Without this, every threat in the stage comes from the top and the sides.",
+   "choices": [
+    "Take it",
+    "Leave it out",
+    "Change it (see my note)"
+   ]
+  },
+  {
+   "id": "F33",
+   "heading": "Offered: acetylated enemies (F33)",
+   "text": "A gold variant of the fighter, in wave 6 only: it flies half again as fast, carries five shots in place of three and fires them sooner. It has the same hit points and pays double points. It is the theme's first enemy variant.\n\nThe science: acetyl groups on histones loosen the packing of DNA and are associated with genes being active. An acetylated machine is a more active one. The gold look would come to you on the enemy art page.",
+   "choices": [
+    "Take it",
+    "Leave it out",
+    "Change it (see my note)"
+   ]
+  },
+  {
+   "id": "F12",
+   "heading": "Offered: shot-down percent on the CLEAR panel (F12)",
+   "text": "The CLEAR panel shows SHOT DOWN 87%: planes destroyed out of planes that came (the boss's parts are not counted). It pays nothing; what it might pay waits for Phase L. From 1942, and 1943 scores a ship by percent destroyed. 1943 also makes you fly the ship again under 70 percent; that is not taken, since your bosses never escape and nothing here is gated on a percent.",
+   "choices": [
+    "Take it",
+    "Leave it out",
+    "Change it (see my note)"
+   ]
+  },
+  {
+   "id": "F14",
+   "heading": "Offered: feel (F14)",
+   "text": "Three small things from the browser game, each of which you kept there. Take all, none, or say which in the note.\n\n1. Screen shake by distance: the field (not the HUD) shakes up to 3 pixels when something big blows up, less the further it is from the ship. A SHAKE ON / OFF line on the PAUSE panel.\n\n2. A near-miss sound: a whoosh, once a plane, when a plane passes just beside the ship without hitting it. The sound itself would come to you on the sound page.\n\n3. Readable invulnerability: after a hit the ship blinks slowly for the first two thirds of its safe time and fast for the last third, so you can see it running out. (The browser game drew the ship see-through first; partly transparent pixels are against the look's rules, so it is two blink speeds here.)",
+   "choices": [
+    "Take all three",
+    "Take some (see my note)",
+    "Leave them out"
+   ]
+  }
+ ]
+}

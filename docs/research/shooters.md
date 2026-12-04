@@ -21,12 +21,20 @@ restart has it. Where each idea stands in the restart is in `docs/roadmap.md`.
   [SUPERCRUISE](https://github.com/Awcmon/SUPERCRUISE) (C++),
   [Astral Shooter](https://github.com/ThatOneGuy2664/Astral-Shooter) (Phaser).
 - **Reviews and wikis:** Gley Lancer, Batsugun, Steel Empire, Zanac, Super Aleste, Arrow Flash, DoDonPachi.
+- **1943 (researched 2026-12-04):** read in full: [Wikipedia](https://en.wikipedia.org/wiki/1943:_The_Battle_of_Midway),
+  [arcade-history](https://www.arcade-history.com/game/7/1943-midway-kaisen),
+  [Hardcore Gaming 101](https://www.hardcoregaming101.net/1943-the-battle-of-midway/amp/),
+  [The Game Hoard](https://thegamehoard.com/2026/02/26/1943-the-battle-of-midway-arcade/), HonestGamers
+  ([arcade](https://www.honestgamers.com/5000/arcade/1943-the-battle-of-midway/review.html),
+  [NES](http://www.honestgamers.com/6997/nes/1943-the-battle-of-midway/review.html)),
+  [Retro Arcade Memories](https://retroarcadememories.wordpress.com/arcade-games-reviews/1943-the-battle-of-midway/).
+  Through search extracts only (the sites refuse automated readers): StrategyWiki's Gameplay, Items and
+  Walkthrough pages, the Shmups Wiki page.
 
 ## Not yet researched
 
 | Game | Needed for | When |
 |---|---|---|
-| 1943 | Top-down mode, the battleship boss | Before Phase F's plan |
 | Gyruss | Ring mode | Before Phase H's plan |
 | Afterburner | Behind-the-ship mode | Before Phase H's plan |
 
@@ -55,6 +63,37 @@ restart has it. Where each idea stands in the restart is in `docs/roadmap.md`.
 | Gun heat | SUPERCRUISE | Shots add heat, heat bleeds off, the gun locks at the top | Not built (left out of M4) |
 | Readable timers for specials | Typhoon Force, Astral Shooter | A lasting effect blinks before it runs out | Not interviewed |
 | Mission cards | SUPERCRUISE | A typed title card at takeoff (place, time, mission); a card with kills and time on failure | Not interviewed |
+
+### 1943: The Battle of Midway (arcade 1987; NES 1988; 1943 Kai 1988)
+
+The model for the top-down stage and, in Phase I, the battleship. Every row is from the sources above. **Not
+found in any text source, and so not claimed here:** how a ship's turrets fire (aimed or spread, how often),
+whether the screen scrolls along the hull or holds, how the dive looks, and where the arcade HUD puts score, weapon
+time and the boss's percent. Those need a longplay watched by the owner or a later session; the stage plan takes
+its turret programs from the browser game and the catalog's "readable turret programs" instead.
+
+| Idea | What it is | For us |
+|---|---|---|
+| A stage in two halves | An air half against planes (about a minute and a half on the NES), then a dive to the fleet: one to six escort ships, then the capital ship. Sixteen stages, about 3 to 4 minutes each; eleven end at a ship, five at a big bomber or bomber squadron | The shape of a boss mission: the fight toward the boss, then the boss, in one mode. Escorts are a Phase I question |
+| The target is seen before the dive | Small ships show far below during the air half; one can be shot just before the dive for a bonus | The boss can be shown before it can be fought (the browser game's zoom-in did this) |
+| Three sizes of plane | Small planes fly in all directions; medium planes fly slowly; large planes take many hits, and one kind fires a fan while another launches two fighters | The same three weight classes as the 1942 rows; "large plane that launches fighters" is new |
+| Planes from every side | Planes enter from several directions, some from behind | With the edge warning the owner kept |
+| Red formations are the only drops | A whole red formation destroyed drops a pickup; shooting the pickup cycles what it is | **Not taken:** nothing is earned in flight. The red squadron can still pay points |
+| A ship is parts | Side guns, flak, launch bays and bridge guns are destroyed one by one; some ships slide left and right so kills cannot be lined up | The boss format: a parent with child targets; a boss that moves across |
+| The bridge is the last piece | At 100 percent the bridge bursts into four pieces that can be shot for points | The core as the finishing part. Shootable wreckage is a Phase I offer |
+| Engines as the weak points | The heavy bomber Ayako is destroyed by shooting its engines | A boss whose parts are not all guns |
+| Destruction percent with a pass mark | 70 percent of the targets must be destroyed; under it, the boss half is flown again, and a second failure lets the player through. The clear bonus pays by percent | **Changed:** the owner's rule is that bosses never escape, so there is no pass mark; the percent survives as shot-down percent on the CLEAR panel |
+| Planes keep coming over the ship | Traffic continues during the ship fight | **A known weak spot:** reviewers say it dilutes the ship fight. Keep the boss fight to the boss, or to a few launched planes |
+| One bar is life, fuel and special | Energy drains with time, drops a lot on a hit (more for bigger things), and pays for the special (8 for lightning or tsunami, 4 for the bullet-clearing cyclone); a special cannot kill the player | **Not taken:** shields and two bombs are the owner's. Worth knowing: the bullet-clearing special is the cheap one |
+| Weapons on one timer | Shotgun (short, wide, stops bullets), 3-way, auto, super shell, laser; about 20 seconds a pickup, 64 at most, then back to the machine gun | **Not taken** (nothing earned in flight). The shotgun and 3-way are already the Battloid's and Guardian's |
+| The loop and side fighters | A dodge that makes the plane untouchable; two wingmen lost to a few hits | Dropped in the browser game (M4) and kept as a module there (M2); no change |
+| NES: permanent stats | Five stats raised with points found in stages | **Not taken:** against "nothing is earned in flight" |
+
+**What reviewers say.** Praise: a bar instead of one-hit deaths "supports risky, desperate play"; the boss kill
+requirement makes the player attack and not only dodge; ships that "explode in stages" and "have patterns that must
+be read" are the highlight. Criticism: too long and repetitive (ships look alike, stages repeat from the seventh;
+1943 Kai was cut to ten); late stages fill the screen with too little room; too many planes during ship fights;
+the base fire rate needs mashing on the NES (every gun of ours fires held).
 
 ### Side-view stages (U.N. Squadron, Carrier Air Wing)
 
