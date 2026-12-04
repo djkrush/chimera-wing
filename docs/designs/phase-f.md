@@ -211,3 +211,14 @@ Nothing in the design's technical plan is changed.
 list; 6. the tools of section 8; 7. the sound page (O9) and art page 1 (the ship). **After his answer:** 8. the
 stage's formats of section 2, the stage and its boss; 9. art pages 2 and 3; 10. recordings, the bot test, the
 budget run; 11. the build, the "what to try" list, the sign-off page; 12. his outcome recorded.
+
+## 14. After the owner's first answers (2026-12-04)
+
+- The stage's plan was sent back to be revised from the 1943 research; the revised page is the plan of record
+  (`tools/review/pages/phase-f-stage-plan.json`, card R lists the changes). If he takes N2, section 2 gains one
+  more format item: a timeline entry's `launch` (`{spawn, count, every, limit}`), planes started from a living
+  plane's position, refused like any spawn when the pool is full. If he takes N1, the pass far below is drawing
+  only. The long hull is drawing only as well: the boss format of section 3 does not change (`enter` already
+  brings it in from the top).
+- The ship's art is approved and installed with four in-between frames a change (tech-design F17, F18).
+- The helix wave, shotgun and plate sounds are chosen and installed. The vulcan's is on its second round.

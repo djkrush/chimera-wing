@@ -3,10 +3,10 @@
 A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for Windows. You fly the CHIMERA
 (Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
 
-The game is being rebuilt in Godot. What runs today (Phase D) is a proving stage, not a level: the CHIMERA
-Fighter flies and fires its twin cannon at one kind of enemy, on placeholder art, with stand-in blocks for shots
-and explosions. Controls: arrow keys or D-pad to move, Z or the pad's B to fire, Enter or Start to pause; C or Select (change
-form) and X or the pad's A (special) do nothing until Phase E. The plan and what is waiting on you are in `docs/roadmap.md`.
+The game is being rebuilt in Godot. What runs today (Phase F, in progress) is a stage list of proving stages, not
+yet a level: the CHIMERA in its three forms, in the art you approved, with two guns a form, the bomb and the armor
+plate, against placeholder enemies and a test boss drawn as blocks. Controls: arrow keys or D-pad to move, Z or the
+pad's B to fire, X or the pad's A for the special, C or Select to change form, Enter or Start to pause. The plan and what is waiting on you are in `docs/roadmap.md`.
 
 The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is
 `legacy/README.md`.
@@ -91,7 +91,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/audio/hifi.py` | The clean instruments for the new music: recordings of real drums, pianos and mallets from a public-domain library (downloaded once to `tools\out\vcsl\`) and undistorted synth basses, leads and pads. Run it to list them and whether you approved each; `--audition` writes the page on which you approve instruments; `--keep` copies the approved recordings into `tools\audio\samples\`. Claude | `python tools\audio\hifi.py` |
 | `tools/audio/engine.py` | The sound tool's voice, echo, filter and compressor (no command of its own). Claude | |
 | `tools/audio/legacy_capture.py` | Captures the browser game's own sound in a hidden Chrome, with no speakers involved, and measures the sound tool against it. Claude | `python tools\audio\legacy_capture.py`, then `python tools\audio\legacy_capture.py --compare` |
-| `tools/review/build_audio_page.py` | Builds an approval page of sounds: renders each song and effect named in a description, then builds the page. Claude publishes it and sends you the link | `python tools\review\build_audio_page.py <description.json>` |
+| `tools/review/build_audio_page.py` | Builds an approval page of sounds: renders each song and effect named in a description, then builds the page. A gun's sound can be played as a burst, the way the game plays it. Claude publishes it and sends you the link | `python tools\review\build_audio_page.py <description.json>` |
 
 ## Folders
 
@@ -99,7 +99,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 |---|---|
 | `legacy\` | The browser game, unchanged |
 | `docs\` | The design, roadmap, decisions, rules, research |
-| `assets\` | What the game loads: `audio\` (the sounds you chose), `font\` (the font you approved) and `placeholder\` (the browser game's art, standing in until you approve or replace each picture) |
+| `assets\` | What the game loads: `audio\` (the sounds you chose), `font\` (the font you approved), `ships\` (the CHIMERA you approved, made by `tools/art/blender_ship.py --out assets/ships`) and `placeholder\` (the browser game's art, standing in until you approve or replace each picture) |
 | `scenes\`, `scripts\`, `data\` | The Godot game. `scripts\sim\` is the play itself, with no drawing in it; `data\ship\`, `data\enemies\` and `data\stages\` are the numbers it plays by. `data\audio\` holds the songs and sound effects as note data, which the sound tool turns into audio |
 | `test\` | Tests: `unit`, `integration`, `replays`, `bots` (Godot) and `tools` (Python) |
 | `tools\` | The tools above; `tools\out\` is their output and is not in git |

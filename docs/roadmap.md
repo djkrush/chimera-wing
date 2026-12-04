@@ -43,15 +43,16 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Owed to him, small:** a sound page for the three second guns (each borrows its form's first gun's sound) and
   for the armor plate breaking (it plays the hit sound). Nothing else in Phase E waits on him.
 - **Phase F, the top-down mode, is in progress** (2026-12-04; plan `docs/designs/phase-f.md`). 1943 is researched
-  (`docs/research/shooters.md`). **Waiting on the owner: the stage's plan page**, "Chimera Wing: the top-down
-  stage's plan" (https://claude.ai/artifact/4Nwjy8P5BeKVdqPFQwuQT2): the waves, the enemies, the boss, and the
-  offers F9, F10, F33, F12, F14. **The stage is not built until he answers.**
-- **Also with him, to answer when he likes:** the sounds owed (O9), "Chimera Wing: the sounds of the second guns
-  and the armor plate" (https://claude.ai/artifact/RuKvuaWgeLeuSMEZ2AM3Ly), two takes each in `data/audio/sfx.json`
-  (`vulcanA/B`, `helixA/B`, `shotgunA/B`, `plateA/B`); and the ship's art, "Chimera Wing: the CHIMERA by the
-  Blender route" (https://claude.ai/artifact/HcgMxUfMNyGSBuHz53k8P7): second take 2026-12-04 after his
-  references (swing wings, a Battloid seen from behind built of the same parts), shown moving and judged as one
-  package (`tools/art/blender_ship.py`, `tools/art/ship_anim.py`, output in `tools/out/art/ship/`, nothing installed).
+  twice over (`docs/research/shooters.md`: the written sources, and the board from fpga_1943). **Waiting on the
+  owner: the stage's plan page, revised at his word after the 1943 research**
+  (https://claude.ai/artifact/4Nwjy8P5BeKVdqPFQwuQT2): card R lists the changes (shorter, fewer planes, slower
+  entries from the top, a long hull, new offers N1 and N2), then the whole plan and the offers F9, F10, F33, F12,
+  F14. **The stage is not built until he answers.**
+- **Also with him:** the vulcan's sound, second round (O9; https://claude.ai/artifact/RuKvuaWgeLeuSMEZ2AM3Ly):
+  three machine-gun takes, `vulcanC/D/E` in `data/audio/sfx.json`, each played as a burst.
+- **Decided 2026-12-04 and in the game:** the CHIMERA's art (the package: three forms, banking, four in-between
+  frames a change; `assets/ships/`, approved in the registry); the sounds of the helix wave, the shotgun and the
+  plate breaking.
 - **Built while he reads** (none of it depends on his answers): the boss format and fire steps on a test boss
   (`fixture_boss`), the HUD's layout and panels with placeholder marks, the stage list with the gun and boss
   switches, frame capture, the stage shortcuts tool, the journal reader, the playtest report page and its skill,
@@ -80,7 +81,7 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O9 | Sounds for the vulcan, the helix wave, the shotgun and the armor plate breaking | A sound page | Before Phase F's sign-off |
+| O9 | The vulcan's sound (the other three were chosen 2026-12-04) | A sound page | Before Phase F's sign-off |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |

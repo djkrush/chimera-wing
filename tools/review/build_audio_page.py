@@ -6,6 +6,8 @@ description to build_page.py.
 The description is build_page.py's, except that a card may have "takes" in place of "audio":
   "takes": [ { "sfx": "shoot", "caption": "..." },                     an effect from data/audio/sfx.json
              { "sfx": "beam", "variant": 2 },                          one variant of a random-pitch effect
+             { "sfx": "vulcan", "burst": 12 },                         a gun's sound as the game plays it: 12 times,
+                                                                       0.1 s apart ("gap" seconds changes that)
              { "song": "data/audio/songs/x.json" },                    a song: one seamless loop
              { "song": "...", "once": true },                          ... or a single pass from silence, with its tail
              { "song": "...", "repeat": 2 },                           ... or the loop played through twice
@@ -36,6 +38,7 @@ import legacy_capture
 import render
 
 MP3_QUALITY = 3   # LAME's scale: about 175 kbit/s
+BURST_GAP = 0.1   # seconds: the game plays a gun's sound at most once every 6 ticks (SoundPlayer.GUN_GAP)
 LONG = 4.0        # seconds: anything longer goes on the page as MP3, shorter as WAV
 
 
@@ -64,6 +67,13 @@ def take_sound(take: dict, sfx_doc: dict | None, legacy_dir: Path) -> np.ndarray
         if sfx_doc is None or take["sfx"] not in sfx_doc["sfx"]:
             raise build_page.PageError(f"no effect named {take['sfx']} in data/audio/sfx.json")
         x = render.render_sfx(sfx_doc, take["sfx"], int(take.get("variant", 1)) - 1)
+        if take.get("burst"):       # a gun's sound as the game plays it: again and again, a fixed gap apart
+            gap = int(float(take.get("gap", BURST_GAP)) * engine.SR)
+            count = int(take["burst"])
+            out = np.zeros((2, gap * (count - 1) + x.shape[1]))
+            for i in range(count):
+                out[:, i * gap:i * gap + x.shape[1]] += x
+            x = out
     elif "song_data" in take:
         bad = render.song_problems(take["song_data"])
         if bad:

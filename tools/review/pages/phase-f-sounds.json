@@ -1,105 +1,51 @@
 {
- "title": "Chimera Wing: the sounds of the second guns and the armor plate",
- "intro": "Four sounds are still owed from Phase E. Each second gun has been borrowing its form's first gun's sound, and the Battloid's plate breaking has been playing the sound of a hit on the ship. Each card has two new takes and the sound it borrows now.\n\nI cannot hear them: each take is built from a description of the sound, on the same chip instruments as the effects you kept, and measured only for level. Say which is right, or what it should be like instead.\n\nA fast gun's sound is played at most once every 6 ticks in the game, so the vulcan's is heard ten times a second, not twenty.\n\nNothing here costs money.",
+ "title": "Chimera Wing: the vulcan's sound, second round",
+ "intro": "Your other three picks are installed in the game: the helix wave (take A), the shotgun (take B) and the plate breaking (take B).\n\nThe vulcan: you turned both takes down and said it should sound like a machine gun. Here are three, each a thump with a crack of noise in place of the electronic tick. A machine gun is its rhythm, so each is first played as the game plays it, ten times a second in a burst, and then once alone.\n\nI cannot hear them. If none is right, say what is wrong with the nearest (too soft, too slow, too thin). Nothing here costs money.",
  "cards": [
   {
    "id": "V",
-   "heading": "Fighter: the vulcan",
-   "text": "A fast stream of light rounds. A: a short high tick, lighter than the twin cannon's. B: a dry rattle, a click of noise over a low blip. Borrowed now: the twin cannon's sound.",
+   "heading": "Fighter: the vulcan as a machine gun",
+   "text": "C: a snare's crack over a kick, the middle weight. D: lighter, and two rounds in each play, so the burst runs at twenty a second, which is how fast the gun really fires. E: a deep, slower-sounding chug, a heavy gun.",
    "takes": [
     {
-     "sfx": "vulcanA",
-     "caption": "A: high tick"
+     "sfx": "vulcanC",
+     "burst": 14,
+     "caption": "C: crack and thump, as the game plays it"
     },
     {
-     "sfx": "vulcanB",
-     "caption": "B: rattle"
+     "sfx": "vulcanC",
+     "caption": "C: one play alone"
+    },
+    {
+     "sfx": "vulcanD",
+     "burst": 14,
+     "caption": "D: two light rounds a play (twenty a second), as the game plays it"
+    },
+    {
+     "sfx": "vulcanD",
+     "caption": "D: one play alone"
+    },
+    {
+     "sfx": "vulcanE",
+     "burst": 14,
+     "caption": "E: deep chug, as the game plays it"
+    },
+    {
+     "sfx": "vulcanE",
+     "caption": "E: one play alone"
     },
     {
      "sfx": "shoot",
-     "caption": "Borrowed: twin cannon"
+     "burst": 14,
+     "caption": "Borrowed now: the twin cannon's, as the game plays it"
     }
    ],
    "choices": [
-    "Take A",
-    "Take B",
-    "Keep the borrowed sound",
-    "Neither (say what it should be)"
-   ]
-  },
-  {
-   "id": "H",
-   "heading": "Guardian: the helix wave",
-   "text": "Twisting pairs of shots. A: two pure tones that cross, one rising as the other falls. B: one wavering buzz that falls. Borrowed now: the spread shot's sound.",
-   "takes": [
-    {
-     "sfx": "helixA",
-     "caption": "A: crossing tones"
-    },
-    {
-     "sfx": "helixB",
-     "caption": "B: wavering buzz"
-    },
-    {
-     "sfx": "spread",
-     "caption": "Borrowed: spread shot"
-    }
-   ],
-   "choices": [
-    "Take A",
-    "Take B",
-    "Keep the borrowed sound",
-    "Neither (say what it should be)"
-   ]
-  },
-  {
-   "id": "G",
-   "heading": "Battloid: the shotgun",
-   "text": "Eight pellets at short range. A: a sharp crack of noise over a thump. B: longer and lower, a boom under the blast. Borrowed now: the laser's sound.",
-   "takes": [
-    {
-     "sfx": "shotgunA",
-     "caption": "A: crack and thump"
-    },
-    {
-     "sfx": "shotgunB",
-     "caption": "B: low blast"
-    },
-    {
-     "sfx": "laser",
-     "caption": "Borrowed: laser"
-    }
-   ],
-   "choices": [
-    "Take A",
-    "Take B",
-    "Keep the borrowed sound",
-    "Neither (say what it should be)"
-   ]
-  },
-  {
-   "id": "P",
-   "heading": "The Battloid's armor plate breaking",
-   "text": "The plate takes a hit in place of a shield. It should not sound like losing a shield. A: a crack, then two ringing metal notes. B: a dull clunk, a hiss and one low ring. Borrowed now: the sound of a hit on the ship.",
-   "takes": [
-    {
-     "sfx": "plateA",
-     "caption": "A: crack and ring"
-    },
-    {
-     "sfx": "plateB",
-     "caption": "B: clunk and low ring"
-    },
-    {
-     "sfx": "armor",
-     "caption": "Borrowed: hit on the ship"
-    }
-   ],
-   "choices": [
-    "Take A",
-    "Take B",
-    "Keep the borrowed sound",
-    "Neither (say what it should be)"
+    "Take C",
+    "Take D",
+    "Take E",
+    "None (see my note)",
+    "Keep the borrowed sound"
    ]
   }
  ]

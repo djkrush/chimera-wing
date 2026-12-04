@@ -47,6 +47,18 @@
    "use": "Battloid laser (the owner, 2026-12-03)"
   },
   {
+   "sfx": "helix",
+   "use": "Guardian helix wave (take A, crossing tones; the owner, 2026-12-04)"
+  },
+  {
+   "sfx": "shotgun",
+   "use": "Battloid shotgun (take B, low blast; the owner, 2026-12-04)"
+  },
+  {
+   "sfx": "plate",
+   "use": "The Battloid's armor plate breaks (take B; the owner, 2026-12-04)"
+  },
+  {
    "sfx": "hit",
    "use": "A shot hits an enemy (the owner, 2026-12-03)"
   },

@@ -109,3 +109,20 @@ func test_a_change_of_form_closes_the_old_picture_and_opens_the_new() -> void:
 	assert_eq(StageView.morph_step(6, "fighter", "guardian"), ["guardian", 0.0], "the turn: a line")
 	assert_eq(StageView.morph_step(3, "fighter", "guardian"), ["guardian", 0.5])
 	assert_eq(StageView.morph_step(1, "fighter", "guardian")[0], "guardian")
+
+
+func test_a_change_with_in_between_frames_holds_each_the_same_number_of_ticks() -> void:
+	var seen: Array[int] = []
+	for left: int in range(StageView.MORPH_TICKS, 0, -1):
+		seen.append(StageView.morph_frame(left, 4))
+	assert_eq(seen, [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3] as Array[int])
+
+
+func test_every_change_of_form_in_the_map_has_its_frames() -> void:
+	var ship: Dictionary = AssetMap.read()["ship"]["chimera"]
+	var forms: Array[String] = ["fighter", "guardian", "battloid"]
+	for i: int in forms.size():
+		var frames: Array = ship[forms[i]]["top_down"]["change_to"][forms[(i + 1) % 3]]
+		assert_eq(frames.size(), 4, forms[i])
+		for path: String in frames:
+			assert_true(ResourceLoader.exists("res://" + path), path)

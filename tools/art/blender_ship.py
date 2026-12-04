@@ -305,6 +305,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=root / "tools/out/art/ship")
     ap.add_argument("--keep-renders", action="store_true", help="keep the large renders in <out>/renders/")
     a = ap.parse_args(argv)
+    a.out = a.out.resolve()        # Blender reads a relative path from its own folder
     try:
         blender = blender_find.find()
     except blender_find.BlenderNotFound as e:

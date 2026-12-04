@@ -47,6 +47,8 @@ var _sparks: Array[Vector3] = []
 var _dull: Array[Vector3] = []
 var _flash: int = 0
 ## The change of form being shown: ticks left, and the form it started from.
+## The in-between frames of each change that has them, by "<from>><to>".
+var _change: Dictionary = {}
 var _morph: int = 0
 var _morph_from: String = ""
 var _form: String = ""
@@ -63,6 +65,9 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 		var pictures: Dictionary = AssetMap.ship(map, sim.ship.hull, form, mode)
 		_ship[form] = {"level": _texture(pictures.get("level", "")), "left": _textures(pictures.get("bank_left", [])),
 				"right": _textures(pictures.get("bank_right", []))}
+		var change: Dictionary = pictures.get("change_to", {})
+		for to: String in change:
+			_change[form + ">" + to] = _textures(change[to])
 	for entry: Dictionary in (sim.data.stage.get("timeline", []) as Array):
 		var type: String = entry.get("spawn", "")
 		if not _enemy.has(type):
@@ -152,13 +157,18 @@ func _special_now() -> bool:
 	return false
 
 
-## How wide the ship is drawn while a change of form shows, as a share of its width, and of which form: the old
-## picture closes to a line, then the new one opens.
+## For a change that has no in-between frames: how wide the ship is drawn, as a share of its width, and of which
+## form. The old picture closes to a line, then the new one opens.
 static func morph_step(left: int, from: String, to: String) -> Array:
 	var half: int = MORPH_TICKS / 2
 	if left > half:
 		return [from, float(left - half) / half]
 	return [to, 1.0 - float(left) / half]
+
+
+## Which in-between frame shows with `left` ticks of the change to go: each frame is held the same number of ticks.
+static func morph_frame(left: int, frames: int) -> int:
+	return clampi((MORPH_TICKS - left) * frames / MORPH_TICKS, 0, frames - 1)
 
 
 func _draw() -> void:
@@ -203,7 +213,10 @@ func _draw() -> void:
 		var size: int = 1 + int(spark.z) / 2
 		draw_rect(Rect2(spark.x - size, spark.y - size, size * 2, size * 2), SPARK, spark.z > 2)
 	if sim.ship.alive and (sim.ship.invulnerable == 0 or (sim.tick / 2) % 2 == 0):
-		if _morph > 0:
+		var between: Array[Texture2D] = _change.get(_morph_from + ">" + sim.ship.form, [] as Array[Texture2D])
+		if _morph > 0 and not between.is_empty():
+			_sprite(between[morph_frame(_morph, between.size())], project(sim.ship.x, sim.ship.y), false)
+		elif _morph > 0:
 			var step: Array = morph_step(_morph, _morph_from, sim.ship.form)
 			_sprite((_ship.get(step[0], {}) as Dictionary).get("level") as Texture2D, project(sim.ship.x, sim.ship.y), false, step[1])
 		else:

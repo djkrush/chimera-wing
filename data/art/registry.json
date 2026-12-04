@@ -61,6 +61,10 @@
    "status": "approved",
    "note": "An enemy is destroyed (the owner, 2026-12-03)"
   },
+  "assets/audio/sfx/helix.wav": {
+   "status": "approved",
+   "note": "Guardian helix wave (take A, crossing tones; the owner, 2026-12-04)"
+  },
   "assets/audio/sfx/hit.wav": {
    "status": "approved",
    "note": "A shot hits an enemy (the owner, 2026-12-03)"
@@ -73,6 +77,10 @@
    "status": "approved",
    "note": "Menu: move (the owner, 2026-12-03)"
   },
+  "assets/audio/sfx/plate.wav": {
+   "status": "approved",
+   "note": "The Battloid's armor plate breaks (take B; the owner, 2026-12-04)"
+  },
   "assets/audio/sfx/select.wav": {
    "status": "approved",
    "note": "Menu: choose (the owner, 2026-12-03)"
@@ -80,6 +88,10 @@
   "assets/audio/sfx/shoot.wav": {
    "status": "approved",
    "note": "Fighter twin cannon (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/shotgun.wav": {
+   "status": "approved",
+   "note": "Battloid shotgun (take B, low blast; the owner, 2026-12-04)"
   },
   "assets/audio/sfx/spread.wav": {
    "status": "approved",
@@ -284,6 +296,114 @@
   "assets/placeholder/ships/chimera_guardian_top_bank_r2.png": {
    "status": "placeholder",
    "note": "CHIMERA Guardian banking right, full (the browser game's sprite)"
+  },
+  "assets/ships/chimera_battloid_top.png": {
+   "status": "approved",
+   "note": "CHIMERA Battloid from above (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_battloid_top_bank_l1.png": {
+   "status": "approved",
+   "note": "CHIMERA Battloid from above, banking left, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_battloid_top_bank_l2.png": {
+   "status": "approved",
+   "note": "CHIMERA Battloid from above, banking left, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_battloid_top_bank_r1.png": {
+   "status": "approved",
+   "note": "CHIMERA Battloid from above, banking right, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_battloid_top_bank_r2.png": {
+   "status": "approved",
+   "note": "CHIMERA Battloid from above, banking right, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_fighter_top.png": {
+   "status": "approved",
+   "note": "CHIMERA Fighter from above (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_fighter_top_bank_l1.png": {
+   "status": "approved",
+   "note": "CHIMERA Fighter from above, banking left, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_fighter_top_bank_l2.png": {
+   "status": "approved",
+   "note": "CHIMERA Fighter from above, banking left, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_fighter_top_bank_r1.png": {
+   "status": "approved",
+   "note": "CHIMERA Fighter from above, banking right, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_fighter_top_bank_r2.png": {
+   "status": "approved",
+   "note": "CHIMERA Fighter from above, banking right, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_guardian_top.png": {
+   "status": "approved",
+   "note": "CHIMERA Guardian from above (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_guardian_top_bank_l1.png": {
+   "status": "approved",
+   "note": "CHIMERA Guardian from above, banking left, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_guardian_top_bank_l2.png": {
+   "status": "approved",
+   "note": "CHIMERA Guardian from above, banking left, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_guardian_top_bank_r1.png": {
+   "status": "approved",
+   "note": "CHIMERA Guardian from above, banking right, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_guardian_top_bank_r2.png": {
+   "status": "approved",
+   "note": "CHIMERA Guardian from above, banking right, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_battloid_fighter_1.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 1 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_battloid_fighter_2.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 2 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_battloid_fighter_3.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 3 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_battloid_fighter_4.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 4 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_fighter_guardian_1.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Fighter to Guardian, frame 1 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_fighter_guardian_2.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Fighter to Guardian, frame 2 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_fighter_guardian_3.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Fighter to Guardian, frame 3 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_fighter_guardian_4.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Fighter to Guardian, frame 4 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_guardian_battloid_1.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 1 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_guardian_battloid_2.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 2 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_guardian_battloid_3.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 3 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+  },
+  "assets/ships/chimera_morph_guardian_battloid_4.png": {
+   "status": "approved",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 4 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
   }
  }
 }

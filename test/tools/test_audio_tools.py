@@ -120,6 +120,14 @@ class AudioPage(unittest.TestCase):
                     build_audio_page.expand({"title": "T", "cards": [{"id": "A", "heading": "h", "takes": [take]}]},
                                             Path(tmp) / "media", Path(tmp))
 
+    def test_a_burst_plays_a_guns_sound_again_and_again_a_tenth_of_a_second_apart(self) -> None:
+        doc = build_audio_page.render.load_sfx()
+        one = build_audio_page.take_sound({"sfx": "shoot"}, doc, Path("none"))
+        many = build_audio_page.take_sound({"sfx": "shoot", "burst": 5}, doc, Path("none"))
+        gap = int(build_audio_page.BURST_GAP * build_audio_page.engine.SR)
+        self.assertEqual(many.shape[1], one.shape[1] + 4 * gap)
+        self.assertGreater(float(abs(many[:, 4 * gap:]).max()), 0.0)
+
     def test_cut_fades_to_nothing(self) -> None:
         x = build_audio_page.cut(np.ones((2, engine.SR * 5)), 3)
         self.assertEqual(x.shape[1], engine.SR * 3)

@@ -733,3 +733,32 @@ three-form fighter (kept on his machine, not in the repository):
   same machine transformed.
 - Claude's reading, his to correct: the Battloid is now seen from above and behind like the other two, so the
   Fighter's back plate, fins, wings and legs stay in sight and become its backpack, folded wings and legs.
+
+## 2026-12-04: the CHIMERA approved as a package; three sounds chosen; the stage plan sent back
+
+His answers from the three pages, pasted into chat:
+
+> Chimera Wing: the CHIMERA by the Blender route, second take
+> A1: Approve the package
+>
+> Revise "Chimera Wing: the top-down stage's plan" based on the 1943 research.
+>
+> Chimera Wing: the sounds of the second guns and the armor plate
+> V: Neither (say what it should be) | It should sound like a machine gun
+> H: Take A
+> G: Take B
+> P: Take B
+
+- **The CHIMERA's art: approved**, the whole package of the second take: Fighter with wings swept back, Guardian
+  with them swung forward, Battloid seen from above and behind, banking frames, and four in-between frames for
+  each change of form. Installed in `assets/ships/` and marked approved. Provisional, like every approval, until
+  the mode is played inside a real Earth mission.
+- **Helix wave: take A** (two crossing tones). **Shotgun: take B** (the low blast). **Armor plate breaking: take
+  B.** Installed as `helix`, `shotgun`, `plate`; the takes not chosen are removed from `data/audio/sfx.json`.
+- **Vulcan: neither take;** "It should sound like a machine gun". Round 2 is three takes of a thump with a crack
+  of noise, each played as a burst the way the game plays it.
+- **The stage's plan: revise, from the 1943 research** (round 1). He answered none of its cards. Claude's
+  reading of what the research changes, all his to accept or not on the revised page: a shorter stage (about
+  3:50), fewer planes, slower entries from the top because our screen is 1943's on its side, the boss as a long
+  hull that comes apart in stages with the bridge last, and two new offers (N1: the boss seen far below before
+  it is fought; N2: the heavy launches fighters).

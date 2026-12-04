@@ -1,11 +1,60 @@
 {
- "title": "Chimera Wing: the top-down stage's plan",
- "intro": "Phase F builds the first real stage: top-down, in the manner of 1942 and 1943, with the HUD and a simple boss. This page is its plan, and the plan is your call. Nothing on it is built yet, nothing costs money, and no picture or sound is picked here: the ship, the enemies, the boss, the effects and the sounds each come to you on their own pages.\n\nYour rules are kept throughout: nothing is earned in flight; D-pad, B, A, Select and Start only; no ground targets; every enemy is a machine; boss guns fire by fixed programs; bosses never escape; the science is real.\n\nTimes are from the start of the stage. Hit points are on the scale where the Fighter's twin cannon does 2 a bolt and the plain enemy fighter has 4. Every number is a starting number, tuned by your play.\n\nWhile you read I am building what does not depend on your answers: the boss format on a test boss, the HUD's layout, the stage list with the gun switches, and the tools. The phase plan is docs/designs/phase-f.md; what I learned about 1943 is in docs/research/shooters.md.",
+ "title": "Chimera Wing: the top-down stage's plan, revised after the 1943 research",
+ "intro": "You asked for the plan to be revised from the 1943 research. That research is now two things: what is written about the game, and the arcade board itself from the Verilog copy you linked (it shows what the machine could draw; the waves and the ships' gun patterns are in ROMs it does not include). The first card lists every change and why. The cards after it are the whole plan as it now stands, so this page replaces the first one.\n\nNothing on it is built yet and nothing costs money. Your rules are kept throughout: nothing is earned in flight; D-pad, B, A, Select and Start only; no ground targets; every enemy is a machine; boss guns fire by fixed programs; bosses never escape; the science is real.\n\nTimes are from the start of the stage. Hit points are on the scale where the Fighter's twin cannon does 2 a bolt and the plain enemy fighter has 4. Every number is a starting number, tuned by your play.",
  "cards": [
+  {
+   "id": "R",
+   "heading": "What changed, and what in 1943 it comes from",
+   "text": "Six changes. The two that add something new to the stage are also offered on their own cards (N1 and N2), so you can take or leave each.\n\nStill not known, and not claimed: how 1943's turrets fire. The boss's programs stay the browser game's.",
+   "table": {
+    "columns": [
+     "What 1943 does",
+     "Source",
+     "The change"
+    ],
+    "rows": [
+     [
+      "Stages run 3 to 4 minutes, with a short air half; reviewers still call the game too long and repetitive",
+      "Written",
+      "The stage is cut from about 4:40 to about 3:50. The same seven waves, closer together; the ten quiet seconds before the boss are now five"
+     ],
+     [
+      "Its crowding comes from few, large things: the board draws 128 small sprites, and a big plane or a ship's gun uses several",
+      "The board",
+      "About 64 planes in place of 70: fewer fighters beside the snipers and the gunships, so the medium planes carry more of the fight"
+     ],
+     [
+      "Its screen is upright, 224 wide by 256 tall. Ours is the same picture on its side, 256 by 224",
+      "The board",
+      "A plane entering at the top has 32 fewer pixels to cross before it reaches you. Planes from the top now enter slower and speed up; crowds are spread across the extra width"
+     ],
+     [
+      "The fleet is seen far below during the air half, before the dive to it",
+      "Written",
+      "N1: the picket is seen passing far below in wave 4, long before it is fought"
+     ],
+     [
+      "One kind of large plane launches two fighters",
+      "Written",
+      "N2: the heavy launches its escort, two fighters at a time, in place of arriving with them"
+     ],
+     [
+      "A warship is a long hull with guns on it, destroyed one by one; ships that 'explode in stages' are what reviewers praise most. On the board the hull is almost certainly scenery in a scrolling layer with the guns as separate objects (my inference from the board, not proof)",
+      "Written, and the board",
+      "The picket is a long hull, and you arrive along it: it comes down bow first until its guns and bridge are on screen. A destroyed gun stays as a burning wreck on the hull. The core is now the bridge, 1943's last piece"
+     ]
+    ]
+   },
+   "choices": [
+    "Approve the changes",
+    "Revise (see my note)",
+    "Go back to the first plan"
+   ]
+  },
   {
    "id": "S1",
    "heading": "The stage in outline",
-   "text": "A patrol in orbit over Earth: space, the starfield backdrop, Progressive B (the song you approved for planet 1's top-down stages).\n\nAbout 4 minutes 40 seconds with its boss: 3 minutes 50 of planes in eight waves, then the boss alone. It is a proving stage for the mode, not yet one of Earth's four missions; those are assembled in Phase K.\n\nThe shape is 1943's: a stage in two halves, the air fight and then the ship. One thing 1943 does is deliberately not copied: its planes keep coming during the ship fight, and reviewers say that waters the ship fight down. Here the boss is fought alone.\n\nEach wave is built to give one form its job, so the stage asks for all three: the Fighter for single planes ahead, the Guardian for crowds, the Battloid for the heavy and the boss.",
+   "text": "A patrol in orbit over Earth: space, the starfield backdrop, Progressive B (the song you approved for planet 1's top-down stages).\n\nAbout 3 minutes 50 seconds with its boss (was 4:40): 3 minutes of planes in seven waves, then the boss alone. It is a proving stage for the mode, not yet one of Earth's four missions; those are assembled in Phase K.\n\nThe shape is 1943's: a stage in two halves, the air fight and then the ship. One thing 1943 does is deliberately not copied: its planes keep coming during the ship fight, and reviewers say that waters the ship fight down. Here the boss is fought alone.\n\nEach wave is built to give one form its job, so the stage asks for all three: the Fighter for single planes ahead, the Guardian for crowds, the Battloid for the heavy and the boss.",
    "table": {
     "columns": [
      "Part",
@@ -15,23 +64,23 @@
     "rows": [
      [
       "Waves 1 to 3",
-      "0:00 to 1:25",
+      "0:00 to 1:10",
       "Light planes; the first crowd; the red squadron"
      ],
      [
       "Waves 4 to 6",
-      "1:25 to 3:00",
-      "Snipers that park; planes from behind; gunships"
+      "1:10 to 2:28",
+      "Snipers that park, and the picket seen far below; planes from behind; gunships"
      ],
      [
       "Wave 7",
-      "3:00 to 3:45",
-      "The heavy: it stays, takes many hits and keeps shooting"
+      "2:28 to 3:00",
+      "The heavy: it stays, takes many hits, keeps shooting and launches fighters"
      ],
      [
       "The boss",
-      "3:55 to about 4:40",
-      "Two guns and a core"
+      "3:05 to about 3:50",
+      "A long hull, two guns and the bridge"
      ]
     ]
    },
@@ -43,7 +92,7 @@
   {
    "id": "S2",
    "heading": "The waves in order",
-   "text": "About 70 planes. \"Asks for\" is the form the wave is built around; any form can fly any wave.",
+   "text": "About 64 planes. \"Asks for\" is the form the wave is built around; any form can fly any wave. A plane that enters at the top comes in slowly for its first moment and then speeds up, because our screen is shorter than 1943's.",
    "table": {
     "columns": [
      "#",
@@ -62,56 +111,56 @@
      ],
      [
       "2",
-      "0:35",
-      "Three columns of four fighters come down side by side across the whole width; behind them two bombers fly slowly down, each dropping a curtain of straight shots",
+      "0:30",
+      "Four columns of three fighters come down spread across the whole width; behind them two bombers fly slowly down, each dropping a curtain of straight shots",
       "Guardian",
-      "A crowd for the spread (your role table). Medium planes that fly slowly (1943's three sizes of plane)"
+      "A crowd for the spread (your role table). Medium planes that fly slowly (1943's three sizes of plane). Spread wide because our screen is wider than 1943's"
      ],
      [
       "3",
-      "1:10",
+      "0:58",
       "The red squadron: five red fighters in a line, following their leader across on a wave. Offered below as F9",
       "Fighter",
       "Red squadron (1942 and 1943)"
      ],
      [
       "4",
-      "1:25",
-      "Three snipers slide down to spots in the top band, stop, fire aimed bursts of three, and leave after 8 seconds; two fighter pairs cross under them",
+      "1:10",
+      "Three snipers slide down to spots in the top band, stop, fire aimed bursts of three, and leave after 8 seconds; one fighter pair crosses under them. If you take N1, the picket passes far below here",
       "Fighter or Battloid",
-      "Park-and-snipe plane; enemies that stay and keep shooting (1942; your playtest note 26)"
+      "Park-and-snipe plane (1942; your playtest note 26). The target seen before it is fought (1943)"
      ],
      [
       "5",
-      "2:05",
+      "1:42",
       "Three fighters come from behind: an arrow blinks at the bottom edge under each for a second first; they climb past and each fires once from above you. Offered below as F10. Then a V of five from the top",
       "Fighter",
       "Attacks from behind, with a warning (1942; 1943 sends planes from every side)"
      ],
      [
       "6",
-      "2:30",
-      "Two gunships dive in on a diagonal, level out and cross slowly, firing aimed pairs; a column of fighters with each. If you take F33, the fighters here are the gold ones",
+      "2:02",
+      "Two gunships dive in on a diagonal, level out and cross slowly, firing aimed pairs; a column of three fighters with each. If you take F33, the fighters here are the gold ones",
       "Guardian",
       "The mid-weight gunship (kavros 1942)"
      ],
      [
       "7",
-      "3:00",
-      "The heavy comes down into the top band with four fighters as escort. It stays 20 seconds, firing a five-shot fan, then a curtain, in turn. If it is not destroyed it leaves (it is traffic, not a boss)",
+      "2:28",
+      "The heavy comes down into the top band alone. It stays 20 seconds, firing a five-shot fan, then a curtain, in turn. If you take N2, it launches two fighters every 6 seconds, six in all; otherwise four fighters arrive with it. If it is not destroyed it leaves (it is traffic, not a boss)",
       "Battloid",
-      "The heavy that lingers (kavros 1942; 1943's large plane that fires a fan; your note 26)"
+      "The heavy that lingers (kavros 1942; your note 26). 1943's large plane that fires a fan, and its other large plane that launches two fighters"
      ],
      [
       "-",
-      "3:45",
-      "Ten quiet seconds",
+      "3:00",
+      "Five quiet seconds",
       "",
       "A breath before the boss"
      ],
      [
       "Boss",
-      "3:55",
+      "3:05",
       "See S4",
       "Battloid",
       ""
@@ -218,8 +267,8 @@
   },
   {
    "id": "S4",
-   "heading": "The simple boss: two guns and a core",
-   "text": "A picket frigate: a small warship, the first thing guarding the way to Earth's real battleship (which has its own plan in Phase I). It comes down from the top, stops in the top third of the screen and slides slowly from side to side, so its guns cannot simply be lined up (1943's ships do the same). You fly over it; it does not ram. Its name is shown as it arrives.\n\nProposed name: METHYL PICKET. The science behind the name: DNA methyltransferases are the enzymes that add methyl groups to DNA, and methyl marks on a gene's promoter are associated with that gene being switched off. A picket that keeps things shut. The name is your call.\n\nIts guns fire by a fixed program off the boss's own clock, never a random wait, so the fight can be learned (your rule; the programs are the browser game's turret programs). The second gun runs the same program a little later, so the two fire in a ripple.\n\nThe core cannot be hurt while a gun still stands: shots that reach it stop with a dull spark, and the bomb does nothing to it. When both guns are down it opens (a weak point that opens, from Darius Twin, which you kept). It never escapes: it stays until it is destroyed or you are. When the last part goes, every bullet on screen is cleared and the ship breaks up over two seconds.\n\nWhat I could not find in writing about 1943 is how its turrets fire; so nothing here claims to copy them.",
+   "heading": "The simple boss: a long hull, two guns and the bridge",
+   "text": "A picket frigate: a small warship, the first thing guarding the way to Earth's real battleship (which has its own plan in Phase I).\n\nChanged: it is a long hull, as 1943's ships are, and you arrive along it. Its bow comes in at the top and the hull slides down the screen under you for about three seconds, until its two guns and its bridge are on screen. Nothing can be hurt until it has arrived. Then it holds in the top third and slides slowly from side to side, so its guns cannot simply be lined up (1943's ships do the same). You fly over it; it does not ram. Its name is shown as it arrives. The hull is scenery: only the guns and the bridge are targets, which is the 'two guns and a core' you asked for.\n\nChanged: it comes apart in stages. A destroyed gun stays on the hull as a burning wreck, and the bridge is the last piece, as in 1943.\n\nProposed name: METHYL PICKET. The science behind the name: DNA methyltransferases are the enzymes that add methyl groups to DNA, and methyl marks on a gene's promoter are associated with that gene being switched off. A picket that keeps things shut. The name is your call.\n\nIts guns fire by a fixed program off the boss's own clock, never a random wait, so the fight can be learned (your rule; the programs are the browser game's turret programs). The second gun runs the same program a little later, so the two fire in a ripple.\n\nThe bridge cannot be hurt while a gun still stands: shots that reach it stop with a dull spark, and the bomb does nothing to it. When both guns are down it opens (a weak point that opens, from Darius Twin, which you kept). It never escapes: it stays until it is destroyed or you are. When the bridge goes, every bullet on screen is cleared and the hull breaks up over two seconds. No planes come during the fight: 1943 sends them, and reviewers say that waters its ship fights down.\n\nWhat I still cannot find, in writing or in the board's Verilog, is how 1943's turrets fire; so nothing here claims to copy them.",
    "table": {
     "columns": [
      "Part",
@@ -241,7 +290,7 @@
       "500"
      ],
      [
-      "Core",
+      "Bridge (the core)",
       "160 (protected until both guns are down)",
       "Every 3.7 seconds: a ring of eight, each ring turned a step from the last",
       "3000"
@@ -252,6 +301,26 @@
     "Approve",
     "Approve with another name (see my note)",
     "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "N1",
+   "heading": "New offer: the picket seen before it is fought (N1)",
+   "text": "During wave 4, about two minutes before the fight, the picket passes far below: small, dark, drawn in the backdrop, crossing slowly from one side to the other over 12 seconds. It cannot be hit and does not fire. It tells you what is waiting.\n\nIn 1943 the fleet shows far below during the air half, and the browser game did the same with its zoom-in. Without it, the boss simply arrives.",
+   "choices": [
+    "Take it",
+    "Leave it out",
+    "Change it (see my note)"
+   ]
+  },
+  {
+   "id": "N2",
+   "heading": "New offer: the heavy launches fighters (N2)",
+   "text": "Wave 7: the heavy arrives alone and launches its own escort, two fighters every 6 seconds, six in all. Destroy it early and the rest never launch, which is a reason to bring the Battloid to it at once. If it leaves, it stops launching.\n\nIn 1943 one kind of large plane launches two fighters. Without this, four fighters simply arrive with the heavy, as in the first plan.\n\nIt needs one new thing in the stage format (a plane that launches planes). That is my work, not a cost to you.",
+   "choices": [
+    "Take it",
+    "Leave it out",
+    "Change it (see my note)"
    ]
   },
   {
