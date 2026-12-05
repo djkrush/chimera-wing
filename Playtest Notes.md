@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build F193A99, 2026-12-05 09:49
+
 ### Build 414C073, 2026-12-05 09:42
 
 * Vulcan needs to slighlty cone from starting position to the end of the screen. No wider than the ship itself. Each shot shooting in a slightly different angle so it doesn't look uniform like a spread but effectively acts a very small horizontal ranged spread at rapid fire.
