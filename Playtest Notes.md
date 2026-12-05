@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 08DDFA5, 2026-12-05 09:11
+
 ### Build 7BA1B26, 2026-12-05 09:07
 
 * L button behaves like R button should behave and R button doesn't do anything.
