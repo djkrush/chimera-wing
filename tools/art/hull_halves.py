@@ -55,7 +55,7 @@ def cleared(hull: Image.Image, boxes: list[tuple[int, int, int, int]]) -> Image.
 def tapered(hull: Image.Image, join: int, first: int = 100) -> Image.Image:
     """The hull with everything below row `join` cut back to the two straight lines its sides follow from row
     `first` to the join, carried on until they meet (the owner, 2026-12-05: "Cut the bottom part to where it
-    completes the angle of the top half"). The cut edge is given the hull's darkest color as its outline."""
+    completes the angle of the top half"). Nothing is drawn on the cut edge: he asked for it without an outline."""
     out = hull.convert("RGBA").copy()
     alpha = out.getchannel("A")
 
@@ -67,15 +67,12 @@ def tapered(hull: Image.Image, join: int, first: int = 100) -> Image.Image:
     (left0, right0), (left1, right1) = side(first), side(join - 1)
     rows = float(join - 1 - first)
     lean_left, lean_right = (left1 - left0) / rows, (right1 - right0) / rows
-    dark = min((p for p in out.get_flattened_data() if p[3] == 255), key=lambda c: 3 * c[0] + 6 * c[1] + c[2])
     for y in range(join, out.height):
         left = round(left1 + lean_left * (y - join + 1))
         right = round(right1 + lean_right * (y - join + 1))
         for x in range(out.width):
             if x < left or x > right or left > right:
                 out.putpixel((x, y), (0, 0, 0, 0))
-            elif x in (left, right) and out.getpixel((x, y))[3] > 0:
-                out.putpixel((x, y), dark)
     return out
 
 

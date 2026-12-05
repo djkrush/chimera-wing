@@ -32,7 +32,9 @@ GUNS = ("twin", "vulcan", "spread", "helix", "laser", "shotgun")
 ENGINES = {"exhaust": (9, 19, 4, 3), "intake": (9, 9, 4, 6), "exhaust_mid": (12, 27, 4, 3), "exhaust_big": (21, 45, 4, 3)}
 # The larger flames are the first one grown by this much, to fill a wide nozzle (the owner, 2026-12-05: the slab's
 # flames "don't even cover the entire output area").
-ENGINES_PENDING = ("exhaust_mid", "exhaust_big")
+ENGINES_PENDING = ()
+# The flames that are as wide as their nozzle where they leave it (approved 2026-12-05 for the slab).
+WIDE_FLAMES = ("exhaust_mid", "exhaust_big")
 FLAME_SCALE = {"exhaust": 1.0, "exhaust_mid": 12.0 / 9.0, "exhaust_big": 21.0 / 9.0}
 EVERYTHING = {**SHOTS, **ENGINES}
 # Where a bought hull's engines are, in its picture's pixels: the mouth of each nozzle (the flame stands on it,
@@ -78,7 +80,7 @@ def shapes(name: str, frame: int) -> list[tuple]:
         return [("ball", 0, 0, 3.3, 3.3, "#a01030"), ("ball", 0, 0, 2.4 + 0.3 * f, 2.4 + 0.3 * f, "#f73a52"), ("ball", 0, 0, 1.2, 1.2, "#ffefef")]
     if name == "enemy_straight":
         return [("ball", 0, 0, 2.3, 4.3, "#1040a0"), ("ball", 0, 0, 1.6 + 0.2 * f, 3.4, "#4294ff"), ("ball", 0, 0.8, 0.8, 2.0, "#ffffff")]
-    if name in ENGINES_PENDING:
+    if name in WIDE_FLAMES:
         # a flame as wide as its nozzle where it leaves it, narrowing astern: each layer is the upper half of a
         # ball whose middle is on the foot of the picture (the owner, 2026-12-05: "too narrow when they start")
         k = FLAME_SCALE[name]

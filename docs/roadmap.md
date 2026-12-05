@@ -48,7 +48,7 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Not yet signed off.** 2026-12-04 he picked hull B2 as the look, asked for another like it by RD Pro, sent the
   guns and bridge back a third time, and changed the boss: **it is flown over in passes until destroyed**
   (built: phase plan section 15, tech-design F33 to F35). Hull B2 and the third guns and bridge are in the
-  build as placeholders (`assets/placeholder/boss/`, `tools/art/boss_install.py`). The eight bought hulls are
+  build as placeholders then (since 2026-12-05 the approved slab is `assets/boss/hull.png`, `tools/art/boss_install.py`). The eight bought hulls are
   kept in `tools/art/bought/boss_hull/`, **never to be bought again**.
 - **Done since (2026-12-04, his answers and his notes on build E584607; `docs/decisions.md`):** the pass back runs
   backward and the ship comes about with a flip for each form; guns and bridge approved and installed; four RD
@@ -113,7 +113,6 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O11 | Flames fitted to the nozzles; both new ships kept in the vault, the dagger cut to its angle. His approval of the flames and of the slab as the boss's hull | The page "the flames fitted to the nozzles, and the wedge cut to its angle" (https://claude.ai/artifact/Y8RYVU64aQhLX1sbByPdJr) | Before Phase F's sign-off |
 | O13 | When ORBIT PATROL gets its boss back and is lengthened to 4 to 5 minutes (he took the boss off it for now, 2026-12-05) | Chat | When the boss's hull is approved |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |

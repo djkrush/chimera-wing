@@ -1144,3 +1144,16 @@ Done: the two larger flames are exactly as wide as the top row of the slab's noz
 on the row above it; `hull_halves.py join --taper` cuts a bow half back to the lines the stern half's sides follow
 (the cut edge outlined in the hull's darkest color: Claude's addition, on the page for him). He did not say
 whether the nine guns' places are approved; asked again on the page.
+
+## 2026-12-05: the slab, its flames and its gun layout approved
+
+His words: "S: Approve the flames, and the slab as the boss's hull"; "D: Keep it, without the outline on the cut";
+and in chat: "As for the last page: trying to add blender guns on top of the existing guns on the image didn't
+work. I approve the gun layout shown in the animations here: https://claude.ai/artifact/Y8RYVU64aQhLX1sbByPdJr".
+
+- **The hull is installed as approved:** `assets/boss/hull.png`. **The flames too:** `assets/effects/engine_*`.
+  With that, everything ORBIT PATROL and the boss's stage load is approved in the registry.
+- **The gun layout:** the animations on that page show the nine guns and the bridge as they are in build CBC20B7,
+  so that layout is the approved one (Claude's reading). His lesson for later hulls: Blender guns do not sit well
+  on guns a bought hull already has painted on it; ask for hulls with a clear deck, or with no guns drawn.
+- **The dagger** is in the vault without an outline on its cut.

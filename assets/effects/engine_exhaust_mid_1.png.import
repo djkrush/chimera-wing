@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dm4o7f8ogqa2y"
-path="res://.godot/imported/engine_exhaust_mid_1.png-7f18588e94ac6dd86aefe6d327311439.ctex"
+uid="uid://dwjgr1vpbfktd"
+path="res://.godot/imported/engine_exhaust_mid_1.png-10c4620e0f24100ce409a3a1445c00fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/effects/engine_exhaust_mid_1.png"
-dest_files=["res://.godot/imported/engine_exhaust_mid_1.png-7f18588e94ac6dd86aefe6d327311439.ctex"]
+source_file="res://assets/effects/engine_exhaust_mid_1.png"
+dest_files=["res://.godot/imported/engine_exhaust_mid_1.png-10c4620e0f24100ce409a3a1445c00fb.ctex"]
 
 [params]
 

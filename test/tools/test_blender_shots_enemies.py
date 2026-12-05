@@ -136,7 +136,7 @@ class BossInstall(unittest.TestCase):
         import boss_install
         with tempfile.TemporaryDirectory() as folder:
             made = boss_install.install("pro_slab3", Path(folder))
-            self.assertEqual(made.read_bytes(), (ROOT / "assets/placeholder/boss/hull.png").read_bytes(),
+            self.assertEqual(made.read_bytes(), (ROOT / "assets/boss/hull.png").read_bytes(),
                              "his Slab 3 (space_slab_2) by RD Pro, joined and banded: chosen 2026-12-05")
 
 

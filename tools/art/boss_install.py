@@ -1,9 +1,9 @@
 """Puts the boss's hull where the game loads it: a bought picture, taken to the game's rules.
 
-  python tools/art/boss_install.py [--take b_1] [--to assets/placeholder/boss]
+  python tools/art/boss_install.py [--take pro_slab3] [--to assets/boss]
 
 Reads the bought pictures in tools/art/bought/boss_hull/ (paid for on 2026-12-04; never bought again) and writes
-hull.png. The folder is a placeholder's until the owner approves a hull; then it is installed to assets/boss/.
+hull.png. The owner approved the slab (pro_slab3) as METHYL PICKET's hull on 2026-12-05, so it installs to assets/boss/.
 The guns and bridge are installed by tools/art/blender_enemies.py --install.
 
 The takes' names: the page of 2026-12-04 showed a_0 to a_3 as A1 to A4 and b_0 to b_3 as B1 to B4, so the
@@ -52,7 +52,7 @@ def install(take: str, to: Path) -> Path:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Install the boss's hull.")
     ap.add_argument("--take", choices=TAKES + JOINED, default="pro_slab3")
-    ap.add_argument("--to", type=Path, default=ROOT / "assets/placeholder/boss")
+    ap.add_argument("--to", type=Path, default=ROOT / "assets/boss")
     a = ap.parse_args(argv)
     try:
         print(install(a.take, a.to.resolve()))

@@ -50,7 +50,7 @@ class Halves(unittest.TestCase):
         self.assertEqual(list(out.crop((0, 0, 60, 40)).getdata()), list(hull.crop((0, 0, 60, 40)).getdata()), "the stern half is untouched")
         row = [x for x in range(60) if out.getpixel((x, 50))[3] > 0]
         self.assertEqual([row[0], row[-1]], [24, 35], "eleven rows on at the stern half's lean: five more in from each side")
-        self.assertEqual(out.getpixel((24, 50)), (10, 10, 20, 255), "the cut edge is outlined in the hull's darkest")
+        self.assertEqual(out.getpixel((24, 50)), hull.getpixel((24, 50)), "nothing is drawn on the cut edge")
         self.assertEqual(max(a for _r, _g, _b, a in out.crop((0, 62, 60, 80)).getdata()), 0, "past the point there is nothing")
 
     def test_clean_removes_specks_and_keeps_the_hull(self) -> None:

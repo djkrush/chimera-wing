@@ -272,7 +272,7 @@
  },
  "boss": {
   "methyl_picket": {
-   "hull": "assets/placeholder/boss/hull.png",
+   "hull": "assets/boss/hull.png",
    "parts": {
     "gun": {
      "whole": "assets/boss/boss_gun.png",
@@ -286,10 +286,10 @@
    "engines": [
     {
      "frames": [
-      "assets/placeholder/effects/engine_exhaust_mid_0.png",
-      "assets/placeholder/effects/engine_exhaust_mid_1.png",
-      "assets/placeholder/effects/engine_exhaust_mid_2.png",
-      "assets/placeholder/effects/engine_exhaust_mid_3.png"
+      "assets/effects/engine_exhaust_mid_0.png",
+      "assets/effects/engine_exhaust_mid_1.png",
+      "assets/effects/engine_exhaust_mid_2.png",
+      "assets/effects/engine_exhaust_mid_3.png"
      ],
      "ticks": 3,
      "at": [
@@ -305,10 +305,10 @@
     },
     {
      "frames": [
-      "assets/placeholder/effects/engine_exhaust_big_0.png",
-      "assets/placeholder/effects/engine_exhaust_big_1.png",
-      "assets/placeholder/effects/engine_exhaust_big_2.png",
-      "assets/placeholder/effects/engine_exhaust_big_3.png"
+      "assets/effects/engine_exhaust_big_0.png",
+      "assets/effects/engine_exhaust_big_1.png",
+      "assets/effects/engine_exhaust_big_2.png",
+      "assets/effects/engine_exhaust_big_3.png"
      ],
      "ticks": 3,
      "at": [
