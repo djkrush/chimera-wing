@@ -245,3 +245,23 @@ func test_the_bot_flies_side_view_and_steps_across_a_rising_shot() -> void:
 	var step: Array[int] = bot._dodge_side(s)
 	assert_ne(step[0], 0, "a shot rising under it: it steps back or forward")
 	assert_eq(step[1], 0)
+
+
+func test_a_drift_layer_places_its_things_the_same_every_flight_one_in_each_share_of_its_span() -> void:
+	var layer: Dictionary = {"kind": "drift", "files": ["a", "b", "c"], "span": 640, "count": 5, "seed": 11, "top": 22, "bottom": 84}
+	var places: Array[Vector3i] = StageView.drift_places(layer)
+	assert_eq(places.size(), 5)
+	assert_eq(places, StageView.drift_places(layer))
+	for i: int in places.size():
+		assert_between(places[i].x, i * 128, i * 128 + 127)
+		assert_between(places[i].y, 22, 84)
+		assert_between(places[i].z, 0, 2)
+	assert_true(StageView.drift_places({"kind": "drift", "files": [], "count": 5}).is_empty())
+
+
+func test_a_drifting_thing_leaves_one_edge_whole_before_it_comes_in_at_the_other() -> void:
+	assert_eq(StageView.drift_x(100, 0, 640, 80), 100)
+	assert_eq(StageView.drift_x(100, 179, 640, 80), -79)
+	assert_eq(StageView.drift_x(100, 180, 640, 80), -80)
+	assert_eq(StageView.drift_x(100, 181, 640, 80), 559)
+	assert_eq(StageView.drift_x(100, 640, 640, 80), 100)

@@ -12,6 +12,20 @@
    "file": "assets/backdrops/mountains_far.png",
    "pace": 0.5,
    "mirror": true
+  },
+  {
+   "kind": "drift",
+   "files": [
+    "assets/placeholder/effects/weather_cloud_a_0.png",
+    "assets/placeholder/effects/weather_cloud_b_0.png",
+    "assets/placeholder/effects/weather_cloud_c_0.png"
+   ],
+   "pace": 0.75,
+   "span": 640,
+   "count": 5,
+   "seed": 11,
+   "top": 22,
+   "bottom": 84
   }
  ],
  "ground": {

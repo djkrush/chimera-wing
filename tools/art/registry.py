@@ -100,6 +100,7 @@ def stage_assets(stage_id: str, hull: str = "chimera", root: Path = ROOT) -> lis
         backdrop = read(backdrop_file)
         for layer in backdrop.get("layers", []):
             _add(found, layer.get("file", ""))
+            _add(found, layer.get("files", []))
         _add(found, backdrop.get("ground", {}).get("file", ""))
     return sorted(found)
 

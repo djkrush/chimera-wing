@@ -1,0 +1,88 @@
+{
+ "title": "Chimera Wing: the bunker on your base; clouds, dust and smoke",
+ "intro": "Your picks are in the game as bought: Base 1, Mountains 1 and Ground 0 (colors rounded to the game's 15-bit, nothing else touched; the vault copies are as they came). Nothing was spent since: Blender costs nothing, and the balance is still $6.90.\n\nThis page asks two things: whether your Blender parts sit right on the base, and whether the Blender clouds, dust and smoke go in. The weather is in the game only as a placeholder until you answer.",
+ "cards": [
+  {
+   "id": "F",
+   "heading": "The HISTONE BUNKER on Base 1",
+   "text": "A stored bot flight over the bunker. The six gun towers stand on the base's six pedestals, the core fills the round port, the lift sits in the open bay under it, and the two batteries and the mast stand on the roof.\n\nThings to know:\n- The bay under the port came back as a plain white opening. I did not paint on it. The lift stands in front of most of it; some white still shows around the lift. If it bothers you, say so and I will bring choices.\n- The ship flies in front of the base's wall and is not stopped by it; only the parts and their shots matter, as before.\n- The base is two screens long, as you chose. I expected to need another wave; I did not. The bot now takes five passes instead of three (the core is under its guns for less of each pass), so the whole mission measures about 4:21, inside your 4 to 5 minutes. I added nothing.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/g_bunker_base.gif",
+     "caption": "The first pass, at the game's speed",
+     "scale": 2
+    },
+    {
+     "path": "../../../assets/boss/bunker_base.png",
+     "caption": "The base as it is in the game",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Approve the fit",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "C",
+   "heading": "Clouds between the mountains and the ground",
+   "text": "Three clouds made in Blender. They drift at three quarters of the ground's speed: faster than the far mountains (half) and slower than the ground (full), so there are three depths. Your backdrop already has painted clouds far off; these pass in front of them.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/weather/clouds.png",
+     "caption": "The three clouds",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/shots/g_weather_tanks.gif",
+     "caption": "In SURFACE STRIKE (also shows the dust, card D)",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Approve the clouds",
+    "Revise (see my note)",
+    "Leave them out"
+   ]
+  },
+  {
+   "id": "D",
+   "heading": "Dust behind the tanks",
+   "text": "A puff of dust in four frames behind any ground machine that drives. It is small; in the moving picture above it is at the right-hand end of the tanks.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/weather/dust.gif",
+     "caption": "The dust",
+     "scale": 6
+    }
+   ],
+   "choices": [
+    "Approve the dust",
+    "Revise (see my note)",
+    "Leave it out"
+   ]
+  },
+  {
+   "id": "S",
+   "heading": "Smoke over the wrecked parts",
+   "text": "A column of smoke in four frames stands over each part of the bunker once it is down, each wreck out of step with the next. The small flames that were there before stay.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/weather/smoke.gif",
+     "caption": "The smoke",
+     "scale": 6
+    },
+    {
+     "path": "../../../tools/out/shots/g_weather_smoke.gif",
+     "caption": "The second pass, over the wrecks",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Approve the smoke",
+    "Revise (see my note)",
+    "Leave it out"
+   ]
+  }
+ ]
+}

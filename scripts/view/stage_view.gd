@@ -142,10 +142,21 @@ var _part_gone: Dictionary = {}
 ## share of the ground's pace, and the ground's colors. Empty for the plain stand-in. `backdrop_override` names
 ## another one for a capture (a page of takes); each layer's heights are drawn once from its own seed.
 static var backdrop_override: String = ""
+## A drift layer's things are drawn this far past each edge of the screen, so none pops in or out.
+const DRIFT_MARGIN: int = 80
+## Ticks a frame of dust and of smoke is held.
+const DUST_TICKS: int = 5
+const SMOKE_TICKS: int = 7
 var _backdrop: Dictionary = {}
 var _layer_heights: Array = []
 ## A layer that is a picture (`kind` "picture") and the ground's picture, loaded once.
 var _layer_pictures: Array[Texture2D] = []
+## A drift layer's own pictures and where each of its things floats ([x along its span, y on screen, which picture]).
+var _layer_drift: Array = []
+var _layer_places: Array = []
+## The dust a driving ground machine throws up behind it and the smoke over a fortress's wrecked part: frames.
+var _dust: Array[Texture2D] = []
+var _smoke: Array[Texture2D] = []
 var _ground_picture: Texture2D = null
 var _last_gone: Vector2 = Vector2.ZERO
 
@@ -198,6 +209,8 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 	for kind: String in (sim.data.patterns.get("kinds", {}) as Dictionary):
 		_enemy_shot[kind] = _textures(effect.get("enemy_shot_" + kind, []))
 	_bomb = _textures(effect.get("bomb", []))
+	_dust = _textures(effect.get("dust", []))
+	_smoke = _textures(effect.get("smoke", []))
 	for kind: String in SimPickup.KINDS:
 		_item[kind] = _textures(effect.get("item_" + kind, []))
 	for size: String in ["small", "large"]:
@@ -215,6 +228,8 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 	for layer: Dictionary in (_backdrop.get("layers", []) as Array):
 		_layer_heights.append(layer_heights(layer))
 		_layer_pictures.append(_texture(String(layer.get("file", ""))))
+		_layer_drift.append(_textures(layer.get("files", [])))
+		_layer_places.append(drift_places(layer))
 	_ground_picture = _texture(String((_backdrop.get("ground", {}) as Dictionary).get("file", "")))
 
 
@@ -537,6 +552,10 @@ func _draw() -> void:
 			var where: Vector2 = project(target.x, target.y)
 			if target.layer == "ground":
 				where.y = SCREEN.y - SimSideView.GROUND - int(frame.get_size().y) / 2 + 1
+				if not _dust.is_empty() and float(target.path.get("drive", 0)) != 0.0:
+					# A machine that drives throws dust up behind it: at its rear foot, on the ground line.
+					var puff: Texture2D = _dust[(sim.tick / DUST_TICKS) % _dust.size()]
+					draw_texture(puff, Vector2(where.x + int(frame.get_size().x) / 2 - 3, SCREEN.y - SimSideView.GROUND - int(puff.get_size().y) + 1))
 			_sprite(frame, where, not _side, 1.0, hit_tint)
 		else:
 			var at: Vector2 = project(target.x, target.y)
@@ -644,6 +663,29 @@ func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1
 	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false, tint)
 
 
+## Where a drift layer's things float, drawn once from its seed: [x along the span, y on screen, which picture].
+## They stand in `count` equal shares of the span, each somewhere in its share, so none bunch up.
+static func drift_places(layer: Dictionary) -> Array[Vector3i]:
+	var out: Array[Vector3i] = []
+	var files: int = (layer.get("files", []) as Array).size()
+	var count: int = int(layer.get("count", 0))
+	if files == 0 or count <= 0:
+		return out
+	var rng: SimRng = SimRng.new(maxi(1, int(layer.get("seed", 1))))
+	var share: int = maxi(1, int(layer.get("span", 512)) / count)
+	var top: int = int(layer.get("top", 16))
+	var foot: int = maxi(top, int(layer.get("bottom", 80)))
+	for i: int in count:
+		out.append(Vector3i(i * share + rng.below(share), top + rng.below(foot - top + 1), rng.below(files)))
+	return out
+
+
+## Where a thing of a drift layer is on screen after the layer has run `run` pixels: it comes round again every
+## `span`, and `margin` (its own width or more) keeps it from popping in at an edge.
+static func drift_x(place_x: int, run: int, span: int, margin: int) -> int:
+	return posmod(place_x - run + margin, maxi(1, span)) - margin
+
+
 ## A backdrop layer's heights, one a column, drawn once from its seed: the same every flight.
 static func layer_heights(layer: Dictionary) -> Array[int]:
 	var out: Array[int] = []
@@ -674,6 +716,12 @@ func _draw_backdrop(line: int) -> void:
 		if kind == "picture":
 			if _layer_pictures[at] != null:
 				_draw_strip(_layer_pictures[at], run, line - int(_layer_pictures[at].get_size().y) + int(layer.get("drop", 0)), bool(layer.get("mirror", false)))
+			continue
+		if kind == "drift":
+			var span: int = maxi(int(SCREEN.x) + 2 * DRIFT_MARGIN, int(layer.get("span", 512)))
+			for place: Vector3i in (_layer_places[at] as Array[Vector3i]):
+				var cloud: Texture2D = (_layer_drift[at] as Array[Texture2D])[place.z]
+				draw_texture(cloud, Vector2(drift_x(place.x, run, span, DRIFT_MARGIN), place.y))
 			continue
 		for column: int in range(-2, int(SCREEN.x) / step + 3):
 			var index: int = posmod(column + run / step, heights.size())
@@ -811,5 +859,9 @@ func _draw_fortress() -> void:
 					draw_texture_rect_region(whole, Rect2(corner + Vector2(0, size.y - shown), Vector2(size.x, shown)), Rect2(0, 0, size.x, shown))
 		if not part.alive:
 			var foot: float = at.y + half.y
+			if not _smoke.is_empty() and standing <= 0.0:
+				# Smoke stands over a part once it is down, each wreck's column out of step with the next.
+				var column: Texture2D = _smoke[posmod(sim.tick / SMOKE_TICKS + int(part.x), _smoke.size())]
+				draw_texture(column, Vector2(at.x - int(column.get_size().x) / 2, foot - 8 - int(column.get_size().y)))
 			draw_rect(Rect2(at.x - 3 + (sim.tick / 5) % 3, foot - 6, 4, 4), FIRE[(sim.tick / 4) % 2])
 			draw_rect(Rect2(at.x + 1 - (sim.tick / 7) % 3, foot - 3, 3, 3), FIRE[(sim.tick / 6) % 2])

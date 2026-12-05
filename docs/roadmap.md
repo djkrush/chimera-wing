@@ -31,18 +31,20 @@ What is done, what is waiting on the owner, and what is next. A new session read
   four takes each of a future base (`tools/art/bought/bunker_walls/bunker_base_lite_*`), three backdrop subjects
   (`tools/art/bought/backdrops/`) and a ground strip (`tools/art/bought/ground/`). The game draws picture layers
   (G15); take 0 of each backdrop and ground strip 0 are in the build as stand-ins.
-- **With him now: the page "pick the base, the backdrop and the ground"**
-  (https://claude.ai/artifact/17dTeqYJVdP5AvmWRfjbnS; description `tools/review/pages/phase-g-rd-picks.json`):
-  his pick of a base (W), whether it is used as bought at 512 long or redrawn by RD Pro at 768 for $0.54 (L), his
-  pick of a backdrop (B) and of a ground strip (G). **After his answers:** install the picks as approved and
-  remove the other stand-ins; fit the bunker's parts to the base's pedestals and port (and at 512 long add a wave
-  so the mission stays over 4 minutes, re-make recordings); the Blender middle layer (clouds, dust, smoke: his yes)
-  on a page; then the sign-off page.
-- **Still to do in Phase G after his answers:** the base's walls
-  (prototypes, his pick, RD Pro with its total asked first, the parts moved onto its platforms); the backdrop, the
-  ground and the Blender middle layer; a sound page if he
-  wants sounds for the missile and flak (they are silent until they hit); the budget run; the sign-off page
-  (`python tools/review/build_signoff.py surface_strike`) and his outcome. Then stop: Phase I is next, not H.
+- **Answered 2026-12-05 (`docs/decisions.md`):** Base 1, used as bought (two screens long, free), Mountains 1,
+  Ground 0. Installed as approved (`assets/boss/bunker_base.png`, `assets/backdrops/`), colors rounded to 15-bit
+  only; the stand-ins and the other two backdrop files removed; the bunker's parts stand on the base's pedestals,
+  port and bay; its pass is 512 long. No wave was added: the bot now needs five passes, and the mission measures
+  about 4:21 (G17). Recordings re-made.
+- **With him now: the page "the bunker on your base; clouds, dust and smoke"**
+  (https://claude.ai/artifact/VA3kBMKhX5nqLfueKAdLNp; description `tools/review/pages/phase-g-base-weather.json`):
+  the fit of the parts on the base (F), and the Blender clouds (C), dust (D) and smoke (S), which are in the game
+  as placeholders (`tools/art/blender_weather.py`; `assets/placeholder/effects/weather_*`). **After his answers:**
+  mark what he approves (move it to `assets/effects/`, empty `PENDING` in the tool) and take out what he leaves
+  out; then the budget run, the build, and the sign-off page (`python tools/review/build_signoff.py surface_strike`).
+- **Still to do in Phase G after his answers:** a sound page if he wants sounds for the missile and flak (they
+  are silent until they hit); the budget run; the sign-off page (`python tools/review/build_signoff.py
+  surface_strike`) and his outcome. Then stop: Phase I is next, not H.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in

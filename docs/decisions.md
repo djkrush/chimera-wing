@@ -1377,3 +1377,21 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
 - **With him:** the page "pick the base, the backdrop and the ground"
   (https://claude.ai/artifact/17dTeqYJVdP5AvmWRfjbnS): his picks, and whether the base is used as bought (two
   screens long, free; Claude's recommendation) or redrawn by RD Pro at three screens ($0.54).
+
+## 2026-12-05: the base, the backdrop and the ground: his picks
+- **His answers, as he gave them:** "W: Base 1 / L: Use my pick as bought: two screens long, free / B: Mountains 1
+  / G: Ground 0".
+- **Installed as approved, as bought:** `tools/art/bought/bunker_walls/bunker_base_lite_1.png` as
+  `assets/boss/bunker_base.png`; `tools/art/bought/backdrops/backdrop_mountains_lite_1.png` as
+  `assets/backdrops/mountains_far.png`; `tools/art/bought/ground/ground_strip_lite_0.png` as
+  `assets/backdrops/ground_plain.png`. Each had its colors rounded to 15-bit and nothing else; no ramp
+  conversion, no painting. The vault copies are untouched. The other takes stay in the vault for later planets.
+- **The parts on the base:** six towers on its six pedestals, the core in the round port, the lift in the open
+  bay, the batteries and the mast on the roof. The bay came back plain white; nothing was painted on it, the lift
+  stands before most of it, and he was told on the next page.
+- **Two screens long:** the pass is 512. Claude expected to add a wave and did not: the bot needs five passes
+  where it needed three, the fight is about 67 seconds and the mission about 4:21.
+- **Nothing spent.** Balance $6.90.
+- **With him:** the page "the bunker on your base; clouds, dust and smoke"
+  (https://claude.ai/artifact/VA3kBMKhX5nqLfueKAdLNp): the fit, and the Blender clouds, dust and smoke (his yes
+  of the costs page), which are placeholders until he answers.

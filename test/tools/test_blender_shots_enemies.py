@@ -152,9 +152,28 @@ class Lean(unittest.TestCase):
         self.assertEqual(out[0][0][1][:2], (10.0 * blender_enemies.SHADOW, -10.0 * blender_enemies.SHADOW), "the shadow falls to the lower right")
         self.assertLess(out[0][0][1][2], 0.0, "and lies on the deck, under everything")
 
+class Weather(unittest.TestCase):
+    def test_every_frame_has_lumps_that_fit_its_picture(self) -> None:
+        import blender_weather
+        for name, (width, height, frames, ticks) in blender_weather.WEATHER.items():
+            self.assertEqual(len(blender_weather.names(name)), frames)
+            self.assertGreaterEqual(ticks, 1)
+            for frame in range(frames):
+                shapes = blender_weather.shapes(name, frame)
+                self.assertTrue(shapes, name)
+                for x, y, hw, hh, _color in shapes:
+                    self.assertLessEqual(abs(x) + hw, width / 2 + 1, f"{name} frame {frame}")
+                    self.assertLessEqual(abs(y) + hh, height / 2 + 1, f"{name} frame {frame}")
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_what_the_game_draws_is_what_the_tool_makes(self) -> None:
+        import blender_weather
+        made = {path for name in blender_weather.WEATHER for path in blender_weather.installed(name)}
+        table = json.loads((ROOT / "data/art/asset_map.json").read_text(encoding="utf-8"))
+        backdrop = json.loads((ROOT / "data/art/backdrops/earth_mountains.json").read_text(encoding="utf-8"))
+        drawn = set(table["effect_side_view"]["dust"]) | set(table["effect_side_view"]["smoke"])
+        for layer in backdrop["layers"]:
+            drawn |= set(layer.get("files", []))
+        self.assertEqual(drawn, made)
 
 
 class Side(unittest.TestCase):
@@ -187,3 +206,7 @@ class Side(unittest.TestCase):
         self.assertLess(theirs[0][0], theirs[1][0], "theirs: the nose is to the left")
         hung = blender_side.swung([(0.0, -10.0, 0.0)], 0.0, 0.0, 60.0)
         self.assertLess(hung[0][2], 0.0, "a leg that trails behind hangs down")
+
+
+if __name__ == "__main__":
+    unittest.main()

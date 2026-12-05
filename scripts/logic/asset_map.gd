@@ -89,6 +89,7 @@ static func stage_assets(map: Dictionary, data: SimData, hull: String) -> Packed
 		var backdrop: Dictionary = DataLoader.read("res://" + backdrop_file)
 		for layer: Dictionary in (backdrop.get("layers", []) as Array):
 			_add(found, String(layer.get("file", "")))
+			_add(found, layer.get("files", []))
 		_add(found, String((backdrop.get("ground", {}) as Dictionary).get("file", "")))
 	var out: PackedStringArray = PackedStringArray(found.keys())
 	out.sort()
