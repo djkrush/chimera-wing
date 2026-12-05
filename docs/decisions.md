@@ -1420,3 +1420,16 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
   sets ($0.80, would leave $6.10; requests `tools/art/requests/side_*_lite.json`, written, not sent) and the whole
   redo's likely cost (about $6.50 of the $6.90). **Nothing bought.**
 
+## 2026-12-05: side view by Retro Diffusion: the first four sets bought
+- **His yes (the cost page):** "T: Yes: buy the four sets ($0.80, leaves $6.10) / E: Understood: go step by step,
+  asking each time".
+- **Bought, RD Lite, four takes each, $0.80; balance $6.10. Never send these again (use `fetch`):**
+  - the Fighter from the side: task ffcc704f-5a10-47cb-865b-ce99f6f41c9f, `tools/art/bought/side/side_ship_fighter_lite_0..3.png`
+  - the enemy drone fighter: task 4a0a47a2-7bbf-4d3c-a0f2-d3268dae7b1f, `side_enemy_fighter_lite_0..3.png`
+  - the tank: task a296c567-6b40-4b05-9f2f-d2c239437ecb, `side_tank_lite_0..3.png`
+  - the gun tower: task 605ae681-ed3d-460b-9460-2c86907c3e0d, `side_tower_lite_0..3.png`
+- **What came back, told to him:** the ship reads as a real-world jet, without clear leg nacelles or gun pod; the
+  tank's cannon is level though asked raised. Nothing drawn over; none in the game.
+- **With him:** the pick page (https://claude.ai/artifact/N2CiD6uoTGEsP5kWnTo916): a take of each, and the next
+  buy (Guardian and Battloid from his picked Fighter, $0.40; with a new tank $0.60). Not sent.
+

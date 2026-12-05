@@ -45,11 +45,13 @@ What is done, what is waiting on the owner, and what is next. A new session read
   total redo". Kept: backdrop, ground, the bunker's base. To redo: every side-view sprite and animation (ship,
   planes, ground machines, shots, the bunker's parts). **Phase G is not done.** Next: his answers on how the redo
   is made (route, money, what is worst); nothing is built or bought before them.
-- **His answers:** Retro Diffusion for the sprites, RD animation priced first, the play stays. **With him now: the
-  cost page** (https://claude.ai/artifact/Vbffx3jnpxVbjoMvPF9sgR; `tools/review/pages/phase-g-redo-costs.json`):
-  a first buy of four prototype sets, $0.80 of $6.90 (`tools/art/requests/side_*_lite.json`, **not sent**).
-  **After his yes:** buy, vault them (`tools/art/bought/side/`), a pick page numbered as the files; `rd.py` needs
-  an animation request (input picture) before any animation is bought.
+- **The redo, by Retro Diffusion (his answers; the play stays):** the first four prototype sets are bought ($0.80,
+  balance $6.10; task ids in `docs/decisions.md`, **never send again**; vault `tools/art/bought/side/`).
+  **With him now: the pick page** (https://claude.ai/artifact/N2CiD6uoTGEsP5kWnTo916;
+  `tools/review/pages/phase-g-redo-picks-1.json`): a take of the Fighter, the drone, the tank and the tower, and
+  his yes to the next buy (Guardian and Battloid with his Fighter as the reference, $0.40). **After his answers:**
+  write those requests with `reference_files`, buy only what he said yes to, next pick page. He is asked before
+  every buy. `rd.py` needs an animation request (an input picture) before any animation is bought.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in

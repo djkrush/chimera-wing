@@ -1,0 +1,172 @@
+{
+ "title": "Chimera Wing: side view by Retro Diffusion: the first four sets",
+ "intro": "Bought at your yes: $0.80. The balance is $6.10. All sixteen pictures are in the vault (`tools/art/bought/side/`) and are numbered here as their files are, 0 to 3. Nothing has been drawn over, cleaned or recolored, and none is in the game yet.\n\nYour pick on each card sets the style for the rest of its group. The last card is the next buy.",
+ "cards": [
+  {
+   "id": "P",
+   "heading": "The CHIMERA as a Fighter",
+   "text": "All four are a white jet with blue and red trim, nose to the right. They read as a real-world jet more than as your variable fighter: none shows the two leg nacelles or the gun pod clearly. Your pick becomes the reference picture for the Guardian and the Battloid.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/side/side_ship_fighter_lite_0.png",
+     "caption": "Take 0",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_fighter_lite_1.png",
+     "caption": "Take 1",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_fighter_lite_2.png",
+     "caption": "Take 2",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_fighter_lite_3.png",
+     "caption": "Take 3",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/side_rd/ship_fighter_scene.png",
+     "caption": "On your backdrop at the game's size: the present sprite first, then takes 0 to 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Take 0",
+    "Take 1",
+    "Take 2",
+    "Take 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "N",
+   "heading": "The enemy drone fighter",
+   "text": "Dark green machines with no cockpit, nose to the left, with an engine glow. Your pick sets the look of the other six planes.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/side/side_enemy_fighter_lite_0.png",
+     "caption": "Take 0",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_enemy_fighter_lite_1.png",
+     "caption": "Take 1",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_enemy_fighter_lite_2.png",
+     "caption": "Take 2",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_enemy_fighter_lite_3.png",
+     "caption": "Take 3",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/side_rd/enemy_fighter_scene.png",
+     "caption": "On your backdrop at the game's size: the present sprite first, then takes 0 to 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Take 0",
+    "Take 1",
+    "Take 2",
+    "Take 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "K",
+   "heading": "The tank",
+   "text": "I asked for the cannon raised up and to the left; all four came back with it level. In play the tank fires up at you, so a level cannon will look wrong when it shoots. Say if you want one of these anyway or a new try with the cannon raised ($0.20).",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/side/side_tank_lite_0.png",
+     "caption": "Take 0",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_tank_lite_1.png",
+     "caption": "Take 1",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_tank_lite_2.png",
+     "caption": "Take 2",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_tank_lite_3.png",
+     "caption": "Take 3",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/side_rd/tank_scene.png",
+     "caption": "On your backdrop at the game's size: the present sprite first, then takes 0 to 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Take 0",
+    "Take 1",
+    "Take 2",
+    "Take 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "W",
+   "heading": "The bunker's gun tower",
+   "text": "A round housing on a short base with two or three barrels to the left and a red eye. It would stand on each of the base's six pedestals.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/side/side_tower_lite_0.png",
+     "caption": "Take 0",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_tower_lite_1.png",
+     "caption": "Take 1",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_tower_lite_2.png",
+     "caption": "Take 2",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_tower_lite_3.png",
+     "caption": "Take 3",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/side_rd/tower_scene.png",
+     "caption": "On your backdrop at the game's size: the present sprite first, then takes 0 to 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Take 0",
+    "Take 1",
+    "Take 2",
+    "Take 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "The next buy",
+   "text": "With your picks as references, the next step is the ship's other two forms, since they are the hardest to get right and everything else depends on whether they match:\n\n- the Guardian from the side, four takes, $0.20\n- the Battloid standing, from the side, four takes, $0.20\n\nTotal $0.40; the balance would be $5.70. Nothing is sent before your yes.",
+   "choices": [
+    "Yes: the Guardian and the Battloid ($0.40, leaves $5.70)",
+    "Yes, and a new tank with the cannon raised too ($0.60, leaves $5.50)",
+    "Not yet (see my note)"
+   ]
+  }
+ ]
+}

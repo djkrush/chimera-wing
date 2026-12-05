@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "an unmanned futuristic battle tank seen exactly from the side, facing left, standing on flat ground: heavy tracks with road wheels, low armoured hull, a turret with one long cannon raised and pointing up to the left, sensor mast, dark gunmetal grey with violet lights; 16-bit console shooter sprite, crisp dark outline, clean metal shading with highlights, lots of small mechanical detail, single object, nothing else in the picture, plain flat background",
+  "prompt_style": "rd_lite__scifi",
+  "width": 64,
+  "height": 32,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": true
+ },
+ "task_id": "a296c567-6b40-4b05-9f2f-d2c239437ecb",
+ "files": [
+  "side_tank_lite_0.png",
+  "side_tank_lite_1.png",
+  "side_tank_lite_2.png",
+  "side_tank_lite_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 6.3,
+ "date": "2026-12-05"
+}

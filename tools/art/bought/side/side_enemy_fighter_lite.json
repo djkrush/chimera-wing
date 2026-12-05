@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "a small enemy drone fighter aircraft seen exactly from the side, nose pointing left, flying level: an unmanned machine with no cockpit, a red sensor eye at the nose, angular dark green-grey armoured hull, short wings, one engine at the back with a small glow; 16-bit console shooter sprite, crisp dark outline, clean metal shading with highlights, lots of small mechanical detail, single object, nothing else in the picture, plain flat background",
+  "prompt_style": "rd_lite__scifi",
+  "width": 48,
+  "height": 24,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": true
+ },
+ "task_id": "4a0a47a2-7bbf-4d3c-a0f2-d3268dae7b1f",
+ "files": [
+  "side_enemy_fighter_lite_0.png",
+  "side_enemy_fighter_lite_1.png",
+  "side_enemy_fighter_lite_2.png",
+  "side_enemy_fighter_lite_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 6.5,
+ "date": "2026-12-05"
+}

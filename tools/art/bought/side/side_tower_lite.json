@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "a futuristic automated gun turret seen exactly from the side, made to bolt on top of a pedestal: a round armoured housing on a short swivel base with twin cannon barrels pointing left, a red sensor eye, armour plates, cables, dark gunmetal grey-blue with violet lights, flat bottom; 16-bit console shooter sprite, crisp dark outline, clean metal shading with highlights, lots of small mechanical detail, single object, nothing else in the picture, plain flat background",
+  "prompt_style": "rd_lite__scifi",
+  "width": 48,
+  "height": 48,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": true
+ },
+ "task_id": "605ae681-ed3d-460b-9460-2c86907c3e0d",
+ "files": [
+  "side_tower_lite_0.png",
+  "side_tower_lite_1.png",
+  "side_tower_lite_2.png",
+  "side_tower_lite_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 6.1,
+ "date": "2026-12-05"
+}
