@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 25575F8, 2026-12-05 08:49
+
 ### Build B84BD5E, 2026-12-05 08:41
 
 * The guns on the far left and right of this picture are wrong because you can see the original guns underneat and they don't move and cannot be shot. Try and move the gun placement for these up so it covers the turret of the original guns and then erase any cannon barrels that stick out from the original.
