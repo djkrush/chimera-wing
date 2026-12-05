@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 8B82FFC, 2026-12-04 21:31
+
 ### Build 1139CA9, 2026-12-04 20:40
 
 * Enemies should animate when turning
