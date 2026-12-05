@@ -35,31 +35,31 @@
      ],
      "change_to": {
       "battloid": [
-       "assets/ships/chimera_morph_guardian_battloid_1.png",
-       "assets/ships/chimera_morph_guardian_battloid_2.png",
-       "assets/ships/chimera_morph_guardian_battloid_3.png",
-       "assets/ships/chimera_morph_guardian_battloid_4.png"
+       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_1.png",
+       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_2.png",
+       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_3.png",
+       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_4.png"
       ]
      }
     }
    },
    "battloid": {
     "top_down": {
-     "level": "assets/ships/chimera_battloid_top.png",
+     "level": "assets/placeholder/chimera_blender/chimera_battloid_top.png",
      "bank_left": [
-      "assets/ships/chimera_battloid_top_bank_l1.png",
-      "assets/ships/chimera_battloid_top_bank_l2.png"
+      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_l1.png",
+      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_l2.png"
      ],
      "bank_right": [
-      "assets/ships/chimera_battloid_top_bank_r1.png",
-      "assets/ships/chimera_battloid_top_bank_r2.png"
+      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_r1.png",
+      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_r2.png"
      ],
      "change_to": {
       "fighter": [
-       "assets/ships/chimera_morph_battloid_fighter_1.png",
-       "assets/ships/chimera_morph_battloid_fighter_2.png",
-       "assets/ships/chimera_morph_battloid_fighter_3.png",
-       "assets/ships/chimera_morph_battloid_fighter_4.png"
+       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_1.png",
+       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_2.png",
+       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_3.png",
+       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_4.png"
       ]
      }
     }

@@ -117,6 +117,58 @@
    "status": "approved",
    "note": "The game's font: the browser game's, 54 characters, layout in data/art/font.json (the owner, 2026-12-04)"
   },
+  "assets/placeholder/chimera_blender/chimera_battloid_top.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid from above (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_battloid_top_bank_l1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid from above, banking left, half (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_battloid_top_bank_l2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid from above, banking left, full (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_battloid_top_bank_r1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid from above, banking right, half (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_battloid_top_bank_r2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA Battloid from above, banking right, full (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 1 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 2 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_3.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 3 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_4.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Battloid to Fighter, frame 4 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 1 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 2 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_3.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 3 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
+  "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_4.png": {
+   "status": "placeholder",
+   "note": "CHIMERA changing from Guardian to Battloid, frame 4 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
+  },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",
    "note": "Enemy bomber from the side, engine frame 0 (the browser game's sprite)"
@@ -301,26 +353,6 @@
    "status": "placeholder",
    "note": "CHIMERA Guardian banking right, full (the browser game's sprite)"
   },
-  "assets/ships/chimera_battloid_top.png": {
-   "status": "placeholder",
-   "note": "CHIMERA Battloid from above (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_battloid_top_bank_l1.png": {
-   "status": "placeholder",
-   "note": "CHIMERA Battloid from above, banking left, half (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_battloid_top_bank_l2.png": {
-   "status": "placeholder",
-   "note": "CHIMERA Battloid from above, banking left, full (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_battloid_top_bank_r1.png": {
-   "status": "placeholder",
-   "note": "CHIMERA Battloid from above, banking right, half (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_battloid_top_bank_r2.png": {
-   "status": "placeholder",
-   "note": "CHIMERA Battloid from above, banking right, full (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
   "assets/ships/chimera_fighter_top.png": {
    "status": "approved",
    "note": "CHIMERA Fighter from above (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
@@ -361,22 +393,6 @@
    "status": "approved",
    "note": "CHIMERA Guardian from above, banking right, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
   },
-  "assets/ships/chimera_morph_battloid_fighter_1.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Battloid to Fighter, frame 1 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_morph_battloid_fighter_2.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Battloid to Fighter, frame 2 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_morph_battloid_fighter_3.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Battloid to Fighter, frame 3 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_morph_battloid_fighter_4.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Battloid to Fighter, frame 4 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
   "assets/ships/chimera_morph_fighter_guardian_1.png": {
    "status": "approved",
    "note": "CHIMERA changing from Fighter to Guardian, frame 1 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
@@ -392,22 +408,6 @@
   "assets/ships/chimera_morph_fighter_guardian_4.png": {
    "status": "approved",
    "note": "CHIMERA changing from Fighter to Guardian, frame 4 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
-  },
-  "assets/ships/chimera_morph_guardian_battloid_1.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 1 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_morph_guardian_battloid_2.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 2 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_morph_guardian_battloid_3.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 3 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
-  },
-  "assets/ships/chimera_morph_guardian_battloid_4.png": {
-   "status": "placeholder",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 4 of 4 (Blender; the owner turned the Battloid's look down on build A2943FE, 2026-12-04: a new one is owed)"
   }
  }
 }

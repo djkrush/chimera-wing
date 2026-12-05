@@ -99,13 +99,18 @@ def bullet_kinds(stage: dict, patterns: dict, bosses: dict) -> dict[str, list[st
 
 
 def possible_events(stage: dict, known: list[str]) -> list[str]:
-    """The event names this stage can cause: all the game knows, less the boss's for a stage with none and
-    `warn` for a stage that warns of nothing."""
+    """The event names this stage can cause: all the game knows, less the boss's for a stage with none, `warn` for
+    a stage that warns of nothing, and a bonus's for a stage whose groups pay none."""
     out = []
     for name in known:
         if name.startswith("boss_") and not stage.get("boss"):
             continue
         if name == "warn" and not any("warn" in e for e in stage.get("timeline", [])):
+            continue
+        bonuses = [e["bonus"] for e in stage.get("timeline", []) if "bonus" in e]
+        if name == "bonus" and not bonuses:
+            continue
+        if name in ("drop", "pickup") and not any("drop" in b for b in bonuses):
             continue
         out.append(name)
     return out

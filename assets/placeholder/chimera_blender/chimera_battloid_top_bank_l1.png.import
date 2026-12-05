@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpisr0jaikn8q"
-path="res://.godot/imported/chimera_morph_guardian_battloid_1.png-68a60fd2d07e98f5a799b933ac404f41.ctex"
+uid="uid://dhpjt200tnakd"
+path="res://.godot/imported/chimera_battloid_top_bank_l1.png-ce6892121f5157877a98fe18c630c936.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ships/chimera_morph_guardian_battloid_1.png"
-dest_files=["res://.godot/imported/chimera_morph_guardian_battloid_1.png-68a60fd2d07e98f5a799b933ac404f41.ctex"]
+source_file="res://assets/placeholder/chimera_blender/chimera_battloid_top_bank_l1.png"
+dest_files=["res://.godot/imported/chimera_battloid_top_bank_l1.png-ce6892121f5157877a98fe18c630c936.ctex"]
 
 [params]
 
