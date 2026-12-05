@@ -118,7 +118,7 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O13 | When ORBIT PATROL gets its boss back and is lengthened to 4 to 5 minutes (he took the boss off it for now, 2026-12-05) | Chat | When the boss's hull is approved |
+| O13 | Whether ORBIT PATROL is lengthened to 4 to 5 minutes (with its boss, back on it since 2026-12-05, it runs about 2:50) | Chat | With his sign-off outcome |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |

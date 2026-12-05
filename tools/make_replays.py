@@ -26,8 +26,8 @@ NO_BOSS = "noboss"
 REPLAYS: tuple[tuple[str, int, str], ...] = (tuple((stage, seed, "") for stage in ("fixture_min", "fixture_ship", "fixture_boss") for seed in (1, 2, 3))
                                              + tuple(("fixture_ship", seed, SECOND_GUNS) for seed in (1, 2, 3))
                                              + (("fixture_boss", 1, SECOND_GUNS), ("fixture_boss", 1, NO_BOSS))
-                                             + tuple(("orbit_patrol", seed, "") for seed in (1, 2, 3))
-                                             + (("orbit_patrol", 1, SECOND_GUNS),)
+                                             + tuple(("orbit_patrol", seed, "") for seed in (1, 4, 5))  # the bot beats the boss on 4 and 5, not on 2 or 3
+                                             + (("orbit_patrol", 1, SECOND_GUNS), ("orbit_patrol", 1, NO_BOSS))
                                              + tuple(("boss_methyl_picket", seed, "") for seed in (1, 2)))
 STORE = ROOT / "test/replays"
 

@@ -47,9 +47,8 @@ func test_on_the_ship_stage_the_bot_clears_some_seed_and_uses_all_three_forms() 
 		assert_gt(ticks[form], 0, form)
 
 
-## The real stage on five seeds (a flight is about 9,000 ticks; it has no boss for now: the owner, 2026-12-05).
-## Fails only at the extremes.
-func test_the_bot_clears_the_top_down_stage_on_some_seed_and_is_hit_on_the_way() -> void:
+## The real stage, with its boss, on five seeds (a flight is about 10,000 ticks). Fails only at the extremes.
+func test_the_bot_clears_the_top_down_stage_and_its_boss_on_some_seed_and_is_hit_on_the_way() -> void:
 	var cleared: int = 0
 	var hits: int = 0
 	var bonuses: int = 0

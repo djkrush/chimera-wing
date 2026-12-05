@@ -1171,3 +1171,14 @@ note, so "the far left and right" was read as the sponson guns.
 The journal shows he flew PROVING: BOSS (`fixture_boss`) from the stage list, as on 2026-12-04. A build's stage
 list now leaves the PROVING stages out (`StageList.offered_from(all, proving)`; from source they are listed).
 The real boss's stage plays the stage's song, Progressive B. Whether the boss gets a song of its own is his call.
+
+## 2026-12-05: the patrol and the boss together
+
+His words: "Ok. That all looks good. Now before I sign off make a version where the patrol and boss fight are put
+together in the same playtest sandbox. I want to play through the entire thing from patrol to boss fight."
+
+Done by putting METHYL PICKET back at the end of ORBIT PATROL (it was taken off earlier the same day at his word),
+not by a second copy of the stage: the stage list's BOSS switch still flies the patrol alone, and
+`Top-Down Boss.cmd` still starts at the boss. Shields are not given back before the boss (nothing is earned in
+flight); the bot reaches it with few left and beats it on 11 of 20 seeds. Stored recordings of the mission are on
+seeds 1, 4 and 5, because the bot does not beat the boss on 2 or 3.

@@ -4,17 +4,15 @@ Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
 ## 2026-12-05: Phase F, the top-down mode (built; the sign-off page is with Matt, his outcome not yet given)
 
-ORBIT PATROL, a 1943-style top-down stage of two and a half minutes, and METHYL PICKET, a capital ship flown over
-in passes until destroyed, which he took off the stage for now and which is flown from its own stage.
-`Top-Down Stage.cmd` and `Top-Down Boss.cmd` start them; the stage list starts every stage with any guns.
+ORBIT PATROL, a 1943-style top-down stage of two and a half minutes that ends in METHYL PICKET, a capital ship
+flown over in passes until destroyed. `Top-Down Stage.cmd` starts the whole mission and `Top-Down Boss.cmd`
+starts at the boss; the stage list starts either with any guns, and its BOSS switch flies the patrol alone.
 
 - **Exit check, item by item:**
   1. Matt has approved the stage's plan page: yes, 2026-12-04 (`docs/decisions.md`).
-  2. The sign-off list of section 12: six of seven. Forms and guns, an enemy for each bullet kind, every play
-     event written, the replay, bot and budget tests, and everything loaded approved: met. HUD, pause, defeat
-     and clear: tests pass, his to judge in play. **"With its simple boss and without": not met on this stage**,
-     because on 2026-12-05 he took the boss off ORBIT PATROL ("For now don't give it a boss"); the boss is whole
-     and flown from `Top-Down Boss.cmd`.
+  2. The sign-off list of section 12: forms and guns, an enemy for each bullet kind, with its boss and without,
+     every play event written, the replay, bot and budget tests, and everything loaded approved: met by the
+     evidence on the page. HUD, pause, defeat and clear: tests pass, his to judge in play.
   3. His outcome recorded: not yet. The page is "Chimera Wing: sign-off of ORBIT PATROL"
      (https://claude.ai/artifact/W2B8mHFwvZtKKn3jGPyrkM).
 - **The stage:** seven kinds of enemy on `legs` paths, 26 filler groups so something is always coming in, a red

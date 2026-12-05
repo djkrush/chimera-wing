@@ -1,4 +1,4 @@
-0 stage_start orbit_patrol top_down 1 chimera vulcan helix shotgun 3 -
+0 stage_start orbit_patrol top_down 1 chimera vulcan helix shotgun 3 methyl_picket
 60 state 4283899417 128 28 9 0 0
 120 state 2037229063 128 28 9 0 0
 180 state 3327198861 128 28 9 0 0
@@ -456,4 +456,17 @@
 9000 sum 7504 1363 133 3074 104 3 25
 9017 kill fighter vulcan
 9046 kill fighter vulcan
-9046 stage_end cleared 9046 3 106 126 12400
+9047 boss_start methyl_picket
+9060 state 2762827019 159 28 9 5 10
+9120 state 3811650079 159 28 10 0 10
+9180 state 763248267 128 28 9 0 10
+9199 boss_part methyl_picket gun_bow vulcan
+9218 form guardian
+9238 boss_part methyl_picket gun_fore vulcan
+9240 state 1928889772 123 28 12 9 8
+9272 form battloid
+9274 form fighter
+9300 state 3407926256 89 28 4 15 8
+9308 boss_part methyl_picket gun_port vulcan
+9346 hit aim fighter 0
+9346 stage_end failed 9346 4 106 126 13900

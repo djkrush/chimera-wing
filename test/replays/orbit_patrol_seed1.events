@@ -1,4 +1,4 @@
-0 stage_start orbit_patrol top_down 1 chimera twin spread laser 3 -
+0 stage_start orbit_patrol top_down 1 chimera twin spread laser 3 methyl_picket
 60 state 1 128 28 6 0 0
 120 state 1 128 28 4 0 0
 180 state 1 128 28 6 0 0
@@ -466,4 +466,19 @@
 8903 form battloid
 8940 state 1626445376 129 76 0 0 1
 8962 kill heavy laser
-8962 stage_end cleared 8962 4 108 124 14300
+8963 boss_start methyl_picket
+8963 form fighter
+9000 state 1626445376 129 28 4 0 10
+9000 sum 7414 1476 110 1775 108 4 27
+9060 state 1626445376 129 28 6 0 10
+9082 boss_part methyl_picket gun_bow twin
+9120 state 1626445376 129 28 6 0 9
+9134 form guardian
+9144 boss_part methyl_picket gun_fore twin
+9180 state 1626445376 168 28 10 7 8
+9185 form battloid
+9187 form fighter
+9206 boss_part methyl_picket gun_starboard twin
+9240 state 1626445376 129 28 6 10 7
+9256 hit aim fighter 0
+9256 stage_end failed 9256 5 108 124 15800
