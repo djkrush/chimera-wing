@@ -122,7 +122,8 @@
   "struck": "assets/audio/sfx/hit.wav",
   "special": "assets/audio/sfx/bomb.wav",
   "denied": "assets/audio/sfx/denied.wav",
-  "pickup": "assets/audio/sfx/select.wav"
+  "pickup": "assets/audio/sfx/item.wav",
+  "boss_end": "assets/audio/sfx/bossEnd.wav"
  },
  "song": {
   "take_b_progressive": "assets/audio/music/take_b_progressive.ogg"

@@ -41,6 +41,10 @@
    "status": "approved",
    "note": "A heavy enemy or a boss part is destroyed (the owner, 2026-12-03)"
   },
+  "assets/audio/sfx/bossEnd.wav": {
+   "status": "approved",
+   "note": "The boss is beaten (take B, one deep hit and a rumble; the owner, 2026-12-04)"
+  },
   "assets/audio/sfx/bossHit.wav": {
    "status": "approved",
    "note": "A boss part is hit (the owner, 2026-12-03)"
@@ -68,6 +72,10 @@
   "assets/audio/sfx/hit.wav": {
    "status": "approved",
    "note": "A shot hits an enemy (the owner, 2026-12-03)"
+  },
+  "assets/audio/sfx/item.wav": {
+   "status": "approved",
+   "note": "The ship takes the shield item (take A, two bells up; the owner, 2026-12-04)"
   },
   "assets/audio/sfx/laser.wav": {
    "status": "approved",

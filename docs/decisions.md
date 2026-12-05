@@ -858,3 +858,23 @@ And, while the stage was being built:
   2026-12-04). Until then the game draws the boss as blocks.
 - **A boss part destroyed plays BOOM,** as do the bomber, sniper, gunship and heavy: his choice of 2026-12-03
   ("a heavy enemy or a boss part is destroyed"), now wired.
+
+## 2026-12-04: yes to buying the hull takes; two sounds chosen
+
+> Chimera Wing: the boss's hull by Retro Diffusion (a paid take: your yes first)
+> RD: Yes: buy both ($0.40)
+> T: More detail on these too
+>
+> Chimera Wing: two sounds the stage still borrows
+> I: Take A
+> B: Take B
+
+- **Bought, once, at his yes:** two sets of four RD Lite takes of the boss's hull, 96 x 288 and 160 x 480,
+  $0.20 each, $0.40 in all; balance after, $10.38. Task ids 6e6a8fde-ad12-4943-8e97-b63a57f807e9 and
+  4a6de3a6-c1c1-456a-9d60-74bf4b59f021. The pictures and their records are kept in
+  `tools/art/bought/boss_hull/`. **Never send these requests again;** `rd.py fetch <task id>` is free.
+- **The guns and the bridge: more detail.** Rebuilt in Blender (a twin turret on a ring; a stepped tower).
+- **Taking the shield item: take A** (two bells up), installed as `item`. **The boss beaten: take B** (one deep
+  hit and a rumble), installed as `bossEnd`.
+- Which hull, and whether the new guns and bridge will do, are with him on the page "the boss on the bought
+  hulls".

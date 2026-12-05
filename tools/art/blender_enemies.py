@@ -6,13 +6,14 @@ banks when it turns (the owner's note on build 1139CA9). All are machines.
 
 Output, in tools/out/art/enemies/ unless told:
   <enemy>_top.png, <enemy>_top_bank_l.png, <enemy>_top_bank_r.png   for every enemy in ENEMIES
-  boss_hull.png, boss_gun.png, boss_gun_wreck.png, boss_bridge.png, boss_bridge_wreck.png
+  boss_gun.png, boss_gun_wreck.png, boss_bridge.png, boss_bridge_wreck.png   the boss's parts, whole and wrecked
   item_shield_0.png, item_shield_1.png
-and for the approval page <enemy>.gif (banking), boss.gif (arriving, holding, coming apart), item_shield.gif.
+and for the approval page <enemy>.gif (banking) and item_shield.gif. The boss's hull is not made here: it is a
+bought picture, and tools/art/boss_takes.py puts these parts on it.
 Nothing here is installed: the owner sees them first.
 
 A plane's nose points up the picture (+Y); the game turns it to face down the screen. The boss is drawn as it
-flies, bow down the picture. One unit is one pixel; the light comes from the top left.
+flies, guns down the picture. One unit is one pixel; the light comes from the top left.
 """
 import math
 import sys
@@ -36,10 +37,9 @@ COLORS = {"hull": "#586078", "hull_light": "#98a0b8", "hull_dark": "#30384c", "g
 ENEMIES = {"fighter": ("fighter", "hull", 17), "fighter_red": ("fighter", "red", 17), "fighter_gold": ("fighter", "gold", 17),
            "bomber": ("bomber", "hull", 27), "sniper": ("sniper", "hull", 21), "gunship": ("gunship", "hull", 27),
            "heavy": ("heavy", "hull", 45)}
-# The boss's pieces: name -> (width, height). The hull's middle is HULL_UP pixels above the boss's own position.
-PIECES = {"boss_hull": (97, 291), "boss_gun": (19, 19), "boss_gun_wreck": (19, 19), "boss_bridge": (25, 25), "boss_bridge_wreck": (25, 25),
+# The boss's parts and the item: name -> (width, height). The boss's hull is a bought picture (tools/art/boss_takes.py).
+PIECES = {"boss_gun": (23, 23), "boss_gun_wreck": (23, 23), "boss_bridge": (31, 31), "boss_bridge_wreck": (31, 31),
           "item_shield_0": (11, 11), "item_shield_1": (11, 11)}
-HULL_UP = 95
 
 try:
     import bpy
@@ -114,47 +114,55 @@ def plane(kind: str, scheme: str) -> Model:
 
 def piece(name: str) -> Model:
     m = Model()
-    if name == "boss_hull":
-        # bow down the picture; the boss's own position is HULL_UP below the picture's middle
-        m.move = (0.0, -HULL_UP, 0.0)
-        both(m, lambda: m.slab([(0.0, 240.0), (47.0, 240.0), (47.0, 22.0), (30.0, 2.0), (13.0, -48.0), (0.0, -50.0)], 0.0, 3.0, "hull",
-                               ridge=[(0.0, 240.0, 3.0), (43.0, 240.0, 3.0), (43.0, 23.0, 3.0), (27.0, 4.0, 3.0), (11.0, -44.0, 3.0), (0.0, -46.0, 3.0)]))
-        m.slab([(-7.0, 240.0), (7.0, 240.0), (7.0, -20.0), (0.0, -40.0), (-7.0, -20.0)], 3.0, 4.6, "hull_light",
-               ridge=[(-5.0, 240.0, 4.6), (5.0, 240.0, 4.6), (5.0, -19.0, 4.6), (0.0, -35.0, 4.6), (-5.0, -19.0, 4.6)])
-        draw = blender_ship_rng(5)
-        for row in range(11):
-            y = 232.0 - row * 21.0
-            both(m, lambda y=y: m.box(26.0 + next(draw) * 6.0, y, 3.4, 9.0 + next(draw) * 5.0, 6.0 + next(draw) * 3.0, 0.4, "hull_dark"))
-            both(m, lambda y=y: m.box(14.0 + next(draw) * 4.0, y - 9.0, 3.5, 2.0 + next(draw) * 2.0, 2.0, 0.5, "hull_light", bevel=0.4))
-            both(m, lambda y=y: m.box(40.0, y - 4.0, 3.4, 1.0, 1.0, 0.4, "glow"))
-        both(m, lambda: m.box(34.0, -2.0, 3.6, 11.0, 11.0, 0.6, "metal", bevel=1.5))
-        m.box(0.0, 12.0, 4.8, 14.0, 14.0, 0.4, "metal", bevel=1.5)
-        both(m, lambda: m.loft([(250.0, 5.0, 3.0, 2.0), (236.0, 6.0, 3.4, 2.0)], "metal"))
-    elif name in ("boss_gun", "boss_gun_wreck"):
+    if name in ("boss_gun", "boss_gun_wreck"):
+        # a twin turret, barrels down the picture (toward the player): ring, housing, mantlet, barrels with muzzle
+        # brakes, vents, a range-finder ear each side, a sensor
         wreck = name.endswith("wreck")
-        body, top, barrel = ("burnt", "burnt_light", "burnt") if wreck else ("hull_dark", "hull_light", "metal")
-        m.loft([(0.0, 7.6, 7.6, -7.0), (0.0, 7.6, 7.6, 0.0)], body, sides=10)
-        m.box(0.0, 0.5, 1.4, 5.0, 5.4, 1.4, top, bevel=1.6)
+        ring, body, top, barrel, lamp = ("burnt", "burnt", "burnt_light", "burnt", "ember") if wreck else ("metal", "hull", "hull_light", "metal", "glow")
+        m.loft([(0.0, 9.6, 9.6, -7.0), (0.0, 9.6, 9.6, 0.0)], ring, sides=12)
+        m.loft([(0.0, 8.2, 8.2, -6.0), (0.0, 8.2, 8.2, 0.6)], "hull_dark" if not wreck else "burnt_light", sides=12)
+        m.slab([(-6.0, 6.0), (6.0, 6.0), (7.0, 2.0), (5.0, -5.0), (-5.0, -5.0), (-7.0, 2.0)], 0.6, 3.0, body,
+               ridge=[(-4.4, 4.8, 3.0), (4.4, 4.8, 3.0), (5.4, 1.6, 3.0), (3.8, -3.6, 3.0), (-3.8, -3.6, 3.0), (-5.4, 1.6, 3.0)])
+        m.box(0.0, 1.6, 3.6, 3.0, 2.6, 0.6, top, bevel=0.8)
+        both(m, lambda: m.box(7.4, 2.4, 1.6, 1.0, 1.6, 0.8, top, bevel=0.3))
+        both(m, lambda: m.box(3.4, 4.2, 3.2, 0.9, 0.5, 0.2, "metal" if not wreck else "burnt"))
+        m.box(0.0, -4.6, 1.8, 4.6, 1.0, 1.0, "hull_dark" if not wreck else "burnt")
         if wreck:
-            m.box(1.6, 1.0, 3.0, 2.2, 1.8, 0.3, "ember")
-            m.box(-2.6, -2.2, 3.0, 1.0, 1.0, 0.3, "ember")
-            m.box(-2.6, -6.0, 1.2, 0.7, 2.2, 0.6, barrel)
+            m.box(-2.4, -7.0, 1.4, 0.8, 2.0, 0.6, barrel)
+            m.box(2.8, -6.2, 1.2, 0.8, 1.2, 0.6, barrel)
+            m.box(1.4, 1.2, 4.3, 2.2, 1.6, 0.2, lamp)
+            m.box(-3.0, -1.6, 3.2, 1.2, 1.0, 0.2, lamp)
+            m.box(4.0, 3.6, 3.2, 0.8, 0.8, 0.2, lamp)
         else:
-            m.box(0.0, 1.0, 3.0, 2.0, 2.0, 0.3, "glow")
-            for side in (-2.6, 2.6):
-                m.box(side, -6.4, 1.2, 0.8, 3.0, 0.7, barrel)
+            for side in (-2.4, 2.4):
+                m.box(side, -7.4, 1.6, 0.8, 2.4, 0.7, barrel)
+                m.box(side, -9.4, 1.6, 1.1, 0.6, 0.9, "hull_light")
+            m.box(0.0, 1.8, 4.3, 1.2, 1.2, 0.2, lamp)
     elif name in ("boss_bridge", "boss_bridge_wreck"):
+        # a stepped tower: armored base with sponsons, a deckhouse, the bridge with its window strip toward the
+        # bow, a mast with a dish, antennae
         wreck = name.endswith("wreck")
-        body, top, glass = ("burnt", "burnt_light", "ember") if wreck else ("hull", "hull_light", "glow")
-        m.box(0.0, 0.0, 1.0, 10.5, 10.5, 1.0, body, bevel=1.4)
-        m.box(0.0, 1.0, 3.0, 7.0, 7.4, 1.0, top, bevel=1.6)
-        m.box(0.0, -1.0, 5.0, 4.0, 4.6, 1.0, body, bevel=1.2)
-        m.slab([(-3.6, -6.2), (3.6, -6.2), (3.0, -7.6), (-3.0, -7.6)], 4.2, 4.6, glass)
-        both(m, lambda: m.box(8.0, 6.4, 2.4, 0.8, 2.6, 0.5, "metal"))
+        base, body, top, glass, steel = ("burnt", "burnt", "burnt_light", "ember", "burnt") if wreck else ("hull_dark", "hull", "hull_light", "glow", "metal")
+        m.slab([(-11.0, 12.0), (11.0, 12.0), (14.0, 6.0), (14.0, -8.0), (9.0, -14.0), (-9.0, -14.0), (-14.0, -8.0), (-14.0, 6.0)], 0.0, 1.6, base,
+               ridge=[(-10.0, 11.0, 1.6), (10.0, 11.0, 1.6), (13.0, 5.6, 1.6), (13.0, -7.6, 1.6), (8.4, -13.0, 1.6), (-8.4, -13.0, 1.6), (-13.0, -7.6, 1.6), (-13.0, 5.6, 1.6)])
+        both(m, lambda: m.box(11.4, 0.0, 2.2, 1.6, 4.4, 0.6, body, bevel=0.5))
+        both(m, lambda: m.box(11.4, 0.0, 3.0, 0.7, 0.7, 0.3, glass))
+        m.box(0.0, 1.0, 3.0, 8.4, 9.0, 1.4, body, bevel=1.4)
+        both(m, lambda: m.box(5.0, 7.4, 4.6, 1.4, 1.0, 0.3, steel))
+        both(m, lambda: m.box(5.4, -1.0, 4.6, 0.5, 3.4, 0.2, base))
+        m.slab([(-5.6, 3.0), (5.6, 3.0), (6.4, -4.0), (4.0, -9.6), (-4.0, -9.6), (-6.4, -4.0)], 4.4, 6.6, top,
+               ridge=[(-4.4, 2.0, 6.6), (4.4, 2.0, 6.6), (5.0, -3.6, 6.6), (3.0, -8.2, 6.6), (-3.0, -8.2, 6.6), (-5.0, -3.6, 6.6)])
+        m.slab([(-4.4, -8.6), (4.4, -8.6), (3.6, -10.4), (-3.6, -10.4)], 5.0, 5.6, glass)
+        m.box(0.0, 6.6, 5.6, 2.2, 2.2, 1.2, body, bevel=0.6)
         if wreck:
-            m.box(-2.0, 2.0, 6.2, 2.4, 1.6, 0.3, "ember")
+            m.box(-1.6, -2.4, 7.0, 2.8, 2.0, 0.2, glass)
+            m.box(3.0, 6.0, 7.0, 1.2, 1.2, 0.2, glass)
+            m.box(-6.0, 6.0, 4.6, 1.4, 1.0, 0.2, glass)
         else:
-            m.box(0.0, 0.0, 6.2, 1.2, 1.2, 0.3, glass)
+            m.box(0.0, 6.6, 7.2, 1.2, 1.2, 0.4, steel)
+            m.box(0.0, 6.6, 7.8, 0.5, 0.5, 0.2, glass)
+            m.box(0.0, -2.6, 7.0, 1.6, 1.2, 0.3, "hull")
+            both(m, lambda: m.box(3.2, 0.6, 7.0, 0.3, 2.6, 0.2, steel))
     elif name.startswith("item_shield"):
         bright = name.endswith("1")
         m.slab([(0.0, 5.0), (4.4, 2.5), (4.4, -2.5), (0.0, -5.0), (-4.4, -2.5), (-4.4, 2.5)], 0.0, 1.0, "shield_dark")
@@ -259,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     got: dict[str, Image.Image] = {}
     for name, width, height, _roll in frames():
-        snes_convert.save(snes_convert.convert(snes_convert.load(big / f"{name}.png"), (width, height), RAMPS, outlined=name != "boss_hull"), a.out / f"{name}.png")
+        snes_convert.save(snes_convert.convert(snes_convert.load(big / f"{name}.png"), (width, height), RAMPS, outlined=True), a.out / f"{name}.png")
         got[name] = Image.open(a.out / f"{name}.png").convert("RGBA")
     shutil.rmtree(big)
 
@@ -275,19 +283,6 @@ def main(argv: list[str] | None = None) -> int:
             back.alpha_composite(picture)
             shown.append(back.convert("RGB"))
         shown[0].save(a.out / f"{enemy}.gif", save_all=True, append_images=shown[1:], duration=[500, 450, 300, 450], loop=0, disposal=1)
-    shown, times = [], []
-    for step in range(46):
-        back = Image.new("RGBA", (256, 224), BACK)
-        drop = max(0, 30 - step) * 6                         # arriving: three seconds down the screen
-        sway = 0 if step < 30 else round(44 * math.sin((step - 30) * 0.4))
-        x, y = 128 + sway, 52 - drop
-        paste(back, got["boss_hull"], x, y - HULL_UP)
-        paste(back, got["boss_gun_wreck" if step >= 37 else "boss_gun"], x - 34, y + 2)
-        paste(back, got["boss_gun_wreck" if step >= 41 else "boss_gun"], x + 34, y + 2)
-        paste(back, got["boss_bridge_wreck" if step >= 44 else "boss_bridge"], x, y - 12)
-        shown.append(back.convert("RGB"))
-        times.append(100 if step < 30 else 400 if step < 44 else 1200)
-    shown[0].save(a.out / "boss.gif", save_all=True, append_images=shown[1:], duration=times, loop=0, disposal=1)
     shown = []
     for name in ("item_shield_0", "item_shield_1"):
         back = Image.new("RGBA", got[name].size, BACK)
@@ -299,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
             target = root / installed()[name]
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(a.out / f"{name}.png", target)
-    print(f"{len(frames())} pictures and {len(ENEMIES) + 2} moving pictures in {a.out}")
+    print(f"{len(frames())} pictures and {len(ENEMIES) + 1} moving pictures in {a.out}")
     return 0
 
 

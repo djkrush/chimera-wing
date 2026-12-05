@@ -1,0 +1,113 @@
+{
+ "title": "Chimera Wing: the boss on the bought hulls",
+ "intro": "You said yes to both sets, so I bought them: eight hulls from Retro Diffusion (RD Lite), four at each size. Spent: $0.40. Balance now: $10.38. Nothing else has been bought and none of this is in the game.\n\nEach hull has been taken to the game's rules (15-bit color, five-step ramps, no soft pixels). The guns and the bridge are new Blender models, rebuilt with more detail as you asked, sitting on each hull's own painted gun mounts.\n\nEach moving picture is the boss as it would be in the fight: it comes down bow first, holds and slides from side to side, then one gun is destroyed, then the other, then the bridge.",
+ "cards": [
+  {
+   "id": "H",
+   "heading": "The eight hulls, with the guns and bridge on them",
+   "text": "A1 to A4 are the smaller size (96 by 288), B1 to B4 the larger (160 by 480).\n\nWhat I see, for what it is worth: the A hulls came back narrow and plain, about 50 pixels wide, and the two guns do not fit side by side on them. The B hulls are what you asked for: dense plating, deckhouses, running lights. B1 has a white fringe down one side left by the background removal, which I would clean off if you pick it. A4 came back the wrong way up.\n\nOn the B hulls the painted mounts are about 40 pixels apart, closer than the 68 of the fight you approved. If you pick one I will put the guns on its mounts and the bridge on its deckhouse, re-tune the fight's numbers for the closer guns and re-make its recordings.\n\nIf none is right I can ask for four more ($0.20), or step up to RD Core for finer detail ($0.40 for four); either way I bring you the price first.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/boss_a_0.gif",
+     "caption": "A1"
+    },
+    {
+     "path": "../../../tools/out/art/boss/boss_a_1.gif",
+     "caption": "A2"
+    },
+    {
+     "path": "../../../tools/out/art/boss/boss_a_2.gif",
+     "caption": "A3"
+    },
+    {
+     "path": "../../../tools/out/art/boss/boss_a_3.gif",
+     "caption": "A4"
+    },
+    {
+     "path": "../../../tools/out/art/boss/boss_b_0.gif",
+     "caption": "B1"
+    },
+    {
+     "path": "../../../tools/out/art/boss/boss_b_1.gif",
+     "caption": "B2"
+    },
+    {
+     "path": "../../../tools/out/art/boss/boss_b_2.gif",
+     "caption": "B3"
+    },
+    {
+     "path": "../../../tools/out/art/boss/boss_b_3.gif",
+     "caption": "B4"
+    }
+   ],
+   "choices": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "None: four more RD Lite takes ($0.20), with my note on what to change",
+    "None: try RD Core (price to me first)",
+    "None: go back to Blender for the hull"
+   ]
+  },
+  {
+   "id": "F",
+   "heading": "The larger hulls, whole",
+   "text": "Only the bow end is on screen during the fight. These are the four larger hulls from stern to bow, for you to see what was bought. The long hull is also what would pass far below in wave 4.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/hull_b_0.png",
+     "caption": "B1"
+    },
+    {
+     "path": "../../../tools/out/art/boss/hull_b_1.png",
+     "caption": "B2"
+    },
+    {
+     "path": "../../../tools/out/art/boss/hull_b_2.png",
+     "caption": "B3"
+    },
+    {
+     "path": "../../../tools/out/art/boss/hull_b_3.png",
+     "caption": "B4"
+    }
+   ],
+   "choices": [
+    "Seen",
+    "See my note"
+   ]
+  },
+  {
+   "id": "T",
+   "heading": "The guns and the bridge, rebuilt",
+   "text": "The gun is now a twin turret on a ring: an angled armored housing, a mantlet, two barrels with muzzle brakes pointing at you, a range-finder at each side, a violet sensor on top. The bridge is a stepped tower: an armored base with a sponson each side, a deckhouse, the bridge itself with a lit window strip facing the bow, a mast behind. Each has its burnt wreck with embers.\n\nThey are 23 and 31 pixels across, so there is a limit to how much shows; say if they still need more, or should be larger.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/enemies/boss_gun.png",
+     "caption": "A gun"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_gun_wreck.png",
+     "caption": "A gun, destroyed"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_bridge.png",
+     "caption": "The bridge"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_bridge_wreck.png",
+     "caption": "The bridge, destroyed"
+    }
+   ],
+   "choices": [
+    "Approve these",
+    "Larger",
+    "Still not enough detail (see my note)"
+   ]
+  }
+ ]
+}

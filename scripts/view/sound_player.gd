@@ -53,7 +53,6 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 		elif parts[1] == "boss_part":
 			play("event:big" if _streams.has("event:big") else "event:kill")
 		elif parts[1] == "boss_end":
-			# No sound of its own until the owner has chosen one: the approved explosion.
-			play("event:kill")
+			play("event:boss_end" if _streams.has("event:boss_end") else "event:kill")
 		elif parts[1] == "stage_end" and parts[2] == "failed":
 			play("event:failed")

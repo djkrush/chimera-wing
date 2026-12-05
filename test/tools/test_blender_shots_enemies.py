@@ -67,16 +67,51 @@ class Enemies(unittest.TestCase):
             for tone in blender_enemies.tones(scheme):
                 self.assertIn(tone, blender_enemies.COLORS)
 
-    def test_the_boss_has_a_hull_and_each_part_whole_and_wrecked(self) -> None:
-        for name in ("boss_hull", "boss_gun", "boss_gun_wreck", "boss_bridge", "boss_bridge_wreck", "item_shield_0", "item_shield_1"):
+    def test_the_boss_has_each_part_whole_and_wrecked_and_no_hull_of_its_own(self) -> None:
+        for name in ("boss_gun", "boss_gun_wreck", "boss_bridge", "boss_bridge_wreck", "item_shield_0", "item_shield_1"):
             self.assertIn(name, blender_enemies.PIECES)
-        boss = json.loads((ROOT / "data/bosses/bosses.json").read_text(encoding="utf-8"))["bosses"]["methyl_picket"]
-        for part in boss["parts"].values():
-            self.assertLessEqual(abs(part["at"][0]) + part["hit"][0], blender_enemies.PIECES["boss_hull"][0] / 2, "every part sits on the hull")
+            self.assertTrue(blender_enemies.piece(name).shapes, name)
+        self.assertNotIn("boss_hull", blender_enemies.PIECES, "the hull is a bought picture")
+        self.assertNotIn("boss_gun", blender_enemies.installed(), "the boss is not approved yet")
 
-    def test_the_hulls_plates_are_the_same_every_run(self) -> None:
+    def test_a_wreck_is_the_same_part_burnt(self) -> None:
+        whole = {color for _v, _f, color in blender_enemies.piece("boss_gun").shapes}
+        wreck = {color for _v, _f, color in blender_enemies.piece("boss_gun_wreck").shapes}
+        self.assertIn("glow", whole)
+        self.assertTrue({"burnt", "ember"} <= wreck and "glow" not in wreck)
+
+    def test_its_random_draws_are_the_same_every_run(self) -> None:
         a, b = blender_enemies.blender_ship_rng(5), blender_enemies.blender_ship_rng(5)
         self.assertEqual([next(a) for _ in range(5)], [next(b) for _ in range(5)])
+
+
+class BossTakes(unittest.TestCase):
+    def test_every_bought_hull_is_kept_with_its_record_and_has_its_mounts_marked(self) -> None:
+        import boss_takes
+        records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(boss_takes.BOUGHT.glob("*.json"))]
+        files = [f for r in records for f in r["files"]]
+        self.assertEqual(sorted(files), sorted(f"boss_hull_{t}.png" for t in boss_takes.TAKES))
+        for name in files:
+            self.assertTrue((boss_takes.BOUGHT / name).is_file(), name)
+        self.assertEqual(round(sum(r["cost"] for r in records), 2), 0.4, "what the owner agreed to on 2026-12-04")
+        for record in records:
+            self.assertNotIn("rdpk", json.dumps(record), "no key in a record")
+
+    def test_the_guns_sit_on_the_mounts_inside_the_picture(self) -> None:
+        import boss_takes
+        from PIL import Image
+        for take, (left, right, y) in boss_takes.TAKES.items():
+            with Image.open(boss_takes.BOUGHT / f"boss_hull_{take}.png") as picture:
+                self.assertTrue(0 < left < right < picture.width and 0 < y < picture.height, take)
+
+    def test_the_moving_picture_arrives_holds_and_comes_apart(self) -> None:
+        import boss_takes
+        from PIL import Image
+        blank = Image.new("RGBA", (9, 9), (200, 0, 0, 255))
+        shown, times = boss_takes.frames_of("b_1", Image.new("RGBA", (160, 480), (90, 90, 90, 255)), {n: blank for n in ("boss_gun", "boss_gun_wreck", "boss_bridge", "boss_bridge_wreck")})
+        self.assertEqual(len(shown), len(times))
+        self.assertEqual(shown[0].size, (256, 224))
+        self.assertGreater(times[-1], times[0], "the last frame is held")
 
 
 if __name__ == "__main__":

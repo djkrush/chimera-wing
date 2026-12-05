@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "a huge space warship hull seen from directly above, bow pointing down, long armoured deck running the full height of the picture, dense hull plating and panel lines, pipes, vents, hatches, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, two empty round gun mounts side by side near the bow and one square bridge mount between them, no weapons, no turrets, symmetrical, machine built, dark and menacing, plain black space background",
+  "prompt_style": "rd_lite__topdown",
+  "width": 160,
+  "height": 480,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": true
+ },
+ "task_id": "4a6de3a6-c1c1-456a-9d60-74bf4b59f021",
+ "files": [
+  "boss_hull_b_0.png",
+  "boss_hull_b_1.png",
+  "boss_hull_b_2.png",
+  "boss_hull_b_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 10.38,
+ "date": "2026-12-04"
+}
