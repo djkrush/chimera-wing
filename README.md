@@ -3,7 +3,7 @@
 A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for Windows. You fly the CHIMERA
 (Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
 
-The game is being rebuilt in Godot. What runs today (Phase F, at its sign-off) is a stage list with two stages:
+The game is being rebuilt in Godot. What runs today (Phase F, approved 2026-12-05) is a stage list with two stages:
 ORBIT PATROL, the top-down stage, and BOSS: METHYL PICKET, the capital ship flown over, both in the art and sound you approved, with the CHIMERA in its three forms, two guns a form and the bomb. The block-drawn proving stages are test stages; a build's list no longer shows them. Controls: arrow keys or D-pad to move, Z or the
 pad's B to fire, X or the pad's A for the special, S or the pad's R for the next form and A or the pad's L for the one before, Enter or Start to pause. The plan and what is waiting on you are in `docs/roadmap.md`.
 

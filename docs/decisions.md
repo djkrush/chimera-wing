@@ -1203,3 +1203,9 @@ right shoulder button for its L and the right trigger axis for its R, as The Las
 "The buttons work now but the animations going from F->G->B->F and different than going F->B->G->F. The later
 should simply play the former animation in reverse." Done in the view (`StageView.with_reverses`): each change
 back plays the approved forward frames in reverse; no new pictures.
+
+## 2026-12-05: Phase F signed off
+
+On the page "Chimera Wing: sign-off of ORBIT PATROL" he left every card without a note and chose
+**"OUTCOME: Approved"**. The top-down mode is approved on build 4D8B900: ORBIT PATROL ending in METHYL PICKET.
+The approval is provisional until the mode has been played inside a real Earth mission (`docs/process.md`).

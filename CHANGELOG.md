@@ -2,7 +2,7 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
-## 2026-12-05: Phase F, the top-down mode (built; the sign-off page is with Matt, his outcome not yet given)
+## 2026-12-05: Phase F, the top-down mode (done: Matt approved it on build 4D8B900)
 
 ORBIT PATROL, a 1943-style top-down stage of two and a half minutes that ends in METHYL PICKET, a capital ship
 flown over in passes until destroyed. `Top-Down Stage.cmd` starts the whole mission and `Top-Down Boss.cmd`
@@ -13,13 +13,16 @@ starts at the boss; the stage list starts either with any guns, and its BOSS swi
   2. The sign-off list of section 12: forms and guns, an enemy for each bullet kind, with its boss and without,
      every play event written, the replay, bot and budget tests, and everything loaded approved: met by the
      evidence on the page. HUD, pause, defeat and clear: tests pass, his to judge in play.
-  3. His outcome recorded: not yet. The page is "Chimera Wing: sign-off of ORBIT PATROL"
-     (https://claude.ai/artifact/W2B8mHFwvZtKKn3jGPyrkM).
+  3. His outcome recorded: yes. "OUTCOME: Approved" on the page "Chimera Wing: sign-off of ORBIT PATROL"
+     (https://claude.ai/artifact/W2B8mHFwvZtKKn3jGPyrkM), 2026-12-05, build 4D8B900. Provisional, as every mode's
+     is, until it has been played inside a real Earth mission.
 - **The stage:** seven kinds of enemy on `legs` paths, 26 filler groups so something is always coming in, a red
   squadron that drops one shield when destroyed whole, a carrier plane that launches fighters.
-- **The boss:** a hull 480 long (his Slab 3, redrawn by RD Pro) with nine guns and a bridge made in Blender, each
+- **The boss:** a hull 480 long (his Slab 3, redrawn by RD Pro) with eleven guns and a bridge made in Blender, each
   firing a fixed program. At the hull's end the ship comes about where it is, with a backflip and half twist in
   every form, and fights back down the hull. A part that is hit flashes and sounds. Engine flames by Blender.
+- **Controls since Phase E:** R takes the next form and L the one before, in place of Select; a change back plays
+  the forward change's frames in reverse. Two red squadrons each drop a shield when destroyed whole.
 - **The ship since Phase E:** no armor plate; the laser is a charge laser (a press charges it half a second, then
   one long beam; held, one every half second); the gun pod is held only by the Battloid.
 - **Around it:** the HUD and its PAUSE, FAILED and CLEAR panels, with MUSIC and SOUND volumes kept between runs;

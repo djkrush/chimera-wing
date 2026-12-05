@@ -42,11 +42,13 @@ What is done, what is waiting on the owner, and what is next. A new session read
   reading of his words; the ship's speed (still open from Phase D).
 - **Owed to him, small:** a sound page for the three second guns (each borrows its form's first gun's sound) and
   for the armor plate breaking (it plays the hit sound). Nothing else in Phase E waits on him.
-- **Phase F's sign-off page is with him** (2026-12-05): "Chimera Wing: sign-off of ORBIT PATROL",
-  https://claude.ai/artifact/W2B8mHFwvZtKKn3jGPyrkM, on build 9F095FD or later. Six of seven items are met; "with its
-  boss and without" is not met on this stage because he took the boss off it for now. **Next: record his outcome
-  here and in `CHANGELOG.md`; do not start Phase G before it.** Before Phase G's plan: re-plan the phases after G
-  for two missions a planet (`docs/GDD.md`).
+- **Phase F is done: he approved the top-down mode on 2026-12-05** ("OUTCOME: Approved" on the page "Chimera Wing:
+  sign-off of ORBIT PATROL", https://claude.ai/artifact/W2B8mHFwvZtKKn3jGPyrkM, build 4D8B900; provisional until
+  played inside a real Earth mission). What follows in this section about Phase F is its history.
+- **Next is Phase G, the side-view mode, in a new session.** It starts with its phase plan. Before that plan:
+  re-plan the phases after G for two missions a planet, each ending in a boss, with bosses for the ring and
+  behind-the-ship modes too (`docs/GDD.md`), and bring it to him. Still open from F: whether ORBIT PATROL is
+  lengthened to 4 to 5 minutes (O13); whether the boss is too easy since its guns went to 8.
 - **Phase F, the top-down mode, is in progress** (2026-12-04; plan `docs/designs/phase-f.md`). **The stage is
   built:** ORBIT PATROL (`data/stages/orbit_patrol.json`) with its boss METHYL PICKET, to the plan he approved
   2026-12-04 (`docs/decisions.md`), with recordings, a bot test and its shortcut `Top-Down Stage.cmd`.
@@ -142,7 +144,7 @@ Claude's, not yet done:
 | C | Art test: the CHIMERA Fighter three ways, to choose the art route; the font | **Done 2026-12-04**: Blender; the browser game's font |
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | **Built 2026-12-04; the first-look build is with the owner** |
 | E | The ship: three forms, a second gun per form chosen, one special | **Done 2026-12-04: approved on build 40C13CD** |
-| F | Top-down mode, signed off | **Built 2026-12-05; the sign-off page is with the owner** |
+| F | Top-down mode, signed off | **Done 2026-12-05: approved on build 4D8B900** |
 | G | Side-view mode, signed off | |
 | H | Ring mode and behind-the-ship mode, one at a time | |
 | I | Earth's two bosses: the battleship in orbit and the HISTONE BUNKER | |
