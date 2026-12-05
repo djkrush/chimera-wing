@@ -49,6 +49,8 @@ static func stage_assets(map: Dictionary, data: SimData, hull: String) -> Packed
 			_add(found, (map.get("gun_sound", {}) as Dictionary).get(gun, ""))
 	for entry: Dictionary in (data.stage.get("timeline", []) as Array):
 		_add(found, enemy(map, entry.get("spawn", ""), mode))
+		_add(found, enemy(map, (entry.get("launch", {}) as Dictionary).get("spawn", ""), mode))
+	_add(found, map.get("effect", {}))
 	_add(found, font(map).get("image", ""))
 	_add(found, map.get("event_sound", {}))
 	for kind: String in ["song", "backdrop"]:

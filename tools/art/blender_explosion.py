@@ -3,7 +3,7 @@ of frames: glowing lumps thrown out from a point, swelling, cooling from white t
 red, and shrinking away; a take may add a ring that opens. Rendered large from above and taken to the game's
 rules by the converter (hard pixels, the fire ramp).
 
-  python tools/art/blender_explosion.py [--out <folder>]
+  python tools/art/blender_explosion.py [--out <folder>] [--install]
 
 Output, in tools/out/art/explosion/ unless told: explosion_<take>_<size>_<nn>.png for every take in TAKES and
 size in SIZES, and explosion_<take>_<size>.gif, the frames at the game's speed on the dark of space. Nothing here
@@ -22,6 +22,9 @@ SIZES = {"small": 24, "large": 48}
 TAKES = {"a": {"lumps": 9, "throw": 0.55, "ring": False, "seed": 3},
          "b": {"lumps": 6, "throw": 0.4, "ring": True, "seed": 7},
          "c": {"lumps": 14, "throw": 0.8, "ring": False, "seed": 11}}
+# The owner's pick (2026-12-04): take A for small things, take C for large. `--install` copies those frames into
+# assets/effects/ as explosion_<size>_<nn>.png.
+CHOSEN = {"small": "a", "large": "c"}
 # The color of a lump by its age, 0 to 1.
 HEAT = [(0.0, "#f8f8f8"), (0.2, "#f8e060"), (0.45, "#f89020"), (0.7, "#c03810"), (1.0, "#501810")]
 
@@ -70,6 +73,12 @@ def lumps(take: dict, frame: int) -> list[tuple[float, float, float, float]]:
 
 def names(take: str, size: str) -> list[str]:
     return [f"explosion_{take}_{size}_{frame:02d}" for frame in range(FRAMES)]
+
+
+def installed(size: str) -> list[str]:
+    """Where a size's chosen frames live in the game, from the repository root. The last frame is empty (the
+    explosion has gone), so it is not installed."""
+    return [f"assets/effects/explosion_{size}_{frame:02d}.png" for frame in range(FRAMES - 1)]
 
 
 # ---- inside Blender ------------------------------------------------------------------------------------------------
@@ -148,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     ap = argparse.ArgumentParser(description="Make explosion animations by the Blender route.")
     ap.add_argument("--out", type=Path, default=root / "tools/out/art/explosion")
+    ap.add_argument("--install", action="store_true", help="also copy the owner's chosen takes into assets/effects/")
     a = ap.parse_args(argv)
     a.out = a.out.resolve()
     try:
@@ -175,6 +185,11 @@ def main(argv: list[str] | None = None) -> int:
             times = [round(TICKS_A_FRAME * 1000 / 60)] * (len(frames) - 1) + [600]
             frames[0].save(a.out / f"explosion_{take}_{size_id}.gif", save_all=True, append_images=frames[1:], duration=times, loop=0, disposal=1)
     shutil.rmtree(big)
+    if a.install:
+        for size_id, take in CHOSEN.items():
+            (root / "assets/effects").mkdir(parents=True, exist_ok=True)
+            for name, path in zip(names(take, size_id), installed(size_id)):
+                shutil.copyfile(a.out / f"{name}.png", root / path)
     print(f"{len(every)} frames and {len(TAKES) * len(SIZES)} moving pictures in {a.out}")
     return 0
 

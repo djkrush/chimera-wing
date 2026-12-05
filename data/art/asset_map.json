@@ -35,31 +35,31 @@
      ],
      "change_to": {
       "battloid": [
-       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_1.png",
-       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_2.png",
-       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_3.png",
-       "assets/placeholder/chimera_blender/chimera_morph_guardian_battloid_4.png"
+       "assets/ships/chimera_morph_guardian_battloid_1.png",
+       "assets/ships/chimera_morph_guardian_battloid_2.png",
+       "assets/ships/chimera_morph_guardian_battloid_3.png",
+       "assets/ships/chimera_morph_guardian_battloid_4.png"
       ]
      }
     }
    },
    "battloid": {
     "top_down": {
-     "level": "assets/placeholder/chimera_blender/chimera_battloid_top.png",
+     "level": "assets/ships/chimera_battloid_top.png",
      "bank_left": [
-      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_l1.png",
-      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_l2.png"
+      "assets/ships/chimera_battloid_top_bank_l1.png",
+      "assets/ships/chimera_battloid_top_bank_l2.png"
      ],
      "bank_right": [
-      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_r1.png",
-      "assets/placeholder/chimera_blender/chimera_battloid_top_bank_r2.png"
+      "assets/ships/chimera_battloid_top_bank_r1.png",
+      "assets/ships/chimera_battloid_top_bank_r2.png"
      ],
      "change_to": {
       "fighter": [
-       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_1.png",
-       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_2.png",
-       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_3.png",
-       "assets/placeholder/chimera_blender/chimera_morph_battloid_fighter_4.png"
+       "assets/ships/chimera_morph_battloid_fighter_1.png",
+       "assets/ships/chimera_morph_battloid_fighter_2.png",
+       "assets/ships/chimera_morph_battloid_fighter_3.png",
+       "assets/ships/chimera_morph_battloid_fighter_4.png"
       ]
      }
     }
@@ -133,5 +133,29 @@
  "enemy_tint": {
   "fighter_red": "f83800",
   "fighter_gold": "f8b800"
+ },
+ "effect": {
+  "explosion_small": [
+   "assets/effects/explosion_small_00.png",
+   "assets/effects/explosion_small_01.png",
+   "assets/effects/explosion_small_02.png",
+   "assets/effects/explosion_small_03.png",
+   "assets/effects/explosion_small_04.png",
+   "assets/effects/explosion_small_05.png",
+   "assets/effects/explosion_small_06.png",
+   "assets/effects/explosion_small_07.png",
+   "assets/effects/explosion_small_08.png"
+  ],
+  "explosion_large": [
+   "assets/effects/explosion_large_00.png",
+   "assets/effects/explosion_large_01.png",
+   "assets/effects/explosion_large_02.png",
+   "assets/effects/explosion_large_03.png",
+   "assets/effects/explosion_large_04.png",
+   "assets/effects/explosion_large_05.png",
+   "assets/effects/explosion_large_06.png",
+   "assets/effects/explosion_large_07.png",
+   "assets/effects/explosion_large_08.png"
+  ]
  }
 }

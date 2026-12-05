@@ -5,7 +5,11 @@ extends Node2D
 
 const SCREEN: Vector2 = Vector2(256, 224)
 const STARS: int = 40
+## An explosion: its frames are held this many ticks each. Something this wide or wider (half its hit box, in
+## pixels) or a boss's part blows up large. With no frames in the asset map it is a plain block, as before.
 const BURST_TICKS: int = 12
+const BURST_FRAME_TICKS: int = 3
+const BURST_LARGE_FROM: float = 9.0
 const BANK_STEPS: int = 8
 ## 15-bit colors.
 const SPACE: Color = Color8(0, 0, 16)
@@ -55,6 +59,10 @@ var _ship: Dictionary = {}
 var _enemy: Dictionary = {}
 var _stars: Array[Vector3] = []
 var _bursts: Array[Vector3] = []
+## The explosion's frames by size ("small", "large"), and each showing explosion's size, in step with _bursts.
+var _burst_frames: Dictionary = {}
+var _burst_sizes: Array[String] = []
+var _seen_size: Dictionary = {}
 ## Blasts still showing, each [x, y, radius, ticks left].
 var _blasts: Array = []
 ## Sparks still showing, each (x, y, ticks left).
@@ -98,6 +106,8 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 				var tint: String = (map.get("enemy_tint", {}) as Dictionary).get(kind, "")
 				if tint != "":
 					_tint[kind] = Color.html(tint)
+	for size: String in ["small", "large"]:
+		_burst_frames[size] = _textures((map.get("effect", {}) as Dictionary).get("explosion_" + size, []))
 	_safe_ticks = maxi(1, int((sim.data.hulls.get(sim.ship.hull, {}) as Dictionary).get("invulnerable_ticks", 1)))
 	for gun: String in sim.data.guns:
 		_shot_edge[gun] = SHOT_EDGE.get((sim.data.guns[gun] as Dictionary).get("form", ""), SHOT_EDGE["fighter"])
@@ -140,6 +150,17 @@ static func sighting_x(since: int, ticks: int) -> int:
 	return -40 + (int(SCREEN.x) + 80) * since / maxi(1, ticks)
 
 
+## How many ticks an explosion of a size shows: its frames' worth, or the plain block's when it has none.
+func burst_ticks(size: String) -> int:
+	var frames: int = (_burst_frames.get(size, []) as Array).size()
+	return frames * BURST_FRAME_TICKS if frames > 0 else BURST_TICKS
+
+
+## Which of an explosion's frames shows with `left` ticks to go.
+static func burst_frame(left: int, frames: int) -> int:
+	return clampi(frames - 1 - (left - 1) / BURST_FRAME_TICKS, 0, frames - 1)
+
+
 ## Called by the runner after each tick with the tick's new event lines.
 func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
 	_shake = maxi(_shake - 1, 0)
@@ -155,17 +176,26 @@ func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
 	var now: Dictionary = {}
 	for target: SimTarget in sim.targets.items:
 		now[target.get_instance_id()] = project(target.x, target.y)
+		_seen_size[target.get_instance_id()] = "large" if target.hw >= BURST_LARGE_FROM or target.part != "" else "small"
 	for id: int in _seen:
 		var at: Vector2 = _seen[id]
 		if not now.has(id) and Rect2(Vector2.ZERO, SCREEN).has_point(at):
-			_bursts.append(Vector3(at.x, at.y, BURST_TICKS))
+			_bursts.append(Vector3(at.x, at.y, burst_ticks(_seen_size.get(id, "small"))))
+			_burst_sizes.append(_seen_size.get(id, "small"))
 			_last_gone = at
 	_seen = now
 	var live: Array[Vector3] = []
-	for burst: Vector3 in _bursts:
+	var live_sizes: Array[String] = []
+	for i: int in _bursts.size():
+		var burst: Vector3 = _bursts[i]
 		if burst.z > 1:
 			live.append(Vector3(burst.x, burst.y, burst.z - 1))
+			live_sizes.append(_burst_sizes[i])
 	_bursts = live
+	_burst_sizes = live_sizes
+	for id: int in _seen_size.keys():
+		if not now.has(id):
+			_seen_size.erase(id)
 	var showing: Array = []
 	for blast: Array in _blasts:
 		if blast[3] > 1:
@@ -289,7 +319,12 @@ func _draw() -> void:
 		var at: Vector2 = project(bullet.x, bullet.y)
 		draw_rect(Rect2(at.x - 2, at.y - 2, 4, 4), ENEMY_SHOT_EDGE.get(bullet.kind, ENEMY_SHOT_EDGE["aim"]))
 		draw_rect(Rect2(at.x - 1, at.y - 1, 2, 2), ENEMY_SHOT_CORE)
-	for burst: Vector3 in _bursts:
+	for i: int in _bursts.size():
+		var burst: Vector3 = _bursts[i]
+		var frames: Array[Texture2D] = _burst_frames.get(_burst_sizes[i], [] as Array[Texture2D])
+		if not frames.is_empty():
+			_sprite(frames[burst_frame(int(burst.z), frames.size())], Vector2(burst.x, burst.y), false)
+			continue
 		var age: int = BURST_TICKS - int(burst.z)
 		var half: int = 2 + age
 		draw_rect(Rect2(burst.x - half, burst.y - half, half * 2, half * 2), BURST[mini(age / 3, BURST.size() - 1)], age < 6)

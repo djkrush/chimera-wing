@@ -17,6 +17,15 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 1139CA9, 2026-12-04 20:40
 
+* Enemies should animate when turning
+* Use blender to create the shot animation for the weapons and specials. The current animation looks like it is drawn by the game pixel by pixel and it makes the twin gun and laser the same width line. They should have more detail.
+
+Claude, 2026-12-04:
+- Turning: agreed. Each enemy gets banking frames by Blender, like the ship's, and the game shows them as a plane
+  moves across. They come to you moving, on the enemies' page.
+- Shots: agreed, and you are right about why: every shot is still a block drawn by code. Each gun's shot and the
+  bomb are being made in Blender, each with its own shape, and come to you moving on a page.
+
 ### Build A2943FE, 2026-12-04 11:26
 
 * When an enemy dies it shows a red square. It should be an explosion animation.

@@ -164,3 +164,19 @@ func test_a_bonus_shows_its_line_for_a_while_and_the_pause_panel_names_the_shake
 	assert_eq(hud.words_of(["shake", "SHAKE ON"]), "SHAKE OFF")
 	assert_eq(hud.words_of(["resume", "RESUME"]), "RESUME")
 
+
+func test_an_explosions_frames_are_each_held_three_ticks_first_to_last() -> void:
+	var seen: Array[int] = []
+	for left: int in range(30, 0, -1):
+		seen.append(StageView.burst_frame(left, 10))
+	assert_eq(seen.slice(0, 7), [0, 0, 0, 1, 1, 1, 2] as Array[int])
+	assert_eq(seen.slice(27), [9, 9, 9] as Array[int])
+
+
+func test_the_asset_map_has_nine_frames_of_each_explosion_and_they_exist() -> void:
+	var effect: Dictionary = AssetMap.read()["effect"]
+	for size: String in ["explosion_small", "explosion_large"]:
+		assert_eq((effect[size] as Array).size(), 9, size)
+		for path: String in effect[size]:
+			assert_true(ResourceLoader.exists("res://" + path), path)
+

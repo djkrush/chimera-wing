@@ -815,3 +815,25 @@ And, while the stage was being built:
 - **The Battloid's picture is turned down** after he saw it in play; the Fighter and the Guardian stand ("very
   cool and modern"). The package approval of the same day holds for those two; the Battloid goes back to a page.
   Until then the game keeps the turned-down picture, marked placeholder again in the registry.
+
+## 2026-12-04: the redrawn Battloid approved; the explosions chosen; his notes on build 1139CA9
+
+> I have reviewed the changes.
+>
+> * Enemies should animate when turning
+> * Use blender to create the shot animation for the weapons and specials. The current animation looks like it is
+>   drawn by the game pixel by pixel and it makes the twin gun and laser the same width line. They should have
+>   more detail.
+>
+> Chimera Wing: a new Battloid, and explosions
+> B: Approve this Battloid
+> X: A mix (see my note) | A for small and C for large
+
+- **The redrawn Battloid: approved.** With the Fighter and Guardian of the same day, the CHIMERA's art is whole
+  and approved; installed in `assets/ships/`.
+- **Explosions: take A for small things, take C for large.** Installed in `assets/effects/`; a fighter blows up
+  small, anything wider and a boss's part large.
+- **Enemies animate when turning:** every enemy gets banking frames, as the ship has, and the game shows them
+  when a plane moves across. It goes with the enemies' art by the Blender route, on a page, moving.
+- **Shots and specials by Blender, with more detail,** each gun's shot its own shape and width. On a page,
+  moving, before anything goes in.
