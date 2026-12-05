@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build CA4DC90, 2026-12-04 23:46
+
 ### Build E584607, 2026-12-04 22:59
 
 * The start menu (pause) should include a music volume and game volume adjuster like in The Last Shogunate.
