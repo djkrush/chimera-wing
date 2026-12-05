@@ -48,7 +48,7 @@ def install(take: str, to: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Install the boss's hull.")
-    ap.add_argument("--take", choices=TAKES + JOINED, default="b_1")
+    ap.add_argument("--take", choices=TAKES + JOINED, default="pro_slab3")
     ap.add_argument("--to", type=Path, default=ROOT / "assets/placeholder/boss")
     a = ap.parse_args(argv)
     try:

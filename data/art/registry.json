@@ -411,7 +411,7 @@
   },
   "assets/placeholder/boss/hull.png": {
    "status": "placeholder",
-   "note": "The boss's hull: RD Lite take b_1, the owner's B2 (the look he picked 2026-12-04); a stand-in until he picks the final hull"
+   "note": "METHYL PICKET's hull: the owner's Slab 3 redrawn by RD Pro in two halves, joined under a band of plating (tools/art/hull_halves.py, tools/art/boss_install.py --take pro_slab3); he chose the slab 2026-12-05, the band is with him on a page"
   },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",

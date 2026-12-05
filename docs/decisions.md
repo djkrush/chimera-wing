@@ -1052,3 +1052,19 @@ $8.46)".
   `tools/art/hull_halves.py` into `tools/art/bought/boss_hull/boss_hull_pro_wedge2.png` and `..._pro_slab3.png`.
 - **What came back, told to him on the page "the RD Pro hulls":** far more detail; the join shows on both (a step
   in the outline); RD Pro added engine flames and turrets of its own, and gave the slab a pointed bow.
+
+## 2026-12-05: the slab is the boss's hull
+
+His answers on the page "the RD Pro hulls": the wedge "Use it; hide the join with a band of plating (I draw that,
+free) | Add blender effects to the intake and exhaust / engines."; the slab "Use it; hide the join with a band of
+plating (I draw that, free)"; the boss's hull: "The slab".
+
+- **The band** is drawn by `tools/art/hull_halves.py join --band --clean`: a collar in the hull's own colors, three
+  pixels wider than the hull each side. Both joined hulls carry it.
+- **The slab is in the build as a placeholder** (`boss_install.py --take pro_slab3`), with the guns and bridge
+  moved onto its deck (`data/bosses/bosses.json`); recordings re-made. Approved only when he says so on the page.
+- **The wedge goes to the vault** (`tools/art/bought/boss_hull/boss_hull_pro_wedge2.png`) for a later boss.
+- **Engines by Blender:** `blender_shots.ENGINES`, a flickering flame (`exhaust`) and a breathing glow (`intake`),
+  placed by `ENGINE_AT`; shown moving on both hulls; installed nowhere yet. Claude read his note as the wedge's
+  engines; whether the slab gets them in the game is asked on the page. Drawing them in the game needs a list of
+  engine places in the boss's data and the view to draw it: not built until he says yes.

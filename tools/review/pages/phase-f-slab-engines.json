@@ -1,0 +1,63 @@
+{
+ "title": "Chimera Wing: the slab as the boss, and the engines",
+ "intro": "Nothing was bought for this page. Balance: $8.46. The band and the engine effects are made by my own tools and cost nothing. The slab is in the new build as a stand-in until you approve it here. The wedge is kept in the vault with its band and its engines for a later boss.",
+ "cards": [
+  {
+   "id": "S",
+   "heading": "The slab: METHYL PICKET",
+   "text": "The two halves joined under a collar of plating drawn in the hull's own colors, a little wider than the hull so the step reads as a built ring. Your guns and bridge are moved onto its deck: two on the bow, two on the side sponsons, the bridge on the spine, three across the stern block. RD Pro's own small turrets are still painted on the deck under and around yours.",
+   "images": [
+    {
+     "path": "../../../assets/placeholder/boss/hull.png",
+     "caption": "The hull with its band"
+    },
+    {
+     "path": "../../../tools/out/shots/boss_slab_fight.gif",
+     "caption": "In the game: the first pass, the flip, the pass back"
+    }
+   ],
+   "choices": [
+    "Approve the slab with its band",
+    "The band is too plain: more detail on it",
+    "Move the guns (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "E",
+   "heading": "Engines, made in Blender",
+   "text": "A violet flame that flickers on each nozzle, and an orange glow that breathes in each intake. Left: the wedge, six nozzles and two intakes, as you asked. Right: the same flames on the slab's four nozzles, which you did not ask for; I can put them on the boss in the game if you want. The slab has no intakes that I can see. RD Pro's own painted flames are still under mine.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/engines_pro_wedge2.gif",
+     "caption": "The wedge"
+    },
+    {
+     "path": "../../../tools/out/art/shots/engines_pro_slab3.gif",
+     "caption": "The slab"
+    }
+   ],
+   "choices": [
+    "Approve for the wedge, and put them on the slab in the game too",
+    "Approve for the wedge only",
+    "Bigger and brighter flames",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "W",
+   "heading": "The wedge, for the vault",
+   "text": "The wedge with its band of plating over the join. It is not in the game; it waits for a later boss.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/pro_wedge2/hull.png",
+     "caption": "The hull with its band"
+    }
+   ],
+   "choices": [
+    "Good",
+    "Revise (see my note)"
+   ]
+  }
+ ]
+}

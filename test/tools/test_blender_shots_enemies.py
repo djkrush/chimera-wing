@@ -31,6 +31,18 @@ class Shots(unittest.TestCase):
                     self.assertLessEqual(abs(x) + reach, width / 2 + 1.0, f"{name} frame {frame}")
                     self.assertRegex(color, r"^#[0-9a-f]{6}$")
 
+    def test_the_engines_flicker_and_are_placed_on_hulls_that_were_bought(self) -> None:
+        import boss_install
+        self.assertEqual(set(blender_shots.ENGINES) & set(blender_shots.SHOTS), set())
+        for name, (_w, _h, frames, _ticks) in blender_shots.ENGINES.items():
+            self.assertGreaterEqual(len({str(blender_shots.shapes(name, f)) for f in range(frames)}), 3, name + ": it moves")
+            self.assertEqual(len(blender_shots.names(name)), frames)
+        for hull, places in blender_shots.ENGINE_AT.items():
+            self.assertIn(hull, boss_install.JOINED)
+            self.assertEqual(set(places), set(blender_shots.ENGINES))
+        flame = blender_shots.shapes("exhaust", 0)[0]
+        self.assertGreaterEqual(flame[2] - flame[4], -9.5, "the flame stands on the foot of its picture")
+
     def test_the_laser_is_much_wider_than_the_twin_cannon(self) -> None:
         self.assertGreaterEqual(blender_shots.SHOTS["laser"][0], blender_shots.SHOTS["twin"][0] + 4)
 
@@ -112,13 +124,13 @@ class BossInstall(unittest.TestCase):
                 boss_install.install("z_9", Path(folder) / "to")
         self.assertEqual(boss_install.main(["--take", "b_1", "--to", str(Path(folder) / "again")]), 0)
 
-    def test_the_hull_in_the_game_is_the_one_the_owner_called_b2(self) -> None:
+    def test_the_hull_in_the_game_is_the_slab_the_owner_chose(self) -> None:
         import tempfile
         import boss_install
         with tempfile.TemporaryDirectory() as folder:
-            made = boss_install.install("b_1", Path(folder))
+            made = boss_install.install("pro_slab3", Path(folder))
             self.assertEqual(made.read_bytes(), (ROOT / "assets/placeholder/boss/hull.png").read_bytes(),
-                             "the page showed b_0 to b_3 as B1 to B4: his B2 is b_1")
+                             "his Slab 3 (space_slab_2) by RD Pro, joined and banded: chosen 2026-12-05")
 
 
 class Lean(unittest.TestCase):
