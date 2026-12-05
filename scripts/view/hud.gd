@@ -35,23 +35,18 @@ const TEXTS: Array[String] = [SCORE, PAUSE, CLEARED, FAILED, FAULT, SAVED, TIME,
 ## The layout, in screen pixels.
 const TOP_Y: int = 3
 const BOTTOM_Y: int = 211
-const BOSS_BAR: Rect2i = Rect2i(136, 5, 112, 6)
 const BOSS_NAME_TICKS: int = 150
 const SHIELD_AT: Vector2i = Vector2i(8, 212)
 const SHIELD_SIZE: Vector2i = Vector2i(6, 8)
 const MARK_STEP: int = 9
 const FORM_X: Array[int] = [100, 124, 148]
 const SPECIAL_RIGHT: int = 248
-const GUN_LINE_Y: int = 198
-const GUN_LINE_TICKS: int = 90
 const PANEL: Rect2i = Rect2i(40, 56, 176, 112)
 ## 15-bit colors.
 const INK: Color = Color8(255, 255, 255)
 const DIM: Color = Color8(132, 132, 132)
 const SHIELD: Color = Color8(66, 230, 189)
 const BOMB: Color = Color8(255, 181, 66)
-const BAR: Color = Color8(247, 58, 82)
-const BAR_BACK: Color = Color8(49, 16, 33)
 const PANEL_BACK: Color = Color8(0, 0, 33)
 
 var text: BitmapText = BitmapText.new()
@@ -64,7 +59,6 @@ var pick: int = 0
 var stamp: Dictionary = {}
 var from_source: bool = false
 ## gun id -> the name shown.
-var gun_names: Dictionary = {}
 ## The boss's name as shown.
 var boss_name: String = ""
 ## The shields the flight started with.
@@ -81,8 +75,6 @@ var sound_volume: int = 10
 ## A bonus just paid, as shown, and the ticks left to show it.
 var bonus_line: String = ""
 var bonus_ticks: int = 0
-var _line_ticks: int = GUN_LINE_TICKS
-var _form: String = ""
 
 
 ## The build number as shown: "BUILD A05068D 2026-12-04 05:41", with a + after the commit when the build was made
@@ -93,11 +85,6 @@ static func build_line(build: Dictionary, source: bool) -> String:
 	return "BUILD %s%s %s" % [String(build["commit"]).to_upper(), "+" if build.get("dirty", false) else "", String(build.get("date", ""))]
 
 
-## "FIGHTER: TWIN CANNON".
-static func form_line(form: String, gun: String, names: Dictionary) -> String:
-	return "%s: %s" % [FORMS.get(form, form.to_upper()), names.get(gun, gun.to_upper())]
-
-
 ## "TIME 4:07" from ticks.
 static func time_line(ticks: int) -> String:
 	return TIME % [ticks / 3600, (ticks / 60) % 60]
@@ -106,23 +93,6 @@ static func time_line(ticks: int) -> String:
 ## Planes shot down out of planes that came, as a whole percent rounded down; 100 when none came.
 static func percent(kills: int, spawned: int) -> int:
 	return 100 if spawned <= 0 else kills * 100 / spawned
-
-
-## The boss bar: how many of `width` pixels are filled (the live parts' hit points over all the parts' at the
-## start, never 0 while a part lives), and the x of a notch between each part and the next.
-static func boss_bar(parts: Array[SimTarget], width: int) -> Dictionary:
-	var left: int = 0
-	var whole: int = 0
-	var notches: Array[int] = []
-	for part: SimTarget in parts:
-		left += maxi(part.hp, 0) if part.alive else 0
-		whole += part.hp_max
-	var run: int = 0
-	for i: int in parts.size() - 1:
-		run += parts[i].hp_max
-		notches.append(run * width / maxi(whole, 1))
-	var filled: int = left * width / maxi(whole, 1)
-	return {"filled": maxi(filled, 1) if left > 0 else 0, "notches": notches}
 
 
 ## The lines of a panel under its title, for the flight as it stands.
@@ -177,11 +147,6 @@ func choice() -> String:
 func after_tick() -> void:
 	if sim == null:
 		return
-	if sim.ship.form != _form:
-		_form = sim.ship.form
-		_line_ticks = GUN_LINE_TICKS
-	elif _line_ticks > 0:
-		_line_ticks -= 1
 	if note_ticks > 0:
 		note_ticks -= 1
 	if bonus_ticks > 0:
@@ -208,8 +173,6 @@ func _draw() -> void:
 			draw_rect(Rect2(FORM_X[i] - 3, BOTTOM_Y - 2, 13, 13), INK, false)
 	for i: int in sim.ship.specials:
 		draw_rect(Rect2(SPECIAL_RIGHT - 6 - i * MARK_STEP, SHIELD_AT.y, 6, 8), BOMB)
-	if _line_ticks > 0 and panel == "":
-		text.draw(self, form_line(sim.ship.form, sim.gun_of(sim.ship.form), gun_names), 8, GUN_LINE_Y)
 	if note_ticks > 0:
 		text.draw_centered(self, SAVED, 128, 184)
 	if bonus_ticks > 0 and panel == "":
@@ -221,12 +184,7 @@ func _draw() -> void:
 func _draw_boss() -> void:
 	if sim.boss == null or sim.boss.done:
 		return
-	var bar: Dictionary = boss_bar(sim.boss.parts, BOSS_BAR.size.x)
-	draw_rect(Rect2(BOSS_BAR), BAR_BACK)
-	draw_rect(Rect2(BOSS_BAR.position.x, BOSS_BAR.position.y, int(bar["filled"]), BOSS_BAR.size.y), BAR)
-	for notch: int in (bar["notches"] as Array[int]):
-		draw_rect(Rect2(BOSS_BAR.position.x + notch, BOSS_BAR.position.y, 1, BOSS_BAR.size.y), PANEL_BACK)
-	draw_rect(Rect2(BOSS_BAR.position.x - 1, BOSS_BAR.position.y - 1, BOSS_BAR.size.x + 2, BOSS_BAR.size.y + 2), INK, false)
+	# No health bar (the owner, 2026-12-05): a boss shows its damage on itself, in flashes and wrecked parts.
 	if sim.boss.age < BOSS_NAME_TICKS and panel == "":
 		text.draw_centered(self, boss_name, 128, 20)
 	elif sim.boss.turning >= 0 and panel == "":

@@ -14,8 +14,6 @@ func test_the_rows_keep_to_the_top_and_the_bottom_of_the_screen() -> void:
 	assert_lt(Hud.TOP_Y + 10, 16, "the top row")
 	assert_gt(Hud.BOTTOM_Y, 208, "the bottom row")
 	assert_lte(Hud.BOTTOM_Y + 10, 224)
-	assert_lte(Hud.BOSS_BAR.end.x, 256 - 8)
-	assert_gt(Hud.BOSS_BAR.position.x, 8 + (Hud.SCORE % 0).length() * 8, "the bar starts clear of the score")
 	assert_gt(Hud.FORM_X[0], Hud.SHIELD_AT.x + 5 * Hud.MARK_STEP, "the forms start clear of five shields")
 
 
@@ -23,21 +21,7 @@ func test_the_lines() -> void:
 	assert_eq(Hud.SCORE % 4700, "SCORE 0004700")
 	assert_eq(Hud.time_line(0), "TIME 0:00")
 	assert_eq(Hud.time_line(60 * 247 + 59), "TIME 4:07")
-	assert_eq(Hud.form_line("fighter", "twin", {"twin": "TWIN CANNON"}), "FIGHTER: TWIN CANNON")
 	assert_eq([Hud.percent(7, 8), Hud.percent(8, 8), Hud.percent(0, 0)], [87, 100, 100])
-
-
-func test_the_boss_bar_is_the_live_parts_share_with_a_notch_between_parts() -> void:
-	var parts: Array[SimTarget] = [_part(60, 60), _part(60, 60), _part(160, 160)]
-	assert_eq(Hud.boss_bar(parts, 112), {"filled": 112, "notches": [24, 48] as Array[int]})
-	parts[0].alive = false
-	parts[1].hp = 30
-	assert_eq(Hud.boss_bar(parts, 112)["filled"], 190 * 112 / 280)
-	parts[1].alive = false
-	parts[2].hp = 1
-	assert_eq(Hud.boss_bar(parts, 112)["filled"], 1, "never empty while a part lives")
-	parts[2].alive = false
-	assert_eq(Hud.boss_bar(parts, 112)["filled"], 0)
 
 
 func test_the_panels_choices_go_round_and_say_what_they_do() -> void:

@@ -167,12 +167,11 @@ func test_clear_opens_the_clear_panel() -> void:
 	assert_signal_emitted_with_parameters(runner, "chose", ["restart"])
 
 
-func test_the_boss_shows_its_bar_and_its_name() -> void:
+func test_the_boss_shows_its_name_and_no_bar() -> void:
 	var runner: StageRunner = _runner_for("fixture_boss_seed1")
 	for i: int in 500:
 		runner.tick()
 	assert_not_null(runner.sim.boss)
 	assert_eq(runner.hud.boss_name, "TEST BOSS")
-	assert_eq(Hud.boss_bar(runner.sim.boss.parts, 112)["filled"], 112)
 	await wait_process_frames(3)
-	pass_test("the boss, its bar and its name drew without an error")
+	pass_test("the boss and its name drew without an error")

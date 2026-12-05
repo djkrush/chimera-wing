@@ -111,7 +111,6 @@ func test_every_text_of_the_list_and_every_shipped_name_is_in_the_font_and_fits(
 	for gun: String in names:
 		texts.append("< %s >" % names[gun])
 		texts.append("%s (%s)" % [names[gun], StageList.ONLY])
-		texts.append(Hud.form_line("battloid", gun, names))
 	for offered: Dictionary in StageList.offered_from(DataLoader.stages()):
 		texts.append("< %s >" % offered["name"])
 	for text: String in texts:

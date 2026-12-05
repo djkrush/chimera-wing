@@ -17,6 +17,21 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build B84BD5E, 2026-12-05 08:41
 
+* The guns on the far left and right of this picture are wrong because you can see the original guns underneat and they don't move and cannot be shot. Try and move the gun placement for these up so it covers the turret of the original guns and then erase any cannon barrels that stick out from the original.
+* Remove the boss health meter.
+* Remove the weapon change notification on the hud when switching forms.
+
+(Given in chat, 2026-12-05. No picture came with the message.)
+
+Claude, 2026-12-05:
+- Side guns: done, as I read it without the picture: the two guns on the side sponsons. Each now sits over the
+  turret RD Pro painted (it covers about 95% of it), and the painted barrels that stuck out past the hull's edge
+  are erased from the hull's picture. The painted turrets were 7 pixels toward the bow from where my guns sat, so
+  the guns moved that way, which is down the picture as the hull first comes in, not up.
+- Boss health meter: removed. The boss's name still shows as it arrives, and PASS 2 as you come about.
+- Weapon notice: removed, at a change of form and at the start of a stage.
+
+
 ### Build 9F095FD, 2026-12-05 01:49
 
 ### Build CBC20B7, 2026-12-05 01:43

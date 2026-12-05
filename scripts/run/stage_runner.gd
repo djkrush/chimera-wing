@@ -53,7 +53,6 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 	hud.sim = sim
 	hud.stamp = Settings.build_stamp()
 	hud.from_source = Settings.from_source()
-	hud.gun_names = gun_names(data)
 	hud.boss_name = String(data.boss_def().get("name", ""))
 	hud.shields_max = sim.ship.shields
 	hud.show_percent = bool(data.stage.get("shot_down_percent", false))

@@ -9,6 +9,9 @@ The guns and bridge are installed by tools/art/blender_enemies.py --install.
 The takes' names: the page of 2026-12-04 showed a_0 to a_3 as A1 to A4 and b_0 to b_3 as B1 to B4, so the
 owner's "B2" is b_1. core_0 to core_3 are the RD Core takes (drawn with b_2 as their reference, by mistake for
 b_1: docs/decisions.md); core_b2_0 to core_b2_3 are the RD Core takes drawn from the real B2 (2026-12-05).
+The slab's own picture is made by: hull_halves.py join <stern> <bow> boss_hull_pro_slab3.png --clean --clear 31,0,45,27
+--clear 50,0,70,9 --clear 89,0,110,9 --clear 114,0,128,27 --clear 18,333,33,346 --clear 127,333,142,346 (the cut-off
+painted wake, and the painted barrels of the two side guns: both at the owner's word).
 All of those read as water battleships to the owner and are kept for one. space_wedge_* and space_slab_* are the
 RD Lite space-hull prototypes of 2026-12-05.
 """

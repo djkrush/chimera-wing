@@ -36,6 +36,7 @@ Add a rule when the owner states one; never drop one without him.
   itself when it is full, and holding fire fires as fast as it charges (the charge laser: every half second).
   (owner, 2026-12-05, his second word on it the same day)
 - A boss's part that takes a hit flashes and has its own sound. (owner, 2026-12-05)
+- A boss has no health bar, and the HUD does not name the gun at a change of form. (owner, 2026-12-05)
 - Coming about over a boss's hull, the ship stays where it is on the screen; every form does a backflip with a
   half twist. (owner, 2026-12-05)
 - Only the Battloid holds the gun pod in its hand; the Fighter and the Guardian carry it under the body.

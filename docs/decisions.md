@@ -1157,3 +1157,11 @@ work. I approve the gun layout shown in the animations here: https://claude.ai/a
   so that layout is the approved one (Claude's reading). His lesson for later hulls: Blender guns do not sit well
   on guns a bought hull already has painted on it; ask for hulls with a clear deck, or with no guns drawn.
 - **The dagger** is in the vault without an outline on its cut.
+
+## 2026-12-05: three notes in chat on build B84BD5E
+
+His words are in `Playtest Notes.md` under that build. Done: the two sponson guns moved over RD Pro's painted
+turrets (`gun_port`, `gun_starboard` at -40 and 40, -97) and the painted barrels cleared from the approved hull at
+his word (`hull_halves.py join --clear 18,333,33,346 --clear 127,333,142,346`, with the four wake boxes); the boss's
+health bar removed from the HUD; the form-and-gun line removed from the HUD. No picture reached Claude with the
+note, so "the far left and right" was read as the sponson guns.
