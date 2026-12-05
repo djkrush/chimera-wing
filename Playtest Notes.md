@@ -17,10 +17,25 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 9AD0CBC, 2026-12-05 01:24
 
+* The bridge of the ships should be able to be hit before all the guns. Also there are guns drawn from RD Pro that need to have Blender guns put on top of them or else we need to switch to a hull design that allows blender guns and enhancements to fit easier.
+* The battleoid laser is supposed to be very strong which is why it charges and shoots so slowly. The gun turrets on the first boss should die with one laser blast, two twin lasers, and three spreads.
+
+Claude, 2026-12-05:
+- Bridge: done. It can be hit from the start; it no longer waits for the guns.
+- Painted guns: done on this hull. There are now nine Blender guns, each over a turret RD Pro painted, and the
+  bridge. Two of the nine are on the left of the spine only, because RD Pro painted them on one side. If the
+  hull still does not suit, say so on the page and I will look for another.
+- Gun strength: done. A gun has 8 where it had 30: one beam (24), two twin volleys (4 each), or three spread
+  volleys when all three shots land (3 each). I widened the guns' hit boxes so a close spread can land all
+  three. The bot now beats the boss on its first pass in about 15 to 22 seconds, so it may be too easy; the
+  bridge still has 120.
+
 ### Build 92C6EF3, 2026-12-05 01:12
 
 * The laser charge effect should be at the front of the gun. Also the laser shouldn't automatically charge. The player needs to hit the attack button and then it charges and then attacks.
 * When the bridge of the ship is hit there is no indication that it is taking damage other than the HUD health bar of the boss. It should make a sound and have an effect to let the player know they hit something. Verify the gun turrets also have an effect when they are hit. The effect should be something simple like a flash.
+* The engine exhaust flames still are two narrow when they start. They need to cover the area of the ship engine that is making that power when it is first seen in space.
+  (Claude, 2026-12-05: done. Each flame is now as wide as its nozzle where it leaves it and narrows astern.)
 
 (Given in chat, 2026-12-05.)
 

@@ -6,82 +6,47 @@
 120 state 134253570 54 28 4 0 1
 121 kill fighter twin
 122 boss_start methyl_picket
-180 state 134253570 56 28 6 0 8
-240 form guardian
-240 state 134253570 58 28 6 0 8
-242 form battloid
-300 state 134253570 115 102 0 4 8
-360 state 134253570 147 53 0 10 8
-420 state 134253570 156 29 0 8 8
-480 state 134253570 179 29 0 9 8
-535 hit straight battloid 2
-540 state 134253570 190 29 0 9 8
-600 state 134253570 177 29 0 0 8
-660 state 134253570 170 29 0 4 8
-664 boss_part methyl_picket gun_aft_right laser
-720 state 134253570 130 29 0 12 7
-780 state 134253570 147 29 0 11 7
-840 state 134253570 145 29 0 3 7
-900 state 134253570 145 29 0 0 7
-900 sum 239 2 659 65 2 1 16
-960 state 134253570 145 29 0 0 7
-1020 state 134253570 145 29 0 0 7
+180 state 134253570 56 28 6 0 10
+240 state 134253570 87 28 6 0 10
+291 boss_part methyl_picket gun_bow twin
+299 form guardian
+300 state 134253570 128 28 7 7 9
+315 boss_part methyl_picket gun_fore twin
+346 form battloid
+348 form fighter
+360 state 134253570 168 28 10 7 8
+367 boss_part methyl_picket gun_starboard twin
+420 state 134253570 74 28 6 8 7
+421 boss_part methyl_picket gun_port twin
+480 state 134253570 100 28 6 3 6
+505 form guardian
+508 form battloid
+509 boss_part methyl_picket gun_mid_low twin
+540 state 134253570 126 70 3 5 5
+600 state 134253570 126 73 1 13 5
+630 boss_part methyl_picket gun_stern laser
+657 boss_part methyl_picket bridge laser
+658 form fighter
+660 form guardian
+660 state 134253570 113 29 1 12 3
+720 state 134253570 112 29 6 17 3
+723 boss_part methyl_picket gun_mid_high spread
+726 form battloid
+726 hit aim battloid 2
+728 form fighter
+774 boss_part methyl_picket gun_aft_left twin
+780 state 134253570 106 29 3 10 1
+840 state 134253570 68 29 6 2 1
+900 state 134253570 68 29 6 0 1
+900 sum 630 116 154 157 2 1 29
+960 state 134253570 68 29 4 0 1
+1020 state 134253570 68 29 0 0 1
 1023 boss_pass methyl_picket 2
-1080 state 134253570 145 105 0 0 7
-1140 state 134253570 128 106 0 2 7
-1142 boss_part methyl_picket gun_stern laser
-1200 state 134253570 168 141 0 2 6
-1260 state 134253570 196 193 0 4 6
-1320 state 134253570 191 194 0 2 6
-1380 state 134253570 203 171 0 4 6
-1412 boss_part methyl_picket gun_fore_right laser
-1440 state 134253570 141 133 0 8 5
-1476 boss_part methyl_picket gun_bow_left laser
-1500 state 134253570 95 123 0 4 4
-1532 boss_part methyl_picket gun_bow_right laser
-1560 state 134253570 128 157 0 1 3
-1620 state 134253570 123 194 0 5 3
-1626 form fighter
-1680 state 134253570 123 194 6 5 3
-1740 state 134253570 123 194 6 0 3
-1800 state 134253570 123 194 6 0 3
-1800 sum 414 2 1384 119 2 1 16
-1860 state 134253570 123 194 6 0 3
-1920 state 134253570 123 194 0 0 3
-1926 boss_pass methyl_picket 3
-1980 state 134253570 123 62 6 0 3
-2040 state 134253570 123 29 4 0 3
-2100 state 134253570 123 29 6 0 3
-2157 form guardian
-2160 form battloid
-2160 state 134253570 117 29 6 0 3
-2219 boss_part methyl_picket gun_fore_left laser
-2220 form fighter
-2220 state 134253570 79 99 1 0 2
-2280 state 134253570 79 30 6 0 2
-2293 form guardian
-2295 form battloid
-2340 state 134253570 79 88 0 0 2
-2400 state 134253570 79 65 0 0 2
-2444 boss_part methyl_picket gun_aft_left laser
-2460 state 134253570 85 92 0 0 1
-2520 state 134253570 68 30 0 8 1
-2580 state 134253570 67 30 0 3 1
-2640 state 134253570 67 30 0 0 1
-2700 state 134253570 67 30 0 0 1
-2700 sum 843 7 1850 204 2 1 16
-2760 state 134253570 67 30 0 0 1
-2820 state 134253570 67 30 0 0 1
-2829 boss_pass methyl_picket 4
-2880 state 134253570 67 97 0 0 1
-2940 state 134253570 67 175 0 0 1
-3000 state 134253570 67 195 0 0 1
-3060 state 134253570 106 156 0 0 1
-3120 state 134253570 127 144 0 8 1
-3180 state 134253570 127 195 0 6 1
-3188 boss_part methyl_picket bridge laser
-3188 boss_end methyl_picket 2848
-3240 state 134253570 127 195 0 0 0
-3290 form fighter
-3300 state 134253570 127 131 4 0 0
-3339 stage_end cleared 3339 1 2 2 6700
+1080 state 134253570 68 169 4 0 1
+1140 state 134253570 140 195 6 0 1
+1179 boss_part methyl_picket gun_aft_right twin
+1179 boss_end methyl_picket 985
+1200 state 134253570 166 195 2 0 0
+1260 state 134253570 166 173 0 0 0
+1320 state 134253570 166 29 4 0 0
+1330 stage_end cleared 1330 1 2 2 7700

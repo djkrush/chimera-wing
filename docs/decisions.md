@@ -1115,3 +1115,19 @@ attacks"); a hit on the bridge or a gun turret must flash and sound.
 
 Done: tech-design F46 (a press starts the charge, the beam follows by itself) and F47 (a part hit flashes white
 four ticks and plays `bossHit`, chosen 2026-12-03 and never wired until now). The glow moved to the gun's front.
+
+## 2026-12-05: RD Pro halves bought; notes on builds 92C6EF3 and 9AD0CBC
+
+"RD Pro expense approved." Bought: a bow for the blocky stern (task db7b7dce-e9fb-4538-bf74-58b449226991) and a
+stern for the wedge bow (task 752c678a-b580-478d-9b1b-5794bd1f3793), $0.18 each, balance after $8.10. **Never
+send either again.** Joined as they came into `boss_hull_pro_block.png` and `boss_hull_pro_dagger.png` (the vault).
+
+His notes (`Playtest Notes.md`, his words there) and what was done:
+- **A bridge can be hit before the guns:** `waits_on` is gone from METHYL PICKET's bridge. The format still has it.
+- **Blender guns over RD Pro's painted guns:** nine guns placed on the slab's painted turrets
+  (`data/bosses/bosses.json`); the part names changed (`gun_bow`, `gun_fore`, `gun_port`, `gun_starboard`,
+  `gun_mid_low`, `gun_mid_high`, `gun_aft_left`, `gun_aft_right`, `gun_stern`).
+- **Gun strength:** "one laser blast, two twin lasers, and three spreads": hp 8 (was 30), hit box 13 by 14 (was 8
+  by 8) so a close spread lands all three. Claude's reading: a twin volley is both shots (4), a spread volley all
+  three (3).
+- **Flames wide at the nozzle:** the two larger flames are now half-balls standing on the nozzle's mouth.

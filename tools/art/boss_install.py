@@ -29,8 +29,11 @@ TAKES = ("a_0", "a_1", "a_2", "a_3", "b_0", "b_1", "b_2", "b_3", "core_0", "core
          "space_slab_0", "space_slab_1", "space_slab_2", "space_slab_3")
 # RD Pro draws at most 256 pixels a side, so its hulls were bought as halves and joined by tools/art/hull_halves.py:
 # pro_wedge2 is the owner's Wedge 2 (space_wedge_1) redrawn, pro_slab3 his Slab 3 (space_slab_2).
-JOINED = ("pro_wedge2", "pro_slab3")
-HALVES = tuple(f"{take}_{end}_0" for take in JOINED for end in ("bow", "stern"))
+# pro_block is the RD Pro wedge's blocky stern with a bow bought to match it, pro_dagger the RD Pro wedge's bow
+# with a stern bought to match it (the owner, 2026-12-05: "another front for the back and another back for the
+# front"); pro_wedge2 is the first pair as they came.
+JOINED = ("pro_wedge2", "pro_slab3", "pro_block", "pro_dagger")
+HALVES = ("pro_wedge2_bow_0", "pro_wedge2_stern_0", "pro_slab3_bow_0", "pro_slab3_stern_0", "pro_block_bow_0", "pro_dagger_stern_0")
 
 
 def install(take: str, to: Path) -> Path:

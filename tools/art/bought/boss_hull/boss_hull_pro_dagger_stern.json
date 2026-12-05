@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "the rear half of a huge space battleship shaped like a long flat dagger: the wedge keeps widening to a broad flat squared stern with a straight row of engine nozzles along the stern edge, stepped terraces of superstructure on the centre line, seen from directly above, drawn in the same style, colors and scale as the reference picture, which is the other half of this same ship, the same width where the two halves meet: armoured deck, dense hull plating and panel lines, trenches, pipes, vents, hatches, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, built for space and not for water, symmetrical, machine built, dark and menacing, plain black space background, only the rear half of the ship: the engines and the squared stern at the top of the picture, the hull cut off square at the bottom edge at its full width",
+  "prompt_style": "rd_pro__topdown",
+  "width": 160,
+  "height": 256,
+  "num_images": 1,
+  "seed": 1,
+  "remove_bg": true,
+  "reference_files": [
+   "tools/art/bought/boss_hull/boss_hull_pro_wedge2_bow_0.png"
+  ]
+ },
+ "task_id": "752c678a-b580-478d-9b1b-5794bd1f3793",
+ "files": [
+  "boss_hull_pro_dagger_stern_0.png"
+ ],
+ "cost": 0.18,
+ "balance_after": 8.1,
+ "date": "2026-12-05"
+}

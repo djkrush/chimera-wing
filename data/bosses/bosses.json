@@ -169,89 +169,117 @@
    },
    "dying_ticks": 150,
    "parts": {
-    "gun_bow_left": {
+    "gun_bow": {
      "at": [
-      -17,
-      -140
+      0,
+      -150
      ],
      "hit": [
-      8,
-      8
+      13,
+      14
      ],
-     "hp": 30,
+     "hp": 8,
      "points": 500,
      "program": "deck_gun",
      "offset": 0
     },
-    "gun_bow_right": {
+    "gun_fore": {
      "at": [
-      17,
-      -140
+      0,
+      -95
      ],
      "hit": [
-      8,
-      8
+      13,
+      14
      ],
-     "hp": 30,
+     "hp": 8,
      "points": 500,
-     "program": "deck_gun",
+     "program": "deck_fan",
      "offset": 8
     },
-    "gun_fore_left": {
+    "gun_port": {
      "at": [
-      -50,
-      -47
+      -43,
+      -90
      ],
      "hit": [
-      8,
-      8
+      13,
+      14
      ],
-     "hp": 30,
-     "points": 500,
-     "program": "deck_fan",
-     "offset": 16
-    },
-    "gun_fore_right": {
-     "at": [
-      50,
-      -47
-     ],
-     "hit": [
-      8,
-      8
-     ],
-     "hp": 30,
-     "points": 500,
-     "program": "deck_fan",
-     "offset": 24
-    },
-    "gun_aft_left": {
-     "at": [
-      -42,
-      165
-     ],
-     "hit": [
-      8,
-      8
-     ],
-     "hp": 30,
+     "hp": 8,
      "points": 500,
      "program": "deck_gun",
-     "offset": 32
+     "offset": 16
     },
-    "gun_aft_right": {
+    "gun_starboard": {
      "at": [
-      42,
-      165
+      41,
+      -90
      ],
      "hit": [
-      8,
-      8
+      13,
+      14
      ],
-     "hp": 30,
+     "hp": 8,
+     "points": 500,
+     "program": "deck_gun",
+     "offset": 24
+    },
+    "gun_mid_low": {
+     "at": [
+      -26,
+      52
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "deck_fan",
+     "offset": 32
+    },
+    "gun_mid_high": {
+     "at": [
+      -26,
+      118
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
      "points": 500,
      "program": "deck_gun",
      "offset": 40
+    },
+    "gun_aft_left": {
+     "at": [
+      -40,
+      167
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "deck_gun",
+     "offset": 48
+    },
+    "gun_aft_right": {
+     "at": [
+      40,
+      167
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "deck_gun",
+     "offset": 56
     },
     "gun_stern": {
      "at": [
@@ -259,18 +287,18 @@
       172
      ],
      "hit": [
-      8,
-      8
+      13,
+      14
      ],
-     "hp": 30,
+     "hp": 8,
      "points": 500,
      "program": "deck_fan",
-     "offset": 48
+     "offset": 64
     },
     "bridge": {
      "at": [
       0,
-      70
+      84
      ],
      "hit": [
       11,
@@ -279,16 +307,7 @@
      "hp": 120,
      "points": 3000,
      "program": "bridge_rings",
-     "offset": 0,
-     "waits_on": [
-      "gun_bow_left",
-      "gun_bow_right",
-      "gun_fore_left",
-      "gun_fore_right",
-      "gun_aft_left",
-      "gun_aft_right",
-      "gun_stern"
-     ]
+     "offset": 0
     }
    }
   }

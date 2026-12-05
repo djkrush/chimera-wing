@@ -77,6 +77,13 @@ def shapes(name: str, frame: int) -> list[tuple]:
         return [("ball", 0, 0, 3.3, 3.3, "#a01030"), ("ball", 0, 0, 2.4 + 0.3 * f, 2.4 + 0.3 * f, "#f73a52"), ("ball", 0, 0, 1.2, 1.2, "#ffefef")]
     if name == "enemy_straight":
         return [("ball", 0, 0, 2.3, 4.3, "#1040a0"), ("ball", 0, 0, 1.6 + 0.2 * f, 3.4, "#4294ff"), ("ball", 0, 0.8, 0.8, 2.0, "#ffffff")]
+    if name in ENGINES_PENDING:
+        # a flame as wide as its nozzle where it leaves it, narrowing astern: each layer is the upper half of a
+        # ball whose middle is on the foot of the picture (the owner, 2026-12-05: "too narrow when they start")
+        k = FLAME_SCALE[name]
+        reach = [17.5, 15.5, 18.5, 14.5][frame % 4]
+        return [("ball", 0, k * -9.5, k * 4.5, k * reach, "#7038c8"), ("ball", 0, k * -9.5, k * 3.2, k * reach * 0.72, "#c090f8"),
+                ("ball", 0, k * -9.5, k * 1.9, k * reach * 0.42, "#fff0c0")]
     if name in FLAME_SCALE:
         # a flame standing on the foot of its picture, flickering in length
         k = FLAME_SCALE[name]

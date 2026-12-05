@@ -1,0 +1,56 @@
+{
+ "title": "Chimera Wing: guns over the painted guns, wider flames, and the two new ships",
+ "intro": "Bought at your yes: two RD Pro halves, $0.36. Balance now: $8.10. Nothing else was bought. Everything else on this page is from your playtest notes and is in the new build.",
+ "cards": [
+  {
+   "id": "S",
+   "heading": "The slab with a Blender gun over every painted gun",
+   "text": "Nine guns now, each sitting on a turret RD Pro painted: one on the bow, one behind it, one on each side sponson, two on the left of the spine (RD Pro painted those on one side only), and three across the stern. The bridge is on the spine and can be hit from the start. Each gun dies to one laser beam, two twin volleys, or three spread volleys when all three shots land. The engine flames are now as wide as the nozzle where they leave it.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/boss_slab_guns.gif",
+     "caption": "In the game: the first pass"
+    },
+    {
+     "path": "../../../tools/out/art/shots/engines_pro_slab3.gif",
+     "caption": "The flames"
+    }
+   ],
+   "choices": [
+    "Approve the slab, its guns' places and its flames",
+    "The hull is still wrong for Blender guns: look for another hull",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "New ship 1: the blocky stern with its new front",
+   "text": "The stern half you had, with a front RD Pro drew to match it. Shown exactly as the two halves came, nothing drawn over the join. For the vault.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/pro_block/hull.png",
+     "caption": "Joined"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Not this one"
+   ]
+  },
+  {
+   "id": "D",
+   "heading": "New ship 2: the wedge front with its new back",
+   "text": "The wedge front you had, with a back RD Pro drew to match it. The new back came out wider than the front where they meet, so the outline steps in at the join. Shown exactly as it came. For the vault.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/pro_dagger/hull.png",
+     "caption": "Joined"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Not this one"
+   ]
+  }
+ ]
+}

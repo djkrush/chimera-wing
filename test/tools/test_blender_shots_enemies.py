@@ -113,7 +113,7 @@ class BossInstall(unittest.TestCase):
             self.assertTrue((boss_install.BOUGHT / f"boss_hull_{take}.png").is_file(), "the joined halves: " + take)
         for name in files:
             self.assertTrue((boss_install.BOUGHT / name).is_file(), name)
-        self.assertEqual(round(sum(r["cost"] for r in records), 2), 2.32, "what the owner agreed to: $0.40 twice on 2026-12-04 and twice on 2026-12-05, and $0.72 for RD Pro")
+        self.assertEqual(round(sum(r["cost"] for r in records), 2), 2.68, "what the owner agreed to: $0.40 twice on 2026-12-04 and twice on 2026-12-05, and $0.72 and $0.36 for RD Pro")
         for record in records:
             self.assertNotIn("rdpk", json.dumps(record), "no key in a record")
 
