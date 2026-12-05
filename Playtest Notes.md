@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 4D8B900, 2026-12-05 09:14
+
 ### Build 08DDFA5, 2026-12-05 09:11
 
 * The buttons work now but the animations going from F->G->B->F and different than going F->B->G->F. The later should simply play the former animation in reverse.
