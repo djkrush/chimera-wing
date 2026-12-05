@@ -298,7 +298,7 @@ list directly and write their results under `tools/out/`.
 |---|---|
 | `project.godot`, `export_presets.cfg` | The project at the hard numbers; one export preset, "Windows", the data pack inside the program |
 | `scenes/main.tscn`, `scripts/run/main.gd` | The boot scene: starts `fixture_min` or the stage after `--stage`; `--bot` lets the policy bot fly; `--capture <ticks>` saves a frame and quits |
-| `scripts/sim/` | The simulation, no nodes: `simulation.gd` (the tick), `sim_rng`, `sim_input`, `sim_events`, `sim_pool`, `sim_bullet`, `sim_target`, `sim_ship`, `sim_collide`, `sim_path`, `sim_pattern`, `sim_stage`, `sim_data`, `modes/top_down` |
+| `scripts/sim/` | The simulation, no nodes: `simulation.gd` (the tick), `sim_rng`, `sim_input`, `sim_events`, `sim_pool`, `sim_bullet`, `sim_target`, `sim_ship`, `sim_collide`, `sim_path`, `sim_pattern`, `sim_stage`, `sim_data`, `sim_boss`, `sim_pickup`, `modes/sim_mode` (the rule set a flight asks), `modes/top_down`, `modes/side_view` |
 | `scripts/logic/` | `data_loader.gd` (data files to dictionaries), `recording.gd` (a recording as text), `asset_map.gd` (which file an id means) |
 | `scripts/bot/` | `replay_bot.gd`, `policy_bot.gd` |
 | `scripts/input/input_reader.gd`, `scripts/autoload/input_setup.gd` | The keyboard and pad as one input byte; the actions |
