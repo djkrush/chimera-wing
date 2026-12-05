@@ -98,12 +98,21 @@ def bullet_kinds(stage: dict, patterns: dict, bosses: dict) -> dict[str, list[st
     return out
 
 
+def boss_of(stage: dict) -> dict:
+    """The stage's boss as data; empty for a stage with none."""
+    bosses = json.loads((ROOT / "data/bosses/bosses.json").read_text(encoding="utf-8"))["bosses"]
+    return bosses.get(stage.get("boss", ""), {})
+
+
 def possible_events(stage: dict, known: list[str]) -> list[str]:
-    """The event names this stage can cause: all the game knows, less the boss's for a stage with none, `warn` for
-    a stage that warns of nothing, and a bonus's for a stage whose groups pay none."""
+    """The event names this stage can cause: all the game knows, less the boss's for a stage with none, a new
+    pass's for a boss that is not flown over, `warn` for a stage that warns of nothing, and a bonus's for a stage
+    whose groups pay none."""
     out = []
     for name in known:
         if name.startswith("boss_") and not stage.get("boss"):
+            continue
+        if name == "boss_pass" and "pass" not in boss_of(stage):
             continue
         if name == "warn" and not any("warn" in e for e in stage.get("timeline", [])):
             continue

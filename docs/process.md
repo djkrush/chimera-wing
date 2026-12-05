@@ -58,7 +58,8 @@ with its reason, and in the session's report.
 6. Install only the picked take; mark it `approved` in `data/art/registry.json`.
 
 Paid takes: the page first states the estimated cost and the balance and asks. The take is made only after he
-agrees. Retro Diffusion: RD Lite first; RD Core or RD Pro only where a picture falls short.
+agrees. Retro Diffusion: RD Lite first; RD Core or RD Pro only where a picture falls short. RD Pro draws at most 256
+pixels a side and RD Lite and RD Core 512 (read from the service 2026-12-04; `rd.py` refuses a larger request).
 
 ## Art
 

@@ -684,6 +684,26 @@
   "assets/ships/chimera_morph_guardian_battloid_4.png": {
    "status": "approved",
    "note": "CHIMERA changing from Guardian to Battloid, frame 4 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04)"
+  },
+  "assets/placeholder/boss/hull.png": {
+   "status": "placeholder",
+   "note": "Phase F boss, in the build for the owner to see moving; not approved (2026-12-04: hull B2 picked, an RD Pro take asked for; guns and bridge reworked)"
+  },
+  "assets/placeholder/boss/boss_gun.png": {
+   "status": "placeholder",
+   "note": "Phase F boss, in the build for the owner to see moving; not approved (2026-12-04: hull B2 picked, an RD Pro take asked for; guns and bridge reworked)"
+  },
+  "assets/placeholder/boss/boss_gun_wreck.png": {
+   "status": "placeholder",
+   "note": "Phase F boss, in the build for the owner to see moving; not approved (2026-12-04: hull B2 picked, an RD Pro take asked for; guns and bridge reworked)"
+  },
+  "assets/placeholder/boss/boss_bridge.png": {
+   "status": "placeholder",
+   "note": "Phase F boss, in the build for the owner to see moving; not approved (2026-12-04: hull B2 picked, an RD Pro take asked for; guns and bridge reworked)"
+  },
+  "assets/placeholder/boss/boss_bridge_wreck.png": {
+   "status": "placeholder",
+   "note": "Phase F boss, in the build for the owner to see moving; not approved (2026-12-04: hull B2 picked, an RD Pro take asked for; guns and bridge reworked)"
   }
  }
 }

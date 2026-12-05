@@ -45,13 +45,16 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Phase F, the top-down mode, is in progress** (2026-12-04; plan `docs/designs/phase-f.md`). **The stage is
   built:** ORBIT PATROL (`data/stages/orbit_patrol.json`) with its boss METHYL PICKET, to the plan he approved
   2026-12-04 (`docs/decisions.md`), with recordings, a bot test and its shortcut `Top-Down Stage.cmd`.
-- **Not yet signed off. With him now:** "the boss on the bought hulls"
-  (https://claude.ai/artifact/P7verYpGAVLN9taJ8KE8AX): eight Retro Diffusion hulls bought at his yes ($0.40;
-  balance $10.38; kept in `tools/art/bought/boss_hull/`, **never to be bought again**), each with the rebuilt
-  Blender guns and bridge on it (`tools/art/boss_takes.py`). **After his pick:** install the hull and parts,
-  draw the boss from them (and the far-below pass from the same hull), move the fight's parts onto the hull's
-  mounts, re-tune, re-make the boss's recordings, then the sign-off page
-  (`python tools/review/build_signoff.py orbit_patrol`).
+- **Not yet signed off.** 2026-12-04 he picked hull B2 as the look, asked for another like it by RD Pro, sent the
+  guns and bridge back a third time, and changed the boss: **it is flown over in passes until destroyed**
+  (built: phase plan section 15, tech-design F33 to F35). Hull B2 and the third guns and bridge are in the
+  build as placeholders (`assets/placeholder/boss/`, `tools/art/boss_install.py`). The eight bought hulls are
+  kept in `tools/art/bought/boss_hull/`, **never to be bought again**.
+- **With him now:** the page "the boss flown over" (https://claude.ai/artifact/Nh4v717XLSBS63e8ZeND5Y: the fight moving, the third guns and bridge, and the price
+  of an RD Pro hull: nothing is bought until his yes). **After his answers:** buy and show the RD Pro take if
+  he says yes; install what he approves to `assets/boss/` as approved; move the parts to that hull's deck;
+  re-make the recordings; then the sign-off page (`python tools/review/build_signoff.py orbit_patrol`).
+- **For later (his words, 2026-12-04):** boss ships with elevators that launch fighters, and missile batteries.
 - **Decided 2026-12-04 and in the game:** the CHIMERA; the explosions; all shots, the bomb, the seven enemies
   with banking, the shield item; the sounds of the four second guns, the plate, the item and the boss beaten;
   BOOM for big things.

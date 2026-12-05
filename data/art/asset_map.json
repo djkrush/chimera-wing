@@ -244,5 +244,20 @@
     "right": "assets/enemies/heavy_top_bank_r.png"
    }
   }
+ },
+ "boss": {
+  "methyl_picket": {
+   "hull": "assets/placeholder/boss/hull.png",
+   "parts": {
+    "gun": {
+     "whole": "assets/placeholder/boss/boss_gun.png",
+     "wreck": "assets/placeholder/boss/boss_gun_wreck.png"
+    },
+    "bridge": {
+     "whole": "assets/placeholder/boss/boss_bridge.png",
+     "wreck": "assets/placeholder/boss/boss_bridge_wreck.png"
+    }
+   }
+  }
  }
 }

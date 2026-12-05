@@ -36,6 +36,12 @@ static func enemy_bank(map: Dictionary, type: String, mode: String) -> Dictionar
 	return ((map.get("enemy_bank", {}) as Dictionary).get(type, {}) as Dictionary).get(mode, {})
 
 
+## A boss's pictures: { "hull": path, "parts": { look: { "whole": path, "wreck": path } } }; empty when it has none
+## (it is then drawn as plain blocks). A part's look is its id up to the first underscore.
+static func boss(map: Dictionary, id: String) -> Dictionary:
+	return (map.get("boss", {}) as Dictionary).get(id, {})
+
+
 ## The font sheet's layout: { "image", "cell", "columns", "advance", "chars" }.
 static func font(map: Dictionary) -> Dictionary:
 	var layout: String = map.get("font", "")
@@ -43,7 +49,7 @@ static func font(map: Dictionary) -> Dictionary:
 
 
 ## Every file a stage loads with this hull, from the repository root, sorted: the hull's pictures in every form
-## it has a gun for, each enemy in the timeline, the font sheet, the hull's gun sounds, every event sound, and
+## it has a gun for, each enemy in the timeline, the stage's boss, the font sheet, the hull's gun sounds, every event sound, and
 ## the stage's song and backdrop if it names them.
 static func stage_assets(map: Dictionary, data: SimData, hull: String) -> PackedStringArray:
 	var found: Dictionary = {}
@@ -56,6 +62,7 @@ static func stage_assets(map: Dictionary, data: SimData, hull: String) -> Packed
 		for type: String in [entry.get("spawn", ""), (entry.get("launch", {}) as Dictionary).get("spawn", "")]:
 			_add(found, enemy(map, type, mode))
 			_add(found, enemy_bank(map, type, mode))
+	_add(found, boss(map, data.boss_id()))
 	_add(found, map.get("effect", {}))
 	_add(found, font(map).get("image", ""))
 	_add(found, map.get("event_sound", {}))

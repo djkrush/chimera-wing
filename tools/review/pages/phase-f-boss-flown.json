@@ -1,0 +1,69 @@
+{
+ "title": "Chimera Wing: the boss flown over",
+ "intro": "Your three answers, acted on. The boss is now a hull you fly over in passes until it is destroyed. The guns and the bridge are rebuilt a third time. The RD Pro hull is priced below and nothing has been bought: RD Pro turned out to have a size limit that needs your call first.\n\nHull B2 and the new guns and bridge are in the build so you can play it, marked as stand-ins until you approve them. Elevators that launch fighters and missile batteries are written down for later boss ships.",
+ "cards": [
+  {
+   "id": "F",
+   "heading": "The fight, flown over",
+   "text": "This is the game itself with the bot flying, from the boss arriving to the start of the second pass.\n\nThe hull comes down from the top, bow first, and keeps moving under you at a steady speed. Seven guns sit along its length (two at the bow, two forward, two aft, one at the stern) and the bridge is amidships. When the stern has gone by with anything left, the fire on screen is cleared, the hull is seen small and far off turning round, and it comes down again from the other end. This repeats until everything is destroyed. A destroyed gun stays as a burning wreck.\n\nThree things I chose that are yours to overrule:\n1. On the second pass the hull is turned round and still comes from the top, so the guns are always ahead of you. The other reading of your note is the scroll running backward, with the hull coming back up from under you.\n2. The bridge cannot be hurt (it is drawn darker) until all seven guns are gone.\n3. A gun you have already flown past does not fire aimed shots back up at you; its fans and the bridge's rings still fire.\n\nThe bot needed five passes; a person aiming should need two or three.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/boss_fight.gif",
+     "caption": "The first pass, coming about, and the start of the second"
+    }
+   ],
+   "choices": [
+    "This is the fight",
+    "Second pass should run backward (hull comes back up from under me)",
+    "Bridge should be open from the start",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "T",
+   "heading": "The guns and the bridge, third take",
+   "text": "You said the barrels and the bridge looked flat. A straight-down view cannot show height, so the parts are now drawn as if seen from slightly toward the bow: walls that face you show, tops sit higher up the picture, and each part throws a solid shadow on the deck.\n\nThe gun: a ring on the deck, a tall housing with a dark front wall, and two round barrels in a lighter tone with bright muzzle brakes, standing clear of the deck. The bridge: three tiers, each smaller and higher, with lit violet windows on the front walls and a mast on top. Each has a burnt wreck.\n\nThey are larger than before (the gun 31 by 39 pixels, the bridge 41 by 51). They are made in Blender and cost nothing. See them moving on the hull in the fight above.",
+   "images": [
+    {
+     "path": "../../../assets/placeholder/boss/boss_gun.png",
+     "caption": "Gun"
+    },
+    {
+     "path": "../../../assets/placeholder/boss/boss_gun_wreck.png",
+     "caption": "Gun, destroyed"
+    },
+    {
+     "path": "../../../assets/placeholder/boss/boss_bridge.png",
+     "caption": "Bridge"
+    },
+    {
+     "path": "../../../assets/placeholder/boss/boss_bridge_wreck.png",
+     "caption": "Bridge, destroyed"
+    }
+   ],
+   "choices": [
+    "Approve the guns and bridge",
+    "Guns yes, bridge no (see my note)",
+    "Bridge yes, guns no (see my note)",
+    "Still not right (see my note)"
+   ]
+  },
+  {
+   "id": "P",
+   "heading": "Another hull like B2: RD Pro cannot draw it whole (a paid take: your yes first)",
+   "text": "Balance now: $10.38. Nothing is bought until you choose.\n\nRD Pro draws at most 256 pixels a side. B2 is 480 long, so RD Pro cannot make a hull that size in one picture. The ways forward, each using B2 as the reference picture so the result is the same ship with more detail:\n\n- RD Core, four takes at B2's full size (160 by 480): $0.40, leaving $9.98. RD Core is the step between Lite and Pro and is the best model that can draw the whole hull. This is what I would do.\n- RD Pro in two halves (bow and stern, 160 by 256 each), joined by me: $0.36, leaving $10.02. Pro's detail, but the two halves are drawn separately and the join may show or the halves may not match.\n- RD Pro, one short hull (256 long): $0.18, leaving $10.20. About half as long, so a pass takes half the time and there is room for about four guns.\n- Keep B2 as it is and buy nothing.",
+   "images": [
+    {
+     "path": "../../../assets/placeholder/boss/hull.png",
+     "caption": "B2 as it is in the build"
+    }
+   ],
+   "choices": [
+    "RD Core: four full-size takes ($0.40)",
+    "RD Pro in two halves, joined ($0.36)",
+    "RD Pro: one short hull ($0.18)",
+    "Keep B2, buy nothing"
+   ]
+  }
+ ]
+}

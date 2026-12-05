@@ -39,6 +39,8 @@ Add a rule when the owner states one; never drop one without him.
 - Every enemy is a machine: no animals, fish or bugs. (owner's art direction)
 - Side-view bosses are ground fortresses, never ships. Capital ships are the top-down bosses. (owner, M5)
 - Bosses never escape. (owner, M5 interview)
+- A capital ship is flown over, not fought at a standstill: the ship flies its length fighting its guns, and comes
+  back over it from the other end as many times as it takes to destroy it. (owner, 2026-12-04)
 - Boss guns fire by fixed programs that can be learned, never random cooldowns. (owner, M5 interview)
 - Stages are open sky: no terrain collisions or memorized routes. U.N. Squadron and Carrier Air Wing are the
   side-view models, not R-Type. (brief)

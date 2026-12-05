@@ -205,3 +205,16 @@ func test_every_gun_enemy_shot_enemy_and_item_has_its_pictures_in_the_map() -> v
 		var bank: Dictionary = AssetMap.enemy_bank(map, type, "top_down")
 		assert_true(ResourceLoader.exists("res://" + String(bank.get("left", ""))) and ResourceLoader.exists("res://" + String(bank.get("right", ""))), type)
 
+
+
+func test_a_hull_flown_over_is_drawn_under_the_ship_then_small_and_turning_then_closing() -> void:
+	var middle: Vector2 = Vector2(128, 40)
+	assert_eq(StageView.hull_place(-1, 180, false, middle, 480.0), [middle, 0.0, 1.0], "on a pass: where it is, full size")
+	assert_eq(StageView.hull_place(-1, 180, true, middle, 480.0)[1], PI, "every second pass it is turned half round")
+	var far: Array = StageView.hull_place(180, 180, false, middle, 480.0)
+	assert_eq([far[0], far[1], far[2]], [Vector2(128, StageView.TURN_Y), 0.0, StageView.TURN_SCALE], "coming about: small and far off")
+	var turned: Array = StageView.hull_place(108, 180, false, middle, 480.0)
+	assert_almost_eq(float(turned[1]), PI, 0.0001, "it has turned half round before it closes")
+	var near: Array = StageView.hull_place(0, 180, false, middle, 480.0)
+	assert_almost_eq(float(near[2]), 1.0, 0.0001)
+	assert_almost_eq((near[0] as Vector2).y, -240.0, 0.0001, "and ends where the next pass starts: its end at the top of the field")

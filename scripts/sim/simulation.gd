@@ -220,8 +220,16 @@ func _fly_boss() -> void:
 		boss.dying -= 1
 		if boss.dying < 0:
 			boss.done = true
+		elif boss.flown():
+			boss.move()
 		return
 	boss.move()
+	if boss.turn_began:
+		# It comes about: the field is cleared of its fire, as when a part of the old game's battleship went by.
+		for bullet: SimBullet in enemy_bullets.items:
+			bullet.alive = false
+	if boss.pass_began:
+		events.add(tick, "boss_pass", [boss.id, boss.passes])
 	if not boss.holding():
 		return
 	for part: SimTarget in boss.parts:
@@ -229,6 +237,8 @@ func _fly_boss() -> void:
 			continue
 		for due: Array in SimBoss.steps_due(part.program, part.offset, boss.clock):
 			var step: Dictionary = due[0]
+			if not boss.may_fire(part, step, ship.y):
+				continue
 			var kind: Dictionary = data.patterns["kinds"][step["kind"]]
 			for velocity: Array in SimBoss.volley(step, part.x, part.y, ship.x, ship.y, due[1]):
 				var bullet: SimBullet = SimBullet.new()

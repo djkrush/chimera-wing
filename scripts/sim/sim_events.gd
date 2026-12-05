@@ -20,6 +20,7 @@ const FIELDS: Dictionary = {
 	"pickup": ["kind", "shields"],
 	"boss_start": ["boss"],
 	"boss_part": ["boss", "part", "by"],
+	"boss_pass": ["boss", "pass"],
 	"boss_end": ["boss", "ticks"],
 }
 

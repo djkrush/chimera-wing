@@ -226,6 +226,9 @@ func _draw_boss() -> void:
 	draw_rect(Rect2(BOSS_BAR.position.x - 1, BOSS_BAR.position.y - 1, BOSS_BAR.size.x + 2, BOSS_BAR.size.y + 2), INK, false)
 	if sim.boss.age < BOSS_NAME_TICKS and panel == "":
 		text.draw_centered(self, boss_name, 128, 20)
+	elif sim.boss.turning >= 0 and panel == "":
+		# It comes about: the pass that is coming is named.
+		text.draw_centered(self, "PASS %d" % (sim.boss.passes + 1), 128, 20)
 
 
 func _draw_panel() -> void:

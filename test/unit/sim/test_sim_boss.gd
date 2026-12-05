@@ -214,3 +214,95 @@ func _has(faults: PackedStringArray, words: String) -> bool:
 		if fault.contains(words):
 			return true
 	return false
+
+
+# ---- a hull the ship flies over (docs/designs/phase-f.md section 15) ----
+
+## The fixture's boss as a hull 100 long, flown over at 2 a tick, 5 ticks to come about: gun toward the end that
+## arrives first, core toward the other.
+func _flown(turn_ticks: int = 5) -> Simulation:
+	var d: SimData = SimFixture.boss_data()
+	var boss: Dictionary = d.bosses["bosses"]["picket"]
+	boss.erase("enter")
+	boss["pass"] = {"across": 128, "length": 100, "speed": 2.0, "turn_ticks": turn_ticks}
+	boss["parts"]["gun"]["at"] = [-20, -40]
+	boss["parts"]["core"]["at"] = [0, 30]
+	return Simulation.new(d, SimRng.new(1))
+
+
+func test_a_hull_flown_over_has_no_faults_and_a_boss_needs_exactly_one_kind_of_flight() -> void:
+	var s: Simulation = _flown()
+	assert_eq(s.data.problems("chimera"), PackedStringArray())
+	var both: SimData = SimFixture.boss_data()
+	both.bosses["bosses"]["picket"]["pass"] = {"across": 128, "length": 100, "speed": 2.0, "turn_ticks": 5}
+	assert_string_contains("\n".join(both.problems("chimera")), "exactly one of enter")
+	var off: Simulation = _flown()
+	off.data.bosses["bosses"]["picket"]["parts"]["gun"]["at"] = [0, 60]
+	assert_string_contains("\n".join(off.data.problems("chimera")), "off the end of the hull")
+
+
+func test_it_runs_down_the_field_from_the_top_and_a_part_can_be_hurt_only_on_the_field() -> void:
+	var s: Simulation = _flown()
+	SimFixture.steps(s, 2)
+	assert_true(s.boss.flown())
+	assert_eq([s.boss.x, s.boss.y], [128.0, 272.0], "it started with its near end at the top of the field and has moved once")
+	assert_true(_part(s, "gun").protected, "the gun is still above the field")
+	SimFixture.steps(s, 6)
+	assert_eq(s.boss.y, 260.0)
+	assert_eq([_part(s, "gun").x, _part(s, "gun").y], [108.0, 220.0])
+	assert_false(_part(s, "gun").protected, "on the field it can be hurt")
+	assert_true(_part(s, "core").protected, "the core waits on the gun")
+
+
+func test_with_parts_left_it_comes_about_and_is_flown_again_turned_half_round() -> void:
+	var s: Simulation = _flown()
+	# 274 down to below -50 at 2 a tick: its 163rd move, and it moves first on tick 2.
+	SimFixture.steps(s, 2 + 161)
+	assert_eq(s.boss.turning, -1)
+	s.enemy_bullets.add(SimBullet.new())
+	s.step(0)
+	assert_eq(s.boss.turning, 5, "its far end has gone by")
+	assert_eq(s.enemy_bullets.size(), 0, "the field is cleared of its fire as it comes about")
+	assert_true(_part(s, "gun").protected, "nothing can be hurt while it comes about")
+	var clock: int = s.boss.clock
+	SimFixture.steps(s, 6)
+	assert_eq([s.boss.passes, s.boss.flip, s.boss.turning], [2, true, -1])
+	assert_eq(s.boss.y, 274.0)
+	assert_eq(s.boss.clock, clock, "its clock does not run while it comes about")
+	assert_has(s.events.lines, "%d boss_pass picket 2" % s.tick)
+	assert_eq([_part(s, "gun").x, _part(s, "gun").y], [148.0, 314.0], "turned half round: the gun is on the other side, at the far end")
+	assert_eq(_part(s, "core").y, 244.0)
+
+
+func test_it_never_leaves_and_is_beaten_on_any_pass() -> void:
+	var s: Simulation = _flown()
+	SimFixture.steps(s, 2 + 170 * 3)
+	assert_eq(s.boss.passes, 4)
+	assert_false(s.ended, "it is flown over again and again until it is beaten")
+	for part: SimTarget in s.boss.parts:
+		part.alive = false
+	s.boss.parts[0].alive = true
+	s.boss.parts[0].protected = false
+	s._hurt(s.boss.parts[0], 999, "vulcan", 0.0, 0.0)
+	assert_true(s.boss.beaten())
+	var y: float = s.boss.y
+	s.step(0)
+	assert_lt(s.boss.y, y, "it runs on down the field while it breaks up")
+	SimFixture.steps(s, 5)
+	assert_eq(s.result, "cleared")
+
+
+func test_a_gun_the_ship_has_passed_holds_its_aimed_fire_and_fires_its_other_steps() -> void:
+	var s: Simulation = _flown()
+	SimFixture.steps(s, 2)
+	var gun: SimTarget = _part(s, "gun")
+	gun.y = s.ship.y + SimBoss.AIM_AHEAD
+	assert_true(s.boss.may_fire(gun, {"fire": "aimed"}, s.ship.y))
+	gun.y = s.ship.y + SimBoss.AIM_AHEAD - 1.0
+	assert_false(s.boss.may_fire(gun, {"fire": "aimed"}, s.ship.y))
+	assert_true(s.boss.may_fire(gun, {"fire": "fan"}, s.ship.y))
+	assert_true(s.boss.may_fire(gun, {"fire": "ring"}, s.ship.y))
+	var held: Simulation = _sim()
+	SimFixture.steps(held, 2)
+	_part(held, "gun").y = 0.0
+	assert_true(held.boss.may_fire(_part(held, "gun"), {"fire": "aimed"}, 100.0), "a boss that holds fires as before")

@@ -56,8 +56,8 @@ def description(flights: list[dict], s: dict, files: list[str]) -> dict:
          "table": {"columns": ["Gun (ram: the ship's own body; special: the bomb)", "Kills"],
                    "rows": [[k, str(v)] for k, v in sorted(s["kills_by"].items(), key=lambda kv: -kv[1])]}},
         {"id": "R6", "heading": "Every flight",
-         "table": {"columns": ["#", "Started", "Stage", "Guns", "Boss", "Result", "Time", "Hits", "Shot down", "Flags (F)"],
-                   "rows": [[str(i), f["started"][:19], f["stage"], " ".join(f["guns"]), f["boss"], f["result"], c(f["ticks"]),
+         "table": {"columns": ["#", "Started", "Stage", "Guns", "Boss", "Passes", "Result", "Time", "Hits", "Shot down", "Flags (F)"],
+                   "rows": [[str(i), f["started"][:19], f["stage"], " ".join(f["guns"]), f["boss"], str(f["boss_passes"]) if f["boss_passes"] else "-", f["result"], c(f["ticks"]),
                              str(len(f["hits"])), f"{f['killed']} of {f['spawned']}" if f["result"] != "unfinished" else "-",
                              ", ".join(c(g["tick"]) for g in f["flags"]) or "-"] for i, f in enumerate(flights, 1)]}},
     ]

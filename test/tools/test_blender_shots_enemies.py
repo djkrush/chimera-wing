@@ -85,33 +85,51 @@ class Enemies(unittest.TestCase):
         self.assertEqual([next(a) for _ in range(5)], [next(b) for _ in range(5)])
 
 
-class BossTakes(unittest.TestCase):
-    def test_every_bought_hull_is_kept_with_its_record_and_has_its_mounts_marked(self) -> None:
-        import boss_takes
-        records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(boss_takes.BOUGHT.glob("*.json"))]
+class BossInstall(unittest.TestCase):
+    def test_every_bought_hull_is_kept_with_its_record(self) -> None:
+        import boss_install
+        records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(boss_install.BOUGHT.glob("*.json"))]
         files = [f for r in records for f in r["files"]]
-        self.assertEqual(sorted(files), sorted(f"boss_hull_{t}.png" for t in boss_takes.TAKES))
+        self.assertEqual(sorted(files), sorted(f"boss_hull_{t}.png" for t in boss_install.TAKES))
         for name in files:
-            self.assertTrue((boss_takes.BOUGHT / name).is_file(), name)
+            self.assertTrue((boss_install.BOUGHT / name).is_file(), name)
         self.assertEqual(round(sum(r["cost"] for r in records), 2), 0.4, "what the owner agreed to on 2026-12-04")
         for record in records:
             self.assertNotIn("rdpk", json.dumps(record), "no key in a record")
 
-    def test_the_guns_sit_on_the_mounts_inside_the_picture(self) -> None:
-        import boss_takes
+    def test_it_writes_the_hull_by_the_rules_and_the_four_parts(self) -> None:
+        import tempfile
+        import boss_install
         from PIL import Image
-        for take, (left, right, y) in boss_takes.TAKES.items():
-            with Image.open(boss_takes.BOUGHT / f"boss_hull_{take}.png") as picture:
-                self.assertTrue(0 < left < right < picture.width and 0 < y < picture.height, take)
+        with tempfile.TemporaryDirectory() as folder:
+            parts, to = Path(folder) / "parts", Path(folder) / "to"
+            parts.mkdir()
+            for name in boss_install.PARTS:
+                Image.new("RGBA", (9, 9), (200, 0, 0, 255)).save(parts / f"{name}.png")
+            made = boss_install.install("b_2", parts, to)
+            self.assertEqual(sorted(made), sorted(["hull.png"] + [f"{n}.png" for n in boss_install.PARTS]))
+            with Image.open(to / "hull.png") as hull:
+                self.assertEqual(hull.size, (160, 480))
+                self.assertEqual({a for _r, _g, _b, a in hull.convert("RGBA").getdata()}, {0, 255}, "no partly clear pixels")
 
-    def test_the_moving_picture_arrives_holds_and_comes_apart(self) -> None:
-        import boss_takes
-        from PIL import Image
-        blank = Image.new("RGBA", (9, 9), (200, 0, 0, 255))
-        shown, times = boss_takes.frames_of("b_1", Image.new("RGBA", (160, 480), (90, 90, 90, 255)), {n: blank for n in ("boss_gun", "boss_gun_wreck", "boss_bridge", "boss_bridge_wreck")})
-        self.assertEqual(len(shown), len(times))
-        self.assertEqual(shown[0].size, (256, 224))
-        self.assertGreater(times[-1], times[0], "the last frame is held")
+    def test_a_missing_part_is_named(self) -> None:
+        import tempfile
+        import boss_install
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(FileNotFoundError) as caught:
+                boss_install.install("b_2", Path(folder), Path(folder) / "to")
+            self.assertIn("boss_gun.png", str(caught.exception))
+
+
+class Lean(unittest.TestCase):
+    def test_a_boss_part_leans_and_casts_a_shadow_and_a_plane_does_not(self) -> None:
+        shapes = [([(0.0, 0.0, 0.0), (0.0, 0.0, 10.0)], [], "hull")]
+        self.assertEqual(blender_enemies.leaned("fighter_top", shapes), shapes)
+        out = blender_enemies.leaned("boss_gun", shapes)
+        self.assertEqual([color for _v, _f, color in out], ["shadow", "hull"])
+        self.assertEqual(out[1][0][1], (0.0, 10.0 * blender_enemies.LEAN, 10.0), "height moves a point up the picture")
+        self.assertEqual(out[0][0][1][:2], (10.0 * blender_enemies.SHADOW, -10.0 * blender_enemies.SHADOW), "the shadow falls to the lower right")
+        self.assertLess(out[0][0][1][2], 0.0, "and lies on the deck, under everything")
 
 
 if __name__ == "__main__":

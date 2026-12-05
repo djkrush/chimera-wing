@@ -151,6 +151,25 @@ class Rd(unittest.TestCase):
                 rd.estimate(bad, ENV, service)
         self.assertEqual(service.calls, [])
 
+    def test_a_picture_larger_than_the_model_draws_is_refused_before_sending(self) -> None:
+        service = Service()
+        with self.assertRaisesRegex(rd.RdError, "at most 256 pixels"):
+            rd.estimate({**REQUEST, "prompt_style": "rd_pro__topdown", "width": 160, "height": 480}, ENV, service)
+        self.assertEqual(service.calls, [])
+        rd.estimate({**REQUEST, "prompt_style": "rd_core__topdown", "width": 160, "height": 480}, ENV, service)
+        self.assertEqual(len(service.calls), 1)
+
+    def test_reference_files_are_sent_as_pictures_and_recorded_as_names(self) -> None:
+        service = Service()
+        asked = {**REQUEST, "reference_files": ["tools/art/bought/boss_hull/boss_hull_b_2.png"]}
+        rd.estimate(asked, ENV, service)
+        sent = service.calls[0][3]
+        self.assertNotIn("reference_files", sent)
+        self.assertEqual(len(sent["reference_images"]), 1)
+        self.assertTrue(sent["reference_images"][0].startswith("iVBOR"), "a PNG, as base64")
+        with self.assertRaisesRegex(rd.RdError, "no such reference file"):
+            rd.estimate({**REQUEST, "reference_files": ["nowhere.png"]}, ENV, service)
+
     def test_an_unexpected_answer_names_its_fields(self) -> None:
         with self.assertRaisesRegex(rd.RdError, "has no cost; it has: price"):
             rd.estimate(REQUEST, ENV, lambda *a: {"price": 1})

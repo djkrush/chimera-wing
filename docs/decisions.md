@@ -878,3 +878,29 @@ And, while the stage was being built:
   hit and a rumble), installed as `bossEnd`.
 - Which hull, and whether the new guns and bridge will do, are with him on the page "the boss on the bought
   hulls".
+
+## 2026-12-04: the boss is flown over in passes; hull B2, and another like it by RD Pro; guns and bridge again
+
+> Chimera Wing: the boss on the bought hulls
+> H: B2 | Make another like B2 with RD Pro
+> F: See my note | The boss fight should not stop and 1/4. The player continues to fly over the boss and fight
+> all the guns and when they get to the end if there is still more to destroy then the ship appears to turn
+> around and go back the opposite way to finish the boss off. This continues until the boss is destroyed. Make
+> another like B2 with RD Pro
+> T: Still not enough detail (see my note) | The gun barrels look flat. The bridge looks flat and not like it is
+> tall. Eventually boss ships can have elevators that launch fighters and missile batteries
+
+- **The boss is a hull the ship flies over, in passes, until it is destroyed.** This is the browser game's
+  capital ship (`legacy/js/capital.js`), which the phase plan had left for Phase I; he wants it here. Built
+  (phase plan section 15): the hull runs down the field at 0.85 a tick; guns along its whole length; when its
+  far end has gone by with parts left it comes about (seen small, turning) and is flown again from the other
+  end. Claude's readings, his to overrule: on the second pass the hull is turned half round and still comes
+  from the top (so the guns are always ahead of the ship), not the scroll running backward; seven guns and the
+  bridge, the bridge shut until the guns are gone; an aimed shot is fired only by a gun still ahead of the ship.
+- **Hull B2 is the look.** It is in the build as a placeholder, not approved. **Another like B2 by RD Pro** is a
+  paid take: its cost and the balance go to him on a page first, as his rule says.
+- **Guns and bridge, third take.** Barrels flat, bridge not tall. Rebuilt: seen from a little toward the bow so
+  walls facing the player show (the tops move up the picture with height), with a solid shadow on the deck;
+  round barrels in a lighter tone; a three-tier tower with lit windows on its front walls.
+- **For later, his words:** boss ships can have elevators that launch fighters, and missile batteries
+  (roadmap, Open).

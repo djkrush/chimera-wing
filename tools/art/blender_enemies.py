@@ -9,7 +9,7 @@ Output, in tools/out/art/enemies/ unless told:
   boss_gun.png, boss_gun_wreck.png, boss_bridge.png, boss_bridge_wreck.png   the boss's parts, whole and wrecked
   item_shield_0.png, item_shield_1.png
 and for the approval page <enemy>.gif (banking) and item_shield.gif. The boss's hull is not made here: it is a
-bought picture, and tools/art/boss_takes.py puts these parts on it.
+bought picture, and tools/art/boss_install.py puts it and these parts where the game loads them.
 Nothing here is installed: the owner sees them first.
 
 A plane's nose points up the picture (+Y); the game turns it to face down the screen. The boss is drawn as it
@@ -27,18 +27,21 @@ OVERSIZE = 8
 RAMPS = 5
 BANK = 28.0
 BACK = (16, 16, 40, 255)
+# How a boss's part is seen (see `leaned`): how far a point's height moves it up the picture, and its shadow.
+LEAN = 0.6
+SHADOW = 0.35
 # The machines' colors: a hull in three tones, a glow, dark metal. A variant swaps the hull's tones.
 COLORS = {"hull": "#586078", "hull_light": "#98a0b8", "hull_dark": "#30384c", "glow": "#d048f0", "metal": "#202838",
           "red": "#c82818", "red_light": "#f86848", "red_dark": "#781810",
           "gold": "#c89010", "gold_light": "#f8d848", "gold_dark": "#805808",
           "burnt": "#2c2428", "burnt_light": "#483c40", "ember": "#f87800",
-          "shield": "#40e6bd", "shield_dark": "#108878", "white": "#f8f8f8"}
+          "shadow": "#0c0c1c", "shield": "#40e6bd", "shield_dark": "#108878", "white": "#f8f8f8"}
 # enemy -> (the model it is, its hull's tones, the picture's size before its outline)
 ENEMIES = {"fighter": ("fighter", "hull", 17), "fighter_red": ("fighter", "red", 17), "fighter_gold": ("fighter", "gold", 17),
            "bomber": ("bomber", "hull", 27), "sniper": ("sniper", "hull", 21), "gunship": ("gunship", "hull", 27),
            "heavy": ("heavy", "hull", 45)}
-# The boss's parts and the item: name -> (width, height). The boss's hull is a bought picture (tools/art/boss_takes.py).
-PIECES = {"boss_gun": (23, 23), "boss_gun_wreck": (23, 23), "boss_bridge": (31, 31), "boss_bridge_wreck": (31, 31),
+# The boss's parts and the item: name -> (width, height). The boss's hull is a bought picture (tools/art/boss_install.py).
+PIECES = {"boss_gun": (29, 37), "boss_gun_wreck": (29, 37), "boss_bridge": (39, 49), "boss_bridge_wreck": (39, 49),
           "item_shield_0": (11, 11), "item_shield_1": (11, 11)}
 
 try:
@@ -49,6 +52,22 @@ except ImportError:
 
 def tones(scheme: str) -> tuple[str, str, str]:
     return (scheme, scheme + "_light", scheme + "_dark")
+
+
+def disc(radius: float, sides: int) -> list[tuple[float, float]]:
+    """A round outline, clockwise seen from above."""
+    return [(math.sin(math.tau * i / sides) * radius, math.cos(math.tau * i / sides) * radius) for i in range(sides)]
+
+
+def leaned(name: str, shapes: list) -> list:
+    """A boss's part as the game shows it: seen from a little toward the bow, so a wall facing the player shows
+    and a tall thing looks tall (each point moves LEAN of its height up the picture), with its shadow on the
+    deck to the lower right, a solid dark shape (no partly clear pixels). Other pictures are returned as they are."""
+    if not name.startswith("boss_"):
+        return shapes
+    shadow = [([(x + SHADOW * z, y - SHADOW * z, -0.1 - 0.001 * i) for x, y, z in verts], faces, "shadow")
+              for i, (verts, faces, _color) in enumerate(shapes)]
+    return shadow + [([(x, y + LEAN * z, z) for x, y, z in verts], faces, color) for verts, faces, color in shapes]
 
 
 def both(m: Model, shape) -> None:
@@ -115,54 +134,70 @@ def plane(kind: str, scheme: str) -> Model:
 def piece(name: str) -> Model:
     m = Model()
     if name in ("boss_gun", "boss_gun_wreck"):
-        # a twin turret, barrels down the picture (toward the player): ring, housing, mantlet, barrels with muzzle
-        # brakes, vents, a range-finder ear each side, a sensor
+        # a twin turret, barrels down the picture (toward the player): a ring on the deck, a tall housing with a
+        # roof plate, a mantlet, two round barrels standing clear of the deck with muzzle brakes, a range-finder
+        # ear each side, a sensor. The barrels are round bodies in the hull's mid tone, so their shading shows.
         wreck = name.endswith("wreck")
-        ring, body, top, barrel, lamp = ("burnt", "burnt", "burnt_light", "burnt", "ember") if wreck else ("metal", "hull", "hull_light", "metal", "glow")
-        m.loft([(0.0, 9.6, 9.6, -7.0), (0.0, 9.6, 9.6, 0.0)], ring, sides=12)
-        m.loft([(0.0, 8.2, 8.2, -6.0), (0.0, 8.2, 8.2, 0.6)], "hull_dark" if not wreck else "burnt_light", sides=12)
-        m.slab([(-6.0, 6.0), (6.0, 6.0), (7.0, 2.0), (5.0, -5.0), (-5.0, -5.0), (-7.0, 2.0)], 0.6, 3.0, body,
-               ridge=[(-4.4, 4.8, 3.0), (4.4, 4.8, 3.0), (5.4, 1.6, 3.0), (3.8, -3.6, 3.0), (-3.8, -3.6, 3.0), (-5.4, 1.6, 3.0)])
-        m.box(0.0, 1.6, 3.6, 3.0, 2.6, 0.6, top, bevel=0.8)
-        both(m, lambda: m.box(7.4, 2.4, 1.6, 1.0, 1.6, 0.8, top, bevel=0.3))
-        both(m, lambda: m.box(3.4, 4.2, 3.2, 0.9, 0.5, 0.2, "metal" if not wreck else "burnt"))
-        m.box(0.0, -4.6, 1.8, 4.6, 1.0, 1.0, "hull_dark" if not wreck else "burnt")
+        ring, body, top, barrel, lamp = ("burnt", "burnt", "burnt_light", "burnt_light", "ember") if wreck else ("metal", "hull", "hull_light", "hull", "glow")
+        m.slab(disc(10.0, 12), 0.0, 1.2, ring, ridge=[(x * 0.92, y * 0.92, 1.2) for x, y in disc(10.0, 12)])
+        roof = 3.4 if wreck else 6.0
+        m.slab([(-6.0, 7.0), (6.0, 7.0), (7.4, 2.0), (5.4, -4.0), (-5.4, -4.0), (-7.4, 2.0)], 1.2, roof, body,
+               ridge=[(-4.6, 5.8, roof), (4.6, 5.8, roof), (5.8, 1.8, roof), (4.2, -3.0, roof), (-4.2, -3.0, roof), (-5.8, 1.8, roof)])
+        both(m, lambda: m.box(7.6, 2.6, 2.6, 1.0, 1.8, 1.4, top, bevel=0.3))
         if wreck:
-            m.box(-2.4, -7.0, 1.4, 0.8, 2.0, 0.6, barrel)
-            m.box(2.8, -6.2, 1.2, 0.8, 1.2, 0.6, barrel)
-            m.box(1.4, 1.2, 4.3, 2.2, 1.6, 0.2, lamp)
-            m.box(-3.0, -1.6, 3.2, 1.2, 1.0, 0.2, lamp)
-            m.box(4.0, 3.6, 3.2, 0.8, 0.8, 0.2, lamp)
+            m.loft([(-3.0, 1.2, 1.2, 2.4), (-7.0, 1.2, 1.0, 1.6)], barrel)
+            m.move = (4.6, -6.0, 0.0)
+            m.turn = 38.0
+            m.loft([(2.0, 1.2, 1.2, 1.4), (-3.0, 1.2, 1.2, 1.2)], barrel)
+            m.move, m.turn = (0.0, 0.0, 0.0), 0.0
+            m.box(1.4, 1.6, roof + 0.2, 2.4, 1.8, 0.2, lamp)
+            m.box(-3.2, -1.4, roof + 0.2, 1.0, 0.8, 0.2, lamp)
+            m.box(3.6, 4.6, roof + 0.2, 0.8, 0.8, 0.2, lamp)
         else:
-            for side in (-2.4, 2.4):
-                m.box(side, -7.4, 1.6, 0.8, 2.4, 0.7, barrel)
-                m.box(side, -9.4, 1.6, 1.1, 0.6, 0.9, "hull_light")
-            m.box(0.0, 1.8, 4.3, 1.2, 1.2, 0.2, lamp)
+            m.box(0.0, 2.0, roof + 0.5, 3.4, 2.8, 0.5, top, bevel=0.8)
+            m.box(0.0, 2.2, roof + 1.2, 1.2, 1.2, 0.2, lamp)
+            both(m, lambda: m.box(3.6, 5.0, roof + 0.2, 0.9, 0.5, 0.2, "metal"))
+            m.box(0.0, -4.4, 3.4, 5.2, 0.8, 2.2, "metal")
+            for side in (-2.6, 2.6):
+                m.move = (side, 0.0, 0.0)
+                m.loft([(-4.0, 1.6, 1.6, 4.0), (-6.0, 1.4, 1.4, 4.0), (-13.0, 1.3, 1.3, 4.0)], "hull_light")
+                m.loft([(-12.6, 1.9, 1.9, 4.0), (-14.6, 1.9, 1.9, 4.0)], "white")
+                m.loft([(-14.6, 1.0, 1.0, 4.0), (-14.7, 1.0, 1.0, 4.0)], "metal")
+                m.move = (0.0, 0.0, 0.0)
     elif name in ("boss_bridge", "boss_bridge_wreck"):
-        # a stepped tower: armored base with sponsons, a deckhouse, the bridge with its window strip toward the
-        # bow, a mast with a dish, antennae
+        # a tower in three tiers, each smaller and higher: an armored base with sponsons, a deckhouse, the bridge
+        # with its lit window strip on the wall toward the bow, then a mast with a dish and antennae. The lean of
+        # the view shows each tier's front wall, and its shadow falls on the deck.
         wreck = name.endswith("wreck")
         base, body, top, glass, steel = ("burnt", "burnt", "burnt_light", "ember", "burnt") if wreck else ("hull_dark", "hull", "hull_light", "glow", "metal")
-        m.slab([(-11.0, 12.0), (11.0, 12.0), (14.0, 6.0), (14.0, -8.0), (9.0, -14.0), (-9.0, -14.0), (-14.0, -8.0), (-14.0, 6.0)], 0.0, 1.6, base,
-               ridge=[(-10.0, 11.0, 1.6), (10.0, 11.0, 1.6), (13.0, 5.6, 1.6), (13.0, -7.6, 1.6), (8.4, -13.0, 1.6), (-8.4, -13.0, 1.6), (-13.0, -7.6, 1.6), (-13.0, 5.6, 1.6)])
-        both(m, lambda: m.box(11.4, 0.0, 2.2, 1.6, 4.4, 0.6, body, bevel=0.5))
-        both(m, lambda: m.box(11.4, 0.0, 3.0, 0.7, 0.7, 0.3, glass))
-        m.box(0.0, 1.0, 3.0, 8.4, 9.0, 1.4, body, bevel=1.4)
-        both(m, lambda: m.box(5.0, 7.4, 4.6, 1.4, 1.0, 0.3, steel))
-        both(m, lambda: m.box(5.4, -1.0, 4.6, 0.5, 3.4, 0.2, base))
-        m.slab([(-5.6, 3.0), (5.6, 3.0), (6.4, -4.0), (4.0, -9.6), (-4.0, -9.6), (-6.4, -4.0)], 4.4, 6.6, top,
-               ridge=[(-4.4, 2.0, 6.6), (4.4, 2.0, 6.6), (5.0, -3.6, 6.6), (3.0, -8.2, 6.6), (-3.0, -8.2, 6.6), (-5.0, -3.6, 6.6)])
-        m.slab([(-4.4, -8.6), (4.4, -8.6), (3.6, -10.4), (-3.6, -10.4)], 5.0, 5.6, glass)
-        m.box(0.0, 6.6, 5.6, 2.2, 2.2, 1.2, body, bevel=0.6)
+        m.move = (0.0, -6.0, 0.0)
+        m.slab([(-11.0, 12.0), (11.0, 12.0), (14.0, 6.0), (14.0, -8.0), (9.0, -13.0), (-9.0, -13.0), (-14.0, -8.0), (-14.0, 6.0)], 0.0, 2.4, base,
+               ridge=[(-10.0, 11.0, 2.4), (10.0, 11.0, 2.4), (13.0, 5.6, 2.4), (13.0, -7.6, 2.4), (8.4, -12.0, 2.4), (-8.4, -12.0, 2.4), (-13.0, -7.6, 2.4), (-13.0, 5.6, 2.4)])
+        both(m, lambda: m.box(11.4, 0.0, 3.6, 1.6, 4.0, 1.2, body, bevel=0.5))
+        both(m, lambda: m.box(11.4, -4.2, 3.4, 1.0, 0.2, 0.6, glass))
+        deck = 5.0 if wreck else 8.0
+        m.box(0.0, 1.0, (2.4 + deck) / 2.0, 8.4, 9.0, (deck - 2.4) / 2.0, body, bevel=1.2)
         if wreck:
-            m.box(-1.6, -2.4, 7.0, 2.8, 2.0, 0.2, glass)
-            m.box(3.0, 6.0, 7.0, 1.2, 1.2, 0.2, glass)
-            m.box(-6.0, 6.0, 4.6, 1.4, 1.0, 0.2, glass)
+            m.slab([(-5.0, 2.0), (4.0, 4.0), (6.0, -3.0), (1.0, -7.0), (-5.6, -4.0)], deck, deck + 1.6, top)
+            m.box(-1.6, -1.4, deck + 1.8, 2.8, 2.0, 0.2, glass)
+            m.box(3.4, 6.0, deck + 0.2, 1.2, 1.2, 0.2, glass)
+            m.box(-6.0, 6.4, deck + 0.2, 1.4, 1.0, 0.2, glass)
+            m.box(-9.0, -9.0, 2.8, 2.0, 0.5, 0.4, steel)
         else:
-            m.box(0.0, 6.6, 7.2, 1.2, 1.2, 0.4, steel)
-            m.box(0.0, 6.6, 7.8, 0.5, 0.5, 0.2, glass)
-            m.box(0.0, -2.6, 7.0, 1.6, 1.2, 0.3, "hull")
-            both(m, lambda: m.box(3.2, 0.6, 7.0, 0.3, 2.6, 0.2, steel))
+            both(m, lambda: m.box(5.4, 7.6, deck + 0.4, 1.4, 1.0, 0.4, steel))
+            m.slab([(-5.6, 4.0), (5.6, 4.0), (6.4, -3.0), (4.4, -7.4), (-4.4, -7.4), (-6.4, -3.0)], deck, 15.0, top,
+                   ridge=[(-4.6, 3.2, 15.0), (4.6, 3.2, 15.0), (5.4, -2.8, 15.0), (3.6, -6.6, 15.0), (-3.6, -6.6, 15.0), (-5.4, -2.8, 15.0)])
+            m.box(0.0, -7.5, 11.0, 4.6, 0.2, 3.6, "metal")
+            m.box(0.0, -7.8, 12.4, 4.2, 0.2, 1.7, glass)
+            m.box(0.0, -8.1, 5.2, 8.6, 0.2, 2.6, "metal")
+            both(m, lambda: m.box(3.0, -8.4, 5.6, 1.6, 0.2, 1.0, glass))
+            m.box(0.0, -8.4, 5.6, 0.8, 0.2, 1.0, glass)
+            m.box(0.0, -1.0, 15.3, 2.0, 1.6, 0.3, "hull")
+            m.box(0.0, 3.0, 17.0, 0.6, 0.6, 2.0, steel)
+            m.box(0.0, 3.0, 19.2, 1.8, 1.8, 0.3, top, bevel=0.6)
+            m.box(0.0, 3.0, 19.7, 0.5, 0.5, 0.2, glass)
+            both(m, lambda: m.box(3.6, 1.0, 15.9, 0.3, 0.3, 0.9, steel))
+        m.move = (0.0, 0.0, 0.0)
     elif name.startswith("item_shield"):
         bright = name.endswith("1")
         m.slab([(0.0, 5.0), (4.4, 2.5), (4.4, -2.5), (0.0, -5.0), (-4.4, -2.5), (-4.4, 2.5)], 0.0, 1.0, "shield_dark")
@@ -217,7 +252,7 @@ def render_all(folder: str) -> None:
         scene.camera.data.ortho_scale = max(width, height)
         c, s = math.cos(math.radians(roll)), math.sin(math.radians(roll))
         made = []
-        for i, (verts, faces, color) in enumerate(model_of(name).shapes):
+        for i, (verts, faces, color) in enumerate(leaned(name, model_of(name).shapes)):
             data = bpy.data.meshes.new(f"part{i}")
             data.from_pydata([(x * c + z * s, y, -x * s + z * c) for x, y, z in verts], [], faces)
             data.materials.append(blender_ship.material(color))

@@ -45,7 +45,7 @@ def flights(entries: list[dict], source: str = "") -> list[dict]:
                    "guns": [e.get("gun_fighter", "-"), e.get("gun_guardian", "-"), e.get("gun_battloid", "-")],
                    "boss": e.get("boss", "-"), "result": "unfinished", "ticks": 0, "hits": [], "armor": [], "kills": {},
                    "forms": [], "form_ticks": dict.fromkeys(FORMS, 0), "specials": [], "flags": [], "boss_parts": [],
-                   "boss_ticks": None, "spawned": 0, "killed": 0, "score": None, "_form": "fighter", "_at": 0}
+                   "boss_ticks": None, "boss_passes": 0, "spawned": 0, "killed": 0, "score": None, "_form": "fighter", "_at": 0}
             out.append(cur)
         elif cur is None:
             continue
@@ -69,6 +69,10 @@ def flights(entries: list[dict], source: str = "") -> list[dict]:
                 cur["flags"].append({"tick": tick, "time": e.get("time", "")})
             elif ev == "boss_part":
                 cur["boss_parts"].append({"tick": tick, "part": e.get("part", ""), "by": e.get("by", "")})
+            elif ev == "boss_start":
+                cur["boss_passes"] = 1
+            elif ev == "boss_pass":
+                cur["boss_passes"] = int(e.get("pass", 1))
             elif ev == "boss_end":
                 cur["boss_ticks"] = int(e.get("ticks", 0))
             elif ev == "stage_end":

@@ -34,8 +34,8 @@
     }
    ]
   },
-  "picket_gun": {
-   "cycle": 300,
+  "deck_gun": {
+   "cycle": 150,
    "steps": [
     {
      "t": 0,
@@ -46,17 +46,37 @@
      "speed": 1.6
     },
     {
-     "t": 120,
+     "t": 75,
      "fire": "fan",
      "kind": "straight",
-     "count": 5,
+     "count": 3,
      "spread": 0.22,
      "speed": 1.4
     }
    ]
   },
-  "picket_rings": {
-   "cycle": 222,
+  "deck_fan": {
+   "cycle": 170,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "fan",
+     "kind": "straight",
+     "count": 5,
+     "spread": 0.22,
+     "speed": 1.4
+    },
+    {
+     "t": 85,
+     "fire": "aimed",
+     "kind": "aim",
+     "count": 1,
+     "speed": 1.6
+    }
+   ]
+  },
+  "bridge_rings": {
+   "cycle": 110,
    "steps": [
     {
      "t": 0,
@@ -141,69 +161,133 @@
   },
   "methyl_picket": {
    "name": "METHYL PICKET",
-   "enter": {
-    "from": [
-     128,
-     352
-    ],
-    "to": [
-     128,
-     172
-    ],
-    "ticks": 180
+   "pass": {
+    "across": 128,
+    "length": 480,
+    "speed": 0.85,
+    "turn_ticks": 180
    },
-   "hold": {
-    "sway": [
-     44,
-     540
-    ]
-   },
-   "dying_ticks": 120,
+   "dying_ticks": 150,
    "parts": {
-    "gun_left": {
+    "gun_bow_left": {
      "at": [
-      -34,
-      -2
+      -20,
+      -137
      ],
      "hit": [
       8,
       8
      ],
-     "hp": 60,
+     "hp": 30,
      "points": 500,
-     "program": "picket_gun",
+     "program": "deck_gun",
      "offset": 0
     },
-    "gun_right": {
+    "gun_bow_right": {
      "at": [
-      34,
-      -2
+      20,
+      -137
      ],
      "hit": [
       8,
       8
      ],
-     "hp": 60,
+     "hp": 30,
      "points": 500,
-     "program": "picket_gun",
+     "program": "deck_gun",
      "offset": 8
+    },
+    "gun_fore_left": {
+     "at": [
+      -18,
+      -62
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 30,
+     "points": 500,
+     "program": "deck_fan",
+     "offset": 16
+    },
+    "gun_fore_right": {
+     "at": [
+      18,
+      -62
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 30,
+     "points": 500,
+     "program": "deck_fan",
+     "offset": 24
+    },
+    "gun_aft_left": {
+     "at": [
+      -18,
+      96
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 30,
+     "points": 500,
+     "program": "deck_gun",
+     "offset": 32
+    },
+    "gun_aft_right": {
+     "at": [
+      18,
+      96
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 30,
+     "points": 500,
+     "program": "deck_gun",
+     "offset": 40
+    },
+    "gun_stern": {
+     "at": [
+      0,
+      168
+     ],
+     "hit": [
+      8,
+      8
+     ],
+     "hp": 30,
+     "points": 500,
+     "program": "deck_fan",
+     "offset": 48
     },
     "bridge": {
      "at": [
       0,
-      12
+      24
      ],
      "hit": [
-      10,
-      10
+      11,
+      11
      ],
-     "hp": 160,
+     "hp": 120,
      "points": 3000,
-     "program": "picket_rings",
+     "program": "bridge_rings",
      "offset": 0,
      "waits_on": [
-      "gun_left",
-      "gun_right"
+      "gun_bow_left",
+      "gun_bow_right",
+      "gun_fore_left",
+      "gun_fore_right",
+      "gun_aft_left",
+      "gun_aft_right",
+      "gun_stern"
      ]
     }
    }

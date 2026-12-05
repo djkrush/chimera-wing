@@ -14,7 +14,9 @@ RD Lite first; RD Core or RD Pro only where a picture falls short.
 A request:
   { "prompt": "...", "prompt_style": "rd_lite__topdown", "width": 32, "height": 32,
     "num_images": 1, "seed": 1, "remove_bg": true }
-The prompt describes the subject only; the style does the rendering.
+The prompt describes the subject only; the style does the rendering. "reference_files" (a list of pictures in
+the repository, for a style that takes them: RD Core and RD Pro) are sent as the service's "reference_images";
+the record keeps the file names, not the pictures.
 
 `make` writes <folder>/<name>_<n>.png as the service returned it and <folder>/<name>.json, the record: the
 request, the cost, the balance afterward and the date. The picture then goes through tools/art/snes_convert.py.
@@ -40,7 +42,11 @@ from pathlib import Path
 
 API = "https://api.retrodiffusion.ai/v2"
 KEY_VARIABLE = "RD_API_KEY"
-REQUEST_FIELDS = ("prompt", "prompt_style", "width", "height", "num_images", "seed", "remove_bg")
+REQUEST_FIELDS = ("prompt", "prompt_style", "width", "height", "num_images", "seed", "remove_bg", "reference_files")
+ROOT = Path(__file__).resolve().parents[2]
+# The longest side each model draws, read from the service's style list (GET /styles/selector) on 2026-12-04. The
+# cost check does not refuse a picture that is too large, so this tool does, before anything is sent.
+LONGEST = {"rd_lite__": 512, "rd_core__": 512, "rd_pro__": 256}
 REQUIRED = ("prompt", "prompt_style", "width", "height")
 COST_KEYS = ("balance_cost", "cost", "credit_cost")
 BALANCE_KEYS = ("remaining_balance", "balance", "credits", "remaining_credits")
@@ -85,7 +91,23 @@ def checked(request: dict) -> dict:
     if missing or unknown:
         raise RdError("the request " + "; ".join(([f"lacks {', '.join(missing)}"] if missing else [])
                                                  + ([f"has unknown fields {', '.join(unknown)}"] if unknown else [])))
+    for model, longest in LONGEST.items():
+        if str(request["prompt_style"]).startswith(model) and max(int(request["width"]), int(request["height"])) > longest:
+            raise RdError(f"{request['prompt_style']} draws at most {longest} pixels a side; the request asks for "
+                          f"{request['width']} x {request['height']}")
     return {f: request[f] for f in REQUEST_FIELDS if f in request}
+
+
+def sendable(asked: dict, root: Path = ROOT) -> dict:
+    """A checked request as the service takes it: each reference file read and sent as base64."""
+    out = {k: v for k, v in asked.items() if k != "reference_files"}
+    files = asked.get("reference_files") or []
+    missing = [f for f in files if not (root / f).is_file()]
+    if missing:
+        raise RdError("no such reference file: " + ", ".join(missing))
+    if files:
+        out["reference_images"] = [base64.b64encode((root / f).read_bytes()).decode("ascii") for f in files]
+    return out
 
 
 def headers(key: str) -> dict[str, str]:
@@ -97,7 +119,7 @@ def balance(env: dict[str, str], send=http) -> float:
 
 
 def estimate(request: dict, env: dict[str, str], send=http) -> float:
-    body = json.dumps({**checked(request), "check_cost": True}).encode("utf-8")
+    body = json.dumps({**sendable(checked(request)), "check_cost": True}).encode("utf-8")
     return float(first(send("POST", API + "/inferences", headers(key_from(env)), body), COST_KEYS, "cost"))
 
 
@@ -155,7 +177,7 @@ def make(request: dict, out: Path, name: str, env: dict[str, str], yes: bool, se
     if not yes:
         raise RdError("this spends money: nothing was sent. Pass --yes only after the owner has agreed to the cost")
     asked, key = checked(request), key_from(env)
-    answer = send("POST", API + "/inferences", headers(key), json.dumps(asked).encode("utf-8"))
+    answer = send("POST", API + "/inferences", headers(key), json.dumps(sendable(asked)).encode("utf-8"))
     task_id = answer.get("task_id")
     if task_id:                                    # accepted and paid for: say so before anything can go wrong
         print(f"task {task_id} accepted; if this stops, save it with: python tools/art/rd.py fetch {task_id} --out {out} --name {name}", flush=True)

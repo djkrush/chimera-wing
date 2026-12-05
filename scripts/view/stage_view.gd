@@ -48,6 +48,15 @@ const BLINK_FAST: int = 2
 ## The boss seen far below before it is fought (the stage's `sighting`): a small dark hull crossing the backdrop.
 const FAR_HULL: Color = Color8(24, 33, 58)
 const FAR_LIGHT: Color = Color8(82, 90, 132)
+## The boss's hull seen far off: its size as it is sighted below, its darkening there, and, while it comes about,
+## its size, how many of the turn's ticks it spends turning (the rest it closes), and where its middle is.
+const FAR_SCALE: float = 0.125
+const FAR_TINT: Color = Color(0.45, 0.5, 0.7)
+const TURN_SCALE: float = 0.16
+const TURN_SHARE: float = 0.4
+const TURN_Y: float = 74.0
+## A part that cannot be hurt yet is drawn darker.
+const PART_SHUT: Color = Color(0.55, 0.55, 0.7)
 const PICKUP: Color = Color8(66, 230, 189)
 const WRECK: Color = Color8(33, 24, 33)
 const FIRE: Array[Color] = [Color8(255, 214, 66), Color8(247, 115, 33)]
@@ -91,6 +100,9 @@ var _item: Dictionary = {}
 ## Each enemy's banked pictures ({"left", "right"}), and which way each plane on the field is moving across (-1, 0, 1).
 var _enemy_bank: Dictionary = {}
 var _moving: Dictionary = {}
+## The boss's hull and its parts' pictures by look ({"whole", "wreck"}); none for a boss drawn as plain blocks.
+var _boss_hull: Texture2D = null
+var _boss_parts: Dictionary = {}
 var _safe_ticks: int = 1
 var _morph_from: String = ""
 var _form: String = ""
@@ -119,6 +131,10 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 				var bank: Dictionary = AssetMap.enemy_bank(map, kind, mode)
 				if not bank.is_empty():
 					_enemy_bank[kind] = {"left": _texture(bank.get("left", "")), "right": _texture(bank.get("right", ""))}
+	var boss_art: Dictionary = AssetMap.boss(map, sim.boss_id)
+	_boss_hull = _texture(boss_art.get("hull", ""))
+	for look: String in (boss_art.get("parts", {}) as Dictionary):
+		_boss_parts[look] = {"whole": _texture(boss_art["parts"][look]["whole"]), "wreck": _texture(boss_art["parts"][look]["wreck"])}
 	var effect: Dictionary = map.get("effect", {})
 	for gun: String in sim.data.guns:
 		_shot[gun] = _textures(effect.get("shot_" + gun, []))
@@ -169,6 +185,23 @@ static func shake_size(distance: float) -> int:
 ## Where the boss seen far below is on screen `since` ticks into a sighting of `ticks`: it crosses left to right.
 static func sighting_x(since: int, ticks: int) -> int:
 	return -40 + (int(SCREEN.x) + 80) * since / maxi(1, ticks)
+
+
+## Where a hull flown over is drawn: [its middle on screen, its turn in radians, its scale]. On a pass (`turning`
+## below 0) it is at `middle`, full size. Coming about, with `turning` of `whole` ticks to go: for the first
+## TURN_SHARE it is small, far off, and turns half round; then it grows until its end is at the top of the field,
+## which is where the next pass starts.
+static func hull_place(turning: int, whole: int, flip: bool, middle: Vector2, length: float) -> Array:
+	var base: float = PI if flip else 0.0
+	if turning < 0 or whole < 1:
+		return [middle, base, 1.0]
+	var done: float = 1.0 - float(turning) / float(whole)
+	if done < TURN_SHARE:
+		var k: float = done / TURN_SHARE
+		return [Vector2(middle.x, TURN_Y), base + PI * k * k * (3.0 - 2.0 * k), TURN_SCALE]
+	var e: float = pow((done - TURN_SHARE) / (1.0 - TURN_SHARE), 2.0)
+	var scale: float = TURN_SCALE + (1.0 - TURN_SCALE) * e
+	return [Vector2(middle.x, TURN_Y * (1.0 - e) - scale * length / 2.0 * e), base + PI, scale]
 
 
 ## Which way a plane is moving across from how far it moved this tick: -1 left, 1 right, 0 when it is slower than
@@ -293,10 +326,12 @@ func _draw() -> void:
 	draw_rect(Rect2(-8, -8, SCREEN.x + 16, SCREEN.y + 16), SPACE)
 	if sim == null:
 		return
+	var shift: Vector2 = Vector2.ZERO
 	if shake_on and _shake > 0 and _shake_size > 0:
 		# The shake dies away, and its direction is fixed by the tick: nothing random, so a capture is the same twice.
 		var size: int = maxi(1, _shake_size * _shake / SHAKE_TICKS)
-		draw_set_transform(Vector2(size if (sim.tick / 2) % 2 == 0 else -size, size if (sim.tick / 3) % 2 == 0 else -size))
+		shift = Vector2(size if (sim.tick / 2) % 2 == 0 else -size, size if (sim.tick / 3) % 2 == 0 else -size)
+		draw_set_transform(shift)
 	for star: Vector3 in _stars:
 		var y: int = (int(star.y) + sim.tick * int(star.z) / 2) % int(SCREEN.y)
 		draw_rect(Rect2(star.x, y, 1, 1), STAR_BRIGHT if star.z > 2 else STAR_DIM)
@@ -304,13 +339,41 @@ func _draw() -> void:
 	var since: int = sim.tick - int(sighting.get("from", 0))
 	if not sighting.is_empty() and sim.boss_id != "" and since >= 0 and since < int(sighting.get("ticks", 0)):
 		var far_x: int = sighting_x(since, int(sighting["ticks"]))
+		if _boss_hull != null:
+			# The real hull, small and far below, bow to the right.
+			draw_set_transform(shift + Vector2(far_x, 153), -PI / 2.0, Vector2(FAR_SCALE, FAR_SCALE))
+			draw_texture(_boss_hull, -_boss_hull.get_size() / 2.0, FAR_TINT)
+			draw_set_transform(shift)
+			far_x = -1000
 		draw_rect(Rect2(far_x - 16, 150, 32, 6), FAR_HULL)
 		draw_rect(Rect2(far_x + 16, 151, 5, 4), FAR_HULL)
 		draw_rect(Rect2(far_x - 6, 148, 8, 2), FAR_HULL)
 		draw_rect(Rect2(far_x - 9, 152, 1, 1), FAR_LIGHT)
 		draw_rect(Rect2(far_x + 7, 152, 1, 1), FAR_LIGHT)
-	if sim.boss != null and not sim.boss.done:
-		# A long hull, bow down the screen, running off the top; its guns and bridge sit on it.
+	if sim.boss != null and not sim.boss.done and sim.boss.flown() and _boss_hull != null:
+		# A hull flown over: its picture under the ship, turned half round on every second pass; while it comes
+		# about it is seen small and far off, turning, then closing until its end is at the top of the field.
+		var place: Array = hull_place(sim.boss.turning, int((sim.boss.def["pass"] as Dictionary)["turn_ticks"]), sim.boss.flip,
+				project(sim.boss.x, sim.boss.y), _boss_hull.get_size().y)
+		draw_set_transform(shift + (place[0] as Vector2), float(place[1]), Vector2(float(place[2]), float(place[2])))
+		draw_texture(_boss_hull, -_boss_hull.get_size() / 2.0)
+		draw_set_transform(shift)
+		for part: SimTarget in sim.boss.parts:
+			var look: Dictionary = _boss_parts.get(part.part.get_slice("_", 0), {})
+			var at: Vector2 = project(part.x, part.y)
+			if sim.boss.turning >= 0 or look.is_empty():
+				continue
+			if part.alive:
+				var picture: Texture2D = look["whole"] as Texture2D
+				var shut: bool = part.protected and at.y > 0.0 and at.y < SCREEN.y
+				draw_texture(picture, at - Vector2(Vector2i(picture.get_size() / 2.0)), PART_SHUT if shut else Color.WHITE)
+				continue
+			# A destroyed part stays on the hull as a burning wreck.
+			_sprite(look["wreck"] as Texture2D, at, false)
+			draw_rect(Rect2(at.x - 3 + (sim.tick / 5) % 3, at.y - 3, 4, 4), FIRE[(sim.tick / 4) % 2])
+			draw_rect(Rect2(at.x + 1 - (sim.tick / 7) % 3, at.y + 1, 3, 3), FIRE[(sim.tick / 6) % 2])
+	elif sim.boss != null and not sim.boss.done:
+		# A boss with no art: a long plain hull, bow down the screen, running off the top; its parts sit on it.
 		var middle: Vector2 = project(sim.boss.x, sim.boss.y)
 		draw_rect(Rect2(middle.x - 48, middle.y - 240, 96, 262), BOSS_HULL)
 		draw_colored_polygon(PackedVector2Array([Vector2(middle.x - 48, middle.y + 22), Vector2(middle.x + 48, middle.y + 22),
@@ -325,6 +388,8 @@ func _draw() -> void:
 				draw_rect(Rect2(at.x - 3 + (sim.tick / 5) % 3, at.y - 3, 4, 4), FIRE[(sim.tick / 4) % 2])
 				draw_rect(Rect2(at.x + 1 - (sim.tick / 7) % 3, at.y + 1, 3, 3), FIRE[(sim.tick / 6) % 2])
 	for target: SimTarget in sim.targets.items:
+		if target.part != "" and not _boss_parts.is_empty():
+			continue
 		if target.part != "":
 			var at: Vector2 = project(target.x, target.y)
 			var half: Vector2 = Vector2(roundi(target.hw), roundi(target.hh))

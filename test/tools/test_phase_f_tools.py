@@ -89,6 +89,8 @@ JOURNAL = [
     _line("form", 500, form="battloid"),
     _line("armor", 520, by="straight", form="battloid", plates=0),
     _line("special", 600, left=1, bullets_cleared=4, targets_hurt=2),
+    _line("boss_start", 400, boss="picket"),
+    _line("boss_pass", 600, boss="picket", **{"pass": 2}),
     _line("boss_part", 700, boss="picket", part="core", by="laser"),
     _line("boss_end", 700, boss="picket", ticks=400),
     _line("stage_end", 820, result="cleared", ticks=820, hits=1, kills=1, spawned=2, score=3100),
@@ -113,6 +115,7 @@ class JournalReader(unittest.TestCase):
                          ["orbit", ["twin", "spread", "laser"], "picket", "abc1234", 3100])
         self.assertEqual(first["form_ticks"], {"fighter": 200, "guardian": 300, "battloid": 320})
         self.assertEqual([first["flags"][0]["tick"], first["boss_ticks"], first["kills"]], [310, 400, {"twin": 1}])
+        self.assertEqual([f["boss_passes"] for f in self.flights], [2, 0, 0], "the passes a boss was flown over in; none without a boss")
         self.assertEqual(self.flights[2]["ticks"], 60, "a flight the game was closed in ends at its last line")
         self.assertEqual(self.flights[2]["boss"], "-", "a journal from before the boss field")
 
@@ -213,6 +216,9 @@ class Signoff(unittest.TestCase):
         known = ["stage_start", "kill", "boss_start", "boss_end", "warn"]
         self.assertEqual(build_signoff.possible_events({"timeline": [{}]}, known), ["stage_start", "kill"])
         self.assertEqual(build_signoff.possible_events({"boss": "b", "timeline": [{"warn": 50}]}, known), known)
+        passes = known + ["boss_pass"]
+        self.assertEqual(build_signoff.possible_events({"boss": "test_boss", "timeline": [{"warn": 50}]}, passes), known, "a boss that holds makes no passes")
+        self.assertEqual(build_signoff.possible_events({"boss": "methyl_picket", "timeline": [{"warn": 50}]}, passes), passes)
 
     def test_a_bot_line_becomes_a_row_and_a_failed_run_says_so(self) -> None:
         self.assertEqual(build_signoff.bot_row("BOT fixture_boss seed 3: cleared in 1314 ticks, 2 hits, 6 of 8", 3),

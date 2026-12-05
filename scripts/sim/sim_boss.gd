@@ -1,13 +1,18 @@
 class_name SimBoss
 extends RefCounted
 ## A boss: a parent with a position and no hit points, and parts that are targets in the one target list, each
-## placed at the parent's position plus its own offset. It flies in, then holds and sways. Each part fires by a
+## placed at the parent's position plus its own offset. There are two kinds. One with `enter` flies in, then holds
+## and sways. One with `pass` is a long hull the ship flies over: it runs down the field at a steady speed, and
+## when its far end has gone by with parts still alive it comes about (`turn_ticks` with nothing on the field) and
+## is flown over again from its other end, turned half round, as many times as it takes. Each part fires by a
 ## fixed program off the boss's clock; no random number is drawn here, so a fight is the same every time. The
-## format is docs/designs/phase-f.md sections 3 and 4.
+## format is docs/designs/phase-f.md sections 3, 4 and 15.
 ##   aimed  `count` bullets fanned `spread` apart about the line to where the ship is
 ##   fan    `count` bullets fanned `spread` apart about straight down the field, turned by `angle`
 ##   ring   `count` bullets evenly all round, each ring turned `turn` from the one before
 
+## An aimed step of a hull flown over fires only from a gun at least this far up the field from the ship.
+const AIM_AHEAD: float = 24.0
 const FIRES: Array[String] = ["aimed", "fan", "ring"]
 const STEP_FIELDS: Array[String] = ["t", "fire", "kind", "count", "spread", "speed", "angle", "turn"]
 const PART_FIELDS: Array[String] = ["at", "hit", "hp", "points", "program", "offset", "waits_on"]
@@ -21,6 +26,14 @@ var age: int = 0
 var clock: int = -1
 ## Its parts, in the data's order.
 var parts: Array[SimTarget] = []
+## A hull flown over: which pass this is (from 1), whether it is turned half round (every second pass), and the
+## ticks left of its coming about (-1 while it is on the field).
+var passes: int = 1
+var flip: bool = false
+var turning: int = -1
+## True on the one tick a turn starts and on the one tick a new pass starts.
+var turn_began: bool = false
+var pass_began: bool = false
 ## Ticks left of its breaking up; -1 while it is not beaten.
 var dying: int = -1
 ## True once it has broken up: the stage is cleared.
@@ -30,14 +43,33 @@ var done: bool = false
 func _init(p_id: String = "", p_def: Dictionary = {}) -> void:
 	id = p_id
 	def = p_def
+	if flown():
+		x = float(_pass()["across"])
+		y = _pass_start()
+		clock = 0
+		return
 	var from: Array = (def.get("enter", {}) as Dictionary).get("from", [0, 0])
 	x = float(from[0])
 	y = float(from[1])
 
 
-## True once it has arrived and until it is beaten: its parts can be hurt and fire.
+## True for a hull the ship flies over in passes.
+func flown() -> bool:
+	return def.has("pass")
+
+
+func _pass() -> Dictionary:
+	return def.get("pass", {})
+
+
+## Where the hull's middle is as a pass starts: its near end just past the top of the field.
+func _pass_start() -> float:
+	return SimTopDown.FORWARD + float(_pass()["length"]) / 2.0
+
+
+## True once it has arrived and until it is beaten, and not while it comes about: its parts can be hurt and fire.
 func holding() -> bool:
-	return clock >= 0 and dying < 0
+	return clock >= 0 and dying < 0 and turning < 0
 
 
 func beaten() -> bool:
@@ -47,6 +79,9 @@ func beaten() -> bool:
 ## One tick of flight: in along a straight line, then holding with its sway. Places every part.
 func move() -> void:
 	age += 1
+	if flown():
+		_move_flown()
+		return
 	var enter: Dictionary = def.get("enter", {})
 	var from: Array = enter.get("from", [0, 0])
 	var to: Array = enter.get("to", [0, 0])
@@ -73,6 +108,44 @@ func move() -> void:
 		for other: String in part.waits_on:
 			if live.get(other, false):
 				part.protected = true
+
+
+## One tick of a hull flown over. It keeps running down the field while it breaks up, and does not come about then.
+func _move_flown() -> void:
+	turn_began = false
+	pass_began = false
+	var half: float = float(_pass()["length"]) / 2.0
+	if turning >= 0:
+		turning -= 1
+		if turning < 0:
+			flip = not flip
+			passes += 1
+			y = _pass_start()
+			pass_began = true
+	else:
+		if dying < 0:
+			clock += 1
+		y -= float(_pass()["speed"])
+		if dying < 0 and y < -half:
+			turning = int(_pass()["turn_ticks"])
+			turn_began = true
+	var way: float = -1.0 if flip else 1.0
+	var live: Dictionary = {}
+	for part: SimTarget in parts:
+		live[part.part] = part.alive
+	for part: SimTarget in parts:
+		part.x = x + way * part.start_x
+		part.y = y + way * part.start_y
+		part.protected = not holding() or part.y < 0.0 or part.y > SimTopDown.FORWARD
+		for other: String in part.waits_on:
+			if live.get(other, false):
+				part.protected = true
+
+
+## True when a part of a hull flown over may fire a step: an aimed step only at a ship still ahead of the gun
+## (a gun the ship has passed does not turn to fire up the field after it).
+func may_fire(part: SimTarget, step: Dictionary, ship_y: float) -> bool:
+	return not flown() or step.get("fire", "") != "aimed" or part.y >= ship_y + AIM_AHEAD
 
 
 ## How many parts still live.
@@ -146,7 +219,17 @@ static func problems(doc: Dictionary, kinds: Dictionary) -> PackedStringArray:
 	for boss_id: String in bosses:
 		var boss: Dictionary = bosses[boss_id]
 		var enter: Dictionary = boss.get("enter", {})
-		if not SimData._pair(enter.get("from")) or not SimData._pair(enter.get("to")) or int(enter.get("ticks", 0)) < 1:
+		var over: Dictionary = boss.get("pass", {})
+		if boss.has("pass") == boss.has("enter"):
+			out.append("boss %s: needs exactly one of enter (it holds) and pass (it is flown over)" % boss_id)
+		elif boss.has("pass"):
+			if float(over.get("length", 0)) <= 0.0 or float(over.get("speed", 0)) <= 0.0 or int(over.get("turn_ticks", -1)) < 0 or not over.has("across"):
+				out.append("boss %s: pass needs across, a length and a speed above zero, and turn_ticks of 0 or more" % boss_id)
+			for part_id: String in (boss.get("parts", {}) as Dictionary):
+				var at: Variant = (boss["parts"][part_id] as Dictionary).get("at")
+				if SimData._pair(at) and absf(float(at[1])) > float(over.get("length", 0)) / 2.0:
+					out.append("boss %s, part %s: is off the end of the hull" % [boss_id, part_id])
+		elif not SimData._pair(enter.get("from")) or not SimData._pair(enter.get("to")) or int(enter.get("ticks", 0)) < 1:
 			out.append("boss %s: enter needs from and to pairs and ticks of 1 or more" % boss_id)
 		var hold: Dictionary = boss.get("hold", {})
 		if hold.has("sway") and (not SimData._pair(hold["sway"]) or float(hold["sway"][1]) <= 0.0):
