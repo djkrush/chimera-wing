@@ -1297,3 +1297,13 @@ What follows:
 - **No planes from behind on Earth.**
 - **Costs he has seen but not yet said yes to:** RD Lite prototypes of the walls $0.20, RD Pro $0.54 a try; each
   goes to him as a total on its own page before anything is bought. Balance $8.10.
+
+## 2026-12-05: side-view art, first takes, put to him
+
+Not a decision yet. The page "Chimera Wing: side-view art, first takes"
+(https://claude.ai/artifact/VtqNXJzHaEdn77AiL8JrRc) shows, all by Blender and free: the CHIMERA from the side
+(Claude's choices on it: the Guardian's legs hang down, the Battloid stands upright with its gun level, coming
+about is half a loop with half a roll), the seven planes, the tank, flak gun, missile site, missile and shell,
+the bunker's five parts whole and destroyed, and the stand-in backdrop. It asks his yes to $0.20 for four RD Lite
+prototypes of the bunker's walls (balance $8.10); nothing is sent. Told to him with it: the core takes 360 where
+the plan page said 120, and three waves were added, so that the mission measures 4 minutes.

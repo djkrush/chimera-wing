@@ -371,7 +371,23 @@ def main(argv: list[str] | None = None) -> int:
             cycle += [f"chimera_{form}_side"] + [f"chimera_side_morph_{form}_{after}_{s}" for s in range(1, MORPH_STEPS + 1)]
             times += [700] + [50] * MORPH_STEPS
         moving("chimera_side_morph", cycle, times)
-        made += 7
+        moving("chimera_side_morph_slow", cycle, [900 if t > 100 else 260 for t in times])
+        made += 8
+    # One still sheet of each group that does not move, on the sky's color, for the page.
+    sheets = {"ship": ("chimera_side_forms", [f"chimera_{form}_side" for form in FORMS]), "planes": ("planes_side", [f"{enemy}_side" for enemy in PLANES]),
+              "ground": ("ground_machines", list(GROUND) + list(SHOTS)),
+              "bunker": ("bunker_parts", [name for name in machine_names() if name.startswith("bunker_")])}
+    for group, (sheet, names) in sheets.items():
+        if a.only in ("", group):
+            gap = 4
+            width = sum(got[n].width for n in names) + gap * (len(names) + 1)
+            height = max(got[n].height for n in names) + gap * 2
+            page = Image.new("RGBA", (width, height), BACK)
+            x = gap
+            for n in names:
+                page.alpha_composite(got[n], (x, height - gap - got[n].height))
+                x += got[n].width + gap
+            page.convert("RGB").save(a.out / f"{sheet}.png")
     print(f"{len(wanted)} pictures and {made} moving pictures in {a.out}")
     return 0
 

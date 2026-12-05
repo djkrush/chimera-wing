@@ -1,0 +1,9 @@
+{
+ "prompt": "a long low military fortress wall seen exactly from the side, flat side-on profile like a side-scrolling game level: a thick stepped curtain wall of grey-green concrete and stone running the full width of the picture, with battlements along its top, buttresses, armoured plates, gun slits, hazard stripes at its foot, and square stone towers of different heights rising out of it at intervals, each tower ending in a flat empty platform; one wider armoured keep building among the towers with a large round empty window; a low open pit between two towers; earth banks sloping down at both ends; built into the ground, bunkers and domes dug into a hill, a machine fortress, weathered, dense panel lines and rivets; flat empty tower tops and ramparts with clear space for guns, no guns, no cannons, no turrets, no weapons, no flags, no people, no vehicles, not a ship; plain flat background",
+ "prompt_style": "rd_lite__platformer",
+ "width": 512,
+ "height": 96,
+ "num_images": 4,
+ "seed": 1,
+ "remove_bg": true
+}

@@ -14,6 +14,21 @@ What is done, what is waiting on the owner, and what is next. A new session read
   plan 2026-12-05** (`docs/decisions.md`): the mission is SURFACE STRIKE, ending in the HISTONE BUNKER; the
   Guardian fires forward and down; the bunker is flown by coming about; missiles seek and can be shot down; no
   planes from behind; the radar bonus and PASSES; no boss song.
+- **Side view is built and playable on placeholder art** (2026-12-05; tech-design G1 to G11): SURFACE STRIKE
+  (`data/stages/surface_strike.json`), the bunker alone (`boss_histone_bunker`), the block-drawn proving stage
+  `fixture_side`, recordings, the bot's side-view play. The bot clears the mission on 2 seeds of 20, in 4:05.
+  **Changed from the plan page, told to him:** the core takes 360 (the page said 120) and three waves were added,
+  so the mission reaches 4 minutes (G11).
+- **With him now: the page "Chimera Wing: side-view art, first takes"**
+  (https://claude.ai/artifact/VtqNXJzHaEdn77AiL8JrRc; description `tools/review/pages/phase-g-side-art.json`):
+  the CHIMERA from the side (A1), the planes (A2), the ground machines (A3), the bunker's parts (A4), the backdrop
+  (A5), and **his yes or no to $0.20 for four RD Lite prototypes of the bunker's walls (W)**; the request is
+  written and not sent (`tools/art/requests/bunker_walls_lite.json`; balance $8.10). All of it is in the build
+  as placeholders (`assets/placeholder/side/`).
+- **Still to do in Phase G after his answers:** install what he approves (`assets/`, `approved`); the walls
+  (prototypes, his pick, RD Pro with its total asked first, the parts moved onto its towers); a sound page if he
+  wants sounds for the missile and flak (they are silent until they hit); the budget run; the sign-off page
+  (`python tools/review/build_signoff.py surface_strike`) and his outcome. Then stop: Phase I is next, not H.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in

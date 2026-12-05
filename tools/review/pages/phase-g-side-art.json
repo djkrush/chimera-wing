@@ -1,0 +1,138 @@
+{
+ "title": "Chimera Wing: side-view art, first takes (the CHIMERA, the planes, the ground machines, the bunker's parts)",
+ "intro": "Everything here was made in Blender and cost nothing. Nothing is approved or final: it is in the build only as placeholders so you can see it in the game, and only what you approve is installed.\n\nThe CHIMERA and the seven planes are the same models you approved for top-down, turned so the eye is beside them and a little above. Nothing was redrawn, so each part carries over. The three ground machines, the missile and the bunker's parts are new models.\n\nThe moving pictures marked \"the game\" are the game itself flown by the test pilot and recorded with no window on your screen. In them the bunker's walls are a plain dark block with plain shafts under the towers: the walls are the one thing still to be made (card W), and the sky, hills and ground are my plain stand-in (card A5).\n\nThe last card asks for money: $0.20. Nothing is bought until you say yes to it there.",
+ "cards": [
+  {
+   "id": "A1",
+   "heading": "The CHIMERA from the side: the whole package",
+   "text": "The three forms at rest; each form's nose going up and down as you climb and dive; the change of form round all three at the game's speed and slowed; and each form coming about over the bunker.\n\nThree things I chose that are yours to overrule.\n\nThe Guardian's legs hang down from the hips. Seen from above they only splay outward, which from the side would make it a Fighter with short legs.\n\nThe Battloid stands upright, leaning forward, with its gun level. Its top-down picture is the machine seen from above and behind, lying along its flight; turned to the side unchanged it was a slanted plank, so I stood it up. You turned down a Battloid once for looking cartoonish, so look hard at this one.\n\nComing about is half a loop with half a roll, the same move as your backflip with a half twist seen from the side: it goes up and over and ends facing left, upright.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/side/chimera_side_forms.png",
+     "caption": "Fighter, Guardian, Battloid"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_fighter_side_pitch.gif",
+     "caption": "Fighter: level, nose up, level, nose down"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_guardian_side_pitch.gif",
+     "caption": "Guardian"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_battloid_side_pitch.gif",
+     "caption": "Battloid"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_side_morph.gif",
+     "caption": "The change of form, game speed (four frames, three ticks each)"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_side_morph_slow.gif",
+     "caption": "The same, slowed"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_fighter_side_flip.gif",
+     "caption": "Fighter coming about (six frames, twelve ticks each: game speed)"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_guardian_side_flip.gif",
+     "caption": "Guardian coming about"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_battloid_side_flip.gif",
+     "caption": "Battloid coming about"
+    },
+    {
+     "path": "../../../tools/out/shots/side_descent.gif",
+     "caption": "The game: the first stretch"
+    }
+   ],
+   "choices": [
+    "Approve the whole package",
+    "Some, not all (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "A2",
+   "heading": "The seven planes from the side",
+   "text": "Fighter, red squadron, gold fighter, bomber, sniper, gunship, heavy: your approved models, pointing left. From the side they do not bank, so they are still pictures; in the game they fly the paths shown.\n\nThe gunship reads as a box from the side, because its model is a wide flat body with pods. Say if it should get a proper side shape.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/side/planes_side.png",
+     "caption": "Fighter, red, gold, bomber, sniper, gunship, heavy"
+    },
+    {
+     "path": "../../../tools/out/shots/side_heavy.gif",
+     "caption": "The game: the heavy and its fighters in the fourth stretch"
+    }
+   ],
+   "choices": [
+    "Approve the planes",
+    "Some, not all (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "A3",
+   "heading": "The ground machines, the missile and the flak shell",
+   "text": "Tank, flak gun, missile site, the missile, the flak shell. All machines, in the enemy's grey with violet lights so they read as the same force as the planes. The missile is violet-tailed and turns to face the way it flies; one twin bolt shoots it down.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/side/ground_machines.png",
+     "caption": "Tank, flak gun, missile site, missile, flak shell"
+    },
+    {
+     "path": "../../../tools/out/shots/side_road.gif",
+     "caption": "The game: the road (tanks, flak, a missile site)"
+    }
+   ],
+   "choices": [
+    "Approve them",
+    "Some, not all (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "A4",
+   "heading": "The HISTONE BUNKER's parts, whole and destroyed",
+   "text": "Gun tower, missile battery, lift, radar mast and core, each beside its wreck. A part that is destroyed slides down into its wreck over about half a second and then burns; a part that is hit and lives flashes white.\n\nThe core is a window in the keep with one spool behind the glass and a strand wound round it: a nucleosome, DNA wound about a spool of eight histone proteins. The picture shows the eight as a ring.\n\nThese are made with clear flat feet so they can stand on the walls' towers. Their places will be moved onto the towers of whichever walls you pick, as the guns were on the slab.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/side/bunker_parts.png",
+     "caption": "Tower, battery, lift, mast, core: each whole, then destroyed"
+    },
+    {
+     "path": "../../../tools/out/shots/side_bunker.gif",
+     "caption": "The game: the bunker, on stand-in walls"
+    }
+   ],
+   "choices": [
+    "Approve the parts",
+    "Some, not all (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "A5",
+   "heading": "The backdrop",
+   "text": "The design has backdrops drawn by the game. What is in the recordings above is my plain stand-in: three bands of sky, far hills that drift slowly, and a ground strip with marks that run at the scroll's speed. It is daylight because the mission is on Earth's surface.\n\nTell me what you want to see here (time of day, a city or desert or sea behind, clouds) and I will draw takes for a page. Or keep it plain for now and judge the play first.",
+   "choices": [
+    "Keep the stand-in for now; judge the play first",
+    "Bring me backdrop takes (see my note for what)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "W",
+   "heading": "The bunker's walls: four prototypes for $0.20?",
+   "text": "The walls are the one thing I recommend buying, as the slab was: a long painted fortress is where Retro Diffusion did well and Blender blocks did not.\n\nThe request, by your lessons from the slab: bare walls seen exactly from the side, stepped, with towers of different heights that end in flat empty platforms, a keep with an empty round window, a pit for the lift, earth banks at the ends; no guns, cannons or turrets painted on; not a ship. RD Lite draws 512 pixels a side at most, so a prototype is 512 by 96, two thirds of the bunker's real length: enough to choose a look from.\n\nCost: four RD Lite prototypes, $0.05 each, $0.20. The balance is $8.10 and would be $7.90. They would come to you numbered 0 to 3, the same numbers as their files.\n\nAfter you pick one: RD Pro on your pick. It draws 256 a side at most, so the full wall is three pieces, $0.54 a try. I would ask you for that total on the page that shows the prototypes; it is not part of this yes.",
+   "choices": [
+    "Yes: buy the four prototypes ($0.20, leaves $7.90)",
+    "No: make the walls in Blender, free",
+    "Change the request first (see my note)"
+   ]
+  }
+ ]
+}
