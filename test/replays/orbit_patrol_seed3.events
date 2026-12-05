@@ -1,4 +1,4 @@
-0 stage_start orbit_patrol top_down 3 chimera twin spread laser 3 methyl_picket
+0 stage_start orbit_patrol top_down 3 chimera twin spread laser 3 -
 60 state 3 128 28 6 0 0
 120 state 3 128 28 4 0 0
 180 state 3 128 28 6 0 0

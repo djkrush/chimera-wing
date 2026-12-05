@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "a huge space battleship shaped like a long flat dagger: a sharp narrow wedge that widens steadily from a pointed bow to a broad squared stern with a row of engine blocks, stepped terraces of superstructure rising toward the stern, seen from directly above, bow pointing down, the hull runs the full height of the picture, built for space and not for water: no ship's prow, no keel, no waterline, flat armoured upper deck, dense hull plating and panel lines, trenches, vents, hatches, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, flat open deck space along the centre line for gun turrets, no weapons, no turrets, no bridge tower, symmetrical, machine built, dark and menacing, plain black space background",
+  "prompt_style": "rd_lite__topdown",
+  "width": 160,
+  "height": 480,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": true
+ },
+ "task_id": "d1935074-7638-41f6-b1cf-1d2b12d7e267",
+ "files": [
+  "boss_hull_space_wedge_0.png",
+  "boss_hull_space_wedge_1.png",
+  "boss_hull_space_wedge_2.png",
+  "boss_hull_space_wedge_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 9.38,
+ "date": "2026-12-05"
+}

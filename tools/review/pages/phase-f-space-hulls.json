@@ -1,0 +1,76 @@
+{
+ "title": "Chimera Wing: space hull prototypes",
+ "intro": "Bought at your yes: eight RD Lite prototypes, $0.40. Balance now: $9.18. Nothing else has been bought. Each is 160 by 480, the size the boss is in the game, bow pointing down as it enters. Your two pictures were described in words; the files were not sent to Retro Diffusion.\n\nThe ones you do not pick are kept in the vault (tools/art/bought/boss_hull/) with the sixteen earlier hulls.\n\nReminder from the earlier page: RD Pro draws at most 256 pixels a side, so an RD Pro hull is made as pieces and joined, or drawn small and enlarged. I will put the price on a page before buying any.",
+ "cards": [
+  {
+   "id": "W",
+   "heading": "Wedge (after the Star Destroyers)",
+   "text": "A flat dagger widening to a squared stern. The request said no bridge tower, but all four drew a stepped tower near the stern anyway; your approved bridge would sit on top of it or replace it. Wedge 1 and 4 have the squarest sterns.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/space_wedge_0/hull.png",
+     "caption": "Wedge 1"
+    },
+    {
+     "path": "../../../tools/out/art/boss/space_wedge_1/hull.png",
+     "caption": "Wedge 2"
+    },
+    {
+     "path": "../../../tools/out/art/boss/space_wedge_2/hull.png",
+     "caption": "Wedge 3"
+    },
+    {
+     "path": "../../../tools/out/art/boss/space_wedge_3/hull.png",
+     "caption": "Wedge 4"
+    }
+   ],
+   "choices": [
+    "Wedge 1",
+    "Wedge 2",
+    "Wedge 3",
+    "Wedge 4",
+    "None of these"
+   ]
+  },
+  {
+   "id": "S",
+   "heading": "Slab (after the Hyperion)",
+   "text": "Angular armoured slabs in light and dark panels with side sponsons. Only Slab 1 has anything like the forked bow. Slab 1 also has stray white specks along its edges, which I would clean off.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/space_slab_0/hull.png",
+     "caption": "Slab 1"
+    },
+    {
+     "path": "../../../tools/out/art/boss/space_slab_1/hull.png",
+     "caption": "Slab 2"
+    },
+    {
+     "path": "../../../tools/out/art/boss/space_slab_2/hull.png",
+     "caption": "Slab 3"
+    },
+    {
+     "path": "../../../tools/out/art/boss/space_slab_3/hull.png",
+     "caption": "Slab 4"
+    }
+   ],
+   "choices": [
+    "Slab 1",
+    "Slab 2",
+    "Slab 3",
+    "Slab 4",
+    "None of these"
+   ]
+  },
+  {
+   "id": "N",
+   "heading": "Which one goes forward",
+   "text": "Pick one hull above to focus on, then say how to take it further.",
+   "choices": [
+    "Use my pick as it is: put the guns and bridge on it",
+    "Take my pick to RD Pro (show me the price first)",
+    "More prototypes first (see my note)"
+   ]
+  }
+ ]
+}

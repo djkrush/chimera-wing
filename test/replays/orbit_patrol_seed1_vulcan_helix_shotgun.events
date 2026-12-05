@@ -1,4 +1,4 @@
-0 stage_start orbit_patrol top_down 1 chimera vulcan helix shotgun 3 methyl_picket
+0 stage_start orbit_patrol top_down 1 chimera vulcan helix shotgun 3 -
 60 state 4283899417 128 28 9 0 0
 120 state 2037229063 128 28 9 0 0
 180 state 3327198861 128 28 9 0 0
@@ -456,43 +456,4 @@
 9000 sum 7504 1363 133 3074 104 3 25
 9017 kill fighter vulcan
 9046 kill fighter vulcan
-9047 boss_start methyl_picket
-9060 state 2762827019 159 28 9 5 8
-9120 state 3811650079 159 28 10 0 8
-9160 form guardian
-9163 form battloid
-9180 state 860972534 151 50 16 0 8
-9240 state 860972534 168 87 8 4 8
-9265 boss_part methyl_picket gun_bow_right shotgun
-9300 state 860972534 191 37 8 7 7
-9360 state 860972534 170 29 8 7 7
-9420 state 860972534 207 29 8 13 7
-9480 state 860972534 181 29 8 12 7
-9540 state 860972534 146 29 6 7 7
-9600 state 860972534 168 29 8 7 7
-9624 boss_part methyl_picket gun_aft_right shotgun
-9660 state 860972534 173 29 8 11 6
-9720 state 860972534 186 29 8 6 6
-9780 state 860972534 157 29 8 5 6
-9840 state 860972534 157 29 8 0 6
-9900 state 860972534 157 29 0 0 6
-9900 sum 7663 1366 871 3413 106 3 26
-9948 boss_pass methyl_picket 2
-9960 state 860972534 157 46 0 0 6
-10020 state 860972534 157 124 8 0 6
-10075 boss_part methyl_picket gun_stern shotgun
-10080 state 860972534 129 121 6 0 5
-10140 state 860972534 113 106 6 3 5
-10155 boss_part methyl_picket gun_aft_left shotgun
-10200 state 860972534 113 172 8 0 4
-10260 state 860972534 113 148 8 0 4
-10320 state 860972534 112 111 5 0 4
-10374 boss_part methyl_picket gun_fore_left shotgun
-10380 state 860972534 120 134 6 0 3
-10412 boss_part methyl_picket gun_fore_right shotgun
-10440 state 860972534 108 104 6 0 2
-10475 boss_part methyl_picket gun_bow_left shotgun
-10489 form fighter
-10500 state 860972534 107 177 8 2 1
-10549 hit aim fighter 0
-10549 stage_end failed 10549 4 106 126 15900
+9046 stage_end cleared 9046 3 106 126 12400

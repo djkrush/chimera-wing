@@ -844,6 +844,5 @@
    }
   }
  ],
- "boss": "methyl_picket",
- "ends": "boss_beaten"
+ "ends": "all_spawned_gone"
 }

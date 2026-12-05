@@ -1016,3 +1016,19 @@ What follows from the hull answer:
   armoured slabs with a forked bow, after the Hyperion). Claude read "RD Base" as RD Lite, the model of the first
   prototypes: four takes each, $0.20 each, $0.40 together, balance $9.58. His pictures are described in words and
   are not sent to Retro Diffusion (they are other people's pictures). Waiting for his yes to the cost.
+
+## 2026-12-05: space-hull prototypes bought; the modes without a boss; ORBIT PATROL's boss
+
+His words: "For the prototypes make them for both wedge and slab. The ones we don't use go into the vault for
+later. Answers to questions open from last time -> 1: ring and behind-the-ship are given bosses. 2: ORBIT CONTROL
+boss can wait until later. For now don't give it a boss."
+
+- **Bought at his yes:** four RD Lite wedge takes (task d1935074-7638-41f6-b1cf-1d2b12d7e267) and four slab takes
+  (task 15038b28-7ae1-4a7c-850f-b5c32d617e45), $0.20 each, balance after $9.18. **Never send either again.** Kept
+  as `tools/art/bought/boss_hull/boss_hull_space_wedge_*.png` and `boss_hull_space_slab_*.png`; that folder is
+  the vault, and nothing in it is thrown away. On the page "space hull prototypes" for his pick.
+- **Ring and behind-the-ship missions get bosses** (roadmap O12 answered). The phases after G are still to be
+  re-planned for two missions a planet.
+- **ORBIT PATROL has no boss for now** (Claude read "ORBIT CONTROL" as ORBIT PATROL): the stage ends when its last
+  wave is gone. The boss METHYL PICKET stays playable on its own stage (`Top-Down Boss.cmd`) while its hull is
+  chosen, and its recordings are now of that stage. Its length (O13) waits with the boss.

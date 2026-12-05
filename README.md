@@ -58,7 +58,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `play.cmd` | Runs the game from source; with a stage id, starts that stage | `.\play.cmd` |
 | `Play Chimera Wing.cmd` | Runs the last exported build in `play\build\` | double-click |
 | `Top-Down Stage.cmd` | Runs the last exported build straight into the top-down stage, ORBIT PATROL (written by `tools/make_shortcuts.py`) | double-click |
-| `Top-Down Boss.cmd` | Runs the last exported build straight to ORBIT PATROL's boss, METHYL PICKET, after two fighters (written by `tools/make_shortcuts.py`) | double-click |
+| `Top-Down Boss.cmd` | Runs the last exported build straight to the boss METHYL PICKET (off ORBIT PATROL for now) after two fighters (written by `tools/make_shortcuts.py`) | double-click |
 | `tools/export_build.py` | Writes the build stamp, exports the Windows build to `export\windows\`, copies it to `play\build\`. Stops with a message if the export templates are missing or the game is running | `python tools\export_build.py` |
 | `tools/build_stamp.py` | Writes `data\play\build.json`: commit, date, branch, journal version, a hash of the data files. Claude | `python tools\build_stamp.py --print` |
 | `tools/test_fast.py` | The test command. `--changed` runs the tests that guard what changed; `--full` runs everything. The last line is `RESULT: PASS`, `FAIL` or `HUNG`. Claude | `python tools\test_fast.py --changed` |
