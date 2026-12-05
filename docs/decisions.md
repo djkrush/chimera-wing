@@ -1209,3 +1209,15 @@ back plays the approved forward frames in reverse; no new pictures.
 On the page "Chimera Wing: sign-off of ORBIT PATROL" he left every card without a note and chose
 **"OUTCOME: Approved"**. The top-down mode is approved on build 4D8B900: ORBIT PATROL ending in METHYL PICKET.
 The approval is provisional until the mode has been played inside a real Earth mission (`docs/process.md`).
+
+## 2026-12-05: notes on build 4D8B900 (after the sign-off)
+
+His words are in `Playtest Notes.md` under that build. Done:
+- **The second red squadron** was Claude's mistake: mirrored but started at the left edge, so it flew off at
+  once. It now starts at the right edge (x 268).
+- **No hit squares:** a plane that survives a hit flashes white four ticks, as a boss's part does
+  (`SimTarget.hurt_at`); the white spark and the grey blocked spark are removed from the view.
+- **Vulcan:** a round shot 5 pixels across with a sway of 1.5 over 10 ticks, in place of the long shot and its
+  scatter. **Shotgun:** four balls 9 across at 8 damage, fan of 24 and 8 degrees each side, in place of eight
+  pellets of 3. Both pictures changed at his word, installed, and shown to him on the page "the vulcan's and the
+  shotgun's new shots".

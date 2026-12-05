@@ -20,8 +20,8 @@ OVERSIZE = 8
 RAMPS = 5
 BACK = (16, 16, 40, 255)
 # name -> (width, height, frames, ticks a frame is held)
-SHOTS = {"twin": (5, 13, 2, 2), "vulcan": (3, 9, 2, 2), "spread": (7, 9, 2, 3), "helix": (9, 9, 4, 3), "laser": (11, 83, 2, 2),
-         "shotgun": (5, 5, 2, 3), "enemy_aim": (7, 7, 2, 4), "enemy_straight": (5, 9, 2, 4), "bomb": (224, 224, 8, 2)}
+SHOTS = {"twin": (5, 13, 2, 2), "vulcan": (5, 5, 2, 2), "spread": (7, 9, 2, 3), "helix": (9, 9, 4, 3), "laser": (11, 83, 2, 2),
+         "shotgun": (9, 9, 2, 3), "enemy_aim": (7, 7, 2, 4), "enemy_straight": (5, 9, 2, 4), "bomb": (224, 224, 8, 2)}
 # Shots changed since the owner last approved them, which install among the placeholders until he does. (The laser's
 # long charged beam was here; he approved it 2026-12-05.)
 PENDING = ()
@@ -57,7 +57,8 @@ def shapes(name: str, frame: int) -> list[tuple]:
         return [("ball", 0, -2.2 - f, 1.7, 4.0, "#f87800"), ("ball", 0, 0.6, 1.5, 4.8, "#f8d038"), ("ball", 0, 1.6, 0.7, 3.6, "#ffffff"),
                 ("ball", 0, 5.0, 0.9 + 0.3 * f, 0.9 + 0.3 * f, "#f8f0a0")]
     if name == "vulcan":
-        return [("ball", 0, -0.6 * f, 1.0, 3.8 - 0.6 * f, "#f8a000"), ("ball", 0, 1.0, 0.5, 2.3, "#ffffff")]
+        # a tiny round shot (the owner, 2026-12-05: the long one read as crosses; "tiny circles that slightly wave")
+        return [("ball", 0, 0, 2.3, 2.3, "#f8a000"), ("ball", 0, 0, 1.2 - 0.3 * f, 1.2 - 0.3 * f, "#ffffff")]
     if name == "spread":
         return [("ball", 0, -2.2, 1.2 + 0.3 * f, 2.0, "#108878"), ("ball", 0, 0.8, 3.0 - 0.3 * f, 3.0 - 0.3 * f, "#108878"),
                 ("ball", 0, 0.8, 2.2, 2.2, "#40e6bd"), ("ball", 0, 1.1, 1.1, 1.1, "#ffffff")]
@@ -74,8 +75,9 @@ def shapes(name: str, frame: int) -> list[tuple]:
                 ("ball", side, 18.0 - 8.0 * f, 1.0, 2.4, "#f8e060"), ("ball", -side, -4.0 - 8.0 * f, 1.0, 2.4, "#f8e060"),
                 ("ball", side, -24.0 - 6.0 * f, 0.9, 2.0, "#ff8431")]
     if name == "shotgun":
-        return [("ball", 0, 0, 2.3 - 0.4 * f, 2.3 - 0.4 * f, "#c03810"), ("ball", 0, 0, 1.6 - 0.2 * f, 1.6 - 0.2 * f, "#f89020"),
-                ("ball", 0, 0, 0.8, 0.8, "#f8f8f8")]
+        # a heavy ball, a little larger than an enemy's shot (the owner, 2026-12-05)
+        return [("ball", 0, 0, 4.4, 4.4, "#c03810"), ("ball", 0, 0, 3.3 - 0.3 * f, 3.3 - 0.3 * f, "#f89020"),
+                ("ball", 0, 0, 1.7 + 0.3 * f, 1.7 + 0.3 * f, "#f8f8f8")]
     if name == "enemy_aim":
         return [("ball", 0, 0, 3.3, 3.3, "#a01030"), ("ball", 0, 0, 2.4 + 0.3 * f, 2.4 + 0.3 * f, "#f73a52"), ("ball", 0, 0, 1.2, 1.2, "#ffefef")]
     if name == "enemy_straight":

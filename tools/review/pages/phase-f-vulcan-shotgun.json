@@ -1,0 +1,40 @@
+{
+ "title": "Chimera Wing: the vulcan's and the shotgun's new shots",
+ "intro": "From your notes on build 4D8B900. Made in Blender, which costs nothing. Because you asked for both, they are already in the new build; say here if either is not what you meant.",
+ "cards": [
+  {
+   "id": "V",
+   "heading": "Vulcan: tiny circles that wave",
+   "text": "A round shot 5 pixels across in place of the long one that read as crosses. Each shot sways a pixel and a half left and right as it flies. I first made it 3 pixels and it came out as a square, so 5 is the smallest that reads as a circle. The random scatter the vulcan had is replaced by the sway.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/vulcan.gif",
+     "caption": "At the game's pace"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Smaller",
+    "More sway",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "S",
+   "heading": "Shotgun: four heavy balls",
+   "text": "Four balls 9 pixels across (an enemy's aimed shot is 7) in a fan, in place of eight pellets. Each ball does 8 where a pellet did 3, so a full volley is 32; the laser's beam is 24. Each ball kills a boss gun outright. The range is the same short 130 pixels, and it still fires three times a second.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/shotgun.gif",
+     "caption": "At the game's pace"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Hit harder still",
+    "Wider fan",
+    "Revise (see my note)"
+   ]
+  }
+ ]
+}

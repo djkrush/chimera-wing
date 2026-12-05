@@ -429,56 +429,60 @@
 8468 spawn fighter -12 161
 8499 kill fighter twin
 8520 state 900506546 98 28 6 1 1
-8550 spawn fighter_red -12 170
-8564 spawn fighter_red -12 170
-8578 spawn fighter_red -12 170
-8580 state 864004559 197 28 6 1 2
-8592 spawn fighter_red -12 170
-8606 spawn fighter_red -12 170
-8640 state 1840655419 248 28 4 0 0
+8550 spawn fighter_red 268 170
+8564 spawn fighter_red 268 170
+8565 form guardian
+8578 spawn fighter_red 268 170
+8580 state 864004559 195 28 7 1 4
+8592 spawn fighter_red 268 170
+8603 kill fighter spread
+8606 spawn fighter_red 268 170
+8628 kill fighter_red spread
+8634 kill fighter_red spread
+8640 state 1840655419 208 28 8 2 3
+8658 kill fighter_red spread
+8659 form battloid
 8660 spawn fighter 180 236
+8661 form fighter
 8682 spawn fighter 180 236
-8700 state 1591434062 181 28 6 0 2
+8700 state 1591434062 91 28 6 5 4
 8704 spawn fighter 180 236
-8722 form guardian
-8722 kill fighter twin
-8726 kill fighter twin
-8737 kill fighter twin
-8760 state 2212672375 181 28 12 1 0
-8774 form battloid
-8776 form fighter
-8779 special 0 1 0
-8820 state 2212672375 183 28 6 0 0
+8711 form guardian
+8753 kill fighter_red spread
+8760 state 2212672375 11 28 11 4 4
+8801 kill fighter special
+8801 kill fighter special
+8801 kill fighter special
+8801 special 0 3 3
+8804 form battloid
+8807 form fighter
+8820 state 2212672375 60 28 10 0 0
 8880 spawn heavy 128 236
-8880 state 1678446481 183 28 4 0 1
+8880 state 1678446481 60 28 6 0 1
 8900 form guardian
 8902 form battloid
-8940 state 1678446481 129 77 0 0 1
+8940 state 1678446481 126 77 0 0 1
 8961 kill heavy laser
 8962 boss_start methyl_picket
 8962 form fighter
-9000 state 1678446481 129 28 6 0 12
-9000 sum 7518 1381 101 1767 105 3 25
-9060 state 1678446481 129 28 6 0 12
+9000 state 1678446481 126 28 6 0 12
+9000 sum 7380 1516 104 1782 110 3 25
+9060 state 1678446481 126 28 6 0 12
 9081 boss_part methyl_picket gun_bow twin
-9120 state 1678446481 129 28 6 0 11
+9120 state 1678446481 126 28 6 0 11
 9133 form guardian
 9143 boss_part methyl_picket gun_fore twin
-9180 state 1678446481 167 28 10 7 10
+9180 state 1678446481 90 28 10 7 10
 9184 form battloid
 9187 form fighter
-9205 boss_part methyl_picket gun_starboard twin
-9240 state 1678446481 126 28 6 10 9
-9300 state 1678446481 150 28 6 9 9
+9205 boss_part methyl_picket gun_port twin
+9240 state 1678446481 126 28 6 13 9
+9300 state 1678446481 131 28 6 12 9
+9304 hit straight fighter 0
 9306 form guardian
 9356 form battloid
-9360 state 1678446481 136 33 8 14 9
-9362 boss_part methyl_picket gun_mid_low_right spread
+9360 state 1678446481 147 33 7 13 9
+9385 boss_part methyl_picket gun_mid_low_right laser
+9388 boss_part methyl_picket gun_mid_high_right laser
 9408 hit straight battloid 0
-9415 boss_part methyl_picket gun_mid_high_right laser
-9420 state 1678446481 144 89 1 18 7
-9448 boss_part methyl_picket gun_aft_right laser
-9480 state 1678446481 219 38 1 20 6
-9540 state 1678446481 232 28 1 33 6
-9566 hit aim battloid 0
-9566 stage_end failed 9566 5 105 129 17000
+9408 stage_end failed 9408 5 110 129 17000

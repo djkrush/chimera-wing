@@ -25,10 +25,7 @@ const SHOT_CORE: Color = Color8(255, 255, 255)
 const SHOT_EDGE: Dictionary = {"fighter": Color8(255, 214, 66), "guardian": Color8(66, 230, 189), "battloid": Color8(255, 132, 49)}
 const BLAST_TICKS: int = 8
 const BLAST: Color = Color8(255, 181, 66)
-## A spark where a shot hurt something that lived; the special's flash and ring; the ticks a change of form takes
-## to show. All plain blocks and squashes by code until the effects and the change have art.
-const SPARK_TICKS: int = 5
-const SPARK: Color = Color8(255, 255, 255)
+## The special's flash and ring; the ticks a change of form takes to show.
 const FLASH_TICKS: int = 16
 const FLASH: Color = Color8(255, 255, 255)
 const RING: Color = Color8(255, 214, 66)
@@ -58,19 +55,19 @@ const PART_SHUT: Color = Color(0.55, 0.55, 0.7)
 const CHARGE_AT: Vector2 = Vector2(11, -6)
 const CHARGE: Array[Color] = [Color8(255, 132, 49), Color8(248, 224, 96)]
 const CHARGE_MOST: int = 3
-## A boss's part that took a hit is drawn washed to white for this many ticks (the owner, 2026-12-05: "something
-## simple like a flash").
+## Anything that took a hit and lived (a plane, a boss's part) is drawn washed to white for this many ticks (the
+## owner, 2026-12-05: "something simple like a flash"). There is no spark: a white square where the shot landed
+## read to him as a hit-box marker left in by mistake.
 const PART_HIT: Color = Color(4.0, 4.0, 4.0)
 const PART_HIT_TICKS: int = 4
 const PICKUP: Color = Color8(66, 230, 189)
 const WRECK: Color = Color8(33, 24, 33)
 const FIRE: Array[Color] = [Color8(255, 214, 66), Color8(247, 115, 33)]
 ## A boss with no art yet: a plain hull under its parts, each part a block the size of its hit box, darker while
-## it is protected; a dull spark where a shot stopped on a protected part.
+## it is protected.
 const BOSS_HULL: Color = Color8(41, 49, 74)
 const BOSS_PART: Color = Color8(165, 173, 189)
 const BOSS_SHUT: Color = Color8(82, 90, 132)
-const BLOCKED: Color = Color8(132, 132, 132)
 const BURST: Array[Color] = [Color8(255, 255, 255), Color8(255, 214, 66), Color8(247, 115, 33), Color8(165, 41, 16)]
 
 var sim: Simulation = null
@@ -84,10 +81,6 @@ var _burst_sizes: Array[String] = []
 var _seen_size: Dictionary = {}
 ## Blasts still showing, each [x, y, radius, ticks left].
 var _blasts: Array = []
-## Sparks still showing, each (x, y, ticks left).
-var _sparks: Array[Vector3] = []
-## Dull sparks still showing, where a shot stopped on a protected part.
-var _dull: Array[Vector3] = []
 var _flash: int = 0
 ## The change of form being shown: ticks left, and the form it started from.
 ## The in-between frames of each change that has them, by "<from>><to>".
@@ -321,22 +314,6 @@ func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
 		var at: Vector2 = project(blast[0], blast[1])
 		showing.append([at.x, at.y, roundi(blast[2]), BLAST_TICKS])
 	_blasts = showing
-	var sparks: Array[Vector3] = []
-	for spark: Vector3 in _sparks:
-		if spark.z > 1:
-			sparks.append(Vector3(spark.x, spark.y, spark.z - 1))
-	for hit: Array in sim.struck:
-		var at: Vector2 = project(hit[0], hit[1])
-		sparks.append(Vector3(at.x, at.y, SPARK_TICKS))
-	_sparks = sparks
-	var dull: Array[Vector3] = []
-	for spark: Vector3 in _dull:
-		if spark.z > 1:
-			dull.append(Vector3(spark.x, spark.y, spark.z - 1))
-	for hit: Array in sim.blocked:
-		var at: Vector2 = project(hit[0], hit[1])
-		dull.append(Vector3(at.x, at.y, SPARK_TICKS))
-	_dull = dull
 	_flash = maxi(_flash - 1, 0)
 	if _special_now():
 		_flash = FLASH_TICKS
@@ -455,10 +432,12 @@ func _draw() -> void:
 		var frames: Array[Texture2D] = _enemy.get(target.type, [] as Array[Texture2D])
 		var way: int = _moving.get(target.get_instance_id(), 0)
 		var banked: Texture2D = (_enemy_bank.get(target.type, {}) as Dictionary).get("left" if way < 0 else "right") as Texture2D if way != 0 else null
+		# A plane that took a hit it lived through is washed to white for a few ticks, as a boss's part is.
+		var hit_tint: Color = PART_HIT if part_flashes(sim.tick, target.hurt_at) else Color.WHITE
 		if banked != null:
-			_sprite(banked, project(target.x, target.y), true)
+			_sprite(banked, project(target.x, target.y), true, 1.0, hit_tint)
 		elif not frames.is_empty():
-			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true)
+			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true, 1.0, hit_tint)
 	for pickup: SimPickup in sim.pickups:
 		var pictures: Array[Texture2D] = _item.get(pickup.kind, [] as Array[Texture2D])
 		if not pictures.is_empty():
@@ -498,11 +477,6 @@ func _draw() -> void:
 	for blast: Array in _blasts:
 		var reach: int = int(blast[2]) * (BLAST_TICKS + 1 - int(blast[3])) / BLAST_TICKS
 		draw_rect(Rect2(blast[0] - reach, blast[1] - reach, reach * 2, reach * 2), BLAST, false)
-	for spark: Vector3 in _dull:
-		draw_rect(Rect2(spark.x - 1, spark.y - 1, 3, 3), BLOCKED)
-	for spark: Vector3 in _sparks:
-		var size: int = 1 + int(spark.z) / 2
-		draw_rect(Rect2(spark.x - size, spark.y - size, size * 2, size * 2), SPARK, spark.z > 2)
 	if sim.ship.alive and blink_shows(sim.ship.invulnerable, _safe_ticks, sim.tick):
 		var between: Array[Texture2D] = _change.get(_morph_from + ">" + sim.ship.form, [] as Array[Texture2D])
 		var about: Array[Texture2D] = _flip.get(sim.ship.form, [] as Array[Texture2D])
@@ -546,10 +520,10 @@ func _ship_picture() -> Texture2D:
 
 
 ## `wide` is the share of its width it is drawn at (a change of form squashes it).
-func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1.0) -> void:
+func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1.0, tint: Color = Color.WHITE) -> void:
 	if picture == null:
 		return
 	var size: Vector2 = picture.get_size()
 	var width: int = maxi(1, roundi(size.x * wide))
 	var corner: Vector2 = at - Vector2(width / 2, int(size.y) / 2)
-	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false)
+	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false, tint)

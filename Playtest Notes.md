@@ -17,6 +17,22 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 4D8B900, 2026-12-05 09:14
 
+* There was only one red enemy wave that allowed me to get a shield upgrade. There should be two. One in the middle and one before the boss.
+* When hitting one of the enemies that is slow and takes a lot of hits and shoots blue straight ahead the effect when the enemy got hit was a white square that looked like a hit box detector placeholder and not a damage indicator. Now that I check again it looks like all enemies have this problem. There either needs to be a different animation besides a small square or the square should be removed.
+* You were right about the vulcan cannot blender graphic. It does look like shooting crosses. It should just be tiny circles that slightly wave left and right.
+* The battleoid shotgun is useless. Since it has a short range it should hit hard. Change the blender effect and shotgun animation so it shoots four shots in a spread formation and the bullet is a larger ball (slightly bigger than the enemy shots).
+
+Claude, 2026-12-05:
+- Second red wave: my mistake. I had added it, but it came in from the left edge flying a path turned to the
+  left, so it left the screen at once and you never saw it. It now comes in from the right at 2:22. The bot
+  meets it and shoots all five down.
+- The white square: removed everywhere. An enemy that takes a hit and lives now flashes white for four ticks,
+  the same flash the boss's guns and bridge have. The grey square where a shot stopped on a shielded part is
+  gone as well.
+- Vulcan: now a round shot 5 pixels across that sways a pixel and a half left and right. On a page for you.
+- Shotgun: four balls 9 pixels across in a fan, 8 damage each (was eight pellets of 3). A full volley is 32;
+  the laser's beam is 24. Same short range. On the same page.
+
 ### Build 08DDFA5, 2026-12-05 09:11
 
 * The buttons work now but the animations going from F->G->B->F and different than going F->B->G->F. The later should simply play the former animation in reverse.

@@ -446,44 +446,56 @@
 8500 kill fighter twin
 8514 kill fighter twin
 8520 state 2953606310 61 28 5 0 0
-8550 spawn fighter_red -12 170
-8564 spawn fighter_red -12 170
-8578 spawn fighter_red -12 170
-8580 state 2701768093 42 28 6 0 1
-8592 spawn fighter_red -12 170
-8606 spawn fighter_red -12 170
-8640 state 353260764 27 28 6 0 0
+8550 spawn fighter_red 268 170
+8564 spawn fighter_red 268 170
+8578 spawn fighter_red 268 170
+8579 form guardian
+8580 state 2701768093 132 28 6 0 3
+8592 spawn fighter_red 268 170
+8606 spawn fighter_red 268 170
+8635 kill fighter_red spread
+8638 kill fighter_red spread
+8640 state 353260764 168 28 8 1 3
 8660 spawn fighter 180 236
+8661 kill fighter_red spread
+8662 form battloid
+8664 form fighter
+8669 kill fighter_red spread
+8676 kill fighter_red spread
+8676 bonus SQUADRON 1000
+8676 drop shield 158 145
 8682 spawn fighter 180 236
-8700 state 3038542234 123 28 4 0 2
+8700 state 3038542234 158 28 6 4 2
 8704 spawn fighter 180 236
 8722 form guardian
-8756 kill fighter spread
-8760 state 2144056621 179 28 10 1 2
+8760 kill fighter spread
+8760 state 2144056621 158 28 10 2 2
 8776 form battloid
-8776 kill fighter spread
 8778 form fighter
-8795 kill fighter twin
-8820 state 2144056621 186 28 6 2 0
+8779 kill fighter spread
+8820 state 2144056621 157 28 4 2 1
+8852 pickup shield 1
+8863 hit aim fighter 0
 8880 spawn heavy 128 236
-8880 state 615260890 189 28 4 1 1
+8880 state 615260890 167 28 6 0 2
 8901 form guardian
 8903 form battloid
-8940 state 615260890 129 76 0 0 1
+8940 state 615260890 127 76 0 0 1
 8962 kill heavy laser
 8963 boss_start methyl_picket
 8963 form fighter
-9000 state 615260890 129 28 4 0 12
-9000 sum 7414 1476 110 1775 108 4 27
-9060 state 615260890 129 28 6 0 12
+9000 state 615260890 127 28 4 0 12
+9000 sum 7329 1559 112 1785 112 5 27
+9060 state 615260890 127 28 6 0 12
 9082 boss_part methyl_picket gun_bow twin
-9120 state 615260890 129 28 6 0 11
+9120 state 615260890 127 28 6 0 11
 9134 form guardian
 9144 boss_part methyl_picket gun_fore twin
-9180 state 615260890 89 28 10 7 10
+9180 state 615260890 88 28 10 7 10
 9185 form battloid
 9187 form fighter
 9206 boss_part methyl_picket gun_port twin
-9240 state 615260890 132 28 6 13 9
-9255 hit aim fighter 0
-9255 stage_end failed 9255 5 108 129 15800
+9240 state 615260890 127 28 6 13 9
+9300 state 615260890 131 28 6 13 9
+9303 hit straight fighter 0
+9303 stage_end failed 9303 6 112 129 17200
