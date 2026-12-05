@@ -82,14 +82,18 @@ func test_the_owners_pad_which_reports_b_and_a_swapped_has_its_own_layout() -> v
 			"his pad sends button 1 for its B; any other pad keeps Godot's own position")
 	assert_eq(InputSetup.pad_buttons("special", pads, layouts), [[0, 0], [1, JOY_BUTTON_B]] as Array[Array])
 	assert_eq(InputSetup.pad_buttons("pause", pads, layouts), [[0, 6], [1, JOY_BUTTON_START]] as Array[Array])
-	assert_eq(InputSetup.pad_buttons("transform", pads, layouts), [[0, JOY_BUTTON_RIGHT_SHOULDER], [1, JOY_BUTTON_RIGHT_SHOULDER]] as Array[Array],
-			"his pad's layout names no shoulder buttons, so they keep Godot's own")
+	assert_eq(InputSetup.pad_buttons("transform_back", pads, layouts), [[0, 10], [1, JOY_BUTTON_LEFT_SHOULDER]] as Array[Array],
+			"his pad sends the right shoulder button for its L")
+	assert_eq(InputSetup.pad_buttons("transform", pads, layouts), [[1, JOY_BUTTON_RIGHT_SHOULDER]] as Array[Array],
+			"and no button at all for its R")
+	assert_eq(InputSetup.pad_axes("transform", pads, layouts), [[0, 5, 1]] as Array[Array], "its R is the right trigger axis, pushed")
+	assert_eq(InputSetup.pad_axes("fire", pads, layouts).size(), 0)
 	assert_eq(InputSetup.pad_buttons("move_up", pads, layouts)[0], [0, 11])
 
 
 func test_a_layout_entry_that_is_not_a_button_is_left_out() -> void:
 	var layouts: Dictionary = InputSetup.read_layouts({"pads": {"p": {"bindings": {"a": "b3", "b": "+a5", "nonsense": "b1", "start": "bx"}}}})
-	assert_eq(layouts, {"p": {"a": 3}})
+	assert_eq(layouts, {"p": {"a": "b3", "b": "+a5"}}, "a button or an axis; nonsense is left out")
 
 
 func test_defining_for_a_plugged_in_pad_binds_its_own_buttons_to_that_pad() -> void:

@@ -17,6 +17,15 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 7BA1B26, 2026-12-05 09:07
 
+* L button behaves like R button should behave and R button doesn't do anything.
+
+(Given in chat, 2026-12-05.)
+
+Claude, 2026-12-05: your pad reports its L as the right shoulder button and its R as the right trigger, which is
+an axis and not a button. The Last Shogunate's pad file had recorded exactly that on 2026-10-12; I had not read
+it. Your pad's layout here now carries both, and a layout can name an axis.
+
+
 ### Build 481C97E, 2026-12-05 08:57
 * There should be two more turrets opposite the bridge on the right side in the same vertical locations as the ones on the left side.
 * The patrol should have two opporunities to get a shield upgrade. One in the middle and one before the boss.

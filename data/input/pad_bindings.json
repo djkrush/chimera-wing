@@ -1,8 +1,8 @@
 {
- "comment": "Per-pad layouts for pads that report their buttons in the wrong positions. Position -> the button the pad really sends ('b<number>'). Positions: a = bottom (SNES B, fire), b = right (SNES A, special), back = Select, start = Start, l and r = the shoulder buttons (change of form), dpup/dpdown/dpleft/dpright. A pad not listed here uses Godot's own positions.",
+ "comment": "Per-pad layouts for pads that report their buttons in the wrong positions. Position -> what the pad really sends ('b<number>' for a button, '+a<number>' or '-a<number>' for an axis pushed that way). Positions: a = bottom (SNES B, fire), b = right (SNES A, special), back = Select, start = Start, l and r = the shoulder buttons (change of form), dpup/dpdown/dpleft/dpright. A pad not listed here uses Godot's own positions.",
  "pads": {
   "0300c680790000001100000000000000": {
-   "name": "Retro Controller (generic USB SNES-style pad, 0079:0011). It reports B and A swapped. The owner's pad; layout recorded in The Last Shogunate project, 2026-10-12.",
+   "name": "Retro Controller (generic USB SNES-style pad, 0079:0011). It reports B and A swapped, its L as the right shoulder button and its R as the right trigger axis. The owner's pad; layout recorded in The Last Shogunate project, 2026-10-12.",
    "bindings": {
     "dpup": "b11",
     "dpdown": "b12",
@@ -11,7 +11,9 @@
     "a": "b1",
     "b": "b0",
     "start": "b6",
-    "back": "b4"
+    "back": "b4",
+    "l": "b10",
+    "r": "+a5"
    }
   }
  }

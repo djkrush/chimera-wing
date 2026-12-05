@@ -1190,3 +1190,10 @@ His words are in `Playtest Notes.md` under that build. Done:
 - **A second shield squadron** at tick 8550, mirrored, before the last waves and the boss; the first stays at 3480.
 - **L and R change form in place of Select** (R: Fighter, Guardian, Battloid; L: the other way). This changes a
   hard number of `CLAUDE.md` at his word: the pad now needs L and R, and Select is unused. Tech-design F48.
+
+## 2026-12-05: L and R on his pad
+
+"L button behaves like R button should behave and R button doesn't do anything." His pad (0079:0011) sends the
+right shoulder button for its L and the right trigger axis for its R, as The Last Shogunate's
+`data/input/pad_bindings.json` records. A layout entry may now be an axis (`+a5`), and his pad's layout has
+`l: b10`, `r: +a5`. Lesson: before binding a new button on his pad, read that file.

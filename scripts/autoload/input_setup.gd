@@ -46,8 +46,9 @@ static func connected_pads() -> Array[Dictionary]:
 	return out
 
 
-## The layouts of a bindings file as pad id -> { position: button number }. An entry of the form "b<number>" is
-## a button; anything else is left out, and that position keeps Godot's own button.
+## The layouts of a bindings file as pad id -> { position: what the pad sends }. An entry is "b<number>", a
+## button, or "+a<number>" or "-a<number>", an axis pushed that way (a pad that reports a shoulder button as a
+## trigger); anything else is left out, and that position keeps Godot's own button.
 static func read_layouts(doc: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
 	var pads: Dictionary = doc.get("pads", {})
@@ -56,9 +57,29 @@ static func read_layouts(doc: Dictionary) -> Dictionary:
 		var bindings: Dictionary = (pads[id] as Dictionary).get("bindings", {})
 		for position: String in bindings:
 			var text: String = bindings[position]
-			if POSITIONS.has(position) and text.begins_with("b") and text.substr(1).is_valid_int():
-				layout[position] = text.substr(1).to_int()
+			if POSITIONS.has(position) and (is_button(text) or is_axis(text)):
+				layout[position] = text
 		out[id] = layout
+	return out
+
+
+static func is_button(text: String) -> bool:
+	return text.begins_with("b") and text.substr(1).is_valid_int()
+
+
+static func is_axis(text: String) -> bool:
+	return (text.begins_with("+a") or text.begins_with("-a")) and text.substr(2).is_valid_int()
+
+
+## The pad axes of one action as [device, axis, direction (1 or -1)]: only for a pad whose layout gives the
+## action's position as an axis.
+static func pad_axes(action: String, connected: Array[Dictionary], pad_layouts: Dictionary) -> Array[Array]:
+	var out: Array[Array] = []
+	var position: String = ACTIONS[action][1]
+	for pad: Dictionary in connected:
+		var text: String = (pad_layouts.get(pad["id"], {}) as Dictionary).get(position, "")
+		if position != "" and is_axis(text):
+			out.append([pad["device"], text.substr(2).to_int(), 1 if text.begins_with("+") else -1])
 	return out
 
 
@@ -73,8 +94,10 @@ static func pad_buttons(action: String, connected: Array[Dictionary], pad_layout
 		out.append([-1, POSITIONS[position]])
 		return out
 	for pad: Dictionary in connected:
-		var layout: Dictionary = pad_layouts.get(pad["id"], {})
-		out.append([pad["device"], int(layout.get(position, POSITIONS[position]))])
+		var text: String = (pad_layouts.get(pad["id"], {}) as Dictionary).get(position, "")
+		if is_axis(text):
+			continue        # this pad sends an axis for it: pad_axes
+		out.append([pad["device"], text.substr(1).to_int() if is_button(text) else int(POSITIONS[position])])
 	return out
 
 
@@ -93,3 +116,9 @@ static func define(connected: Array[Dictionary] = [], pad_layouts: Dictionary = 
 			pad.device = pair[0]
 			pad.button_index = pair[1] as JoyButton
 			InputMap.action_add_event(action, pad)
+		for triple: Array in pad_axes(action, connected, pad_layouts):
+			var push: InputEventJoypadMotion = InputEventJoypadMotion.new()
+			push.device = triple[0]
+			push.axis = triple[1] as JoyAxis
+			push.axis_value = float(triple[2])
+			InputMap.action_add_event(action, push)
