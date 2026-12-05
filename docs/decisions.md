@@ -1270,11 +1270,30 @@ What follows:
 - Written into `docs/roadmap.md` (phase table and exit checks), `docs/GDD.md`, `docs/rules.md` and a dated note at
   the head of the design.
 
-## 2026-12-05: the side-view mission's plan, put to him
+## 2026-12-05: the side-view mission's plan, approved
 
-Not a decision yet. The page "Chimera Wing: the side-view mission's plan (Earth, on the planet)"
-(https://claude.ai/artifact/Vsmo1b7fVNdtK4RozgXSQT) proposes a mission of about 4:30 in four stretches of one type
-each, three new ground machines (tank, flak gun, missile site), the Guardian firing forward and down, and the
-HISTONE BUNKER 768 long with six gun towers, two missile batteries, a lift, a core and an optional radar mast,
-flown in passes. Costs named on it and not spent: RD Lite prototypes of the walls $0.20, RD Pro $0.54 a try,
-balance $8.10. His answers and words are written here when he gives them.
+On the page "Chimera Wing: the side-view mission's plan (Earth, on the planet)"
+(https://claude.ai/artifact/Vsmo1b7fVNdtK4RozgXSQT; description `tools/review/pages/phase-g-stage-plan.json`), his
+answers in his words:
+- S1: "Approve the outline". S2: "Approve the enemies". B: "Approve the bunker". A: "Approve the routes".
+- R: "Guardian fires forward and down".
+- B2: "Come about and fly back, as over METHYL PICKET".
+- N1: "Take it | Homing missiles are ok but the player should be able to shoot them down".
+- N2: "Leave them out of Earth". N3: "Take both".
+- M: "The stage's song plays on (as now)" (roadmap O14 answered: no boss song).
+- T: "SURFACE STRIKE".
+- U (the table of borrowed ideas; it asked nothing): no choice.
+
+What follows:
+- **The mission is SURFACE STRIKE:** about 4:30, four stretches of one type each, then the HISTONE BUNKER, fought
+  alone. Song Trance E throughout.
+- **The Guardian in side view** fires level from the nose and 25 and 50 degrees down from its arms.
+- **The missile can be shot down:** so it is a target, not a bullet (Claude's engineering reading: one kind of
+  target with one take-damage rule). It turns toward the ship for its first second, then flies straight; it
+  hurts by ramming.
+- **The bunker:** 768 long; six gun towers (8), two missile batteries (12), a lift (16) that raises fighters, a
+  core (120) that can be hit from the start, a radar mast (8) not needed to win. TOWERS FIRST pays when all six
+  towers go before the mast; the CLEAR panel shows PASSES with a bonus for three or fewer. Points only.
+- **No planes from behind on Earth.**
+- **Costs he has seen but not yet said yes to:** RD Lite prototypes of the walls $0.20, RD Pro $0.54 a try; each
+  goes to him as a total on its own page before anything is bought. Balance $8.10.

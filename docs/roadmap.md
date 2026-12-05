@@ -10,16 +10,10 @@ What is done, what is waiting on the owner, and what is next. A new session read
   PATROL ending in METHYL PICKET (space, top-down) and a side-view mission ending in the HISTONE BUNKER (planet),
   and **Phase G builds the HISTONE BUNKER itself**. ORBIT PATROL stays near 3 minutes (his exception to 4 to 5).
   METHYL PICKET's fight is made longer in Phase I with its guns left at 8; numbers go to him on a page first.
-- **Phase G, the side-view mode, is in progress** (plan `docs/designs/phase-g.md`; U.N. Squadron researched,
-  `docs/research/shooters.md`). **With him now: the stage's plan page**, "Chimera Wing: the side-view mission's
-  plan (Earth, on the planet)" (https://claude.ai/artifact/Vsmo1b7fVNdtK4RozgXSQT; description
-  `tools/review/pages/phase-g-stage-plan.json`). His to answer: the outline (S1), the enemies (S2), the Guardian
-  firing forward and down (R), the HISTONE BUNKER (B), coming about or always flying right (B2), the seeking
-  missile (N1), planes from behind (N2), the radar mast and PASSES (N3), the art routes (A), a boss song (M, O14),
-  the mission's name (T). **Nothing of the stage is built before his answer.** Built while he reads: the mode
-  object and the side-view rule set (tech-design G1 to G3; top-down recordings unchanged). Still to do before or
-  after his answer: the `side_view` gun and role blocks, the ground path, the proving stage `fixture_side`, the
-  projection and a plain backdrop (phase plan section 8, steps 4 and 5).
+- **Phase G, the side-view mode, is in progress** (plan `docs/designs/phase-g.md`). **He approved the stage's
+  plan 2026-12-05** (`docs/decisions.md`): the mission is SURFACE STRIKE, ending in the HISTONE BUNKER; the
+  Guardian fires forward and down; the bunker is flown by coming about; missiles seek and can be shot down; no
+  planes from behind; the radar bonus and PASSES; no boss song.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in
@@ -137,7 +131,6 @@ the second guns and the special, in Phase E):
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H (after the milestone) |
-| O14 | Whether a boss has a song of its own (the boss's stage plays the stage's song now) | Phase G's sound page | Phase G |
 | O15 | Whether a repeatable mission also ends in a boss | Chat | Phase L |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |
