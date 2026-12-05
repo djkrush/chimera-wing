@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "a huge space battleship built of long angular armoured slabs in light and dark panels with side sponsons, seen from directly above, the same ship as the reference picture drawn with far more detail, same outline and same size: armoured deck, dense hull plating and panel lines, trenches, pipes, vents, hatches, hangar doors, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, built for space and not for water, symmetrical, machine built, dark and menacing, plain black space background, only the front half of the ship: the bow at the bottom of the picture, the hull cut off square at the top edge",
+  "prompt_style": "rd_pro__topdown",
+  "width": 160,
+  "height": 256,
+  "num_images": 1,
+  "seed": 1,
+  "remove_bg": true,
+  "reference_files": [
+   "tools/art/requests/refs/slab3_bow.png"
+  ]
+ },
+ "task_id": "1055830a-eff2-4dd2-a7f5-f989724b70b8",
+ "files": [
+  "boss_hull_pro_slab3_bow_0.png"
+ ],
+ "cost": 0.18,
+ "balance_after": 8.64,
+ "date": "2026-12-05"
+}

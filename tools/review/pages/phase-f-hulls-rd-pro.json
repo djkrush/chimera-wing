@@ -1,0 +1,66 @@
+{
+ "title": "Chimera Wing: the RD Pro hulls",
+ "intro": "Bought at your yes: four RD Pro halves, one try for each hull, $0.72. Balance now: $8.46. Nothing else has been bought. Each hull is a stern half and a bow half joined in the middle.\n\nPlainly: both have much more detail than the prototypes, and on both the join shows. RD Pro also added things I did not ask for: engine flames, and gun turrets of its own along the deck. The build you have still shows B2.",
+ "cards": [
+  {
+   "id": "W",
+   "heading": "Wedge 2 by RD Pro",
+   "text": "The stern half came out narrower than the bow half, so there is a step in the outline where they meet, and the deck lines do not carry across. The stern gained two engine pods with flames. Its own turrets on the centre line of the bow are where your guns would go.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/space_wedge_1/hull.png",
+     "caption": "The prototype"
+    },
+    {
+     "path": "../../../tools/out/art/boss/pro_wedge2/hull.png",
+     "caption": "RD Pro, joined"
+    },
+    {
+     "path": "../../../tools/out/shots/boss_pro_wedge2.gif",
+     "caption": "In the game, the first pass"
+    }
+   ],
+   "choices": [
+    "Use it; hide the join with a band of plating (I draw that, free)",
+    "Buy another try of one half so they match ($0.18)",
+    "Go back to the prototype Wedge 2",
+    "Not this hull"
+   ]
+  },
+  {
+   "id": "S",
+   "heading": "Slab 3 by RD Pro",
+   "text": "The join is a step in the hull's sides at the middle, less sharp than the wedge's. RD Pro gave it a pointed bow, which is closer to the water ships you turned down, four engine bells at the stern, and turrets of its own.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/space_slab_2/hull.png",
+     "caption": "The prototype"
+    },
+    {
+     "path": "../../../tools/out/art/boss/pro_slab3/hull.png",
+     "caption": "RD Pro, joined"
+    },
+    {
+     "path": "../../../tools/out/shots/boss_pro_slab3.gif",
+     "caption": "In the game, the first pass"
+    }
+   ],
+   "choices": [
+    "Use it; hide the join with a band of plating (I draw that, free)",
+    "Buy another try of the bow half, blunt this time ($0.18)",
+    "Go back to the prototype Slab 3",
+    "Not this hull"
+   ]
+  },
+  {
+   "id": "N",
+   "heading": "The boss's hull",
+   "text": "Which one is METHYL PICKET's hull. The other goes to the vault for a later boss.",
+   "choices": [
+    "The wedge",
+    "The slab",
+    "Neither yet (see my note)"
+   ]
+  }
+ ]
+}

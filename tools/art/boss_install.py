@@ -27,6 +27,10 @@ TAKES = ("a_0", "a_1", "a_2", "a_3", "b_0", "b_1", "b_2", "b_3", "core_0", "core
          "core_b2_0", "core_b2_1", "core_b2_2", "core_b2_3",
          "space_wedge_0", "space_wedge_1", "space_wedge_2", "space_wedge_3",
          "space_slab_0", "space_slab_1", "space_slab_2", "space_slab_3")
+# RD Pro draws at most 256 pixels a side, so its hulls were bought as halves and joined by tools/art/hull_halves.py:
+# pro_wedge2 is the owner's Wedge 2 (space_wedge_1) redrawn, pro_slab3 his Slab 3 (space_slab_2).
+JOINED = ("pro_wedge2", "pro_slab3")
+HALVES = tuple(f"{take}_{end}_0" for take in JOINED for end in ("bow", "stern"))
 
 
 def install(take: str, to: Path) -> Path:
@@ -44,7 +48,7 @@ def install(take: str, to: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Install the boss's hull.")
-    ap.add_argument("--take", choices=TAKES, default="b_1")
+    ap.add_argument("--take", choices=TAKES + JOINED, default="b_1")
     ap.add_argument("--to", type=Path, default=ROOT / "assets/placeholder/boss")
     a = ap.parse_args(argv)
     try:

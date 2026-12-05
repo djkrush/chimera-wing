@@ -1039,3 +1039,16 @@ boss can wait until later. For now don't give it a boss."
 `boss_hull_space_wedge_1.png` and Slab 3 is `boss_hull_space_slab_2.png`**. Both shown to him in the game with the
 approved guns and bridge, with RD Pro's price ($0.18 a picture, 256 pixels a side at most: a hull in two halves
 is $0.36 a try); nothing bought. The build keeps B2 as its stand-in until he says which goes forward.
+
+## 2026-12-05: RD Pro hulls bought
+
+His answer on the page "Wedge 2 and Slab 3 in the game": "Both to RD Pro, one try each in halves ($0.72, leaves
+$8.46)".
+
+- **Bought:** four RD Pro pictures, $0.18 each, balance after $8.46. Task ids: wedge bow
+  d8f42183-e779-4e0c-b210-08369e033d45, wedge stern 2ed6334f-3e05-400f-90fd-183dacc97b37, slab bow
+  1055830a-eff2-4dd2-a7f5-f989724b70b8, slab stern 9378b396-a71d-4543-9500-9b5870713cb4. **Never send any again.**
+  Each half was drawn from that half of his pick (`tools/art/requests/refs/`), and the halves are joined by
+  `tools/art/hull_halves.py` into `tools/art/bought/boss_hull/boss_hull_pro_wedge2.png` and `..._pro_slab3.png`.
+- **What came back, told to him on the page "the RD Pro hulls":** far more detail; the join shows on both (a step
+  in the outline); RD Pro added engine flames and turrets of its own, and gave the slab a pointed bow.
