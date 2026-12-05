@@ -29,17 +29,18 @@ GUNS = ("twin", "vulcan", "spread", "helix", "laser", "shotgun")
 # A capital ship's engines (the owner, 2026-12-05: "Add blender effects to the intake and exhaust / engines"): a
 # flame that flickers at a nozzle and a glow that breathes in an intake. Same table as SHOTS; made here, shown on a
 # hull in engines_<hull>.gif. He approved them 2026-12-05; `--install` copies them to assets/effects/engine_*.
-ENGINES = {"exhaust": (9, 19, 4, 3), "intake": (9, 9, 4, 6), "exhaust_mid": (15, 33, 4, 3), "exhaust_big": (23, 49, 4, 3)}
+ENGINES = {"exhaust": (9, 19, 4, 3), "intake": (9, 9, 4, 6), "exhaust_mid": (12, 27, 4, 3), "exhaust_big": (21, 45, 4, 3)}
 # The larger flames are the first one grown by this much, to fill a wide nozzle (the owner, 2026-12-05: the slab's
 # flames "don't even cover the entire output area").
 ENGINES_PENDING = ("exhaust_mid", "exhaust_big")
-FLAME_SCALE = {"exhaust": 1.0, "exhaust_mid": 15.0 / 9.0, "exhaust_big": 23.0 / 9.0}
+FLAME_SCALE = {"exhaust": 1.0, "exhaust_mid": 12.0 / 9.0, "exhaust_big": 21.0 / 9.0}
 EVERYTHING = {**SHOTS, **ENGINES}
 # Where a bought hull's engines are, in its picture's pixels: the mouth of each nozzle (the flame stands on it,
 # pointing up the picture, astern) and the middle of each intake.
 ENGINE_AT = {
     "pro_wedge2": {"exhaust": [(38, 34), (50, 32), (63, 26), (97, 26), (109, 32), (121, 34)], "intake": [(37, 99), (122, 99)]},
-    "pro_slab3": {"exhaust_mid": [(38, 28), (121, 28)], "exhaust_big": [(60, 10), (100, 10)]},
+    # The slab's flames are exactly as wide as the top row of each nozzle (12 and 21 pixels) and stand on the row above it.
+    "pro_slab3": {"exhaust_mid": [(39, 27), (121, 27)], "exhaust_big": [(60, 9), (99, 9)]},
 }
 
 try:
@@ -304,7 +305,10 @@ def main(argv: list[str] | None = None) -> int:
             for kind, spots in places.items():
                 frame = pictures[kind][(tick // ENGINES[kind][3]) % ENGINES[kind][2]]
                 for x, y in spots:
-                    paste(back, frame, 8 + x + 0.5, 42 + y - (frame.height // 2 - 1 if kind in FLAME_SCALE else 0) + 0.5)
+                    if kind in FLAME_SCALE:       # the game's own rule (StageView.engine_corner): the foot row on the mouth
+                        back.alpha_composite(frame, (8 + x - frame.width // 2, 42 + y - frame.height + 1))
+                    else:
+                        paste(back, frame, 8 + x + 0.5, 42 + y + 0.5)
             frames.append(back)
         save(a.out / f"engines_{hull}.gif", frames, step * 1000 // 60)
     if a.install:

@@ -1131,3 +1131,16 @@ His notes (`Playtest Notes.md`, his words there) and what was done:
   by 8) so a close spread lands all three. Claude's reading: a twin volley is both shots (4), a spread volley all
   three (3).
 - **Flames wide at the nozzle:** the two larger flames are now half-balls standing on the nozzle's mouth.
+
+## 2026-12-05: flames fitted to the nozzles; the dagger cut to its angle; both new ships kept
+
+His answers on the page "guns over the painted guns, wider flames, and the two new ships":
+- The slab: "Revise (see my note) | The flames are close but a little to wide. They should line up with the top most
+  pixel of the rear engine graphic".
+- The blocky ship: "Keep it".
+- The wedge with its new back: "Keep it | Cut the bottom part to where it completes the angle of the top half".
+
+Done: the two larger flames are exactly as wide as the top row of the slab's nozzles (12 and 21 pixels) and stand
+on the row above it; `hull_halves.py join --taper` cuts a bow half back to the lines the stern half's sides follow
+(the cut edge outlined in the hull's darkest color: Claude's addition, on the page for him). He did not say
+whether the nine guns' places are approved; asked again on the page.

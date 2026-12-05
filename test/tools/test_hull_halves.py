@@ -40,6 +40,19 @@ class Halves(unittest.TestCase):
         out = hull_halves.cleared(hull, [(2, 0, 4, 3)])
         self.assertEqual([out.getpixel((2, 0))[3], out.getpixel((4, 3))[3], out.getpixel((5, 3))[3], out.getpixel((2, 4))[3]], [0, 0, 255, 255])
 
+    def test_a_taper_carries_the_stern_halfs_sides_on_to_a_point(self) -> None:
+        hull = Image.new("RGBA", (60, 80), (0, 0, 0, 0))
+        for y in range(80):
+            inset = y // 2 if y < 40 else 5          # the stern half narrows one pixel every two rows; the bow half is wide
+            for x in range(inset, 60 - inset):
+                hull.putpixel((x, y), (80, 90, 100, 255) if (x + y) % 5 else (10, 10, 20, 255))
+        out = hull_halves.tapered(hull, 40, first=10)
+        self.assertEqual(list(out.crop((0, 0, 60, 40)).getdata()), list(hull.crop((0, 0, 60, 40)).getdata()), "the stern half is untouched")
+        row = [x for x in range(60) if out.getpixel((x, 50))[3] > 0]
+        self.assertEqual([row[0], row[-1]], [24, 35], "eleven rows on at the stern half's lean: five more in from each side")
+        self.assertEqual(out.getpixel((24, 50)), (10, 10, 20, 255), "the cut edge is outlined in the hull's darkest")
+        self.assertEqual(max(a for _r, _g, _b, a in out.crop((0, 62, 60, 80)).getdata()), 0, "past the point there is nothing")
+
     def test_clean_removes_specks_and_keeps_the_hull(self) -> None:
         hull = Image.new("RGBA", (30, 30), (0, 0, 0, 0))
         for y in range(5, 25):

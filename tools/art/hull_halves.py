@@ -2,7 +2,7 @@
 long, so a hull goes to it as a bow half and a stern half that share a band of rows, and comes back joined.
 
   python tools/art/hull_halves.py split <hull.png> <folder> <name>     writes <name>_stern.png and <name>_bow.png
-  python tools/art/hull_halves.py join <stern.png> <bow.png> <out.png> [--length 480] [--clean] [--clear L,T,R,B ...]
+  python tools/art/hull_halves.py join <stern.png> <bow.png> <out.png> [--length 480] [--clean] [--taper] [--clear L,T,R,B ...]
 
 The bow points down the picture, so the stern half is the top HALF rows and the bow half the bottom HALF rows.
 Joining cuts each half in the middle of the band they share; no pixel is mixed, so no new colors appear.
@@ -52,6 +52,33 @@ def cleared(hull: Image.Image, boxes: list[tuple[int, int, int, int]]) -> Image.
     return out
 
 
+def tapered(hull: Image.Image, join: int, first: int = 100) -> Image.Image:
+    """The hull with everything below row `join` cut back to the two straight lines its sides follow from row
+    `first` to the join, carried on until they meet (the owner, 2026-12-05: "Cut the bottom part to where it
+    completes the angle of the top half"). The cut edge is given the hull's darkest color as its outline."""
+    out = hull.convert("RGBA").copy()
+    alpha = out.getchannel("A")
+
+    def side(row: int) -> tuple[int, int]:
+        solid = [x for x in range(out.width) if alpha.getpixel((x, row)) > 0]
+        if not solid:
+            raise ValueError(f"no hull on row {row}")
+        return solid[0], solid[-1]
+    (left0, right0), (left1, right1) = side(first), side(join - 1)
+    rows = float(join - 1 - first)
+    lean_left, lean_right = (left1 - left0) / rows, (right1 - right0) / rows
+    dark = min((p for p in out.get_flattened_data() if p[3] == 255), key=lambda c: 3 * c[0] + 6 * c[1] + c[2])
+    for y in range(join, out.height):
+        left = round(left1 + lean_left * (y - join + 1))
+        right = round(right1 + lean_right * (y - join + 1))
+        for x in range(out.width):
+            if x < left or x > right or left > right:
+                out.putpixel((x, y), (0, 0, 0, 0))
+            elif x in (left, right) and out.getpixel((x, y))[3] > 0:
+                out.putpixel((x, y), dark)
+    return out
+
+
 def clean(hull: Image.Image, least: int = 60) -> Image.Image:
     """The hull without specks: any group of touching solid pixels smaller than `least` is cleared."""
     out = hull.convert("RGBA").copy()
@@ -84,6 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     j = sub.add_parser("join")
     j.add_argument("stern", type=Path), j.add_argument("bow", type=Path), j.add_argument("out", type=Path)
     j.add_argument("--length", type=int, default=LENGTH)
+    j.add_argument("--taper", action="store_true", help="cut the bow half back to the lines the stern half's sides follow")
     j.add_argument("--clear", action="append", default=[], help="a box to empty: left,top,right,bottom")
     j.add_argument("--clean", action="store_true", help="remove specks not joined to the hull")
     a = ap.parse_args(argv)
@@ -98,6 +126,8 @@ def main(argv: list[str] | None = None) -> int:
             a.out.parent.mkdir(parents=True, exist_ok=True)
             stern, bow = Image.open(a.stern), Image.open(a.bow)
             whole = join(stern, bow, a.length)
+            if a.taper:
+                whole = tapered(whole, (stern.height + a.length - bow.height) // 2)
             whole = cleared(whole, [tuple(int(v) for v in box.split(",")) for box in a.clear])
             if a.clean:
                 whole = clean(whole)

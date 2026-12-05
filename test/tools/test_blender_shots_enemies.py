@@ -45,7 +45,8 @@ class Shots(unittest.TestCase):
         self.assertEqual([g["frames"] for g in table], [blender_shots.engine_files(k) for k in blender_shots.ENGINE_AT["pro_slab3"]])
         self.assertEqual([[tuple(at) for at in g["at"]] for g in table], list(blender_shots.ENGINE_AT["pro_slab3"].values()), "the slab's nozzles")
         self.assertEqual({g["ticks"] for g in table}, {3})
-        self.assertGreater(blender_shots.ENGINES["exhaust_big"][0], 20, "as wide as the slab's big nozzles")
+        self.assertEqual([blender_shots.ENGINES["exhaust_mid"][0], blender_shots.ENGINES["exhaust_big"][0]], [12, 21],
+                         "exactly as wide as the top row of the slab's nozzles")
         flame = blender_shots.shapes("exhaust", 0)[0]
         self.assertGreaterEqual(flame[2] - flame[4], -9.5, "the flame stands on the foot of its picture")
 

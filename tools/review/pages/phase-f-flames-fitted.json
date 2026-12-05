@@ -1,0 +1,42 @@
+{
+ "title": "Chimera Wing: the flames fitted to the nozzles, and the wedge cut to its angle",
+ "intro": "Nothing was bought. Balance: $8.10. Both changes are from your notes on the last page; the flames are in the new build.",
+ "cards": [
+  {
+   "id": "S",
+   "heading": "The slab's flames",
+   "text": "Each flame is now exactly as wide as the top row of its nozzle (21 pixels on the two big ones, 12 on the outer two) and stands on the row just above that top row. Before, they were 23 and 15.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/engines_pro_slab3.gif",
+     "caption": "The stern"
+    },
+    {
+     "path": "../../../tools/out/shots/boss_slab_engines.gif",
+     "caption": "In the game"
+    }
+   ],
+   "choices": [
+    "Approve the flames, and the slab as the boss's hull",
+    "Approve the flames only; the slab still needs work (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "D",
+   "heading": "The wedge, cut to its top half's angle",
+   "text": "The bottom half is cut back to the two straight lines the top half's sides follow, carried on until they meet in a point. The ship is now about 425 pixels long, was 480. I gave the cut edge a one-pixel outline in the hull's own darkest color so it does not look torn; say if you want it without.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/pro_dagger/hull.png",
+     "caption": "For the vault"
+    }
+   ],
+   "choices": [
+    "Keep it",
+    "Keep it, without the outline on the cut",
+    "Revise (see my note)"
+   ]
+  }
+ ]
+}
