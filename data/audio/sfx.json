@@ -102,6 +102,22 @@
       { "inst": "boom", "hz": 300, "dur": 1.8, "slide": 110, "vol": 1, "echo": 0.5 },
       { "inst": "timp", "hz": 44, "dur": 1.6, "vol": 0.9 },
       { "inst": "sine", "hz": 90, "dur": 0.9, "slide": 30, "vol": 0.5 } ] },
+    "itemA": { "voices": [
+      { "inst": "bell", "hz": 880, "dur": 0.25, "vol": 0.3 },
+      { "inst": "bell", "hz": 1320, "dur": 0.4, "delay": 0.08, "vol": 0.3 } ] },
+    "itemB": { "voices": [
+      { "inst": "sine", "hz": 600, "dur": 0.16, "slide": 1800, "vol": 0.25 },
+      { "inst": "sq12", "hz": 1800, "dur": 0.08, "delay": 0.14, "vol": 0.15 } ] },
+    "bossEndA": { "voices": [
+      { "inst": "boom", "hz": 360, "dur": 1.6, "slide": 120, "vol": 0.9 },
+      { "inst": "boom", "hz": 300, "dur": 1.4, "slide": 100, "delay": 0.35, "vol": 0.8 },
+      { "inst": "boom", "hz": 240, "dur": 1.6, "slide": 80, "delay": 0.8, "vol": 0.9, "echo": 0.4 },
+      { "inst": "noise", "hz": 900, "dur": 1.8, "slide": 150, "vol": 0.3 } ] },
+    "bossEndB": { "voices": [
+      { "inst": "timp", "hz": 55, "dur": 1.8, "vol": 0.9 },
+      { "inst": "boom", "hz": 280, "dur": 2.0, "slide": 70, "vol": 1, "echo": 0.5 },
+      { "inst": "crash", "hz": 440, "dur": 1.5, "delay": 0.05, "vol": 0.35 },
+      { "inst": "sine", "hz": 120, "dur": 1.2, "slide": 30, "delay": 0.2, "vol": 0.5 } ] },
     "vulcan": { "voices": [
       { "inst": "noise", "hz": 1400, "dur": 0.025, "vol": 0.3 },
       { "inst": "kick", "hz": 380, "dur": 0.04, "vol": 0.35 },

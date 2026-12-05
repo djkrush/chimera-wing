@@ -6,6 +6,8 @@ extends Node
 const VOICES: int = 6
 ## The fewest ticks between two plays of the gun's sound, so a fast gun does not play it twenty times a second.
 const GUN_GAP: int = 6
+## A plane worth this many points or more, and a boss's part, blow up with the heavy sound he chose for them.
+const BIG_POINTS: int = 300
 
 var _streams: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
@@ -44,10 +46,14 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 		play("event:denied")
 	for line: String in new_lines:
 		var parts: PackedStringArray = line.split(" ")
-		if parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor" or parts[1] == "special" or parts[1] == "pickup":
+		if parts[1] == "kill" and int((sim.data.enemies.get(parts[2], {}) as Dictionary).get("points", 0)) >= BIG_POINTS:
+			play("event:big" if _streams.has("event:big") else "event:kill")
+		elif parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor" or parts[1] == "special" or parts[1] == "pickup":
 			play("event:" + parts[1])
-		elif parts[1] == "boss_part" or parts[1] == "boss_end":
-			# No sound of their own until the owner has chosen one: the approved explosion.
+		elif parts[1] == "boss_part":
+			play("event:big" if _streams.has("event:big") else "event:kill")
+		elif parts[1] == "boss_end":
+			# No sound of its own until the owner has chosen one: the approved explosion.
 			play("event:kill")
 		elif parts[1] == "stage_end" and parts[2] == "failed":
 			play("event:failed")

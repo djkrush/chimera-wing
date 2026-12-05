@@ -180,3 +180,28 @@ func test_the_asset_map_has_nine_frames_of_each_explosion_and_they_exist() -> vo
 		for path: String in effect[size]:
 			assert_true(ResourceLoader.exists("res://" + path), path)
 
+
+func test_a_plane_banks_only_while_it_moves_across_fast_enough() -> void:
+	assert_eq(StageView.moving_across(0.0), 0)
+	assert_eq(StageView.moving_across(0.3), 0, "a slow drift is level flight")
+	assert_eq(StageView.moving_across(1.2), 1)
+	assert_eq(StageView.moving_across(-0.7), -1)
+
+
+func test_every_gun_enemy_shot_enemy_and_item_has_its_pictures_in_the_map() -> void:
+	var map: Dictionary = AssetMap.read()
+	var data: SimData = DataLoader.stage_data("orbit_patrol")
+	var wanted: Array[String] = ["bomb", "item_shield"]
+	for gun: String in data.guns:
+		wanted.append("shot_" + gun)
+	for kind: String in data.patterns["kinds"]:
+		wanted.append("enemy_shot_" + kind)
+	for key: String in wanted:
+		assert_gt((map["effect"].get(key, []) as Array).size(), 0, key)
+		for path: String in map["effect"].get(key, []):
+			assert_true(ResourceLoader.exists("res://" + path), path)
+	for type: String in data.enemies:
+		assert_eq(AssetMap.enemy(map, type, "top_down").size(), 1, type)
+		var bank: Dictionary = AssetMap.enemy_bank(map, type, "top_down")
+		assert_true(ResourceLoader.exists("res://" + String(bank.get("left", ""))) and ResourceLoader.exists("res://" + String(bank.get("right", ""))), type)
+

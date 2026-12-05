@@ -1,0 +1,52 @@
+{
+ "title": "Chimera Wing: the boss's hull by Retro Diffusion (a paid take: your yes first)",
+ "intro": "You sent the boss back: not enough detail, and you suggested a very large base picture from Retro Diffusion with the guns drawn on it from Blender. This page is the plan and its price. Nothing has been bought. I will not spend anything until you answer here.\n\nCost and balance, checked with the service just now at no charge: each set of four takes costs $0.20 (RD Lite, the cheapest model, $0.05 a picture). The balance is $10.78. After one set it would be $10.58; after both, $10.38.\n\nHow it would work: Retro Diffusion paints only the hull, long and dense with plating, pipes, vents and running lights, with bare mounts where the guns and the bridge go. The guns, the bridge and their wrecks stay Blender models placed on those mounts, so they can still be destroyed one at a time and line up exactly with what can be hit. Four takes come back for each size; they come to you on a page and you pick one, or none.\n\nIf RD Lite's takes are too plain, the next step up is RD Core at $0.10 a picture; I would bring that price to you first as well.",
+ "cards": [
+  {
+   "id": "RD",
+   "heading": "Which hull to buy takes of",
+   "text": "A: 96 by 288 pixels, the size of the hull in the build now. The fight you approved stays exactly as it is: the guns 68 pixels apart, the hull a little over a third of the screen wide.\n\nB: 160 by 480 pixels, a much larger ship, nearly two thirds of the screen wide and more than two screens long. More room for detail, and a bigger presence. The guns would move further apart to sit on it, which changes the fight a little (more sideways travel between them), so the boss's numbers would be re-tuned and its recordings re-made.\n\nThe prompt for both, which you can change in your note: a huge space warship hull seen from directly above, bow pointing down, a long armoured deck, dense plating and panel lines, pipes, vents, hatches, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, bare round gun mounts and a square bridge mount, no weapons, machine built, dark and menacing.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/enemies/boss.gif",
+     "caption": "The boss you sent back, for reference"
+    }
+   ],
+   "choices": [
+    "Yes: buy A only ($0.20)",
+    "Yes: buy B only ($0.20)",
+    "Yes: buy both ($0.40)",
+    "No: do not spend; make the Blender hull more detailed instead",
+    "Change the plan (see my note)"
+   ]
+  },
+  {
+   "id": "T",
+   "heading": "The guns and the bridge from Blender",
+   "text": "These stay Blender models whichever hull you choose. Your note was about the boss as a whole; say here whether these need more detail too. If so I will rebuild them larger and busier (barrels with muzzles, a turret ring, vents, a bridge with windows and antennae) and show them moving on the chosen hull.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/enemies/boss_gun.png",
+     "caption": "A gun"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_gun_wreck.png",
+     "caption": "A gun, destroyed"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_bridge.png",
+     "caption": "The bridge"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_bridge_wreck.png",
+     "caption": "The bridge, destroyed"
+    }
+   ],
+   "choices": [
+    "More detail on these too",
+    "These are fine as they are",
+    "See my note"
+   ]
+  }
+ ]
+}

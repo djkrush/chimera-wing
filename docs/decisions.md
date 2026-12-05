@@ -837,3 +837,24 @@ And, while the stage was being built:
   when a plane moves across. It goes with the enemies' art by the Blender route, on a page, moving.
 - **Shots and specials by Blender, with more detail,** each gun's shot its own shape and width. On a page,
   moving, before anything goes in.
+
+## 2026-12-04: shots, enemy shots, the bomb, the enemies and the item approved; the boss sent back
+
+> Chimera Wing: shots, enemies and the boss by Blender
+> G: Approve the six
+> E: Approve
+> M: Approve
+> N: Approve the seven
+> S: Revise (see my note) | This doesn't have enough detail. we may need to create a very large base image in RD
+> and then draw on the turrets or guns from blender
+> I: Approve
+
+- **Approved and installed:** the six guns' shots, the two enemy shots, the bomb's flash and rings
+  (`assets/effects/`), the seven enemies each level and banked both ways (`assets/enemies/`), the shield item.
+  The game draws them in place of its blocks; a plane shows its banked picture while it moves across.
+- **The boss: revise** (round 1): not enough detail. His suggestion: a very large base picture from Retro
+  Diffusion, with the guns drawn on from Blender. Retro Diffusion is paid, so nothing is bought until he says
+  yes on the page that states the cost ($0.20 for four RD Lite takes of one size) and the balance ($10.78 on
+  2026-12-04). Until then the game draws the boss as blocks.
+- **A boss part destroyed plays BOOM,** as do the bomber, sniper, gunship and heavy: his choice of 2026-12-03
+  ("a heavy enemy or a boss part is destroyed"), now wired.

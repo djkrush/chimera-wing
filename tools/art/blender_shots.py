@@ -68,6 +68,11 @@ def shapes(name: str, frame: int) -> list[tuple]:
     raise KeyError(name)
 
 
+def installed(name: str) -> list[str]:
+    """Where a shot's frames live in the game once approved, from the repository root."""
+    return [f"assets/effects/{n}.png" for n in names(name)]
+
+
 def names(name: str) -> list[str]:
     return [f"shot_{name}_{frame}" for frame in range(SHOTS[name][2])]
 
@@ -163,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     ap = argparse.ArgumentParser(description="Make the shots, the enemy shots and the bomb by the Blender route.")
     ap.add_argument("--out", type=Path, default=root / "tools/out/art/shots")
+    ap.add_argument("--install", action="store_true", help="also copy what the owner approved into assets/")
     a = ap.parse_args(argv)
     a.out = a.out.resolve()
     try:
@@ -236,6 +242,10 @@ def main(argv: list[str] | None = None) -> int:
             sheet.alpha_composite(pictures[name][0], (x, (30 - SHOTS[name][1]) // 2))
             x += SHOTS[name][0] + 6
     sheet.convert("RGB").save(a.out / "shots_side_by_side.png")
+    if a.install:
+        (root / "assets/effects").mkdir(parents=True, exist_ok=True)
+        for n in every:
+            shutil.copyfile(a.out / f"{n}.png", root / f"assets/effects/{n}.png")
     print(f"{len(every)} frames and {len(GUNS) + 2} moving pictures in {a.out}")
     return 0
 

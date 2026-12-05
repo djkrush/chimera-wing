@@ -1,0 +1,9 @@
+{
+ "prompt": "a huge space warship hull seen from directly above, bow pointing down, long armoured deck running the full height of the picture, dense hull plating and panel lines, pipes, vents, hatches, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, two empty round gun mounts side by side near the bow and one square bridge mount between them, no weapons, no turrets, symmetrical, machine built, dark and menacing, plain black space background",
+ "prompt_style": "rd_lite__topdown",
+ "width": 160,
+ "height": 480,
+ "num_images": 4,
+ "seed": 1,
+ "remove_bg": true
+}

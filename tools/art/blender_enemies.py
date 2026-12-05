@@ -183,6 +183,14 @@ def frames() -> list[tuple[str, int, int, float]]:
     return out + [(name, w, h, 0.0) for name, (w, h) in PIECES.items()]
 
 
+def installed() -> dict[str, str]:
+    """What the owner approved (2026-12-04) and where it lives in the game: the seven enemies and the shield item.
+    The boss's pieces are not installed: he sent the boss back."""
+    out = {n: f"assets/enemies/{n}.png" for n, _w, _h, _r in frames() if "_top" in n}
+    out.update({n: f"assets/effects/{n}.png" for n in PIECES if n.startswith("item_")})
+    return out
+
+
 def model_of(name: str) -> Model:
     for enemy, (kind, scheme, _size) in ENEMIES.items():
         if name.startswith(enemy + "_top"):
@@ -234,6 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[2]
     ap = argparse.ArgumentParser(description="Make the enemies, the boss and the shield item by the Blender route.")
     ap.add_argument("--out", type=Path, default=root / "tools/out/art/enemies")
+    ap.add_argument("--install", action="store_true", help="also copy what the owner approved into assets/")
     a = ap.parse_args(argv)
     a.out = a.out.resolve()
     try:
@@ -285,6 +294,11 @@ def main(argv: list[str] | None = None) -> int:
         back.alpha_composite(got[name])
         shown.append(back.convert("RGB"))
     shown[0].save(a.out / "item_shield.gif", save_all=True, append_images=shown[1:], duration=200, loop=0, disposal=1)
+    if a.install:
+        for name in installed():
+            target = root / installed()[name]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(a.out / f"{name}.png", target)
     print(f"{len(frames())} pictures and {len(ENEMIES) + 2} moving pictures in {a.out}")
     return 0
 

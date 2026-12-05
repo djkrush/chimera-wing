@@ -81,6 +81,7 @@ def stage_assets(stage_id: str, hull: str = "chimera", root: Path = ROOT) -> lis
     for entry in stage.get("timeline", []):
         for kind in (entry.get("spawn", ""), entry.get("launch", {}).get("spawn", "")):
             _add(found, table.get("enemy", {}).get(kind, {}).get(mode, []))
+            _add(found, table.get("enemy_bank", {}).get(kind, {}).get(mode, {}))
     _add(found, table.get("effect", {}))
     if table.get("font"):
         _add(found, read(table["font"]).get("image", ""))

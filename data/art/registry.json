@@ -185,6 +185,202 @@
    "status": "approved",
    "note": "Explosion, small, frame 9 of 9 (Blender, tools/art/blender_explosion.py; take A, the owner 2026-12-04)"
   },
+  "assets/effects/item_shield_0.png": {
+   "status": "approved",
+   "note": "item shield 0 (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/item_shield_1.png": {
+   "status": "approved",
+   "note": "item shield 1 (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_0.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 1 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_1.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 2 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_2.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 3 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_3.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 4 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_4.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 5 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_5.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 6 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_6.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 7 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_bomb_7.png": {
+   "status": "approved",
+   "note": "The bomb's flash and rings, frame 8 of 8 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_enemy_aim_0.png": {
+   "status": "approved",
+   "note": "Enemy shot, aim, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_enemy_aim_1.png": {
+   "status": "approved",
+   "note": "Enemy shot, aim, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_enemy_straight_0.png": {
+   "status": "approved",
+   "note": "Enemy shot, straight, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_enemy_straight_1.png": {
+   "status": "approved",
+   "note": "Enemy shot, straight, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_helix_0.png": {
+   "status": "approved",
+   "note": "The helix gun's shot, frame 1 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_helix_1.png": {
+   "status": "approved",
+   "note": "The helix gun's shot, frame 2 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_helix_2.png": {
+   "status": "approved",
+   "note": "The helix gun's shot, frame 3 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_helix_3.png": {
+   "status": "approved",
+   "note": "The helix gun's shot, frame 4 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_laser_0.png": {
+   "status": "approved",
+   "note": "The laser gun's shot, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_laser_1.png": {
+   "status": "approved",
+   "note": "The laser gun's shot, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_shotgun_0.png": {
+   "status": "approved",
+   "note": "The shotgun gun's shot, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_shotgun_1.png": {
+   "status": "approved",
+   "note": "The shotgun gun's shot, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_spread_0.png": {
+   "status": "approved",
+   "note": "The spread gun's shot, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_spread_1.png": {
+   "status": "approved",
+   "note": "The spread gun's shot, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_twin_0.png": {
+   "status": "approved",
+   "note": "The twin gun's shot, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_twin_1.png": {
+   "status": "approved",
+   "note": "The twin gun's shot, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_vulcan_0.png": {
+   "status": "approved",
+   "note": "The vulcan gun's shot, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/effects/shot_vulcan_1.png": {
+   "status": "approved",
+   "note": "The vulcan gun's shot, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/bomber_top.png": {
+   "status": "approved",
+   "note": "bomber top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/bomber_top_bank_l.png": {
+   "status": "approved",
+   "note": "bomber top bank l (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/bomber_top_bank_r.png": {
+   "status": "approved",
+   "note": "bomber top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_gold_top.png": {
+   "status": "approved",
+   "note": "fighter gold top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_gold_top_bank_l.png": {
+   "status": "approved",
+   "note": "fighter gold top bank l (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_gold_top_bank_r.png": {
+   "status": "approved",
+   "note": "fighter gold top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_red_top.png": {
+   "status": "approved",
+   "note": "fighter red top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_red_top_bank_l.png": {
+   "status": "approved",
+   "note": "fighter red top bank l (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_red_top_bank_r.png": {
+   "status": "approved",
+   "note": "fighter red top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_top.png": {
+   "status": "approved",
+   "note": "fighter top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_top_bank_l.png": {
+   "status": "approved",
+   "note": "fighter top bank l (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_top_bank_r.png": {
+   "status": "approved",
+   "note": "fighter top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/gunship_top.png": {
+   "status": "approved",
+   "note": "gunship top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/gunship_top_bank_l.png": {
+   "status": "approved",
+   "note": "gunship top bank l (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/gunship_top_bank_r.png": {
+   "status": "approved",
+   "note": "gunship top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/heavy_top.png": {
+   "status": "approved",
+   "note": "heavy top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/heavy_top_bank_l.png": {
+   "status": "approved",
+   "note": "heavy top bank l (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/heavy_top_bank_r.png": {
+   "status": "approved",
+   "note": "heavy top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/sniper_top.png": {
+   "status": "approved",
+   "note": "sniper top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/sniper_top_bank_l.png": {
+   "status": "approved",
+   "note": "sniper top bank l (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/sniper_top_bank_r.png": {
+   "status": "approved",
+   "note": "sniper top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
   "assets/font/font.png": {
    "status": "approved",
    "note": "The game's font: the browser game's, 54 characters, layout in data/art/font.json (the owner, 2026-12-04)"

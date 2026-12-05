@@ -62,22 +62,36 @@ FIXTURE_ASSETS = ["assets/audio/sfx/armor.wav", "assets/audio/sfx/bomb.wav",
                   "assets/effects/explosion_small_02.png", "assets/effects/explosion_small_03.png",
                   "assets/effects/explosion_small_04.png", "assets/effects/explosion_small_05.png",
                   "assets/effects/explosion_small_06.png", "assets/effects/explosion_small_07.png",
-                  "assets/effects/explosion_small_08.png", "assets/font/font.png",
-                  "assets/placeholder/enemies/fighter_top_0.png", "assets/placeholder/enemies/fighter_top_1.png",
-                  "assets/ships/chimera_battloid_top.png", "assets/ships/chimera_battloid_top_bank_l1.png",
-                  "assets/ships/chimera_battloid_top_bank_l2.png", "assets/ships/chimera_battloid_top_bank_r1.png",
-                  "assets/ships/chimera_battloid_top_bank_r2.png", "assets/ships/chimera_fighter_top.png",
-                  "assets/ships/chimera_fighter_top_bank_l1.png", "assets/ships/chimera_fighter_top_bank_l2.png",
-                  "assets/ships/chimera_fighter_top_bank_r1.png", "assets/ships/chimera_fighter_top_bank_r2.png",
-                  "assets/ships/chimera_guardian_top.png", "assets/ships/chimera_guardian_top_bank_l1.png",
-                  "assets/ships/chimera_guardian_top_bank_l2.png", "assets/ships/chimera_guardian_top_bank_r1.png",
-                  "assets/ships/chimera_guardian_top_bank_r2.png", "assets/ships/chimera_morph_battloid_fighter_1.png",
-                  "assets/ships/chimera_morph_battloid_fighter_2.png", "assets/ships/chimera_morph_battloid_fighter_3.png",
-                  "assets/ships/chimera_morph_battloid_fighter_4.png", "assets/ships/chimera_morph_fighter_guardian_1.png",
-                  "assets/ships/chimera_morph_fighter_guardian_2.png", "assets/ships/chimera_morph_fighter_guardian_3.png",
-                  "assets/ships/chimera_morph_fighter_guardian_4.png", "assets/ships/chimera_morph_guardian_battloid_1.png",
-                  "assets/ships/chimera_morph_guardian_battloid_2.png", "assets/ships/chimera_morph_guardian_battloid_3.png",
-                  "assets/ships/chimera_morph_guardian_battloid_4.png"]
+                  "assets/effects/explosion_small_08.png", "assets/effects/item_shield_0.png",
+                  "assets/effects/item_shield_1.png", "assets/effects/shot_bomb_0.png",
+                  "assets/effects/shot_bomb_1.png", "assets/effects/shot_bomb_2.png",
+                  "assets/effects/shot_bomb_3.png", "assets/effects/shot_bomb_4.png",
+                  "assets/effects/shot_bomb_5.png", "assets/effects/shot_bomb_6.png",
+                  "assets/effects/shot_bomb_7.png", "assets/effects/shot_enemy_aim_0.png",
+                  "assets/effects/shot_enemy_aim_1.png", "assets/effects/shot_enemy_straight_0.png",
+                  "assets/effects/shot_enemy_straight_1.png", "assets/effects/shot_helix_0.png",
+                  "assets/effects/shot_helix_1.png", "assets/effects/shot_helix_2.png",
+                  "assets/effects/shot_helix_3.png", "assets/effects/shot_laser_0.png",
+                  "assets/effects/shot_laser_1.png", "assets/effects/shot_shotgun_0.png",
+                  "assets/effects/shot_shotgun_1.png", "assets/effects/shot_spread_0.png",
+                  "assets/effects/shot_spread_1.png", "assets/effects/shot_twin_0.png",
+                  "assets/effects/shot_twin_1.png", "assets/effects/shot_vulcan_0.png",
+                  "assets/effects/shot_vulcan_1.png", "assets/enemies/fighter_top.png",
+                  "assets/enemies/fighter_top_bank_l.png", "assets/enemies/fighter_top_bank_r.png",
+                  "assets/font/font.png", "assets/ships/chimera_battloid_top.png",
+                  "assets/ships/chimera_battloid_top_bank_l1.png", "assets/ships/chimera_battloid_top_bank_l2.png",
+                  "assets/ships/chimera_battloid_top_bank_r1.png", "assets/ships/chimera_battloid_top_bank_r2.png",
+                  "assets/ships/chimera_fighter_top.png", "assets/ships/chimera_fighter_top_bank_l1.png",
+                  "assets/ships/chimera_fighter_top_bank_l2.png", "assets/ships/chimera_fighter_top_bank_r1.png",
+                  "assets/ships/chimera_fighter_top_bank_r2.png", "assets/ships/chimera_guardian_top.png",
+                  "assets/ships/chimera_guardian_top_bank_l1.png", "assets/ships/chimera_guardian_top_bank_l2.png",
+                  "assets/ships/chimera_guardian_top_bank_r1.png", "assets/ships/chimera_guardian_top_bank_r2.png",
+                  "assets/ships/chimera_morph_battloid_fighter_1.png", "assets/ships/chimera_morph_battloid_fighter_2.png",
+                  "assets/ships/chimera_morph_battloid_fighter_3.png", "assets/ships/chimera_morph_battloid_fighter_4.png",
+                  "assets/ships/chimera_morph_fighter_guardian_1.png", "assets/ships/chimera_morph_fighter_guardian_2.png",
+                  "assets/ships/chimera_morph_fighter_guardian_3.png", "assets/ships/chimera_morph_fighter_guardian_4.png",
+                  "assets/ships/chimera_morph_guardian_battloid_1.png", "assets/ships/chimera_morph_guardian_battloid_2.png",
+                  "assets/ships/chimera_morph_guardian_battloid_3.png", "assets/ships/chimera_morph_guardian_battloid_4.png"]
 
 
 class Stage(unittest.TestCase):
@@ -91,8 +105,12 @@ class Stage(unittest.TestCase):
         lines, wrong = registry.stage_report("fixture_min", reg)
         self.assertEqual((len(lines), wrong), (len(FIXTURE_ASSETS), []))
         lines, wrong = registry.stage_report("fixture_min", reg, approved_only=True)
-        self.assertEqual(len(wrong), 2, "the enemy's two pictures are placeholders; the ship and the explosions are approved")
-        self.assertTrue(all(line.endswith(": a placeholder") for line in wrong))
+        self.assertEqual(wrong, [], "everything the fixture stage loads is approved (2026-12-04)")
+        reg["assets"]["assets/enemies/fighter_top.png"]["status"] = "placeholder"
+        self.assertEqual(registry.stage_report("fixture_min", reg)[1], [], "a report passes with a placeholder")
+        lines, wrong = registry.stage_report("fixture_min", reg, approved_only=True)
+        self.assertEqual(len(wrong), 1)
+        self.assertTrue(wrong[0].endswith(": a placeholder"))
 
     def test_a_file_missing_from_the_registry_or_from_disk_is_a_problem(self) -> None:
         reg = {"version": 1, "assets": {p: {"status": "approved"} for p in FIXTURE_ASSETS[1:]}}
@@ -110,9 +128,8 @@ class Stage(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(registry.main(["--stage", "fixture_min"]), 0)
-            self.assertEqual(registry.main(["--stage", "fixture_min", "--approved-only"]), 1)
-        self.assertIn("stage fixture_min: 63 assets, 0 problems", out.getvalue())
-        self.assertIn("stage fixture_min: 63 assets, 2 problems", out.getvalue())
+            self.assertEqual(registry.main(["--stage", "fixture_min", "--approved-only"]), 0)
+        self.assertEqual(out.getvalue().count("stage fixture_min: 92 assets, 0 problems"), 2)
 
 
 if __name__ == "__main__":

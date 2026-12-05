@@ -1,0 +1,59 @@
+{
+ "title": "Chimera Wing: two sounds the stage still borrows",
+ "intro": "The stage has two moments with no sound of their own. Both borrow one now. I cannot hear any of these: each is built from a description on the instruments of the effects you kept. Nothing here costs money.\n\nNot on this page because you already chose it: a boss part being destroyed now plays BOOM, which you picked on 2026-12-03 for 'a heavy enemy or a boss part is destroyed'. The bomber, sniper, gunship and heavy play it too; fighters keep the lighter explosion.",
+ "cards": [
+  {
+   "id": "I",
+   "heading": "Taking the shield item",
+   "text": "It should say 'you got something back'. A: two bell notes stepping up. B: a quick rising sweep with a blip on top. Also here: RESTORE, the browser game's own sound for getting a shield back. Borrowed now: the menu's select sound.",
+   "takes": [
+    {
+     "sfx": "itemA",
+     "caption": "A: two bells up"
+    },
+    {
+     "sfx": "itemB",
+     "caption": "B: rising sweep"
+    },
+    {
+     "sfx": "restore",
+     "caption": "The browser game's RESTORE"
+    },
+    {
+     "sfx": "select",
+     "caption": "Borrowed now: menu select"
+    }
+   ],
+   "choices": [
+    "Take A",
+    "Take B",
+    "The browser game's RESTORE",
+    "None (see my note)"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "The boss is beaten",
+   "text": "Played once as the bridge goes and the hull starts to break up, over the two seconds of explosions. A: three heavy booms one after another over a long falling hiss. B: one very deep hit with a cymbal crash and a long low rumble. Borrowed now: the ordinary explosion.",
+   "takes": [
+    {
+     "sfx": "bossEndA",
+     "caption": "A: three booms"
+    },
+    {
+     "sfx": "bossEndB",
+     "caption": "B: one deep hit and rumble"
+    },
+    {
+     "sfx": "explode",
+     "caption": "Borrowed now: explosion"
+    }
+   ],
+   "choices": [
+    "Take A",
+    "Take B",
+    "None (see my note)"
+   ]
+  }
+ ]
+}

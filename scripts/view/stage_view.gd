@@ -10,6 +10,11 @@ const STARS: int = 40
 const BURST_TICKS: int = 12
 const BURST_FRAME_TICKS: int = 3
 const BURST_LARGE_FROM: float = 9.0
+## A plane moving across at this many pixels a tick or more shows its banked picture. A shot's frames are each
+## held SHOT_FRAME_TICKS; an item's ITEM_FRAME_TICKS.
+const BANK_FROM: float = 0.45
+const SHOT_FRAME_TICKS: int = 2
+const ITEM_FRAME_TICKS: int = 12
 const BANK_STEPS: int = 8
 ## 15-bit colors.
 const SPACE: Color = Color8(0, 0, 16)
@@ -77,7 +82,15 @@ var _morph: int = 0
 var shake_on: bool = true
 var _shake: int = 0
 var _shake_size: int = 0
-var _tint: Dictionary = {}
+## Pictures from the asset map's effects: each gun's shot and each enemy shot kind (frames), the bomb, the items.
+## A thing with no picture is drawn as a plain block, as before any art.
+var _shot: Dictionary = {}
+var _enemy_shot: Dictionary = {}
+var _bomb: Array[Texture2D] = []
+var _item: Dictionary = {}
+## Each enemy's banked pictures ({"left", "right"}), and which way each plane on the field is moving across (-1, 0, 1).
+var _enemy_bank: Dictionary = {}
+var _moving: Dictionary = {}
 var _safe_ticks: int = 1
 var _morph_from: String = ""
 var _form: String = ""
@@ -103,9 +116,17 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 		for kind: String in [type, String((entry.get("launch", {}) as Dictionary).get("spawn", type))]:
 			if not _enemy.has(kind):
 				_enemy[kind] = _textures(AssetMap.enemy(map, kind, mode))
-				var tint: String = (map.get("enemy_tint", {}) as Dictionary).get(kind, "")
-				if tint != "":
-					_tint[kind] = Color.html(tint)
+				var bank: Dictionary = AssetMap.enemy_bank(map, kind, mode)
+				if not bank.is_empty():
+					_enemy_bank[kind] = {"left": _texture(bank.get("left", "")), "right": _texture(bank.get("right", ""))}
+	var effect: Dictionary = map.get("effect", {})
+	for gun: String in sim.data.guns:
+		_shot[gun] = _textures(effect.get("shot_" + gun, []))
+	for kind: String in (sim.data.patterns.get("kinds", {}) as Dictionary):
+		_enemy_shot[kind] = _textures(effect.get("enemy_shot_" + kind, []))
+	_bomb = _textures(effect.get("bomb", []))
+	for kind: String in SimPickup.KINDS:
+		_item[kind] = _textures(effect.get("item_" + kind, []))
 	for size: String in ["small", "large"]:
 		_burst_frames[size] = _textures((map.get("effect", {}) as Dictionary).get("explosion_" + size, []))
 	_safe_ticks = maxi(1, int((sim.data.hulls.get(sim.ship.hull, {}) as Dictionary).get("invulnerable_ticks", 1)))
@@ -150,6 +171,12 @@ static func sighting_x(since: int, ticks: int) -> int:
 	return -40 + (int(SCREEN.x) + 80) * since / maxi(1, ticks)
 
 
+## Which way a plane is moving across from how far it moved this tick: -1 left, 1 right, 0 when it is slower than
+## BANK_FROM pixels a tick. A plane banks while it moves across.
+static func moving_across(moved: float) -> int:
+	return 0 if absf(moved) < BANK_FROM else (1 if moved > 0.0 else -1)
+
+
 ## How many ticks an explosion of a size shows: its frames' worth, or the plain block's when it has none.
 func burst_ticks(size: String) -> int:
 	var frames: int = (_burst_frames.get(size, []) as Array).size()
@@ -176,6 +203,8 @@ func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
 	var now: Dictionary = {}
 	for target: SimTarget in sim.targets.items:
 		now[target.get_instance_id()] = project(target.x, target.y)
+		if _seen.has(target.get_instance_id()):
+			_moving[target.get_instance_id()] = moving_across((now[target.get_instance_id()] as Vector2).x - (_seen[target.get_instance_id()] as Vector2).x)
 		_seen_size[target.get_instance_id()] = "large" if target.hw >= BURST_LARGE_FROM or target.part != "" else "small"
 	for id: int in _seen:
 		var at: Vector2 = _seen[id]
@@ -196,6 +225,7 @@ func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
 	for id: int in _seen_size.keys():
 		if not now.has(id):
 			_seen_size.erase(id)
+			_moving.erase(id)
 	var showing: Array = []
 	for blast: Array in _blasts:
 		if blast[3] > 1:
@@ -302,9 +332,17 @@ func _draw() -> void:
 			draw_rect(Rect2(at - half, half * 2), SHOT_CORE if not target.protected else BOSS_PART, false)
 			continue
 		var frames: Array[Texture2D] = _enemy.get(target.type, [] as Array[Texture2D])
-		if not frames.is_empty():
-			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true, 1.0, _tint.get(target.type, Color.WHITE))
+		var way: int = _moving.get(target.get_instance_id(), 0)
+		var banked: Texture2D = (_enemy_bank.get(target.type, {}) as Dictionary).get("left" if way < 0 else "right") as Texture2D if way != 0 else null
+		if banked != null:
+			_sprite(banked, project(target.x, target.y), true)
+		elif not frames.is_empty():
+			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true)
 	for pickup: SimPickup in sim.pickups:
+		var pictures: Array[Texture2D] = _item.get(pickup.kind, [] as Array[Texture2D])
+		if not pictures.is_empty():
+			_sprite(pictures[(sim.tick / ITEM_FRAME_TICKS) % pictures.size()], project(pickup.x, pickup.y), false)
+			continue
 		# A plain mark until the item has art: the shield's color, blinking, with a white middle.
 		var at: Vector2 = project(pickup.x, pickup.y)
 		draw_rect(Rect2(at.x - 5, at.y - 5, 10, 10), PICKUP if (sim.tick / 6) % 2 == 0 else SHOT_CORE, false)
@@ -312,11 +350,19 @@ func _draw() -> void:
 		draw_rect(Rect2(at.x - 1, at.y - 1, 2, 2), SHOT_CORE)
 	for bullet: SimBullet in sim.player_bullets.items:
 		var at: Vector2 = project(bullet.x, bullet.y)
+		var shot: Array[Texture2D] = _shot.get(bullet.gun, [] as Array[Texture2D])
+		if not shot.is_empty():
+			_sprite(shot[(bullet.age / SHOT_FRAME_TICKS) % shot.size()], at, false)
+			continue
 		var half: Vector2 = Vector2(maxi(1, roundi(bullet.hw)), maxi(1, roundi(bullet.hh)))
 		draw_rect(Rect2(at - half, half * 2), _shot_edge.get(bullet.gun, SHOT_EDGE["fighter"]))
 		draw_rect(Rect2(at.x - half.x, at.y - half.y + 1, half.x * 2, maxi(1, int(half.y))), SHOT_CORE)
 	for bullet: SimBullet in sim.enemy_bullets.items:
 		var at: Vector2 = project(bullet.x, bullet.y)
+		var shot: Array[Texture2D] = _enemy_shot.get(bullet.kind, [] as Array[Texture2D])
+		if not shot.is_empty():
+			_sprite(shot[(bullet.age / (SHOT_FRAME_TICKS * 2)) % shot.size()], at, true)
+			continue
 		draw_rect(Rect2(at.x - 2, at.y - 2, 4, 4), ENEMY_SHOT_EDGE.get(bullet.kind, ENEMY_SHOT_EDGE["aim"]))
 		draw_rect(Rect2(at.x - 1, at.y - 1, 2, 2), ENEMY_SHOT_CORE)
 	for i: int in _bursts.size():
@@ -346,7 +392,9 @@ func _draw() -> void:
 		else:
 			_sprite(_ship_picture(), project(sim.ship.x, sim.ship.y), false)
 	draw_set_transform(Vector2.ZERO)
-	if _flash > FLASH_TICKS - 3:
+	if _flash > 0 and not _bomb.is_empty():
+		_sprite(_bomb[clampi((FLASH_TICKS - _flash) * _bomb.size() / FLASH_TICKS, 0, _bomb.size() - 1)], project(sim.ship.x, sim.ship.y), false)
+	elif _flash > FLASH_TICKS - 3:
 		draw_rect(Rect2(Vector2.ZERO, SCREEN), FLASH)
 	elif _flash > 0:
 		var reach: int = (FLASH_TICKS - _flash) * 20
@@ -364,10 +412,10 @@ func _ship_picture() -> Texture2D:
 
 
 ## `wide` is the share of its width it is drawn at (a change of form squashes it).
-func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1.0, tint: Color = Color.WHITE) -> void:
+func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1.0) -> void:
 	if picture == null:
 		return
 	var size: Vector2 = picture.get_size()
 	var width: int = maxi(1, roundi(size.x * wide))
 	var corner: Vector2 = at - Vector2(width / 2, int(size.y) / 2)
-	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false, tint)
+	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false)

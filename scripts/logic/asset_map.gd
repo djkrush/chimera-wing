@@ -31,6 +31,11 @@ static func enemy(map: Dictionary, type: String, mode: String) -> Array:
 	return ((map.get("enemy", {}) as Dictionary).get(type, {}) as Dictionary).get(mode, [])
 
 
+## An enemy's banked pictures in one mode: { "left": path, "right": path }; empty when it has none.
+static func enemy_bank(map: Dictionary, type: String, mode: String) -> Dictionary:
+	return ((map.get("enemy_bank", {}) as Dictionary).get(type, {}) as Dictionary).get(mode, {})
+
+
 ## The font sheet's layout: { "image", "cell", "columns", "advance", "chars" }.
 static func font(map: Dictionary) -> Dictionary:
 	var layout: String = map.get("font", "")
@@ -48,8 +53,9 @@ static func stage_assets(map: Dictionary, data: SimData, hull: String) -> Packed
 		for gun: String in (data.hulls[hull]["guns"][form] as Array):
 			_add(found, (map.get("gun_sound", {}) as Dictionary).get(gun, ""))
 	for entry: Dictionary in (data.stage.get("timeline", []) as Array):
-		_add(found, enemy(map, entry.get("spawn", ""), mode))
-		_add(found, enemy(map, (entry.get("launch", {}) as Dictionary).get("spawn", ""), mode))
+		for type: String in [entry.get("spawn", ""), (entry.get("launch", {}) as Dictionary).get("spawn", "")]:
+			_add(found, enemy(map, type, mode))
+			_add(found, enemy_bank(map, type, mode))
 	_add(found, map.get("effect", {}))
 	_add(found, font(map).get("image", ""))
 	_add(found, map.get("event_sound", {}))

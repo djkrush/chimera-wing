@@ -69,40 +69,37 @@
  "enemy": {
   "fighter": {
    "top_down": [
-    "assets/placeholder/enemies/fighter_top_0.png",
-    "assets/placeholder/enemies/fighter_top_1.png"
+    "assets/enemies/fighter_top.png"
    ]
   },
   "heavy": {
    "top_down": [
-    "assets/placeholder/enemies/heavy_top_0.png"
+    "assets/enemies/heavy_top.png"
    ]
   },
   "fighter_red": {
    "top_down": [
-    "assets/placeholder/enemies/fighter_top_0.png",
-    "assets/placeholder/enemies/fighter_top_1.png"
+    "assets/enemies/fighter_red_top.png"
    ]
   },
   "fighter_gold": {
    "top_down": [
-    "assets/placeholder/enemies/fighter_top_0.png",
-    "assets/placeholder/enemies/fighter_top_1.png"
+    "assets/enemies/fighter_gold_top.png"
    ]
   },
   "bomber": {
    "top_down": [
-    "assets/placeholder/enemies/bomber_top_0.png"
+    "assets/enemies/bomber_top.png"
    ]
   },
   "sniper": {
    "top_down": [
-    "assets/placeholder/enemies/sniper_top_0.png"
+    "assets/enemies/sniper_top.png"
    ]
   },
   "gunship": {
    "top_down": [
-    "assets/placeholder/enemies/gunship_top_0.png"
+    "assets/enemies/gunship_top.png"
    ]
   }
  },
@@ -117,6 +114,7 @@
  },
  "event_sound": {
   "kill": "assets/audio/sfx/explode.wav",
+  "big": "assets/audio/sfx/boom.wav",
   "hit": "assets/audio/sfx/armor.wav",
   "failed": "assets/audio/sfx/die.wav",
   "form": "assets/audio/sfx/transform.wav",
@@ -130,10 +128,6 @@
   "take_b_progressive": "assets/audio/music/take_b_progressive.ogg"
  },
  "backdrop": {},
- "enemy_tint": {
-  "fighter_red": "f83800",
-  "fighter_gold": "f8b800"
- },
  "effect": {
   "explosion_small": [
    "assets/effects/explosion_small_00.png",
@@ -156,6 +150,98 @@
    "assets/effects/explosion_large_06.png",
    "assets/effects/explosion_large_07.png",
    "assets/effects/explosion_large_08.png"
+  ],
+  "shot_twin": [
+   "assets/effects/shot_twin_0.png",
+   "assets/effects/shot_twin_1.png"
+  ],
+  "shot_vulcan": [
+   "assets/effects/shot_vulcan_0.png",
+   "assets/effects/shot_vulcan_1.png"
+  ],
+  "shot_spread": [
+   "assets/effects/shot_spread_0.png",
+   "assets/effects/shot_spread_1.png"
+  ],
+  "shot_helix": [
+   "assets/effects/shot_helix_0.png",
+   "assets/effects/shot_helix_1.png",
+   "assets/effects/shot_helix_2.png",
+   "assets/effects/shot_helix_3.png"
+  ],
+  "shot_laser": [
+   "assets/effects/shot_laser_0.png",
+   "assets/effects/shot_laser_1.png"
+  ],
+  "shot_shotgun": [
+   "assets/effects/shot_shotgun_0.png",
+   "assets/effects/shot_shotgun_1.png"
+  ],
+  "enemy_shot_aim": [
+   "assets/effects/shot_enemy_aim_0.png",
+   "assets/effects/shot_enemy_aim_1.png"
+  ],
+  "enemy_shot_straight": [
+   "assets/effects/shot_enemy_straight_0.png",
+   "assets/effects/shot_enemy_straight_1.png"
+  ],
+  "bomb": [
+   "assets/effects/shot_bomb_0.png",
+   "assets/effects/shot_bomb_1.png",
+   "assets/effects/shot_bomb_2.png",
+   "assets/effects/shot_bomb_3.png",
+   "assets/effects/shot_bomb_4.png",
+   "assets/effects/shot_bomb_5.png",
+   "assets/effects/shot_bomb_6.png",
+   "assets/effects/shot_bomb_7.png"
+  ],
+  "item_shield": [
+   "assets/effects/item_shield_0.png",
+   "assets/effects/item_shield_1.png"
   ]
+ },
+ "enemy_bank": {
+  "fighter": {
+   "top_down": {
+    "left": "assets/enemies/fighter_top_bank_l.png",
+    "right": "assets/enemies/fighter_top_bank_r.png"
+   }
+  },
+  "fighter_red": {
+   "top_down": {
+    "left": "assets/enemies/fighter_red_top_bank_l.png",
+    "right": "assets/enemies/fighter_red_top_bank_r.png"
+   }
+  },
+  "fighter_gold": {
+   "top_down": {
+    "left": "assets/enemies/fighter_gold_top_bank_l.png",
+    "right": "assets/enemies/fighter_gold_top_bank_r.png"
+   }
+  },
+  "bomber": {
+   "top_down": {
+    "left": "assets/enemies/bomber_top_bank_l.png",
+    "right": "assets/enemies/bomber_top_bank_r.png"
+   }
+  },
+  "sniper": {
+   "top_down": {
+    "left": "assets/enemies/sniper_top_bank_l.png",
+    "right": "assets/enemies/sniper_top_bank_r.png"
+   }
+  },
+  "gunship": {
+   "top_down": {
+    "left": "assets/enemies/gunship_top_bank_l.png",
+    "right": "assets/enemies/gunship_top_bank_r.png"
+   }
+  },
+  "heavy": {
+   "top_down": {
+    "left": "assets/enemies/heavy_top_bank_l.png",
+    "right": "assets/enemies/heavy_top_bank_r.png"
+   }
+  }
  }
 }
