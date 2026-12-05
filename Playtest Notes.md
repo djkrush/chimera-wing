@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 1139CA9, 2026-12-04 20:40
+
 ### Build A2943FE, 2026-12-04 11:26
 
 * When an enemy dies it shows a red square. It should be an explosion animation.
