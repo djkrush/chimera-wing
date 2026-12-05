@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "a long strip of ground for a side-scrolling shooter, seen exactly from the side, running the full width of the picture: the top edge is a flat military road of worn concrete and steel plates with seams, drains, small lights and hazard markings, and below it packed earth and rock with buried pipes and cables; the same height all the way along so it can repeat; no buildings, no vehicles, no people, no sky",
+  "prompt_style": "rd_lite__platformer",
+  "width": 512,
+  "height": 48,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": false
+ },
+ "task_id": "299e36aa-cf66-4bed-8646-68322614991b",
+ "files": [
+  "ground_strip_lite_0.png",
+  "ground_strip_lite_1.png",
+  "ground_strip_lite_2.png",
+  "ground_strip_lite_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 6.9,
+ "date": "2026-12-05"
+}

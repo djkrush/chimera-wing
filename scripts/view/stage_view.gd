@@ -144,6 +144,9 @@ var _part_gone: Dictionary = {}
 static var backdrop_override: String = ""
 var _backdrop: Dictionary = {}
 var _layer_heights: Array = []
+## A layer that is a picture (`kind` "picture") and the ground's picture, loaded once.
+var _layer_pictures: Array[Texture2D] = []
+var _ground_picture: Texture2D = null
 var _last_gone: Vector2 = Vector2.ZERO
 
 
@@ -211,6 +214,8 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 	_backdrop = DataLoader.read("res://" + backdrop_file) if backdrop_file != "" else {}
 	for layer: Dictionary in (_backdrop.get("layers", []) as Array):
 		_layer_heights.append(layer_heights(layer))
+		_layer_pictures.append(_texture(String(layer.get("file", ""))))
+	_ground_picture = _texture(String((_backdrop.get("ground", {}) as Dictionary).get("file", "")))
 
 
 static func _texture(path: String) -> Texture2D:
@@ -666,6 +671,10 @@ func _draw_backdrop(line: int) -> void:
 		var color: Color = Color.html(layer.get("color", "#000000"))
 		var shade: Color = Color.html(layer.get("shade", layer.get("color", "#000000")))
 		var kind: String = layer.get("kind", "hills")
+		if kind == "picture":
+			if _layer_pictures[at] != null:
+				_draw_strip(_layer_pictures[at], run, line - int(_layer_pictures[at].get_size().y) + int(layer.get("drop", 0)), bool(layer.get("mirror", false)))
+			continue
 		for column: int in range(-2, int(SCREEN.x) / step + 3):
 			var index: int = posmod(column + run / step, heights.size())
 			var x: int = column * step - posmod(run, step)
@@ -694,11 +703,41 @@ func _draw_backdrop(line: int) -> void:
 				draw_rect(Rect2(x + 4, y - height / 2 - 3, step - 6, 3), color)
 				draw_rect(Rect2(x, y, step + 6, 2), shade)
 	var ground: Dictionary = _backdrop.get("ground", {})
+	if _ground_picture != null:
+		# The ground's picture runs at the ground's own pace, its top edge on the ground line.
+		draw_rect(Rect2(-8, line, SCREEN.x + 16, SimSideView.GROUND + 8), Color.html(ground.get("fill", "#4a4231")))
+		_draw_strip(_ground_picture, int(_ground_run), line - int(ground.get("rise", 0)), bool(ground.get("mirror", false)))
+		return
 	draw_rect(Rect2(-8, line, SCREEN.x + 16, SimSideView.GROUND + 8), Color.html(ground.get("fill", "#4a4231")))
 	draw_rect(Rect2(-8, line, SCREEN.x + 16, 1), Color.html(ground.get("top", "#847b5a")))
 	var marks: int = int(_ground_run)
 	for mark: int in range(-1, 10):
 		draw_rect(Rect2(mark * 32 - posmod(marks, 32), line + 4, 12, 2), Color.html(ground.get("mark", "#6b634a")))
+
+
+## Which copy of a strip covers the screen's left edge after it has run `run` pixels, and where that copy's left
+## edge is: [copy, x]. Copies repeat every `width`.
+static func strip_at(run: int, width: int) -> Array[int]:
+	var copy: int = floori(float(run) / float(maxi(1, width)))
+	return [copy, copy * width - run]
+
+
+## A picture repeated along the screen at height `y`, run back by `run` pixels. With `mirror` every second copy
+## is drawn turned left to right, so each copy's edge meets its own reflection and no seam shows; nothing is
+## painted on the picture.
+func _draw_strip(picture: Texture2D, run: int, y: int, mirror: bool) -> void:
+	var size: Vector2 = picture.get_size()
+	var width: int = int(size.x)
+	var first: Array[int] = strip_at(run, width)
+	var copy: int = first[0]
+	var x: int = first[1]
+	while x < int(SCREEN.x) + 8:
+		if mirror and posmod(copy, 2) == 1:
+			draw_texture_rect(picture, Rect2(x, y, -width, size.y), false)
+		else:
+			draw_texture(picture, Vector2(x, y))
+		x += width
+		copy += 1
 
 
 ## Side view's backdrop: the stage's own (`_draw_backdrop`), or with none the plain stand-in: bands of sky, far

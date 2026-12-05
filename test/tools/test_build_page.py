@@ -56,6 +56,14 @@ class BuildPage(unittest.TestCase):
         self.assertNotIn('name="choice-A4"', page)
         self.assertNotIn("{{", page)
 
+    def test_a_picture_may_name_its_own_enlargement(self) -> None:
+        twice = build_page.images_html([{"path": "ship.png", "caption": "wide", "scale": 2}], self.dir)
+        self.assertIn('width="6" height="4"', twice)
+        self.assertIn("(x1 and x2)", twice)
+        once = build_page.images_html([{"path": "ship.png", "scale": 1}], self.dir)
+        self.assertEqual(once.count("<img "), 1)
+        self.assertIn("(x1)", once)
+
     def test_the_page_is_self_contained(self) -> None:
         page = build_page.build(self.desc, self.dir)
         self.assertNotIn('src="ship.png"', page)

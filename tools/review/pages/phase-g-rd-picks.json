@@ -1,0 +1,181 @@
+{
+ "title": "Chimera Wing: pick the base, the backdrop and the ground",
+ "intro": "Bought at your yes: the base, all three backdrop subjects and the ground, $1.00 in all. The balance is $6.90. Every picture is in the vault and is numbered here as its file is, 0 to 3. Nothing has been drawn over, cleaned or recolored.\n\nThree moving pictures show the game itself with one take of each backdrop and ground strip 0 behind a stored test flight, so you can see the layers move: the far picture at half the ground's speed. They are stand-ins until you pick; only your picks stay in the game.\n\nOne card asks about money again: the base's length (card L).",
+ "cards": [
+  {
+   "id": "W",
+   "heading": "The base: which one?",
+   "text": "All four came back as asked: a long armoured base with blast doors and hangar bays, violet power lines, a reactor housing with a round port in the middle, an open bay under it, and raised pedestals with flat tops for weapons. No guns are painted on.\n\nYour approved Blender parts go on it: the six gun towers on the pedestals, the core in the round port, the lift in the open bay, the batteries and the mast on the roof. Base 0 has four pedestals, bases 1 and 2 have five or six, base 3 has five; where there are fewer than six I would stand the others on the roof line.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_base_lite_0.png",
+     "caption": "Base 0",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_base_lite_1.png",
+     "caption": "Base 1",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_base_lite_2.png",
+     "caption": "Base 2",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_base_lite_3.png",
+     "caption": "Base 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Base 0",
+    "Base 1",
+    "Base 2",
+    "Base 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "L",
+   "heading": "The base's length: as bought, or redrawn longer by RD Pro for $0.54?",
+   "text": "The prototypes are 512 pixels long, two screens. The plan you approved has the bunker three screens long, 768.\n\nUsing your pick as it is costs nothing and is the picture you are looking at. A pass over it takes 13 seconds where the plan had 17, so I would add one more wave before it to keep the mission over 4 minutes, and tell you the new numbers.\n\nRD Pro would redraw your pick at 768 in three pieces of 256, $0.18 each, $0.54 a try, leaving $6.36. It usually adds detail, but it redraws: the result is like your pick, not the same picture, and the three pieces may not meet cleanly. If they do not I show you the join and ask.\n\nMy recommendation is to use it as bought. These already have the detail you asked for, and the slab took two rounds of joins.",
+   "choices": [
+    "Use my pick as bought: two screens long, free",
+    "RD Pro at three screens ($0.54, leaves $6.36)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "The far backdrop: which one?",
+   "text": "Twelve takes: city 0 to 3, mountains 0 to 3, wasteland 0 to 3. The moving pictures use take 0 of each.\n\nOne thing to look at in the moving pictures. A backdrop is 512 wide and has to repeat, and its two ends do not match. So that no seam shows and nothing is painted on your picture, the game turns every second copy left to right: each edge then meets its own reflection. On the city and the mountains I cannot see it. On the wasteland it makes a doubled gate of pylons where two copies meet. The other fix is Retro Diffusion's seam repair, $0.12 a picture; I would ask first.\n\nMission 2 has one backdrop. If you like more than one, say which is SURFACE STRIKE's; the others are kept in the vault for later planets.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/backdrop_rd_city.gif",
+     "caption": "The game: city 0",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/out/shots/backdrop_rd_mountains.gif",
+     "caption": "The game: mountains 0",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/out/shots/backdrop_rd_wasteland.gif",
+     "caption": "The game: wasteland 0",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_city_lite_0.png",
+     "caption": "City 0",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_city_lite_1.png",
+     "caption": "City 1",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_city_lite_2.png",
+     "caption": "City 2",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_city_lite_3.png",
+     "caption": "City 3",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_mountains_lite_0.png",
+     "caption": "Mountains 0",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_mountains_lite_1.png",
+     "caption": "Mountains 1",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_mountains_lite_2.png",
+     "caption": "Mountains 2",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_mountains_lite_3.png",
+     "caption": "Mountains 3",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_wasteland_lite_0.png",
+     "caption": "Wasteland 0",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_wasteland_lite_1.png",
+     "caption": "Wasteland 1",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_wasteland_lite_2.png",
+     "caption": "Wasteland 2",
+     "scale": 1
+    },
+    {
+     "path": "../../../tools/art/bought/backdrops/backdrop_wasteland_lite_3.png",
+     "caption": "Wasteland 3",
+     "scale": 1
+    }
+   ],
+   "choices": [
+    "City 0",
+    "City 1",
+    "City 2",
+    "City 3",
+    "Mountains 0",
+    "Mountains 1",
+    "Mountains 2",
+    "Mountains 3",
+    "Wasteland 0",
+    "Wasteland 1",
+    "Wasteland 2",
+    "Wasteland 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "G",
+   "heading": "The ground: which strip?",
+   "text": "Four strips, 512 by 48. Only the top 24 pixels show above the foot of the screen: the road and the first of the earth under it. The moving pictures above use strip 0. The HUD's bottom row sits over the road, as it sat over my plain ground.\n\nThe strip repeats the same way, every second copy turned left to right.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/ground/ground_strip_lite_0.png",
+     "caption": "Ground 0",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/art/bought/ground/ground_strip_lite_1.png",
+     "caption": "Ground 1",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/art/bought/ground/ground_strip_lite_2.png",
+     "caption": "Ground 2",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/art/bought/ground/ground_strip_lite_3.png",
+     "caption": "Ground 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Ground 0",
+    "Ground 1",
+    "Ground 2",
+    "Ground 3",
+    "None of them (see my note)"
+   ]
+  }
+ ]
+}

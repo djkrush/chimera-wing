@@ -27,14 +27,17 @@ What is done, what is waiting on the owner, and what is next. A new session read
   whole package, the ground machines with the missile and flak shell, the bunker's parts. Everything SURFACE
   STRIKE loads is approved; what it lacks is the bunker's walls, a backdrop and a ground picture (the game draws
   plain stand-ins).
-- **With him now: the page "buying the future base, the backdrop and the ground (costs)"**
-  (https://claude.ai/artifact/Do6k78ShZNxnSLR7S4ez21; description `tools/review/pages/phase-g-rd-costs.json`). He
-  turned down the four code-drawn backdrops (removed) and the four castle walls (kept in the vault): the bunker is
-  a base of the future, and backdrop and ground are to be bought, the ground moving faster than what is behind
-  it. Five RD Lite requests are written and **not sent** (`tools/art/requests/bunker_base_lite.json`,
-  `backdrop_*_lite.json`, `ground_strip_lite.json`; $0.20 each; balance $7.90). **Send only what he says yes
-  to.** Still to build once pictures exist: picture layers in a backdrop file (far layer at half the ground's
-  pace, a Blender middle layer at three quarters, the ground picture at full pace).
+- **Bought 2026-12-05 at his yes** ($1.00, balance $6.90; task ids in `docs/decisions.md`, **never send again**):
+  four takes each of a future base (`tools/art/bought/bunker_walls/bunker_base_lite_*`), three backdrop subjects
+  (`tools/art/bought/backdrops/`) and a ground strip (`tools/art/bought/ground/`). The game draws picture layers
+  (G15); take 0 of each backdrop and ground strip 0 are in the build as stand-ins.
+- **With him now: the page "pick the base, the backdrop and the ground"**
+  (https://claude.ai/artifact/17dTeqYJVdP5AvmWRfjbnS; description `tools/review/pages/phase-g-rd-picks.json`):
+  his pick of a base (W), whether it is used as bought at 512 long or redrawn by RD Pro at 768 for $0.54 (L), his
+  pick of a backdrop (B) and of a ground strip (G). **After his answers:** install the picks as approved and
+  remove the other stand-ins; fit the bunker's parts to the base's pedestals and port (and at 512 long add a wave
+  so the mission stays over 4 minutes, re-make recordings); the Blender middle layer (clouds, dust, smoke: his yes)
+  on a page; then the sign-off page.
 - **Still to do in Phase G after his answers:** the base's walls
   (prototypes, his pick, RD Pro with its total asked first, the parts moved onto its platforms); the backdrop, the
   ground and the Blender middle layer; a sound page if he

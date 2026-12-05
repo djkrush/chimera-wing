@@ -1,0 +1,22 @@
+{
+ "name": "wasteland",
+ "sky": [
+  [
+   0,
+   "#cdad89"
+  ]
+ ],
+ "layers": [
+  {
+   "kind": "picture",
+   "file": "assets/placeholder/backdrops/backdrop_wasteland_0.png",
+   "pace": 0.5,
+   "mirror": true
+  }
+ ],
+ "ground": {
+  "file": "assets/placeholder/backdrops/ground_strip_0.png",
+  "mirror": true,
+  "fill": "#3a2921"
+ }
+}

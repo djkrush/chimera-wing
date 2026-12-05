@@ -270,7 +270,11 @@
   "take_b_progressive": "assets/audio/music/take_b_progressive.ogg",
   "take_e_trance": "assets/audio/music/take_e_trance.ogg"
  },
- "backdrop": {},
+ "backdrop": {
+  "earth_city": "data/art/backdrops/earth_city.json",
+  "earth_mountains": "data/art/backdrops/earth_mountains.json",
+  "earth_wasteland": "data/art/backdrops/earth_wasteland.json"
+ },
  "effect": {
   "explosion_small": [
    "assets/effects/explosion_small_00.png",

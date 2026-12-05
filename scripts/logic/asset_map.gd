@@ -83,6 +83,13 @@ static func stage_assets(map: Dictionary, data: SimData, hull: String) -> Packed
 	for kind: String in ["song", "backdrop"]:
 		if data.stage.has(kind):
 			_add(found, (map.get(kind, {}) as Dictionary).get(data.stage[kind], ""))
+	# A backdrop's own pictures: each picture layer's file and the ground's.
+	var backdrop_file: String = (map.get("backdrop", {}) as Dictionary).get(String(data.stage.get("backdrop", "")), "")
+	if backdrop_file != "":
+		var backdrop: Dictionary = DataLoader.read("res://" + backdrop_file)
+		for layer: Dictionary in (backdrop.get("layers", []) as Array):
+			_add(found, String(layer.get("file", "")))
+		_add(found, String((backdrop.get("ground", {}) as Dictionary).get("file", "")))
 	var out: PackedStringArray = PackedStringArray(found.keys())
 	out.sort()
 	return out

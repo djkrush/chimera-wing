@@ -1354,3 +1354,26 @@ What follows:
   (`tools/art/requests/bunker_base_lite.json`, `backdrop_city_lite`, `backdrop_mountains_lite`,
   `backdrop_wasteland_lite`, `ground_strip_lite`: $0.20 each, balance $7.90); the totals go to him on the page
   "buying the future base, the backdrop and the ground".
+
+## 2026-12-05: the base, three backdrops and the ground bought
+
+His answers on the page "buying the future base, the backdrop and the ground (costs)"
+(https://claude.ai/artifact/Do6k78ShZNxnSLR7S4ez21): W "Yes: four prototypes, clear platforms, my Blender parts on
+top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: clouds, dust and smoke".
+
+- **Bought, RD Lite, four takes each, $1.00 in all, balance after $6.90. Never send any of these again:**
+  - the base, 512 by 96: task cab15773-80e2-4b0e-8418-2d763c7835cc, `tools/art/bought/bunker_walls/bunker_base_lite_0..3.png`
+  - city backdrop, 512 by 192: task 726e4f79-eece-4120-915d-6cb206ed0a95, `tools/art/bought/backdrops/backdrop_city_lite_0..3.png`
+  - mountains: task 0aa2fb09-6bf2-4c71-9341-7b05fe2e28c2, `backdrop_mountains_lite_0..3.png`
+  - wasteland: task 825718f2-a767-4994-a4f1-27a6eeafe8bc, `backdrop_wasteland_lite_0..3.png`
+  - ground strip, 512 by 48: task 299e36aa-cf66-4bed-8646-68322614991b, `tools/art/bought/ground/ground_strip_lite_0..3.png`
+- **What came back:** all as asked. The bases have flat-topped pedestals, a round reactor port and no guns.
+- **The game draws picture layers now** (tech-design G15): the far picture at half the ground's pace, the ground
+  strip at full pace; a strip repeats with every second copy turned left to right, so no seam shows and nothing
+  is painted on a bought picture. Told to him: on the wasteland this doubles the pylons where copies meet.
+- **In the build as stand-ins only:** take 0 of each backdrop and ground strip 0 (`assets/placeholder/backdrops/`).
+- **The Blender middle layer** (clouds, dust behind the tanks, smoke from wrecks) is made once he has picked a
+  backdrop, so it matches.
+- **With him:** the page "pick the base, the backdrop and the ground"
+  (https://claude.ai/artifact/17dTeqYJVdP5AvmWRfjbnS): his picks, and whether the base is used as bought (two
+  screens long, free; Claude's recommendation) or redrawn by RD Pro at three screens ($0.54).

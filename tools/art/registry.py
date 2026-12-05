@@ -95,6 +95,12 @@ def stage_assets(stage_id: str, hull: str = "chimera", root: Path = ROOT) -> lis
     for kind in ("song", "backdrop"):
         if kind in stage:
             _add(found, table.get(kind, {}).get(stage[kind], ""))
+    backdrop_file = table.get("backdrop", {}).get(stage.get("backdrop", ""), "")
+    if backdrop_file:      # a backdrop's own pictures: each picture layer's file and the ground's
+        backdrop = read(backdrop_file)
+        for layer in backdrop.get("layers", []):
+            _add(found, layer.get("file", ""))
+        _add(found, backdrop.get("ground", {}).get("file", ""))
     return sorted(found)
 
 

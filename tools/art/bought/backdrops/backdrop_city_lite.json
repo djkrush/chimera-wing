@@ -1,0 +1,21 @@
+{
+ "request": {
+  "prompt": "a far background for a side-scrolling shooter: the skyline of a huge future city under enemy occupation at dusk, tall towers and arcologies in silhouette with a few lit windows, enemy control spires with violet lights rising among them, distant mountains behind, an orange and violet evening sky with long thin clouds; everything far away and hazy, low contrast, no foreground, no ground, no vehicles, no people, no text",
+  "prompt_style": "rd_lite__platformer",
+  "width": 512,
+  "height": 192,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": false
+ },
+ "task_id": "726e4f79-eece-4120-915d-6cb206ed0a95",
+ "files": [
+  "backdrop_city_lite_0.png",
+  "backdrop_city_lite_1.png",
+  "backdrop_city_lite_2.png",
+  "backdrop_city_lite_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 7.5,
+ "date": "2026-12-05"
+}

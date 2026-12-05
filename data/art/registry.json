@@ -565,6 +565,22 @@
    "status": "approved",
    "note": "The game's font: the browser game's, 54 characters, layout in data/art/font.json (the owner, 2026-12-04)"
   },
+  "assets/placeholder/backdrops/backdrop_city_0.png": {
+   "status": "placeholder",
+   "note": "Bought far backdrop (city), RD Lite take 0, as a stand-in until he picks (2026-12-05)"
+  },
+  "assets/placeholder/backdrops/backdrop_mountains_0.png": {
+   "status": "placeholder",
+   "note": "Bought far backdrop (mountains), RD Lite take 0, as a stand-in until he picks (2026-12-05)"
+  },
+  "assets/placeholder/backdrops/backdrop_wasteland_0.png": {
+   "status": "placeholder",
+   "note": "Bought far backdrop (wasteland), RD Lite take 0, as a stand-in until he picks (2026-12-05)"
+  },
+  "assets/placeholder/backdrops/ground_strip_0.png": {
+   "status": "placeholder",
+   "note": "Bought ground strip, RD Lite take 0, as a stand-in until he picks (2026-12-05)"
+  },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",
    "note": "Enemy bomber from the side, engine frame 0 (the browser game's sprite)"
@@ -1084,6 +1100,18 @@
   "assets/ships/chimera_side_morph_guardian_battloid_4.png": {
    "status": "approved",
    "note": "The CHIMERA from the side, by Blender (the owner, 2026-12-05: \"Approve the whole package\")"
+  },
+  "data/art/backdrops/earth_city.json": {
+   "status": "placeholder",
+   "note": "Side-view backdrop from bought pictures (city); a stand-in until he picks"
+  },
+  "data/art/backdrops/earth_mountains.json": {
+   "status": "placeholder",
+   "note": "Side-view backdrop from bought pictures (mountains); a stand-in until he picks"
+  },
+  "data/art/backdrops/earth_wasteland.json": {
+   "status": "placeholder",
+   "note": "Side-view backdrop from bought pictures (wasteland); a stand-in until he picks"
   }
  }
 }

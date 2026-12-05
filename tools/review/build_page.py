@@ -5,7 +5,8 @@
 The description:
   { "title": "...", "intro": "...",
     "cards": [ { "id": "A1", "heading": "...", "text": "...",
-                 one of  "images": ["path.png", {"path": "...", "caption": "..."}]   shown at x1 and x4
+                 one of  "images": ["path.png", {"path": "...", "caption": "...", "scale": 2}]   shown at x1 and x4
+                                   (or at x1 and the "scale" given; "scale": 1 shows it once)
                          "audio":  ["path.ogg", {"path": "...", "caption": "..."}]
                          "table":  {"columns": ["...", "..."], "rows": [["...", "..."]]},
                  "choices": ["Approve", "Revise", "Leave out"] } ] }
@@ -69,14 +70,21 @@ def items(entries: list, base: Path) -> list[tuple[Path, str]]:
 
 
 def images_html(entries: list, base: Path) -> str:
+    """Each picture at x1 and enlarged. An entry may give "scale": how many times larger its second copy is (4
+    unless told); with 1 it is shown once, for a picture too wide to enlarge."""
     figs = []
-    for path, caption in items(entries, base):
+    for (path, caption), entry in zip(items(entries, base), entries):
+        scale = SCALE if isinstance(entry, str) else int(entry.get("scale", SCALE))
         uri, size = data_uri(path), png_size(path)
-        big = f' width="{size[0] * SCALE}" height="{size[1] * SCALE}"' if size else f' style="zoom: {SCALE}"'
         one = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        if scale <= 1:
+            figs.append(f'<figure><div class="px"><img src="{uri}" alt="{esc(caption)} at x1"{one}></div>'
+                        f"<figcaption>{esc(caption)} (x1)</figcaption></figure>")
+            continue
+        big = f' width="{size[0] * scale}" height="{size[1] * scale}"' if size else f' style="zoom: {scale}"'
         figs.append(f'<figure><div class="px"><img src="{uri}" alt="{esc(caption)} at x1"{one}>'
-                    f'<img src="{uri}" alt="{esc(caption)} at x{SCALE}"{big}></div>'
-                    f"<figcaption>{esc(caption)} (x1 and x{SCALE})</figcaption></figure>")
+                    f'<img src="{uri}" alt="{esc(caption)} at x{scale}"{big}></div>'
+                    f"<figcaption>{esc(caption)} (x1 and x{scale})</figcaption></figure>")
     return '<div class="takes">' + "\n".join(figs) + "</div>"
 
 
