@@ -56,19 +56,19 @@
 1040 form guardian
 1043 form battloid
 1080 state 87470069 128 76 4 1 1
-1109 kill heavy shotgun
-1110 form fighter
-1140 state 87470069 115 39 6 1 0
-1200 state 87470069 115 30 9 0 0
-1260 state 87470069 115 30 9 0 0
+1125 kill heavy shotgun
+1126 form fighter
+1140 state 87470069 120 84 2 2 0
+1200 state 87470069 120 29 10 1 0
+1260 state 87470069 120 29 10 0 0
 1300 spawn fighter 60 236
-1320 state 3385103793 67 30 9 0 1
+1320 state 3385103793 72 29 10 0 1
 1324 spawn fighter 106 236
-1331 kill fighter vulcan
-1342 kill fighter vulcan
+1333 kill fighter vulcan
+1344 kill fighter vulcan
 1348 spawn fighter 152 236
 1372 spawn fighter 198 236
-1380 state 321008529 137 30 9 0 2
-1405 kill fighter vulcan
-1439 kill fighter vulcan
-1439 stage_end cleared 1439 0 17 19 2600
+1380 state 321008529 137 29 10 0 2
+1404 kill fighter vulcan
+1438 kill fighter vulcan
+1438 stage_end cleared 1438 0 17 19 2600

@@ -1221,3 +1221,10 @@ His words are in `Playtest Notes.md` under that build. Done:
   scatter. **Shotgun:** four balls 9 across at 8 damage, fan of 24 and 8 degrees each side, in place of eight
   pellets of 3. Both pictures changed at his word, installed, and shown to him on the page "the vulcan's and the
   shotgun's new shots".
+
+## 2026-12-05: the vulcan's and the shotgun's shots, his answers
+
+"V: Smaller"; "S: Revise (see my note) | Shot size approved. Cut the range by 1/4."
+
+Done: the vulcan's shot is 4 pixels across (3 comes out as a square or a cross, so 4 is the smallest round one);
+the shotgun's balls live 15 ticks, was 20, which is about 98 pixels of reach, was 130. Its ball's size is approved.
