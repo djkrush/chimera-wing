@@ -1180,5 +1180,5 @@ together in the same playtest sandbox. I want to play through the entire thing f
 Done by putting METHYL PICKET back at the end of ORBIT PATROL (it was taken off earlier the same day at his word),
 not by a second copy of the stage: the stage list's BOSS switch still flies the patrol alone, and
 `Top-Down Boss.cmd` still starts at the boss. Shields are not given back before the boss (nothing is earned in
-flight); the bot reaches it with few left and beats it on 11 of 20 seeds. Stored recordings of the mission are on
+flight); the bot reaches it with few left and clears the whole mission on 8 of 20 seeds. Stored recordings of the mission are on
 seeds 1, 4 and 5, because the bot does not beat the boss on 2 or 3.
