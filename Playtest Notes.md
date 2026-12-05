@@ -17,6 +17,20 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 92C6EF3, 2026-12-05 01:12
 
+* The laser charge effect should be at the front of the gun. Also the laser shouldn't automatically charge. The player needs to hit the attack button and then it charges and then attacks.
+* When the bridge of the ship is hit there is no indication that it is taking damage other than the HUD health bar of the boss. It should make a sound and have an effect to let the player know they hit something. Verify the gun turrets also have an effect when they are hit. The effect should be something simple like a flash.
+
+(Given in chat, 2026-12-05.)
+
+Claude, 2026-12-05:
+- Laser: done. Nothing charges until you press fire. A press starts the charge; half a second later the beam
+  fires by itself, held or not. Holding fire gives a beam every half second. The glow is now at the front of the
+  gun in the Battloid's right hand.
+- Hits on the boss: done. A gun or the bridge that takes a hit flashes white for four ticks and plays the boss-hit
+  sound you chose on 2026-12-03, which was installed but had never been wired to anything. Before this a hit drew
+  only a small spark and the ordinary hit sound. Guns and bridge use the same code, tested for both.
+
+
 ### Build 0442071, 2026-12-05 01:04
 
 ### Build 16CDD4A, 2026-12-05 00:44

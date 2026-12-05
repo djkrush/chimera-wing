@@ -238,6 +238,16 @@ func test_the_pause_panel_has_a_music_and_a_sound_volume_and_they_step_inside_th
 func test_an_engine_flame_stands_on_its_nozzle_and_flickers_by_the_tick() -> void:
 	assert_eq([StageView.engine_frame(0, 3, 4), StageView.engine_frame(2, 3, 4), StageView.engine_frame(3, 3, 4), StageView.engine_frame(12, 3, 4)], [0, 0, 1, 0])
 	assert_eq(StageView.engine_corner(Vector2(60, 10), Vector2(9, 19)), Vector2(56, -8), "its foot row is the mouth's row; it reaches astern past the picture's edge")
-	var engines: Dictionary = AssetMap.boss(AssetMap.read(), "methyl_picket").get("engines", {})
-	assert_eq((engines.get("frames", []) as Array).size(), 4)
-	assert_eq((engines.get("at", []) as Array).size(), 4, "the slab's four nozzles")
+	var engines: Array = AssetMap.boss(AssetMap.read(), "methyl_picket").get("engines", [])
+	var nozzles: int = 0
+	for group: Dictionary in engines:
+		assert_eq((group["frames"] as Array).size(), 4)
+		nozzles += (group["at"] as Array).size()
+	assert_eq(nozzles, 4, "the slab's four nozzles, in two sizes")
+
+
+func test_a_boss_part_flashes_for_four_ticks_after_a_hit() -> void:
+	assert_true(StageView.part_flashes(10, 10))
+	assert_true(StageView.part_flashes(13, 10))
+	assert_false(StageView.part_flashes(14, 10))
+	assert_false(StageView.part_flashes(3, -1), "never hit")

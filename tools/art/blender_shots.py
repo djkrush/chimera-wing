@@ -29,13 +29,17 @@ GUNS = ("twin", "vulcan", "spread", "helix", "laser", "shotgun")
 # A capital ship's engines (the owner, 2026-12-05: "Add blender effects to the intake and exhaust / engines"): a
 # flame that flickers at a nozzle and a glow that breathes in an intake. Same table as SHOTS; made here, shown on a
 # hull in engines_<hull>.gif. He approved them 2026-12-05; `--install` copies them to assets/effects/engine_*.
-ENGINES = {"exhaust": (9, 19, 4, 3), "intake": (9, 9, 4, 6)}
+ENGINES = {"exhaust": (9, 19, 4, 3), "intake": (9, 9, 4, 6), "exhaust_mid": (15, 33, 4, 3), "exhaust_big": (23, 49, 4, 3)}
+# The larger flames are the first one grown by this much, to fill a wide nozzle (the owner, 2026-12-05: the slab's
+# flames "don't even cover the entire output area").
+ENGINES_PENDING = ("exhaust_mid", "exhaust_big")
+FLAME_SCALE = {"exhaust": 1.0, "exhaust_mid": 15.0 / 9.0, "exhaust_big": 23.0 / 9.0}
 EVERYTHING = {**SHOTS, **ENGINES}
 # Where a bought hull's engines are, in its picture's pixels: the mouth of each nozzle (the flame stands on it,
 # pointing up the picture, astern) and the middle of each intake.
 ENGINE_AT = {
     "pro_wedge2": {"exhaust": [(38, 34), (50, 32), (63, 26), (97, 26), (109, 32), (121, 34)], "intake": [(37, 99), (122, 99)]},
-    "pro_slab3": {"exhaust": [(38, 28), (60, 10), (100, 10), (121, 28)], "intake": []},
+    "pro_slab3": {"exhaust_mid": [(38, 28), (121, 28)], "exhaust_big": [(60, 10), (100, 10)]},
 }
 
 try:
@@ -73,11 +77,13 @@ def shapes(name: str, frame: int) -> list[tuple]:
         return [("ball", 0, 0, 3.3, 3.3, "#a01030"), ("ball", 0, 0, 2.4 + 0.3 * f, 2.4 + 0.3 * f, "#f73a52"), ("ball", 0, 0, 1.2, 1.2, "#ffefef")]
     if name == "enemy_straight":
         return [("ball", 0, 0, 2.3, 4.3, "#1040a0"), ("ball", 0, 0, 1.6 + 0.2 * f, 3.4, "#4294ff"), ("ball", 0, 0.8, 0.8, 2.0, "#ffffff")]
-    if name == "exhaust":
+    if name in FLAME_SCALE:
         # a flame standing on the foot of its picture, flickering in length
+        k = FLAME_SCALE[name]
         reach = [8.5, 7.5, 9.0, 7.0][frame % 4]
-        return [("ball", 0, -9.0 + reach, 3.6, reach, "#7038c8"), ("ball", 0, -9.0 + reach * 0.7, 2.4, reach * 0.7, "#c090f8"),
-                ("ball", 0, -8.5 + reach * 0.4, 1.2, reach * 0.4, "#fff0c0")]
+        return [("ball", 0, k * (-9.0 + reach), k * 3.6, k * reach, "#7038c8"),
+                ("ball", 0, k * (-9.0 + reach * 0.7), k * 2.4, k * reach * 0.7, "#c090f8"),
+                ("ball", 0, k * (-8.5 + reach * 0.4), k * 1.2, k * reach * 0.4, "#fff0c0")]
     if name == "intake":
         size = [0.0, 0.6, 1.0, 0.6][frame % 4]
         return [("ball", 0, 0, 3.8, 3.8, "#c04010"), ("ball", 0, 0, 2.2 + size, 2.2 + size, "#f89020"),
@@ -102,8 +108,10 @@ def installed(name: str) -> list[str]:
 
 
 def engine_files(name: str) -> list[str]:
-    """Where an engine effect's frames live in the game, from the repository root."""
-    return [f"assets/effects/engine_{name}_{frame}.png" for frame in range(ENGINES[name][2])]
+    """Where an engine effect's frames live in the game, from the repository root: approved ones in assets/effects/,
+    one the owner has not yet approved (ENGINES_PENDING) among the placeholders."""
+    folder = "assets/placeholder/effects" if name in ENGINES_PENDING else "assets/effects"
+    return [f"{folder}/engine_{name}_{frame}.png" for frame in range(ENGINES[name][2])]
 
 
 def names(name: str) -> list[str]:
@@ -284,12 +292,12 @@ def main(argv: list[str] | None = None) -> int:
         picture = Image.open(source).convert("RGBA")
         frames = []
         for tick in range(0, 24, step):
-            back = Image.new("RGBA", (picture.width + 16, 150), BACK)
-            back.alpha_composite(picture.crop((0, 0, picture.width, 134)), (8, 16))
+            back = Image.new("RGBA", (picture.width + 16, 176), BACK)
+            back.alpha_composite(picture.crop((0, 0, picture.width, 134)), (8, 42))
             for kind, spots in places.items():
                 frame = pictures[kind][(tick // ENGINES[kind][3]) % ENGINES[kind][2]]
                 for x, y in spots:
-                    paste(back, frame, 8 + x + 0.5, 16 + y - (frame.height // 2 - 1 if kind == "exhaust" else 0) + 0.5)
+                    paste(back, frame, 8 + x + 0.5, 42 + y - (frame.height // 2 - 1 if kind in FLAME_SCALE else 0) + 0.5)
             frames.append(back)
         save(a.out / f"engines_{hull}.gif", frames, step * 1000 // 60)
     if a.install:
@@ -299,6 +307,7 @@ def main(argv: list[str] | None = None) -> int:
                 shutil.copyfile(a.out / f"{n}.png", root / to)
         for name in ENGINES:
             for n, to in zip(names(name), engine_files(name)):
+                (root / to).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(a.out / f"{n}.png", root / to)
     print(f"{len(every)} frames and {len(GUNS) + 2} moving pictures in {a.out}")
     return 0

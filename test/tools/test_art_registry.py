@@ -51,6 +51,7 @@ FIXTURE_ASSETS = [
     "assets/audio/sfx/bomb.wav",
     "assets/audio/sfx/boom.wav",
     "assets/audio/sfx/bossEnd.wav",
+    "assets/audio/sfx/bossHit.wav",
     "assets/audio/sfx/denied.wav",
     "assets/audio/sfx/die.wav",
     "assets/audio/sfx/explode.wav",

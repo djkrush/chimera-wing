@@ -38,6 +38,8 @@ var program: Dictionary = {}
 var offset: int = 0
 var waits_on: Array[String] = []
 var protected: bool = false
+## The tick it last took a hit it survived (-1: never), for the drawing's flash and the sound.
+var hurt_at: int = -1
 
 
 ## Takes damage; true when that destroyed it.

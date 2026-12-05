@@ -1089,3 +1089,29 @@ What was done:
   in the hull picture's pixels); the view only, no play rule.
 - **The wedge:** Claude's reading of "the slab on top of a wedge bottom" is that the RD Pro stern half does not
   look like a wedge's stern; no part of the slab is in the file. Said so on the page, with a choice.
+
+## 2026-12-05: bigger flames; two ships from the wedge
+
+His answers on the page "the slab without the band, with its engines":
+- The slab: "Revise (see my note) | The rear engine thrust effects needs to be much bigger. These effects don't even
+  cover the entire output area of the engine exhaust pipes or output areas at the rear of the boss."
+- The wedge: "Revise (see my note) | Cerate another front for the back and another back for the front".
+
+What was done:
+- **Flames in three sizes** (`blender_shots.ENGINES`): the approved one (9 wide, the wedge's small nozzles), a mid
+  one (15) and a big one (23), the same flame grown. The slab's outer nozzles carry the mid, its two big nozzles
+  the big; the asset map's boss `engines` is now a list of groups, one a size. The two new sizes are placeholders
+  (`assets/placeholder/effects/`) until he approves them.
+- **Two ships from the wedge's halves:** Claude's reading is a new bow for the RD Pro stern half and a new stern
+  for the RD Pro bow half. Requests written, not sent: `tools/art/requests/boss_hull_pro_block_bow.json` and
+  `boss_hull_pro_dagger_stern.json`, $0.18 each. Claude started to buy them on the strength of the $0.18 price
+  on the last page and was stopped: the total of $0.36 had not been put to him. It waits for his yes on the page.
+
+## 2026-12-05: two notes in chat on build 92C6EF3
+
+His words are in `Playtest Notes.md` under that build: the charge effect belongs at the front of the gun and the
+laser must not charge by itself ("The player needs to hit the attack button and then it charges and then
+attacks"); a hit on the bridge or a gun turret must flash and sound.
+
+Done: tech-design F46 (a press starts the charge, the beam follows by itself) and F47 (a part hit flashes white
+four ticks and plays `bossHit`, chosen 2026-12-03 and never wired until now). The glow moved to the gun's front.

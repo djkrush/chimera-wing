@@ -39,12 +39,13 @@ class Shots(unittest.TestCase):
             self.assertEqual(len(blender_shots.names(name)), frames)
         for hull, places in blender_shots.ENGINE_AT.items():
             self.assertIn(hull, boss_install.JOINED)
-            self.assertEqual(set(places), set(blender_shots.ENGINES))
+            self.assertTrue(set(places) <= set(blender_shots.ENGINES))
         self.assertEqual(blender_shots.engine_files("intake")[0], "assets/effects/engine_intake_0.png")
         table = json.loads((ROOT / "data/art/asset_map.json").read_text(encoding="utf-8"))["boss"]["methyl_picket"]["engines"]
-        self.assertEqual(table["frames"], blender_shots.engine_files("exhaust"))
-        self.assertEqual([tuple(at) for at in table["at"]], blender_shots.ENGINE_AT["pro_slab3"]["exhaust"], "the slab's nozzles")
-        self.assertEqual(table["ticks"], blender_shots.ENGINES["exhaust"][3])
+        self.assertEqual([g["frames"] for g in table], [blender_shots.engine_files(k) for k in blender_shots.ENGINE_AT["pro_slab3"]])
+        self.assertEqual([[tuple(at) for at in g["at"]] for g in table], list(blender_shots.ENGINE_AT["pro_slab3"].values()), "the slab's nozzles")
+        self.assertEqual({g["ticks"] for g in table}, {3})
+        self.assertGreater(blender_shots.ENGINES["exhaust_big"][0], 20, "as wide as the slab's big nozzles")
         flame = blender_shots.shapes("exhaust", 0)[0]
         self.assertGreaterEqual(flame[2] - flame[4], -9.5, "the flame stands on the foot of its picture")
 

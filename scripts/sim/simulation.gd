@@ -290,17 +290,22 @@ func _fly_ship(now: int) -> void:
 	ship.x = at[0]
 	ship.y = at[1]
 	ship.moved_across = SimInput.across(now)
-	# A gun with `charge` charges by itself, waits full, and fires when fire is held: a tap releases a charged
-	# shot, and holding fire releases one every `charge` ticks. Other guns fire as soon as their wait is over.
+	# A gun with `charge`: fire starts it charging, and it then charges by itself and fires when full, held or not;
+	# with fire held it starts again at once, so it fires every `charge` ticks. Other guns fire as soon as their
+	# wait is over.
 	ship.charge_full = _charge_ticks()
 	if ship.charge_full == 0:
 		ship.charge = 0
-	elif ship.charge < ship.charge_full:
-		ship.charge += 1
-	if SimInput.held(now, SimInput.FIRE) and ship.wait == 0 and ship.charge >= ship.charge_full:
+		if SimInput.held(now, SimInput.FIRE) and ship.wait == 0:
+			_fire_gun()
+		return
+	if ship.charge > 0:
+		ship.charge = mini(ship.charge + 1, ship.charge_full)
+	elif SimInput.held(now, SimInput.FIRE):
+		ship.charge = 1
+	if ship.charge >= ship.charge_full and ship.wait == 0:
 		_fire_gun()
-		if ship.fired:
-			ship.charge = 0
+		ship.charge = 0
 
 
 ## The ticks the gun in hand must charge before it fires; 0 for a gun that does not charge.
@@ -452,6 +457,7 @@ func _hurt(target: SimTarget, amount: int, by: String, x: float, y: float) -> vo
 		return
 	if not target.take(amount):
 		struck.append([x, y])
+		target.hurt_at = tick
 		return
 	score += target.points
 	if target.part == "":

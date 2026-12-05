@@ -55,9 +55,13 @@ const FAR_TINT: Color = Color(0.45, 0.5, 0.7)
 const PART_SHUT: Color = Color(0.55, 0.55, 0.7)
 ## A charging gun's glow: where it sits from the ship's middle (the right-hand gun, ahead), its two colors, and
 ## the most it grows to.
-const CHARGE_AT: Vector2 = Vector2(7, -9)
+const CHARGE_AT: Vector2 = Vector2(11, -6)
 const CHARGE: Array[Color] = [Color8(255, 132, 49), Color8(248, 224, 96)]
 const CHARGE_MOST: int = 3
+## A boss's part that took a hit is drawn washed to white for this many ticks (the owner, 2026-12-05: "something
+## simple like a flash").
+const PART_HIT: Color = Color(4.0, 4.0, 4.0)
+const PART_HIT_TICKS: int = 4
 const PICKUP: Color = Color8(66, 230, 189)
 const WRECK: Color = Color8(33, 24, 33)
 const FIRE: Array[Color] = [Color8(255, 214, 66), Color8(247, 115, 33)]
@@ -104,11 +108,10 @@ var _moving: Dictionary = {}
 ## The boss's hull and its parts' pictures by look ({"whole", "wreck"}); none for a boss drawn as plain blocks.
 var _boss_hull: Texture2D = null
 var _boss_parts: Dictionary = {}
-## A flown hull's engine flames: the frames, the ticks a frame is held, and each nozzle's mouth in the hull
-## picture's pixels (the asset map's boss `engines`). A flame stands on its nozzle and points astern, up the picture.
-var _engine_frames: Array[Texture2D] = []
-var _engine_ticks: int = 1
-var _engine_at: Array[Vector2] = []
+## A flown hull's engine flames, a group for each size of nozzle: { "frames": the pictures, "ticks": the ticks a
+## frame is held, "at": each nozzle's mouth in the hull picture's pixels } (the asset map's boss `engines`). A flame
+## stands on its nozzle and points astern, up the picture.
+var _engines: Array[Dictionary] = []
 var _safe_ticks: int = 1
 ## How far the stars have run, in ticks of flying up the field; and each form's frames of coming about.
 var _scroll: float = 0.0
@@ -143,12 +146,15 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 					_enemy_bank[kind] = {"left": _texture(bank.get("left", "")), "right": _texture(bank.get("right", ""))}
 	var boss_art: Dictionary = AssetMap.boss(map, sim.boss_id)
 	_boss_hull = _texture(boss_art.get("hull", ""))
-	var engines: Dictionary = boss_art.get("engines", {})
-	for path: String in (engines.get("frames", []) as Array):
-		_engine_frames.append(_texture(path))
-	_engine_ticks = maxi(1, int(engines.get("ticks", 1)))
-	for at: Array in (engines.get("at", []) as Array):
-		_engine_at.append(Vector2(float(at[0]), float(at[1])))
+	for group: Dictionary in (boss_art.get("engines", []) as Array):
+		var frames: Array[Texture2D] = []
+		for path: String in (group.get("frames", []) as Array):
+			frames.append(_texture(path))
+		var mouths: Array[Vector2] = []
+		for at: Array in (group.get("at", []) as Array):
+			mouths.append(Vector2(float(at[0]), float(at[1])))
+		if not frames.is_empty():
+			_engines.append({"frames": frames, "ticks": maxi(1, int(group.get("ticks", 1))), "at": mouths})
 	for look: String in (boss_art.get("parts", {}) as Dictionary):
 		_boss_parts[look] = {"whole": _texture(boss_art["parts"][look]["whole"]), "wreck": _texture(boss_art["parts"][look]["wreck"])}
 	var effect: Dictionary = map.get("effect", {})
@@ -208,6 +214,11 @@ static func sighting_x(since: int, ticks: int) -> int:
 static func flip_frame(left: int, whole: int, frames: int, facing: int) -> int:
 	var at: int = clampi((whole - left) * frames / maxi(1, whole), 0, frames - 1)
 	return at if facing > 0 else frames - 1 - at
+
+
+## Whether a boss's part hit on `hurt_at` still shows its flash on `tick`.
+static func part_flashes(tick: int, hurt_at: int) -> bool:
+	return hurt_at >= 0 and tick - hurt_at < PART_HIT_TICKS
 
 
 ## Which frame of an engine's flame shows on `tick`, each held `ticks`.
@@ -382,9 +393,10 @@ func _draw() -> void:
 		# A hull flown over: its picture under the ship, running down the field and, on every second pass, back up it.
 		var corner: Vector2 = project(sim.boss.x, sim.boss.y) - Vector2(Vector2i(_boss_hull.get_size() / 2.0))
 		draw_texture(_boss_hull, corner)
-		if not _engine_frames.is_empty():
-			var flame: Texture2D = _engine_frames[engine_frame(sim.tick, _engine_ticks, _engine_frames.size())]
-			for mouth: Vector2 in _engine_at:
+		for group: Dictionary in _engines:
+			var frames: Array[Texture2D] = group["frames"]
+			var flame: Texture2D = frames[engine_frame(sim.tick, int(group["ticks"]), frames.size())]
+			for mouth: Vector2 in (group["at"] as Array[Vector2]):
 				draw_texture(flame, corner + engine_corner(mouth, flame.get_size()))
 		for part: SimTarget in sim.boss.parts:
 			var look: Dictionary = _boss_parts.get(part.part.get_slice("_", 0), {})
@@ -394,7 +406,8 @@ func _draw() -> void:
 			if part.alive:
 				var picture: Texture2D = look["whole"] as Texture2D
 				var shut: bool = part.protected and at.y > 0.0 and at.y < SCREEN.y
-				draw_texture(picture, at - Vector2(Vector2i(picture.get_size() / 2.0)), PART_SHUT if shut else Color.WHITE)
+				var tint: Color = PART_HIT if part_flashes(sim.tick, part.hurt_at) else (PART_SHUT if shut else Color.WHITE)
+				draw_texture(picture, at - Vector2(Vector2i(picture.get_size() / 2.0)), tint)
 				continue
 			# A destroyed part stays on the hull as a burning wreck.
 			_sprite(look["wreck"] as Texture2D, at, false)

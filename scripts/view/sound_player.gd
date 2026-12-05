@@ -50,7 +50,8 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 		# A gun starts to charge.
 		play("event:charge")
 	if not sim.struck.is_empty():
-		play("event:struck")
+		# A hit on a boss's part has the heavier sound he chose for it.
+		play("event:boss_struck" if _part_struck(sim) and _streams.has("event:boss_struck") else "event:struck")
 	if sim.ship.special_denied:
 		play("event:denied")
 	for line: String in new_lines:
@@ -65,3 +66,13 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 			play("event:boss_end" if _streams.has("event:boss_end") else "event:kill")
 		elif parts[1] == "stage_end" and parts[2] == "failed":
 			play("event:failed")
+
+
+## Whether a part of the boss took a hit it survived on this tick.
+static func _part_struck(sim: Simulation) -> bool:
+	if sim.boss == null:
+		return false
+	for part: SimTarget in sim.boss.parts:
+		if part.alive and part.hurt_at == sim.tick:
+			return true
+	return false

@@ -110,15 +110,20 @@ func _charging() -> Simulation:
 	return Simulation.new(d, SimRng.new(1))
 
 
-func test_a_charging_gun_charges_by_itself_and_waits_full() -> void:
+func test_a_charging_gun_does_nothing_until_fire_then_charges_by_itself_and_fires() -> void:
 	var s: Simulation = _charging()
-	SimFixture.steps(s, 5)
-	assert_eq([s.ship.charge, s.ship.charge_full], [5, 10], "no button held")
-	SimFixture.steps(s, 20)
-	assert_eq(s.ship.charge, 10, "full, and it waits")
+	SimFixture.steps(s, 25)
+	assert_eq([s.ship.charge, s.ship.charge_full], [0, 10], "it does not charge on its own (the owner, 2026-12-05)")
 	s.step(SimInput.FIRE)
-	assert_true(s.ship.fired, "a tap releases the charged shot at once")
+	assert_eq(s.ship.charge, 1, "a press starts the charge")
+	assert_false(s.ship.fired)
+	SimFixture.steps(s, 8)
+	assert_eq([s.ship.charge, s.player_bullets.size()], [9, 0], "button let go: it goes on charging")
+	s.step(0)
+	assert_true(s.ship.fired, "and fires when full")
 	assert_eq(s.ship.charge, 0)
+	SimFixture.steps(s, 5)
+	assert_eq(s.ship.charge, 0, "and waits for the next press")
 
 
 func test_fire_held_releases_a_charged_shot_every_charge_ticks() -> void:

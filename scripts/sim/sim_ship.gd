@@ -20,7 +20,7 @@ var wait: int = 0
 ## For the drawing and the sound: which way it moved across this tick (-1, 0, 1) and whether it fired.
 var moved_across: int = 0
 var fired: bool = false
-## A gun that charges: the ticks it has charged (it charges by itself, and waits full until fire), and the ticks it needs.
+## A gun that charges: the ticks it has charged since fire started it (0: not charging), and the ticks it needs.
 var charge: int = 0
 var charge_full: int = 0
 var alive: bool = true

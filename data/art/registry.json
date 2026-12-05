@@ -445,6 +445,38 @@
    "status": "placeholder",
    "note": "METHYL PICKET's hull: the owner's Slab 3 redrawn by RD Pro in two halves and joined as they came, with its cut-off painted engine wake cleared (tools/art/hull_halves.py, tools/art/boss_install.py --take pro_slab3); he chose the slab 2026-12-05"
   },
+  "assets/placeholder/effects/engine_exhaust_big_0.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the large size, frame 1 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
+  "assets/placeholder/effects/engine_exhaust_big_1.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the large size, frame 2 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
+  "assets/placeholder/effects/engine_exhaust_big_2.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the large size, frame 3 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
+  "assets/placeholder/effects/engine_exhaust_big_3.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the large size, frame 4 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
+  "assets/placeholder/effects/engine_exhaust_mid_0.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the mid size, frame 1 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
+  "assets/placeholder/effects/engine_exhaust_mid_1.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the mid size, frame 2 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
+  "assets/placeholder/effects/engine_exhaust_mid_2.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the mid size, frame 3 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
+  "assets/placeholder/effects/engine_exhaust_mid_3.png": {
+   "status": "placeholder",
+   "note": "A capital ship's engine flame, the mid size, frame 4 of 4: the approved flame grown to fill the slab's nozzles at the owner's note (Blender, tools/art/blender_shots.py; with him on a page 2026-12-05)"
+  },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",
    "note": "Enemy bomber from the side, engine frame 0 (the browser game's sprite)"

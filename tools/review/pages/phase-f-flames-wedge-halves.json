@@ -1,0 +1,47 @@
+{
+ "title": "Chimera Wing: bigger engine flames, and two ships from the wedge",
+ "intro": "Nothing was bought this round. Balance: $8.46. The second card needs your yes to a cost before I buy.",
+ "cards": [
+  {
+   "id": "S",
+   "heading": "The slab's engines, much bigger",
+   "text": "The flame you approved, grown in Blender to two larger sizes: 23 pixels wide on the two big nozzles and 15 wide on the two outer ones, so each covers its nozzle's whole mouth. They are in the new build as stand-ins.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/engines_pro_slab3.gif",
+     "caption": "The stern"
+    },
+    {
+     "path": "../../../tools/out/shots/boss_slab_engines.gif",
+     "caption": "In the game: the stern, the flip, the pass back"
+    }
+   ],
+   "choices": [
+    "Approve the flames and the slab as the boss's hull",
+    "Approve the slab; the flames bigger still",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "W",
+   "heading": "Two ships from the wedge's halves",
+   "text": "I read your note as: the blocky stern gets a new front drawn to match it, and the wedge front gets a new back drawn to match it, making two ships for the vault. Each new half is one RD Pro picture, $0.18, drawn with the half it must match as its reference. RD Pro does not promise the widths will meet exactly at the join; I will show you whatever comes back as it is, with nothing drawn over it.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/boss_hull/boss_hull_pro_wedge2_stern_0.png",
+     "caption": "The blocky stern: gets a new front"
+    },
+    {
+     "path": "../../../tools/art/bought/boss_hull/boss_hull_pro_wedge2_bow_0.png",
+     "caption": "The wedge front: gets a new back"
+    }
+   ],
+   "choices": [
+    "Yes: buy both halves ($0.36, leaves $8.10)",
+    "Only a new front for the blocky stern ($0.18, leaves $8.28)",
+    "Only a new back for the wedge front ($0.18, leaves $8.28)",
+    "Not now"
+   ]
+  }
+ ]
+}
