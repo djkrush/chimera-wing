@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 087AD30, 2026-12-05 09:38
+
 ### Build 4D8B900, 2026-12-05 09:14
 
 * There was only one red enemy wave that allowed me to get a shield upgrade. There should be two. One in the middle and one before the boss.
