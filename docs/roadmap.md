@@ -113,7 +113,7 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O11 | He chose the slab; it is in the build with a band over its join and the guns moved onto it. His approval of that, and of the Blender engine flames (and whether the slab gets them in the game) | The page "the slab as the boss, and the engines" (https://claude.ai/artifact/Y8RYVU64aQhLX1sbByPdJr) | Before Phase F's sign-off |
+| O11 | The slab is in the build without the band, with the approved engine flames. His approval of it as the boss's hull; what to do with the wedge's stern | The page "the slab without the band, with its engines" (https://claude.ai/artifact/Y8RYVU64aQhLX1sbByPdJr) | Before Phase F's sign-off |
 | O13 | When ORBIT PATROL gets its boss back and is lengthened to 4 to 5 minutes (he took the boss off it for now, 2026-12-05) | Chat | When the boss's hull is approved |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |

@@ -28,14 +28,14 @@ PENDING = ()
 GUNS = ("twin", "vulcan", "spread", "helix", "laser", "shotgun")
 # A capital ship's engines (the owner, 2026-12-05: "Add blender effects to the intake and exhaust / engines"): a
 # flame that flickers at a nozzle and a glow that breathes in an intake. Same table as SHOTS; made here, shown on a
-# hull in engines_<hull>.gif, and installed nowhere until he approves them.
+# hull in engines_<hull>.gif. He approved them 2026-12-05; `--install` copies them to assets/effects/engine_*.
 ENGINES = {"exhaust": (9, 19, 4, 3), "intake": (9, 9, 4, 6)}
 EVERYTHING = {**SHOTS, **ENGINES}
 # Where a bought hull's engines are, in its picture's pixels: the mouth of each nozzle (the flame stands on it,
 # pointing up the picture, astern) and the middle of each intake.
 ENGINE_AT = {
     "pro_wedge2": {"exhaust": [(38, 34), (50, 32), (63, 26), (97, 26), (109, 32), (121, 34)], "intake": [(37, 99), (122, 99)]},
-    "pro_slab3": {"exhaust": [(38, 30), (60, 12), (100, 12), (121, 30)], "intake": []},
+    "pro_slab3": {"exhaust": [(38, 28), (60, 10), (100, 10), (121, 28)], "intake": []},
 }
 
 try:
@@ -99,6 +99,11 @@ def installed(name: str) -> list[str]:
     owner has not yet approved (PENDING) among the placeholders."""
     folder = "assets/placeholder/effects" if name in PENDING else "assets/effects"
     return [f"{folder}/{n}.png" for n in names(name)]
+
+
+def engine_files(name: str) -> list[str]:
+    """Where an engine effect's frames live in the game, from the repository root."""
+    return [f"assets/effects/engine_{name}_{frame}.png" for frame in range(ENGINES[name][2])]
 
 
 def names(name: str) -> list[str]:
@@ -291,6 +296,9 @@ def main(argv: list[str] | None = None) -> int:
         for name in SHOTS:
             for n, to in zip(names(name), installed(name)):
                 (root / to).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(a.out / f"{n}.png", root / to)
+        for name in ENGINES:
+            for n, to in zip(names(name), engine_files(name)):
                 shutil.copyfile(a.out / f"{n}.png", root / to)
     print(f"{len(every)} frames and {len(GUNS) + 2} moving pictures in {a.out}")
     return 0

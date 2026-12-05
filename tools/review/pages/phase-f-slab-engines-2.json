@@ -1,0 +1,47 @@
+{
+ "title": "Chimera Wing: the slab without the band, with its engines",
+ "intro": "Nothing was bought. Balance: $8.46. The band of plating is gone from both hulls; each is the two RD Pro halves joined exactly as they came. The engine flames you approved are installed and are on the slab in the new build.",
+ "cards": [
+  {
+   "id": "S",
+   "heading": "The slab: METHYL PICKET",
+   "text": "The seam is as it was. The cut-off wake: RD Pro had painted dull flames behind the engines that ran into the top edge of the picture. I cleared those painted flames and the Blender flames now stand on the four nozzles, whole, reaching past the hull's end. Your guns and bridge sit where they did on the last page.",
+   "images": [
+    {
+     "path": "../../../assets/placeholder/boss/hull.png",
+     "caption": "The hull (the game draws the flames)"
+    },
+    {
+     "path": "../../../tools/out/shots/boss_slab_engines.gif",
+     "caption": "In the game: the stern, the flip, the pass back"
+    }
+   ],
+   "choices": [
+    "Approve the slab as the boss's hull",
+    "The flames are too thin for the big nozzles: make them larger",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "W",
+   "heading": "The wedge, for the vault",
+   "text": "The RD Pro wedge as it came, no plating, with its engines. About 'the slab on top of a wedge bottom': the blocky stern with the engine pods is what RD Pro drew for the wedge's stern half; no part of the slab is in this picture. If that stern is not what you want on a wedge, the prototype Wedge 2 is still in the vault and the stern half can be bought again ($0.18).",
+   "images": [
+    {
+     "path": "../../../tools/out/art/boss/pro_wedge2/hull.png",
+     "caption": "The hull"
+    },
+    {
+     "path": "../../../tools/out/art/shots/engines_pro_wedge2.gif",
+     "caption": "Its engines"
+    }
+   ],
+   "choices": [
+    "Keep it in the vault as it is",
+    "Buy the stern half again so it looks like a wedge's stern ($0.18, leaves $8.28)",
+    "Keep only the prototype Wedge 2",
+    "Revise (see my note)"
+   ]
+  }
+ ]
+}

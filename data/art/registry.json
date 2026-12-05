@@ -137,6 +137,38 @@
    "status": "approved",
    "note": "The boss's gun, destroyed (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
   },
+  "assets/effects/engine_exhaust_0.png": {
+   "status": "approved",
+   "note": "A capital ship's engine flame, frame 1 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
+  "assets/effects/engine_exhaust_1.png": {
+   "status": "approved",
+   "note": "A capital ship's engine flame, frame 2 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
+  "assets/effects/engine_exhaust_2.png": {
+   "status": "approved",
+   "note": "A capital ship's engine flame, frame 3 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
+  "assets/effects/engine_exhaust_3.png": {
+   "status": "approved",
+   "note": "A capital ship's engine flame, frame 4 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
+  "assets/effects/engine_intake_0.png": {
+   "status": "approved",
+   "note": "A capital ship's intake glow, frame 1 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
+  "assets/effects/engine_intake_1.png": {
+   "status": "approved",
+   "note": "A capital ship's intake glow, frame 2 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
+  "assets/effects/engine_intake_2.png": {
+   "status": "approved",
+   "note": "A capital ship's intake glow, frame 3 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
+  "assets/effects/engine_intake_3.png": {
+   "status": "approved",
+   "note": "A capital ship's intake glow, frame 4 of 4 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
+  },
   "assets/effects/explosion_large_00.png": {
    "status": "approved",
    "note": "Explosion, large, frame 1 of 9 (Blender, tools/art/blender_explosion.py; take C, the owner 2026-12-04)"
@@ -411,7 +443,7 @@
   },
   "assets/placeholder/boss/hull.png": {
    "status": "placeholder",
-   "note": "METHYL PICKET's hull: the owner's Slab 3 redrawn by RD Pro in two halves, joined under a band of plating (tools/art/hull_halves.py, tools/art/boss_install.py --take pro_slab3); he chose the slab 2026-12-05, the band is with him on a page"
+   "note": "METHYL PICKET's hull: the owner's Slab 3 redrawn by RD Pro in two halves and joined as they came, with its cut-off painted engine wake cleared (tools/art/hull_halves.py, tools/art/boss_install.py --take pro_slab3); he chose the slab 2026-12-05"
   },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",

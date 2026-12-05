@@ -35,21 +35,10 @@ class Halves(unittest.TestCase):
         self.assertEqual([whole.getpixel((0, 239)), whole.getpixel((0, 240))], [(255, 0, 0, 255), (0, 0, 255, 255)])
         self.assertEqual(len(set(whole.getdata())), 2, "no mixed colors")
 
-    def test_a_band_covers_the_join_in_the_hulls_own_colors_and_reaches_past_its_sides(self) -> None:
-        stern = Image.new("RGBA", (40, 256), (0, 0, 0, 0))
-        bow = Image.new("RGBA", (40, 256), (0, 0, 0, 0))
-        for y in range(256):
-            for x in range(10, 30):
-                stern.putpixel((x, y), (90, 100, 120, 255) if x % 3 else (20, 20, 30, 255))
-            for x in range(14, 26):
-                bow.putpixel((x, y), (140, 150, 170, 255) if y % 2 else (60, 70, 90, 255))
-        whole = hull_halves.join(stern, bow)
-        banded = hull_halves.band(whole, 240)
-        self.assertEqual(banded.getpixel((7, 240))[3], 255, "three wider than the wider half")
-        self.assertEqual(banded.getpixel((6, 240))[3], 0)
-        self.assertEqual(banded.getpixel((20, 232)), whole.getpixel((20, 232)), "nothing above the band changes")
-        self.assertTrue(set(banded.getdata()) <= set(whole.getdata()), "no new colors")
-        self.assertEqual(banded.getpixel((7, 233)), (20, 20, 30, 255), "outlined in the hull's darkest")
+    def test_a_box_is_emptied_and_nothing_else(self) -> None:
+        hull = Image.new("RGBA", (10, 10), (5, 5, 5, 255))
+        out = hull_halves.cleared(hull, [(2, 0, 4, 3)])
+        self.assertEqual([out.getpixel((2, 0))[3], out.getpixel((4, 3))[3], out.getpixel((5, 3))[3], out.getpixel((2, 4))[3]], [0, 0, 255, 255])
 
     def test_clean_removes_specks_and_keeps_the_hull(self) -> None:
         hull = Image.new("RGBA", (30, 30), (0, 0, 0, 0))

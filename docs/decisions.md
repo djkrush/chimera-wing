@@ -1068,3 +1068,24 @@ plating (I draw that, free)"; the boss's hull: "The slab".
   placed by `ENGINE_AT`; shown moving on both hulls; installed nowhere yet. Claude read his note as the wedge's
   engines; whether the slab gets them in the game is asked on the page. Drawing them in the game needs a list of
   engine places in the boss's data and the view to draw it: not built until he says yes.
+
+## 2026-12-05: the band comes off; engines approved
+
+His answers on the page "the slab as the boss, and the engines":
+- The slab: "Revise (see my note) | The wake on the rear engines are cut-off. Remove the drawn plating. Restore the
+  original image at the seam. It looked fine originally and I should have said to keep it."
+- The engines: "Approve for the wedge, and put them on the slab in the game too".
+- The wedge: "Revise (see my note) | This is all wrong. It is mixing two hulls into one. Bring back the original
+  art before the band of plating over the join. This has the slab on top of a wedge bottom. Don't add plating on
+  the wedge. It looked fine originally".
+
+What was done:
+- **No band on any hull.** The band is removed from `tools/art/hull_halves.py`; both hulls are their two halves
+  joined as they came. A lesson for later pages: do not draw over bought art to hide a flaw; show the flaw and ask.
+- **The slab's cut-off wake:** RD Pro's painted flames ran into the picture's top edge. They are cleared
+  (`hull_halves.py join --clear`), and the approved Blender flames stand on the four nozzles in the game.
+- **Engines approved:** installed to `assets/effects/engine_exhaust_*.png` and `engine_intake_*.png`, marked
+  approved. The game draws a boss's flames from the asset map (`boss.<id>.engines`: frames, ticks, nozzle mouths
+  in the hull picture's pixels); the view only, no play rule.
+- **The wedge:** Claude's reading of "the slab on top of a wedge bottom" is that the RD Pro stern half does not
+  look like a wedge's stern; no part of the slab is in the file. Said so on the page, with a choice.

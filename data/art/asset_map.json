@@ -281,6 +281,33 @@
      "whole": "assets/boss/boss_bridge.png",
      "wreck": "assets/boss/boss_bridge_wreck.png"
     }
+   },
+   "engines": {
+    "frames": [
+     "assets/effects/engine_exhaust_0.png",
+     "assets/effects/engine_exhaust_1.png",
+     "assets/effects/engine_exhaust_2.png",
+     "assets/effects/engine_exhaust_3.png"
+    ],
+    "ticks": 3,
+    "at": [
+     [
+      38,
+      28
+     ],
+     [
+      60,
+      10
+     ],
+     [
+      100,
+      10
+     ],
+     [
+      121,
+      28
+     ]
+    ]
    }
   }
  }

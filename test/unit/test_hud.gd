@@ -233,3 +233,11 @@ func test_the_pause_panel_has_a_music_and_a_sound_volume_and_they_step_inside_th
 	assert_eq(Settings.volume_db(0, Settings.MUSIC_UNITY), -80.0, "the bottom step is silent")
 	assert_gt(Settings.volume_db(10, Settings.MUSIC_UNITY), 0.0, "room above for the music")
 	assert_eq([Settings.MUSIC_START, Settings.SOUND_START], [7, 6])
+
+
+func test_an_engine_flame_stands_on_its_nozzle_and_flickers_by_the_tick() -> void:
+	assert_eq([StageView.engine_frame(0, 3, 4), StageView.engine_frame(2, 3, 4), StageView.engine_frame(3, 3, 4), StageView.engine_frame(12, 3, 4)], [0, 0, 1, 0])
+	assert_eq(StageView.engine_corner(Vector2(60, 10), Vector2(9, 19)), Vector2(56, -8), "its foot row is the mouth's row; it reaches astern past the picture's edge")
+	var engines: Dictionary = AssetMap.boss(AssetMap.read(), "methyl_picket").get("engines", {})
+	assert_eq((engines.get("frames", []) as Array).size(), 4)
+	assert_eq((engines.get("at", []) as Array).size(), 4, "the slab's four nozzles")
