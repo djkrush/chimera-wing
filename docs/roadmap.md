@@ -46,7 +46,7 @@ What is done, what is waiting on the owner, and what is next. A new session read
   planes, ground machines, shots, the bunker's parts). **Phase G is not done.** Next: his answers on how the redo
   is made (route, money, what is worst); nothing is built or bought before them.
 - **His answers:** Retro Diffusion for the sprites, RD animation priced first, the play stays. **With him now: the
-  cost page** (https://claude.ai/artifact/C6M48AsTVfrvJ39CKRRjY4; `tools/review/pages/phase-g-redo-costs.json`):
+  cost page** (https://claude.ai/artifact/Vbffx3jnpxVbjoMvPF9sgR; `tools/review/pages/phase-g-redo-costs.json`):
   a first buy of four prototype sets, $0.80 of $6.90 (`tools/art/requests/side_*_lite.json`, **not sent**).
   **After his yes:** buy, vault them (`tools/art/bought/side/`), a pick page numbered as the files; `rd.py` needs
   an animation request (input picture) before any animation is bought.
