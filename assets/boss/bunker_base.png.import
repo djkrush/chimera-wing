@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsigtaidkfrti"
-path="res://.godot/imported/backdrop_wasteland_0.png-dab27274de9240076aa913badf22e262.ctex"
+uid="uid://c88xrw4y6upr8"
+path="res://.godot/imported/bunker_base.png-e9e14d04ca4f2990b8948c16e9a32b8c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/backdrops/backdrop_wasteland_0.png"
-dest_files=["res://.godot/imported/backdrop_wasteland_0.png-dab27274de9240076aa913badf22e262.ctex"]
+source_file="res://assets/boss/bunker_base.png"
+dest_files=["res://.godot/imported/bunker_base.png-e9e14d04ca4f2990b8948c16e9a32b8c.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cue3rmg7al0t8"
-path="res://.godot/imported/backdrop_mountains_0.png-731a9f5fac0133d62586706e9d27c1d8.ctex"
+uid="uid://cd7sg1vr36myt"
+path="res://.godot/imported/ground_plain.png-8e04f39ff98eb3c411823d736a7032ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/backdrops/backdrop_mountains_0.png"
-dest_files=["res://.godot/imported/backdrop_mountains_0.png-731a9f5fac0133d62586706e9d27c1d8.ctex"]
+source_file="res://assets/backdrops/ground_plain.png"
+dest_files=["res://.godot/imported/ground_plain.png-8e04f39ff98eb3c411823d736a7032ad.ctex"]
 
 [params]
 

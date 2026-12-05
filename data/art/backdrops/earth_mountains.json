@@ -9,13 +9,13 @@
  "layers": [
   {
    "kind": "picture",
-   "file": "assets/placeholder/backdrops/backdrop_mountains_0.png",
+   "file": "assets/backdrops/mountains_far.png",
    "pace": 0.5,
    "mirror": true
   }
  ],
  "ground": {
-  "file": "assets/placeholder/backdrops/ground_strip_0.png",
+  "file": "assets/backdrops/ground_plain.png",
   "mirror": true,
   "fill": "#3a2921"
  }

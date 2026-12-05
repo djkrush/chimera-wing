@@ -585,27 +585,67 @@
 11765 kill fighter_gold vulcan
 11775 kill fighter_gold vulcan
 11776 boss_start histone_bunker
-11820 state 2704014676 56 89 9 3 11
-11880 state 1086118557 56 101 9 2 11
-11900 boss_part histone_bunker tower_1 vulcan
-11940 state 1451530780 56 86 8 3 10
-11950 boss_part histone_bunker tower_2 vulcan
-11979 form guardian
-12000 state 1442462764 56 86 11 1 9
-12060 state 1442462764 56 86 9 0 9
-12120 state 1442462764 56 86 5 5 9
-12140 form battloid
-12142 form fighter
-12149 boss_part histone_bunker tower_3 shotgun
-12180 state 3122095094 56 106 7 5 8
-12204 boss_part histone_bunker mast vulcan
-12205 form guardian
-12240 state 390643414 56 81 8 2 7
-12300 form battloid
-12300 state 390643414 56 80 3 4 7
-12315 spawn fighter 40 34
-12360 state 316517759 56 65 0 2 8
-12420 form fighter
-12420 state 316517759 56 57 0 6 7
-12450 hit aim fighter 0
-12450 stage_end failed 12450 4 143 155 26650
+11820 state 2704014676 56 91 8 3 11
+11840 boss_part histone_bunker tower_1 vulcan
+11880 state 1086118557 56 89 7 2 10
+11893 boss_part histone_bunker battery_1 vulcan
+11940 state 1451530780 56 101 8 0 9
+11943 boss_part histone_bunker tower_2 vulcan
+11980 boss_part histone_bunker mast vulcan
+12000 state 3122095094 56 103 9 0 7
+12014 boss_part histone_bunker tower_3 vulcan
+12034 form guardian
+12036 form battloid
+12060 state 1339482430 56 77 7 0 6
+12120 state 1339482430 56 77 4 2 6
+12141 boss_part histone_bunker lift shotgun
+12180 state 1339482430 56 77 1 2 5
+12235 form fighter
+12240 state 1339482430 56 90 0 8 5
+12271 boss_part histone_bunker tower_4 vulcan
+12300 state 3356935327 56 105 2 10 4
+12302 boss_part histone_bunker tower_5 vulcan
+12346 boss_part histone_bunker battery_2 vulcan
+12360 state 424954816 56 98 5 2 2
+12368 boss_part histone_bunker tower_6 vulcan
+12420 state 2433842778 56 98 9 1 1
+12480 state 1127291343 56 98 9 0 1
+12540 state 177733851 56 98 9 0 1
+12600 state 2796297920 56 98 0 0 1
+12600 sum 8501 3574 525 4268 143 3 22
+12617 boss_pass histone_bunker 2
+12660 state 825288973 162 98 6 0 1
+12720 state 4052453475 200 98 9 0 1
+12780 state 2436348224 200 98 9 0 1
+12840 state 3504317059 200 98 9 0 1
+12873 form guardian
+12875 form battloid
+12900 state 1542428981 200 77 4 0 1
+12960 state 1542428981 200 77 4 0 1
+13020 state 1542428981 200 77 0 8 1
+13074 form fighter
+13080 state 139758964 200 77 2 4 1
+13140 state 889594557 200 77 9 0 1
+13200 state 254027430 200 77 9 0 1
+13260 state 3000525570 200 77 9 0 1
+13320 state 3760909419 200 77 9 0 1
+13380 state 2333663295 200 77 9 0 1
+13440 state 3059121975 200 77 0 0 1
+13460 boss_pass histone_bunker 3
+13500 state 2038697204 102 77 5 0 1
+13500 sum 9200 3576 724 4513 143 3 22
+13560 state 2849593536 56 77 9 0 1
+13620 state 1506548069 56 77 9 0 1
+13680 state 3724984889 56 77 9 0 1
+13720 form guardian
+13722 form battloid
+13740 state 2716077865 56 77 6 0 1
+13800 state 2716077865 56 77 4 0 1
+13844 boss_part histone_bunker core shotgun
+13844 boss_end histone_bunker 1923
+13844 bonus PASSES 5000
+13845 form fighter
+13860 state 2543284474 56 77 2 0 0
+13920 state 4047425024 56 77 10 0 0
+13980 state 4022349308 56 77 10 0 0
+13995 stage_end cleared 13995 3 143 154 39250

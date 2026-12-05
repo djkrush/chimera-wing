@@ -271,9 +271,7 @@
   "take_e_trance": "assets/audio/music/take_e_trance.ogg"
  },
  "backdrop": {
-  "earth_city": "data/art/backdrops/earth_city.json",
-  "earth_mountains": "data/art/backdrops/earth_mountains.json",
-  "earth_wasteland": "data/art/backdrops/earth_wasteland.json"
+  "earth_mountains": "data/art/backdrops/earth_mountains.json"
  },
  "effect": {
   "explosion_small": [
@@ -467,7 +465,9 @@
      "whole": "assets/boss/bunker_core.png",
      "wreck": "assets/boss/bunker_core_wreck.png"
     }
-   }
+   },
+   "hull": "assets/boss/bunker_base.png",
+   "sink": 4
   }
  },
  "effect_side_view": {

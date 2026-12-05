@@ -8,99 +8,114 @@
 115 kill fighter twin
 116 boss_start histone_bunker
 120 state 697882754 55 160 4 0 11
-180 state 697882754 55 160 4 0 11
-240 state 697882754 55 102 6 3 11
-259 boss_part histone_bunker tower_1 twin
-300 state 697882754 55 88 4 3 10
-304 boss_part histone_bunker tower_2 twin
-319 form guardian
-360 state 697882754 55 88 9 0 9
-420 state 697882754 55 88 8 3 9
-480 state 697882754 55 93 8 5 9
-481 form battloid
-483 form fighter
-488 boss_part histone_bunker battery_1 spread
-506 boss_part histone_bunker tower_3 twin
-540 boss_part histone_bunker mast twin
-540 state 697882754 55 98 2 5 6
-541 form guardian
-600 state 697882754 55 80 6 9 6
-642 form battloid
-655 spawn fighter 40 34
-660 state 1670953222 55 65 4 3 7
-720 state 1670953222 55 65 0 3 7
-760 hit aim battloid 2
-761 form fighter
-780 state 1670953222 55 54 5 5 6
-813 boss_part histone_bunker tower_4 twin
-834 boss_part histone_bunker tower_5 twin
-840 state 1670953222 58 95 2 6 4
-867 boss_part histone_bunker tower_6 twin
-869 form guardian
-900 state 1670953222 58 86 7 2 3
-900 sum 484 295 121 188 3 1 17
-941 form battloid
-944 form fighter
-960 state 1670953222 58 86 7 2 3
-1020 state 1670953222 58 86 6 0 3
-1080 state 1670953222 58 86 6 0 3
-1140 state 1670953222 58 86 6 0 3
-1200 state 1670953222 58 86 0 0 3
-1213 boss_pass histone_bunker 2
-1260 state 1670953222 173 86 6 0 3
-1320 state 1670953222 202 86 4 0 3
-1358 form guardian
-1380 state 1670953222 202 86 7 0 3
-1440 state 1670953222 202 86 7 0 3
-1470 boss_part histone_bunker battery_2 spread
-1471 form battloid
-1474 form fighter
-1500 state 1670953222 202 86 7 0 2
-1539 form guardian
-1541 form battloid
-1560 state 1670953222 202 65 2 4 2
-1620 state 1670953222 202 65 0 2 2
-1680 state 1670953222 202 65 0 2 2
-1740 state 1670953222 202 65 0 1 2
-1741 form fighter
-1743 form guardian
-1800 state 1670953222 202 81 9 5 2
-1800 sum 965 508 327 340 3 1 17
-1860 state 1670953222 202 81 9 3 2
-1861 form battloid
-1863 form fighter
-1920 state 1670953222 202 81 6 2 2
-1980 state 1670953222 202 81 4 1 2
-2040 state 1670953222 202 81 6 0 2
-2100 state 1670953222 202 81 6 0 2
-2160 state 1670953222 202 81 6 0 2
-2220 state 1670953222 202 81 6 0 2
-2280 state 1670953222 202 81 0 0 2
-2312 boss_pass histone_bunker 3
-2340 state 1670953222 132 81 4 0 2
-2400 state 1670953222 58 81 6 0 2
-2460 state 1670953222 58 81 6 0 2
-2520 state 1670953222 58 81 4 0 2
-2580 state 1670953222 58 81 6 0 2
-2638 form guardian
-2640 state 1670953222 58 81 6 0 2
-2700 state 1670953222 58 81 7 0 2
-2700 sum 1740 631 329 504 3 1 17
-2725 boss_part histone_bunker lift spread
-2729 form battloid
-2731 form fighter
-2760 state 1670953222 58 74 7 0 1
-2777 form guardian
-2779 form battloid
-2820 state 1670953222 58 64 0 0 1
-2880 state 1670953222 58 64 0 0 1
-2940 state 1670953222 58 55 0 8 1
-2947 hit straight battloid 1
-2948 boss_part histone_bunker core special
-2948 boss_end histone_bunker 2686
-2948 bonus PASSES 5000
-2948 special 1 7 1
-2949 form fighter
-3000 state 1670953222 58 57 4 0 0
-3060 state 1670953222 58 57 6 0 0
-3098 stage_end cleared 3098 2 3 4 15200
+180 state 697882754 55 105 4 0 11
+210 boss_part histone_bunker tower_1 twin
+240 state 697882754 55 88 4 0 10
+257 boss_part histone_bunker battery_1 twin
+293 boss_part histone_bunker tower_2 twin
+300 state 697882754 55 90 6 0 8
+314 boss_part histone_bunker mast twin
+343 boss_part histone_bunker tower_3 twin
+360 state 697882754 55 105 6 0 6
+374 form guardian
+377 form battloid
+420 state 697882754 55 77 0 0 6
+480 state 697882754 55 77 0 2 6
+540 state 697882754 55 79 0 2 6
+562 boss_part histone_bunker battery_2 laser
+576 form fighter
+594 boss_part histone_bunker tower_4 twin
+600 state 697882754 72 105 0 16 4
+621 boss_part histone_bunker tower_5 twin
+648 boss_part histone_bunker tower_6 twin
+660 state 697882754 58 100 6 7 2
+720 state 697882754 58 100 6 2 2
+780 state 697882754 58 100 6 1 2
+840 state 697882754 58 100 6 0 2
+900 state 697882754 58 100 2 0 2
+900 sum 698 3 199 135 3 0 18
+957 boss_pass histone_bunker 2
+960 state 697882754 67 100 2 0 2
+1020 state 697882754 199 100 6 0 2
+1080 state 697882754 199 100 6 0 2
+1140 state 697882754 199 100 6 0 2
+1200 state 697882754 199 100 4 0 2
+1213 form guardian
+1215 form battloid
+1260 state 697882754 199 77 0 0 2
+1320 state 697882754 199 77 0 8 2
+1380 state 697882754 199 77 0 6 2
+1413 form fighter
+1440 state 697882754 199 77 6 4 2
+1500 state 697882754 199 77 6 0 2
+1560 state 697882754 199 77 6 0 2
+1620 state 697882754 199 77 6 0 2
+1680 state 697882754 199 77 6 0 2
+1740 state 697882754 199 77 2 0 2
+1800 boss_pass histone_bunker 3
+1800 state 697882754 197 77 2 0 2
+1800 sum 1398 5 397 250 3 0 18
+1860 state 697882754 58 77 4 0 2
+1920 state 697882754 58 77 6 0 2
+1980 state 697882754 58 77 6 0 2
+2040 state 697882754 58 77 6 0 2
+2060 form guardian
+2061 spawn fighter 254 39
+2063 form battloid
+2100 state 1670953222 58 77 1 0 3
+2152 boss_part histone_bunker core laser
+2153 form fighter
+2160 state 1670953222 58 96 1 1 2
+2174 kill fighter twin
+2206 form guardian
+2220 state 1670953222 58 90 7 1 1
+2260 form battloid
+2263 form fighter
+2280 state 1670953222 58 86 7 0 1
+2340 state 1670953222 58 86 6 0 1
+2400 state 1670953222 58 86 6 0 1
+2460 state 1670953222 58 86 6 0 1
+2520 state 1670953222 58 86 6 0 1
+2580 state 1670953222 58 86 4 0 1
+2640 state 1670953222 58 86 0 0 1
+2643 boss_pass histone_bunker 4
+2700 state 1670953222 197 86 6 0 1
+2700 sum 2148 62 490 398 4 0 18
+2760 state 1670953222 199 86 6 0 1
+2820 state 1670953222 199 86 6 0 1
+2880 state 1670953222 199 86 6 0 1
+2899 form guardian
+2940 state 1670953222 199 86 9 0 1
+2974 spawn fighter 76 39
+2985 form battloid
+2987 form fighter
+3000 state 3819972634 199 77 6 0 2
+3008 kill fighter twin
+3035 form guardian
+3060 state 3819972634 199 84 6 0 1
+3100 form battloid
+3103 form fighter
+3120 state 3819972634 199 84 5 0 1
+3180 state 3819972634 199 84 6 0 1
+3240 state 3819972634 199 84 6 0 1
+3300 state 3819972634 199 84 6 0 1
+3360 state 3819972634 199 84 6 0 1
+3420 state 3819972634 199 84 4 0 1
+3480 state 3819972634 199 84 0 0 1
+3486 boss_pass histone_bunker 5
+3540 state 3819972634 67 84 6 0 1
+3600 state 3819972634 58 84 6 0 1
+3600 sum 2892 213 495 567 5 0 18
+3660 state 3819972634 58 84 6 0 1
+3720 state 3819972634 58 84 6 0 1
+3746 form guardian
+3780 state 3819972634 58 84 6 0 1
+3840 state 3819972634 58 84 5 0 1
+3876 boss_part histone_bunker lift spread
+3876 boss_end histone_bunker 3469
+3877 form battloid
+3879 form fighter
+3900 state 3819972634 58 84 7 0 0
+3960 state 3819972634 58 84 6 0 0
+4020 state 3819972634 58 84 6 0 0
+4027 stage_end cleared 4027 0 5 5 10400

@@ -565,22 +565,6 @@
    "status": "approved",
    "note": "The game's font: the browser game's, 54 characters, layout in data/art/font.json (the owner, 2026-12-04)"
   },
-  "assets/placeholder/backdrops/backdrop_city_0.png": {
-   "status": "placeholder",
-   "note": "Bought far backdrop (city), RD Lite take 0, as a stand-in until he picks (2026-12-05)"
-  },
-  "assets/placeholder/backdrops/backdrop_mountains_0.png": {
-   "status": "placeholder",
-   "note": "Bought far backdrop (mountains), RD Lite take 0, as a stand-in until he picks (2026-12-05)"
-  },
-  "assets/placeholder/backdrops/backdrop_wasteland_0.png": {
-   "status": "placeholder",
-   "note": "Bought far backdrop (wasteland), RD Lite take 0, as a stand-in until he picks (2026-12-05)"
-  },
-  "assets/placeholder/backdrops/ground_strip_0.png": {
-   "status": "placeholder",
-   "note": "Bought ground strip, RD Lite take 0, as a stand-in until he picks (2026-12-05)"
-  },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",
    "note": "Enemy bomber from the side, engine frame 0 (the browser game's sprite)"
@@ -1101,17 +1085,21 @@
    "status": "approved",
    "note": "The CHIMERA from the side, by Blender (the owner, 2026-12-05: \"Approve the whole package\")"
   },
-  "data/art/backdrops/earth_city.json": {
-   "status": "placeholder",
-   "note": "Side-view backdrop from bought pictures (city); a stand-in until he picks"
-  },
   "data/art/backdrops/earth_mountains.json": {
-   "status": "placeholder",
-   "note": "Side-view backdrop from bought pictures (mountains); a stand-in until he picks"
+   "status": "approved",
+   "note": "SURFACE STRIKE's backdrop: the far mountains at half the ground's pace and the ground strip; picked by the owner 2026-12-05"
   },
-  "data/art/backdrops/earth_wasteland.json": {
-   "status": "placeholder",
-   "note": "Side-view backdrop from bought pictures (wasteland); a stand-in until he picks"
+  "assets/boss/bunker_base.png": {
+   "status": "approved",
+   "note": "HISTONE BUNKER's base: RD Lite take 1 as bought (tools/art/bought/bunker_walls/bunker_base_lite_1.png), colors rounded to 15-bit; picked by the owner 2026-12-05"
+  },
+  "assets/backdrops/mountains_far.png": {
+   "status": "approved",
+   "note": "SURFACE STRIKE's far backdrop: RD Lite mountains take 1 as bought (tools/art/bought/backdrops/backdrop_mountains_lite_1.png), colors rounded to 15-bit; picked by the owner 2026-12-05"
+  },
+  "assets/backdrops/ground_plain.png": {
+   "status": "approved",
+   "note": "The side-view ground strip: RD Lite take 0 as bought (tools/art/bought/ground/ground_strip_lite_0.png), colors rounded to 15-bit; picked by the owner 2026-12-05"
   }
  }
 }
