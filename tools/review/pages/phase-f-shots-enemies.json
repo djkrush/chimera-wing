@@ -1,0 +1,164 @@
+{
+ "title": "Chimera Wing: shots, enemies and the boss by Blender",
+ "intro": "Your two notes on build 1139CA9, and the rest of the stage's art, so that everything it shows can be yours. Everything here was made in Blender and is shown moving. None of it is in the game yet (the Battloid and the explosions you chose are), and none of it costs money.\n\nEach card is one package with one answer. Say what is wrong with any one thing in a card and I will change that thing.",
+ "cards": [
+  {
+   "id": "G",
+   "heading": "The shots of the six guns",
+   "text": "You said the shots look drawn by the game pixel by pixel and that the twin cannon and the laser are the same width. They were: every shot was a block drawn by code.\n\nEach is now a small Blender model of glowing shapes with a white-hot core, a body in its form's color (Fighter yellow, Guardian green and blue, Battloid orange) and a darker edge, two to four frames each. The twin cannon is a slim dart, the vulcan a thin tracer, the spread a round bolt with a tail, the helix a spinning ring, the laser a broad lance three times the twin's width, the shotgun's pellets small embers.\n\nEach picture is the ship firing that gun as the game fires it: the real rate, speed and paths from the game's data. The first picture is all of them side by side with the two enemy shots.\n\nThe play rule does not change: a shot's hit box is what it was.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/shots_side_by_side.png",
+     "caption": "Twin, vulcan, spread, helix, laser, shotgun, enemy aimed, enemy straight"
+    },
+    {
+     "path": "../../../tools/out/art/shots/twin.gif",
+     "caption": "Fighter: twin cannon"
+    },
+    {
+     "path": "../../../tools/out/art/shots/vulcan.gif",
+     "caption": "Fighter: vulcan"
+    },
+    {
+     "path": "../../../tools/out/art/shots/spread.gif",
+     "caption": "Guardian: spread shot"
+    },
+    {
+     "path": "../../../tools/out/art/shots/helix.gif",
+     "caption": "Guardian: helix wave"
+    },
+    {
+     "path": "../../../tools/out/art/shots/laser.gif",
+     "caption": "Battloid: laser"
+    },
+    {
+     "path": "../../../tools/out/art/shots/shotgun.gif",
+     "caption": "Battloid: shotgun"
+    }
+   ],
+   "choices": [
+    "Approve the six",
+    "Approve some (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "E",
+   "heading": "The enemies' shots",
+   "text": "Two kinds, told apart at a glance by color and by shape: the aimed shot is a red ball, the straight shot a blue bolt. The same colors the blocks have now.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/enemy_shots.gif",
+     "caption": "Aimed (red) and straight (blue)"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "M",
+   "heading": "The special: the bomb",
+   "text": "A white flash at the ship, then two rings that open across the screen and cool from white through yellow to dark red, eight frames over a quarter of a second. The ring is drawn at the size it covers; the bomb still clears every enemy shot on screen.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/bomb.gif",
+     "caption": "The bomb going off"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)",
+    "Slower, so it can be seen"
+   ]
+  },
+  {
+   "id": "N",
+   "heading": "The stage's enemies, banking as they turn",
+   "text": "You asked that enemies animate when turning. Each plane is now a Blender model with a level frame and one banked each way, as the CHIMERA has; the game shows the banked frame while a plane moves across. Each picture shows a plane level, banking one way, level, banking the other, nose down the screen as it flies in the game.\n\nAll are Voss's machines in one livery: gunmetal hulls with a violet glow where a cockpit would be, since nothing flies them. The fighter is a small dart; the red squadron and the gold acetylated fighters are the same machine in red and in gold; the sniper is thin with a long barrel and forward-swept wings; the bomber has straight wings and two engines; the gunship is a box between two gun pods; the heavy is a flying wing with four engines.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/enemies/fighter.gif",
+     "caption": "Fighter"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/fighter_red.gif",
+     "caption": "Red squadron"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/fighter_gold.gif",
+     "caption": "Gold (acetylated)"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/sniper.gif",
+     "caption": "Sniper"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/bomber.gif",
+     "caption": "Bomber"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/gunship.gif",
+     "caption": "Gunship"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/heavy.gif",
+     "caption": "Heavy"
+    }
+   ],
+   "choices": [
+    "Approve the seven",
+    "Approve some (see my note)",
+    "Revise (see my note)",
+    "More banking frames, a smoother turn"
+   ]
+  },
+  {
+   "id": "S",
+   "heading": "The boss: METHYL PICKET",
+   "text": "The long hull comes down bow first, holds and slides from side to side. Its two guns sit on pads at its shoulders and the bridge on the centre line. In the picture each gun is then destroyed in turn and stays as a burnt wreck with embers, and last the bridge. (In the game the explosions you chose play as each goes, and the wrecks' fire flickers.)",
+   "images": [
+    {
+     "path": "../../../tools/out/art/enemies/boss.gif",
+     "caption": "Arriving, holding, coming apart"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_gun.png",
+     "caption": "A gun"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_gun_wreck.png",
+     "caption": "A gun, destroyed"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_bridge.png",
+     "caption": "The bridge"
+    },
+    {
+     "path": "../../../tools/out/art/enemies/boss_bridge_wreck.png",
+     "caption": "The bridge, destroyed"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "I",
+   "heading": "The shield item",
+   "text": "What the red squadron drops: a small hexagon in the color of the shield marks on the HUD, pulsing, so it reads as 'one of those'. It drifts down the screen until you touch it.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/enemies/item_shield.gif",
+     "caption": "The item"
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  }
+ ]
+}

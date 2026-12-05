@@ -45,15 +45,14 @@ What is done, what is waiting on the owner, and what is next. A new session read
 - **Phase F, the top-down mode, is in progress** (2026-12-04; plan `docs/designs/phase-f.md`). **The stage is
   built:** ORBIT PATROL (`data/stages/orbit_patrol.json`) with its boss METHYL PICKET, to the plan he approved
   2026-12-04 (`docs/decisions.md`), with recordings, a bot test and its shortcut `Top-Down Stage.cmd`.
-- **Not yet signed off. What the sign-off still needs, all art and all his to choose on pages:** a new Battloid
-  (he turned the picture down on build A2943FE); an explosion animation (his note on the same build) and the
-  other effects; the stage's enemies and the boss by the Blender route; the shield item's picture and sound;
-  sounds for a boss part and the boss beaten. Until then the stage loads placeholders, so sign-off item 7 fails.
-- **With him now:** "Chimera Wing: a new Battloid, and explosions" (https://claude.ai/artifact/CeAhYJVfarm48xjCLcxCzH):
-  the Battloid redrawn (`tools/art/blender_ship.py`, output in `tools/out/art/ship/`, not installed) and three
-  explosion takes at two sizes (`tools/art/blender_explosion.py`).
-- **Decided 2026-12-04 and in the game:** the Fighter and Guardian art; the sounds of the vulcan, the helix
-  wave, the shotgun and the plate (O9 closed).
+- **Not yet signed off. With him now:** "Chimera Wing: shots, enemies and the boss by Blender"
+  (https://claude.ai/artifact/2o5gt9JN9XbLXDPNkkFZKo): the six guns' shots, the enemy shots, the bomb, the seven enemies with
+  banking frames (his note: enemies animate when turning), the boss's hull and parts, the shield item
+  (`tools/art/blender_shots.py`, `tools/art/blender_enemies.py`; nothing installed). **After his answer:** install
+  what he picks, draw shots and enemies from pictures (banked by a plane's movement across), then sounds for the
+  item, a boss part and the boss beaten, and the sign-off page.
+- **Decided 2026-12-04 and in the game:** all three forms of the CHIMERA; the explosions (A small, C large); the
+  sounds of the vulcan, the helix wave, the shotgun and the plate.
 - **Built while he reads** (none of it depends on his answers): the boss format and fire steps on a test boss
   (`fixture_boss`), the HUD's layout and panels with placeholder marks, the stage list with the gun and boss
   switches, frame capture, the stage shortcuts tool, the journal reader, the playtest report page and its skill,
@@ -82,7 +81,7 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O11 | A new Battloid picture; an explosion animation and the other effects; the stage's enemies and boss; the shield item's picture and sound; sounds for a boss part destroyed and the boss beaten | Art and sound pages | Before Phase F's sign-off |
+| O11 | His picks on the shots, enemies and boss page; then sounds for the shield item, a boss part destroyed and the boss beaten | The art page (with him), a sound page | Before Phase F's sign-off |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |
