@@ -38,6 +38,8 @@ func _ready() -> void:
 	_captures = numbers_after(args, "--capture")
 	_picks = picks_from(text_after(args, "--guns"))
 	_with_boss = text_after(args, "--boss") != "off"
+	# A capture may show a side-view stage on another backdrop (a page of takes): the drawing only.
+	StageView.backdrop_override = text_after(args, "--backdrop")
 	_replay = replay_from(text_after(args, "--replay"))
 	if _replay != null:
 		_stage_id = _replay.stage

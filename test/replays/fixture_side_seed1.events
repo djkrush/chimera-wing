@@ -11,38 +11,36 @@
 120 state 307599695 55 158 4 0 0
 180 state 307599695 55 158 4 0 0
 240 state 307599695 55 158 6 0 0
-260 spawn tank 272 30
+260 spawn tank 272 31
 287 form guardian
-300 spawn tank 272 30
+300 spawn tank 272 31
 300 state 745495504 55 132 7 0 2
-360 state 745495504 55 77 7 1 2
-420 spawn flak 272 31
-420 state 632435482 55 77 7 3 3
-480 state 632435482 55 93 7 4 3
-540 state 632435482 55 80 7 5 3
-543 kill tank spread
-554 hit aim guardian 2
-560 spawn missile_site 272 30
-592 kill tank spread
-600 state 632435482 41 77 7 2 2
-613 kill flak spread
-629 spawn missile 202 30
-647 hit aim guardian 1
-651 form battloid
-653 form fighter
-660 state 632435482 52 76 6 1 2
-682 kill missile twin
-703 form guardian
-720 state 632435482 54 76 10 0 1
-747 kill missile_site spread
-750 form battloid
-752 form fighter
-780 state 632435482 54 76 7 0 0
+360 state 745495504 55 78 7 1 2
+420 spawn flak 272 34
+420 state 632435482 55 78 7 3 3
+460 kill tank spread
+480 state 632435482 55 95 7 3 2
+529 kill tank spread
+540 state 632435482 55 78 7 4 1
+560 spawn missile_site 272 32
+592 kill flak spread
+600 state 632435482 55 78 7 1 1
+629 spawn missile 202 32
+649 form battloid
+651 form fighter
+660 state 632435482 55 72 6 0 2
+675 kill missile twin
+701 form guardian
+720 state 632435482 55 76 6 0 1
+725 kill missile_site spread
+748 form battloid
+750 form fighter
+780 state 632435482 55 76 7 0 0
 800 spawn fighter 270 200
 814 spawn fighter 270 200
 828 spawn fighter 270 200
-840 state 2916098932 54 153 6 0 3
-862 kill fighter twin
-878 kill fighter twin
-880 kill fighter twin
-880 stage_end cleared 880 2 12 12 1750
+840 state 2916098932 55 153 4 0 3
+874 kill fighter twin
+877 kill fighter twin
+893 kill fighter twin
+893 stage_end cleared 893 0 12 12 1750

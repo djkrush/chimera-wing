@@ -1327,3 +1327,13 @@ What follows:
 - **Bought at his yes:** four RD Lite prototypes of the bunker's walls, 512 by 96, $0.20, balance after $7.90,
   task id 6eeae7d2-9077-4f1f-b9e1-97e7b19314a7. **Never send it again.** Kept in the vault as
   `tools/art/bought/bunker_walls/bunker_walls_lite_0.png` to `_3.png`; the page shows them under those numbers.
+
+## 2026-12-05: side-view art, second takes, put to him
+
+Not a decision yet. The page "Chimera Wing: side-view art, second takes, backdrops and wall prototypes"
+(https://claude.ai/artifact/JzSqKn96ji2YvzRofH1VcG) shows a new standing Battloid, larger ground machines (tank 39
+long, flak gun 27 by 27, missile site 37 long; hit boxes grown to match) and more detailed bunker parts, four
+backdrop takes of Claude's choosing (day over hills, dusk over a city, desert, storm), and the four bought wall
+prototypes under their file numbers 0 to 3. It asks his pick of a wall and his yes to $0.54 for RD Pro in three
+pieces (balance $7.90, would leave $7.36). It offers buying the machines and parts as another route, total to be
+brought first. It tells him Claude could not open his Robotech pictures again.

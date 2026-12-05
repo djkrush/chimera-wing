@@ -1,0 +1,48 @@
+{
+ "name": "Desert at noon",
+ "sky": [
+  [
+   0,
+   "#3a73ad"
+  ],
+  [
+   70,
+   "#63a5d6"
+  ],
+  [
+   130,
+   "#a5d6e6"
+  ],
+  [
+   170,
+   "#e6e6c5"
+  ]
+ ],
+ "layers": [
+  {
+   "kind": "mesas",
+   "color": "#c58c63",
+   "shade": "#a56b4a",
+   "pace": 0.1,
+   "low": 14,
+   "high": 46,
+   "step": 30,
+   "seed": 7
+  },
+  {
+   "kind": "hills",
+   "color": "#d6a56b",
+   "shade": "#b5844a",
+   "pace": 0.3,
+   "low": 4,
+   "high": 18,
+   "step": 20,
+   "seed": 9
+  }
+ ],
+ "ground": {
+  "fill": "#8c6b42",
+  "top": "#e6c58c",
+  "mark": "#a5845a"
+ }
+}

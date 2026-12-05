@@ -1,0 +1,142 @@
+{
+ "title": "Chimera Wing: side-view art, second takes, the backdrops and the wall prototypes",
+ "intro": "Your answers on the first page are recorded: the seven planes are approved and installed. This page is the second take of what you sent back, the backdrop takes you asked for, and the four wall prototypes you paid $0.20 for.\n\nEverything redone here is by Blender and free. One card asks for money, the last: $0.54 for the walls at full size, and only if you pick a prototype.\n\nThe moving pictures marked \"the game\" are the game itself, replayed from a stored test flight with no window on your screen. The bunker's walls in them are still a plain block.",
+ "cards": [
+  {
+   "id": "A1",
+   "heading": "The CHIMERA from the side, second take: a new Battloid",
+   "text": "Your words: from the side you should see his head, arms, legs and gun.\n\nThe Battloid is now its own standing model, built for the side view: the nose folded down as its chest with the canopy on it, the back plate and the folded swing wings as its backpack, the two engine nacelles as its legs with the nozzles opened into feet, the head raised with its visor and antenna, and the gun pod level in its right hand. It leans back and forward a little as you climb and dive. Coming about it does a whole backflip with half a twist.\n\nTwo things to know. I could not look at your Robotech pictures again: they are on your machine and not in the project, so this is built from what is written down about them and from the machine's known shape. If it misses, send one picture into the chat and I will work from it. And the change of form now passes between two models: the flying one rises, then the standing one unfolds from a crouch. Watch the slowed picture and say if any part jumps.\n\nI read your answer as: the Fighter and the Guardian are fine. They are unchanged here. Correct me if not.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/side/chimera_side_forms.png",
+     "caption": "Fighter, Guardian, Battloid"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_battloid_side_pitch.gif",
+     "caption": "Battloid: level, climbing, level, diving"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_side_morph.gif",
+     "caption": "The change of form, game speed"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_side_morph_slow.gif",
+     "caption": "The same, slowed"
+    },
+    {
+     "path": "../../../tools/out/art/side/chimera_battloid_side_flip.gif",
+     "caption": "Battloid coming about"
+    },
+    {
+     "path": "../../../tools/out/shots/side2_battloid.gif",
+     "caption": "The game: the fourth stretch, where the test pilot takes the Battloid to the heavy"
+    }
+   ],
+   "choices": [
+    "Approve the whole package",
+    "Fighter and Guardian yes; the Battloid again (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "A3",
+   "heading": "The ground machines, second take: bigger, with far more on them",
+   "text": "Your words: way more detail, like a 16-bit shooter has on all enemies; they can be bigger.\n\nThe tank is now 39 pixels long (it was 21): track links, six road wheels with lit hubs, sprockets, side skirts with rivets, a sloped front plate, an engine deck with vents and exhausts, a turret with a hatch, a sensor, a stowage box and an aerial, and a long gun with a jacket and a muzzle brake. The flak gun is 27 by 27: a striped armored pit, a turntable, ammunition drums and two long barrels. The missile site is 37 long: outriggers, a generator hut with louvres, a cab with a lit window, a dish, and a raised rail with two missiles on it. Their hit boxes grew to match.\n\nIf Blender is still not the look, the other route is to buy them as the walls were bought: RD Lite, $0.05 a picture. I would bring the total first.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/side/ground_machines.png",
+     "caption": "Tank, flak gun, missile site, missile, flak shell"
+    },
+    {
+     "path": "../../../tools/out/shots/side2_road.gif",
+     "caption": "The game: the road"
+    }
+   ],
+   "choices": [
+    "Approve them",
+    "Revise (see my note)",
+    "Buy takes instead (bring me the total first)"
+   ]
+  },
+  {
+   "id": "A4",
+   "heading": "The bunker's parts, second take",
+   "text": "Your words: they need to look like other 16-bit games' base targets.\n\nGun tower: a heavy twin turret on a bolted ring, with a faceted house, a rangefinder arm, a hatch, vents, a red band and two long jacketed guns. Battery: a tilted box of nine launch tubes on a turntable with its loader. Lift: a hazard-striped deck on scissor legs between lamp posts. Mast: a lattice with a dish and aerials. Core: a bolted steel port in stone with the spool and its strand behind glass. Each beside its wreck.\n\nThey are sized to stand on the towers of the walls below. The same offer as for the machines: they can be bought instead.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/side/bunker_parts.png",
+     "caption": "Tower, battery, lift, mast, core: each whole, then destroyed"
+    },
+    {
+     "path": "../../../tools/out/shots/side2_bunker.gif",
+     "caption": "The game: the bunker, on stand-in walls"
+    }
+   ],
+   "choices": [
+    "Approve the parts",
+    "Revise (see my note)",
+    "Buy takes instead (bring me the total first)"
+   ]
+  },
+  {
+   "id": "A5",
+   "heading": "Backdrop takes",
+   "text": "You asked for takes; no note came through saying of what, so these four are my guesses. Each is drawn by the game from a small file: bands of sky and layers that drift at different speeds behind the ground. They are plain on purpose, so shots and enemies stay readable. Pick one, or tell me what you had in mind.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/backdrop_earth_day.gif",
+     "caption": "1. Day over the hills"
+    },
+    {
+     "path": "../../../tools/out/shots/backdrop_earth_dusk.gif",
+     "caption": "2. Dusk over a city"
+    },
+    {
+     "path": "../../../tools/out/shots/backdrop_earth_desert.gif",
+     "caption": "3. Desert at noon"
+    },
+    {
+     "path": "../../../tools/out/shots/backdrop_earth_storm.gif",
+     "caption": "4. Under a storm"
+    }
+   ],
+   "choices": [
+    "1. Day over the hills",
+    "2. Dusk over a city",
+    "3. Desert at noon",
+    "4. Under a storm",
+    "None of these (see my note)"
+   ]
+  },
+  {
+   "id": "W",
+   "heading": "The wall prototypes you bought, and the price of the full wall",
+   "text": "Bought at your yes: four RD Lite prototypes, $0.20; the balance is now $7.90. They are in the vault and are numbered here as their files are, 0 to 3. Each is 512 by 96, two thirds of the bunker's real length.\n\nWhat came back: all four are bare stone walls seen from the side with towers that end in flat tops, a keep with a round window, earth banks and no guns, as asked. Wall 2 has a dark gate in the middle and wall 3 a paved gap; either would be the lift's pit. Nothing is drawn over or cleaned up.\n\nNext is RD Pro on your pick. It draws 256 pixels a side at most, so the full wall of 768 is three pieces, each drawn from that third of your pick: $0.18 each, $0.54 a try, which would leave $7.36. What I learned from the slab: the pieces may not meet cleanly where they join. If they do not, I show you the join and ask; I do not paint over it.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_walls_lite_0.png",
+     "caption": "Wall 0"
+    },
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_walls_lite_1.png",
+     "caption": "Wall 1"
+    },
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_walls_lite_2.png",
+     "caption": "Wall 2"
+    },
+    {
+     "path": "../../../tools/art/bought/bunker_walls/bunker_walls_lite_3.png",
+     "caption": "Wall 3"
+    }
+   ],
+   "choices": [
+    "Wall 0: RD Pro, one try in three pieces ($0.54, leaves $7.36)",
+    "Wall 1: RD Pro, one try in three pieces ($0.54, leaves $7.36)",
+    "Wall 2: RD Pro, one try in three pieces ($0.54, leaves $7.36)",
+    "Wall 3: RD Pro, one try in three pieces ($0.54, leaves $7.36)",
+    "None of them (see my note); buy nothing"
+   ]
+  }
+ ]
+}

@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blender_enemies
 import blender_ship
+import side_models
 from blender_ship import Model
 
 OVERSIZE = 8
@@ -39,15 +40,18 @@ FORMS = blender_ship.FORMS
 # From the side a form is the top-down pose with two things more: how far the legs hang down from the hips
 # (degrees), and how far the whole machine stands up from level flight (the Battloid flies leaning forward).
 SIDE = {"fighter": {"leg_dip": 0.0, "stand": 0.0}, "guardian": {"leg_dip": 58.0, "stand": 0.0}, "battloid": {"leg_dip": -8.0, "stand": 74.0}}
+# The Battloid from the side is its own model, standing (side_models.battloid): a frame's pose is then
+# {"rig": how far it is crouched, 0 standing to 1 folded}. The frames between it and the other two forms start on
+# the flying model rising (or end on it lying down) and pass to the standing one crouched: (model, how far).
+RISE = {"leg_dip": 30.0, "stand": 62.0}
+INTO_BATTLOID = [("fly", 0.35), ("fly", 0.75), ("rig", 0.8), ("rig", 0.4)]
+OUT_OF_BATTLOID = [("rig", 0.4), ("rig", 0.8), ("fly", 0.7), ("fly", 0.3)]
 PLANES = {enemy: size + 2 for enemy, (_kind, _scheme, size) in blender_enemies.ENEMIES.items()}
 # The new things: name -> (width, height) before the outline.
-GROUND = {"tank": (21, 13), "flak": (17, 15), "missile_site": (21, 13), "missile": (11, 5)}
-# The flak gun's shell: an enemy shot, not an enemy. It flies point up.
-SHOTS = {"flak_shot": (3, 7)}
-BUNKER = {"tower": (29, 29), "battery": (25, 19), "lift": (29, 17), "mast": (13, 21), "core": (29, 29)}
+GROUND, SHOTS, BUNKER, machine = side_models.GROUND, side_models.SHOTS, side_models.BUNKER, side_models.machine
 COLORS = dict(blender_enemies.COLORS, track="#181c28", sand="#8c7c58", sand_light="#b8a880", sand_dark="#5c5038",
               stone="#687060", stone_light="#98a088", stone_dark="#40483c", warn="#f8b800", missile="#b048f0",
-              spool="#f0c8f8", strand="#40e6bd")
+              spool="#f0c8f8", strand="#40e6bd", strand_dark="#103c48")
 
 try:
     import bpy
@@ -64,19 +68,41 @@ def mix(a: dict, b: dict, share: float) -> dict:
 
 
 def ship_frames() -> list[tuple[str, dict, float, float]]:
-    """(name, pose, turn in the picture's plane in degrees (nose up is positive), roll about its own length)."""
+    """(name, pose, turn in the picture's plane in degrees (nose up is positive), spin about its own long axis)."""
     out = []
+    stand = {"rig": 0.0}
     for form in FORMS:
-        pose = side_pose(form)
-        out += [(f"chimera_{form}_side", pose, 0.0, 0.0), (f"chimera_{form}_side_up", pose, PITCH, 0.0), (f"chimera_{form}_side_down", pose, -PITCH, 0.0)]
-    for i, form in enumerate(FORMS):
-        after = FORMS[(i + 1) % len(FORMS)]
-        for step in range(1, MORPH_STEPS + 1):
-            out.append((f"chimera_side_morph_{form}_{after}_{step}", mix(side_pose(form), side_pose(after), step / (MORPH_STEPS + 1.0)), 0.0, 0.0))
+        pose = stand if form == "battloid" else side_pose(form)
+        pitch = PITCH * (0.5 if form == "battloid" else 1.0)
+        out += [(f"chimera_{form}_side", pose, 0.0, 0.0), (f"chimera_{form}_side_up", pose, pitch, 0.0), (f"chimera_{form}_side_down", pose, -pitch, 0.0)]
+    risen = dict(blender_ship.POSES["battloid"], **RISE)
+    for step in range(1, MORPH_STEPS + 1):
+        out.append((f"chimera_side_morph_fighter_guardian_{step}", mix(side_pose("fighter"), side_pose("guardian"), step / (MORPH_STEPS + 1.0)), 0.0, 0.0))
+    for step, (model, share) in enumerate(INTO_BATTLOID, 1):
+        out.append((f"chimera_side_morph_guardian_battloid_{step}", mix(side_pose("guardian"), risen, share) if model == "fly" else {"rig": share}, 0.0, 0.0))
+    for step, (model, share) in enumerate(OUT_OF_BATTLOID, 1):
+        out.append((f"chimera_side_morph_battloid_fighter_{step}", mix(side_pose("fighter"), risen, share) if model == "fly" else {"rig": share}, 0.0, 0.0))
     for form in FORMS:
         for step in range(1, FLIP_STEPS + 1):
             share = step / (FLIP_STEPS + 1.0)
-            out.append((f"chimera_{form}_side_flip_{step}", side_pose(form), 180.0 * share, 180.0 * share))
+            if form == "battloid":
+                # standing, a backflip is a whole turn head over heels, with half a twist about its own height
+                out.append((f"chimera_{form}_side_flip_{step}", stand, 360.0 * share, 180.0 * share))
+            else:
+                out.append((f"chimera_{form}_side_flip_{step}", side_pose(form), 180.0 * share, 180.0 * share))
+    return out
+
+
+def rig_shapes(crouch: float, turn: float, spin: float) -> list:
+    """The standing Battloid's shapes, spun about its own height and turned in the picture's plane."""
+    t, s = math.radians(turn), math.radians(spin)
+    out = []
+    for verts, faces, color in side_models.battloid(crouch).shapes:
+        moved = []
+        for x, y, z in verts:
+            x, z = x * math.cos(s) + z * math.sin(s), -x * math.sin(s) + z * math.cos(s)
+            moved.append((x * math.cos(t) - (y - 1.0) * math.sin(t), 1.0 + x * math.sin(t) + (y - 1.0) * math.cos(t) - 1.2, z))
+        out.append((moved, faces, color))
     return out
 
 
@@ -120,139 +146,6 @@ def seen_from_the_side(verts: list, faces_right: bool, turn: float = 0.0, roll: 
     return out
 
 
-def machine(name: str) -> Model:
-    """A machine on the ground or a part of the bunker, built in the picture's own plane: X to the right, Y up,
-    Z toward the eye. Theirs face left. Its foot is at the bottom of the picture."""
-    m = Model()
-    wreck = name.endswith("_wreck")
-    base = name[:-6] if wreck else name
-    body, light, dark, lamp, steel = ("burnt", "burnt_light", "burnt", "ember", "burnt") if wreck else ("hull", "hull_light", "hull_dark", "glow", "metal")
-
-    def barrel(x: float, y: float, length: float, angle: float, thick: float = 0.9, color: str = "hull_light") -> None:
-        m.move, m.turn = (x, y, 2.0), angle
-        m.loft([(0.0, thick, thick, 0.0), (length, thick * 0.85, thick * 0.85, 0.0)], color)
-        m.loft([(length - 1.2, thick * 1.3, thick * 1.3, 0.0), (length, thick * 1.3, thick * 1.3, 0.0)], "white" if not wreck else "burnt_light")
-        m.move, m.turn = (0.0, 0.0, 0.0), 0.0
-
-    if base == "tank":
-        m.slab([(-10.0, -6.5), (-10.0, -3.5), (-8.0, -2.0), (8.0, -2.0), (10.0, -3.5), (10.0, -6.5)], 0.0, 3.0, "track")
-        for x in (-7.0, -3.5, 0.0, 3.5, 7.0):
-            m.slab(blender_enemies.disc(1.4, 8), 3.0, 3.4, "metal")
-            m.shapes[-1] = ([(vx + x, vy - 4.6, vz) for vx, vy, vz in m.shapes[-1][0]], m.shapes[-1][1], m.shapes[-1][2])
-        m.slab([(-9.0, -2.0), (-7.0, 1.0), (7.5, 1.0), (9.5, -2.0)], 0.5, 3.6, "hull")
-        m.slab([(-3.0, 1.0), (-2.0, 4.6), (4.0, 4.6), (5.0, 1.0)], 0.8, 3.9, "hull_light")
-        m.box(1.0, 3.0, 4.0, 0.9, 0.7, 0.2, "glow")
-        barrel(-2.5, 3.0, 8.0, 68.0)
-    elif base == "flak":
-        m.slab([(-8.0, -7.5), (-8.0, -4.5), (8.0, -4.5), (8.0, -7.5)], 0.0, 3.0, "hull_dark")
-        m.slab([(-6.0, -4.5), (-4.5, -0.5), (4.5, -0.5), (6.0, -4.5)], 0.4, 3.4, "hull")
-        m.slab(blender_enemies.disc(3.2, 10), 0.8, 3.8, "hull_light")
-        m.box(0.0, 0.0, 4.0, 0.9, 0.9, 0.2, "glow")
-        for x in (-1.6, 1.6):
-            barrel(x, 1.0, 6.5, 0.0, 0.7)
-    elif base == "missile_site":
-        m.slab([(-10.0, -6.5), (-10.0, -4.0), (10.0, -4.0), (10.0, -6.5)], 0.0, 3.0, "hull_dark")
-        m.slab([(-8.0, -4.0), (-8.0, -1.5), (4.0, -1.5), (6.0, -4.0)], 0.4, 3.4, "hull")
-        m.box(6.5, -2.0, 2.0, 1.6, 2.0, 1.4, "hull_light", bevel=0.3)
-        m.box(6.5, -1.4, 3.5, 0.8, 0.6, 0.2, "glow")
-        # the rail, tilted up toward the left, with one missile on it
-        m.move, m.turn = (2.0, -1.0, 2.0), 62.0
-        m.box(0.0, 4.0, 0.0, 0.7, 5.5, 0.6, "metal")
-        m.loft([(1.0, 1.3, 1.3, 1.4), (7.0, 1.3, 1.3, 1.4), (9.6, 0.2, 0.2, 1.4)], "white")
-        m.loft([(1.0, 1.5, 1.5, 1.4), (2.2, 1.4, 1.4, 1.4)], "missile")
-        m.move, m.turn = (0.0, 0.0, 0.0), 0.0
-    elif base == "missile":
-        # it points left; the game turns it to its flight
-        m.turn = 90.0
-        m.loft([(-5.0, 1.2, 1.2, 0.0), (2.0, 1.6, 1.6, 0.0), (5.4, 0.2, 0.2, 0.0)], "white")
-        m.loft([(-5.4, 1.9, 1.9, 0.0), (-3.6, 1.5, 1.5, 0.0)], "missile")
-        m.loft([(1.2, 1.7, 1.7, 0.0), (2.2, 1.7, 1.7, 0.0)], "missile")
-        m.turn = 0.0
-    elif base == "flak_shot":
-        m.loft([(-3.4, 1.4, 1.4, 0.0), (1.0, 1.4, 1.4, 0.0), (3.4, 0.3, 0.3, 0.0)], "warn")
-        m.loft([(-3.5, 1.0, 1.0, 0.6), (-1.5, 1.0, 1.0, 0.6)], "white")
-    elif base == "bunker_tower":
-        # the head of a gun tower: a plinth, an armored house, a twin gun toward the left and upward
-        m.slab([(-13.0, -14.5), (-13.0, -10.5), (13.0, -10.5), (13.0, -14.5)], 0.0, 4.0, "stone_dark" if not wreck else "burnt")
-        m.slab([(-11.0, -10.5), (-11.0, -8.5), (11.0, -8.5), (11.0, -10.5)], 0.3, 4.4, "stone_light" if not wreck else "burnt_light")
-        if wreck:
-            m.slab([(-9.0, -8.5), (-7.0, -3.0), (-1.0, -5.0), (3.0, -1.5), (8.0, -6.0), (9.0, -8.5)], 0.5, 4.0, body)
-            m.box(-2.0, -6.0, 4.2, 1.6, 1.0, 0.2, lamp)
-            m.box(4.5, -5.0, 4.2, 1.0, 0.8, 0.2, lamp)
-            barrel(-6.0, -6.0, 7.0, 118.0, 1.0, "burnt_light")
-        else:
-            m.slab([(-9.0, -8.5), (-10.0, 0.0), (-6.0, 6.0), (6.0, 6.0), (10.0, 1.0), (9.0, -8.5)], 0.5, 4.6, body,
-                   ridge=[(-8.0, -8.0, 4.6), (-8.8, 0.0, 4.6), (-5.4, 5.0, 4.6), (5.4, 5.0, 4.6), (8.8, 1.0, 4.6), (8.0, -8.0, 4.6)])
-            m.slab([(-5.0, 6.0), (-3.0, 9.0), (4.0, 9.0), (6.0, 6.0)], 0.9, 4.2, light)
-            m.box(1.0, 7.4, 4.4, 2.0, 0.6, 0.2, lamp)
-            m.box(0.0, -3.0, 4.8, 7.0, 0.5, 0.2, "red")
-            m.box(-6.5, 1.5, 5.0, 2.2, 2.6, 0.5, steel)
-            for dy in (-1.2, 1.6):
-                barrel(-7.0, 1.2 + dy, 9.0, 72.0, 0.9)
-    elif base == "bunker_battery":
-        m.slab([(-12.0, -9.5), (-12.0, -5.0), (12.0, -5.0), (12.0, -9.5)], 0.0, 4.0, "stone_dark" if not wreck else "burnt")
-        if wreck:
-            m.slab([(-10.0, -5.0), (-8.0, -1.0), (-2.0, -3.0), (5.0, 0.0), (10.0, -5.0)], 0.5, 4.0, body)
-            m.box(0.0, -3.0, 4.2, 2.0, 0.8, 0.2, lamp)
-        else:
-            m.slab([(-10.0, -5.0), (-10.0, 6.0), (-6.0, 9.0), (8.0, 9.0), (10.0, 6.0), (10.0, -5.0)], 0.5, 4.4, body,
-                   ridge=[(-9.0, -4.5, 4.4), (-9.0, 5.6, 4.4), (-5.6, 8.0, 4.4), (7.4, 8.0, 4.4), (9.0, 5.6, 4.4), (9.0, -4.5, 4.4)])
-            for row, y in enumerate((5.0, 1.0, -3.0)):
-                for x in (-6.0, -1.0, 4.0):
-                    m.box(x, y, 4.6, 1.7, 1.4, 0.2, "metal")
-                    m.box(x - 0.6, y, 4.9, 0.7, 0.8, 0.2, "missile" if (row + int(x)) % 2 == 0 else "white")
-            m.box(8.0, 7.0, 4.6, 1.0, 0.6, 0.2, lamp)
-    elif base == "bunker_lift":
-        m.slab([(-14.0, -8.5), (-14.0, -5.5), (14.0, -5.5), (14.0, -8.5)], 0.0, 4.0, "stone_dark" if not wreck else "burnt")
-        if wreck:
-            m.slab([(-12.0, -5.5), (-9.0, -2.0), (0.0, -4.0), (8.0, -1.0), (12.0, -5.5)], 0.5, 4.0, body)
-            m.box(-3.0, -4.0, 4.2, 2.0, 0.6, 0.2, lamp)
-        else:
-            for x in (-12.5, 12.5):
-                m.box(x, 0.0, 2.2, 1.3, 5.5, 2.0, body, bevel=0.3)
-                m.box(x, 6.2, 4.4, 0.7, 0.7, 0.2, "warn")
-            m.box(0.0, -4.0, 2.0, 11.0, 1.2, 2.0, light)
-            for x in (-8.0, -4.0, 0.0, 4.0, 8.0):
-                m.box(x, -4.0, 4.2, 1.0, 0.9, 0.2, "warn" if int(x) % 8 == 0 else "metal")
-            m.box(0.0, 6.5, 2.2, 13.8, 0.8, 1.8, steel)
-    elif base == "bunker_mast":
-        m.slab([(-5.0, -10.5), (-5.0, -7.5), (5.0, -7.5), (5.0, -10.5)], 0.0, 3.0, "stone_dark" if not wreck else "burnt")
-        if wreck:
-            m.box(0.0, -5.0, 2.0, 1.0, 2.5, 0.8, body)
-            m.box(2.5, -6.5, 2.6, 2.0, 0.6, 0.2, lamp)
-        else:
-            m.box(0.0, -1.0, 2.0, 0.9, 6.5, 0.8, steel)
-            for y in (-5.0, -1.0, 3.0):
-                m.box(0.0, y, 2.9, 2.6, 0.4, 0.3, light)
-            m.slab([(-5.5, 5.5), (-3.0, 9.5), (4.0, 8.0), (2.0, 4.5)], 1.6, 3.0, light)
-            m.box(-0.5, 7.2, 3.2, 0.8, 0.8, 0.2, lamp)
-            m.box(0.0, 10.0, 2.0, 0.4, 0.6, 0.4, "red")
-    elif base == "bunker_core":
-        # the keep's window: a frame of stone and steel, and behind the glass one spool with its strand wound round
-        # it (a nucleosome: DNA wound about a spool of eight histone proteins)
-        m.slab([(-14.0, -14.5), (-14.0, 14.5), (14.0, 14.5), (14.0, -14.5)], 0.0, 2.0, "stone_dark" if not wreck else "burnt")
-        m.slab([(-12.0, -12.5), (-12.0, 12.5), (12.0, 12.5), (12.0, -12.5)], 2.0, 3.0, steel)
-        m.slab(blender_enemies.disc(10.5, 16), 3.0, 3.4, "shadow")
-        if wreck:
-            m.slab([(-8.0, -9.0), (-5.0, -2.0), (1.0, -5.0), (6.0, 1.0), (9.0, -9.0)], 3.4, 4.6, body)
-            m.box(-1.0, -6.0, 4.8, 2.4, 1.0, 0.2, lamp)
-            m.box(4.0, -3.0, 4.8, 1.0, 1.0, 0.2, lamp)
-        else:
-            for i in range(8):
-                a = math.tau * i / 8.0
-                m.slab(blender_enemies.disc(2.6, 8), 3.4, 5.4, "spool")
-                m.shapes[-1] = ([(vx + math.sin(a) * 4.6, vy + math.cos(a) * 4.6, vz) for vx, vy, vz in m.shapes[-1][0]], m.shapes[-1][1], m.shapes[-1][2])
-            for turn_at, y in ((0, 5.5), (1, 1.8), (2, -1.8), (3, -5.5)):
-                m.slab([(-9.6, y + 1.6), (9.6, y - 0.4), (9.6, y - 1.6), (-9.6, y + 0.4)], 5.4, 6.0, "strand")
-            m.box(0.0, 0.0, 6.2, 1.4, 1.4, 0.2, "white")
-        for x in (-12.9, 12.9):
-            for y in (-10.0, 0.0, 10.0):
-                m.box(x, y, 3.2, 0.6, 1.4, 0.2, "warn" if not wreck else "burnt_light")
-    else:
-        raise KeyError(name)
-    return m
-
-
 def machine_names() -> dict[str, tuple[int, int]]:
     out = dict(GROUND)
     for part, size in BUNKER.items():
@@ -277,6 +170,8 @@ def jobs(only: str = "") -> list[tuple[str, int, int]]:
 
 def shapes_of(name: str) -> list:
     for frame, pose, turn, roll in ship_frames():
+        if frame == name and "rig" in pose:
+            return rig_shapes(pose["rig"], turn, roll)
         if frame == name:
             stand = pose.get("stand", 0.0)
             model = blender_ship.build(pose)

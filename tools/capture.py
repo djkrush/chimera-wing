@@ -36,8 +36,10 @@ def stage_of(replay: Path) -> str:
     raise ValueError(f"{replay}: not a recording (no stage line)")
 
 
-def command(godot: str, stage: str, ticks: list[int], replay: Path | None = None, guns: str = "", boss: str = "on") -> list[str]:
+def command(godot: str, stage: str, ticks: list[int], replay: Path | None = None, guns: str = "", boss: str = "on", backdrop: str = "") -> list[str]:
     out = [godot, "--path", str(ROOT), "--", "--capture", ",".join(str(t) for t in ticks)]
+    if backdrop:
+        out += ["--backdrop", backdrop]
     if replay is not None:
         return out + ["--replay", str(replay.resolve())]
     out += ["--stage", stage, "--bot"]
@@ -55,6 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--replay", type=Path)
     ap.add_argument("--guns", default="")
     ap.add_argument("--boss", default="on", choices=("on", "off"))
+    ap.add_argument("--backdrop", default="", help="a side-view backdrop to draw in place of the stage's (data/art/backdrops/<id>.json)")
     a = ap.parse_args(argv)
     try:
         ticks = ticks_of(a.ticks)
@@ -66,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Cannot capture: no stage {stage or '(none named)'}")
         return 1
     before = {p: p.stat().st_mtime_ns for p in SHOTS.glob(f"{stage}_tick*.png")} if SHOTS.is_dir() else {}
-    done = subprocess.run(command(godot_path.find(), stage, ticks, a.replay, a.guns, a.boss), capture_output=True, text=True,
+    done = subprocess.run(command(godot_path.find(), stage, ticks, a.replay, a.guns, a.boss, a.backdrop), capture_output=True, text=True,
                           encoding="utf-8", errors="replace", timeout=600)
     made = sorted(p for p in SHOTS.glob(f"{stage}_tick*.png") if before.get(p) != p.stat().st_mtime_ns)
     for p in made:

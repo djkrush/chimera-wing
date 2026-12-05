@@ -138,6 +138,12 @@ var _ship_was_y: float = 0.0
 var _hills: Array[int] = []
 var _boss_sink: int = 0
 var _part_gone: Dictionary = {}
+## A side-view stage's backdrop, from its file (data/art/backdrops/<id>.json): bands of sky, layers that run at a
+## share of the ground's pace, and the ground's colors. Empty for the plain stand-in. `backdrop_override` names
+## another one for a capture (a page of takes); each layer's heights are drawn once from its own seed.
+static var backdrop_override: String = ""
+var _backdrop: Dictionary = {}
+var _layer_heights: Array = []
 var _last_gone: Vector2 = Vector2.ZERO
 
 
@@ -200,6 +206,11 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 		_stars.append(Vector3(looks.below(256), looks.below(224), 1 + looks.below(3)))
 	for i: int in 32:
 		_hills.append(10 + looks.below(26))
+	var backdrop_id: String = backdrop_override if backdrop_override != "" else String(sim.data.stage.get("backdrop", ""))
+	var backdrop_file: String = (map.get("backdrop", {}) as Dictionary).get(backdrop_id, "")
+	_backdrop = DataLoader.read("res://" + backdrop_file) if backdrop_file != "" else {}
+	for layer: Dictionary in (_backdrop.get("layers", []) as Array):
+		_layer_heights.append(layer_heights(layer))
 
 
 static func _texture(path: String) -> Texture2D:
@@ -516,7 +527,12 @@ func _draw() -> void:
 			draw_set_transform(shift)
 		elif not frames.is_empty():
 			# From above an enemy's picture points up and is drawn pointing down; from the side it already points left.
-			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), not _side, 1.0, hit_tint)
+			# A machine on the ground stands with its picture's foot on the ground line, whatever its hit box.
+			var frame: Texture2D = frames[(sim.tick / 4) % frames.size()]
+			var where: Vector2 = project(target.x, target.y)
+			if target.layer == "ground":
+				where.y = SCREEN.y - SimSideView.GROUND - int(frame.get_size().y) / 2 + 1
+			_sprite(frame, where, not _side, 1.0, hit_tint)
 		else:
 			var at: Vector2 = project(target.x, target.y)
 			var half: Vector2 = Vector2(roundi(target.hw), roundi(target.hh))
@@ -623,10 +639,75 @@ func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1
 	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false, tint)
 
 
-## Side view's backdrop until one is approved: bands of sky, far hills that run at a quarter of the ground's pace,
-## and the ground with marks that run at its pace.
+## A backdrop layer's heights, one a column, drawn once from its seed: the same every flight.
+static func layer_heights(layer: Dictionary) -> Array[int]:
+	var out: Array[int] = []
+	var rng: SimRng = SimRng.new(maxi(1, int(layer.get("seed", 1))))
+	var low: int = int(layer.get("low", 0))
+	var high: int = maxi(low, int(layer.get("high", low)))
+	for i: int in 48:
+		out.append(low + rng.below(high - low + 1))
+	return out
+
+
+## A side-view backdrop from its file: the sky's bands, each layer at its share of the ground's pace, the ground.
+func _draw_backdrop(line: int) -> void:
+	var sky: Array = _backdrop.get("sky", [])
+	for i: int in sky.size():
+		var top: int = int(sky[i][0])
+		var foot: int = int(sky[i + 1][0]) if i + 1 < sky.size() else line
+		draw_rect(Rect2(-8, top - (8 if i == 0 else 0), SCREEN.x + 16, foot - top + (8 if i == 0 else 0)), Color.html(sky[i][1]))
+	var layers: Array = _backdrop.get("layers", [])
+	for at: int in layers.size():
+		var layer: Dictionary = layers[at]
+		var heights: Array[int] = _layer_heights[at]
+		var step: int = maxi(4, int(layer.get("step", 16)))
+		var run: int = int(_ground_run * float(layer.get("pace", 0.25)))
+		var color: Color = Color.html(layer.get("color", "#000000"))
+		var shade: Color = Color.html(layer.get("shade", layer.get("color", "#000000")))
+		var kind: String = layer.get("kind", "hills")
+		for column: int in range(-2, int(SCREEN.x) / step + 3):
+			var index: int = posmod(column + run / step, heights.size())
+			var x: int = column * step - posmod(run, step)
+			var height: int = heights[index]
+			var next_height: int = heights[posmod(index + 1, heights.size())]
+			if kind == "hills":
+				draw_colored_polygon(PackedVector2Array([Vector2(x, line), Vector2(x, line - height), Vector2(x + step, line - next_height), Vector2(x + step, line)]), color)
+				if shade != color and next_height < height:
+					# the slope that faces away from the light
+					draw_colored_polygon(PackedVector2Array([Vector2(x, line - height), Vector2(x + step, line - next_height), Vector2(x + step, line), Vector2(x + step / 2, line)]), shade)
+			elif kind == "mesas":
+				if index % 2 == 0:
+					draw_rect(Rect2(x, line - height, step + step / 2, height), color)
+					draw_rect(Rect2(x + step, line - height, step / 2, height), shade)
+					draw_rect(Rect2(x - 3, line - height / 3, step + step / 2 + 6, height / 3), color)
+			elif kind == "skyline":
+				draw_rect(Rect2(x, line - height, step - 2, height), color)
+				var light: Color = Color.html(layer.get("light", "#ffffff"))
+				for row: int in range(3, height - 2, 4):
+					for window: int in range(2, step - 4, 3):
+						if (index * 7 + row * 3 + window * 5) % 4 == 0:
+							draw_rect(Rect2(x + window, line - height + row, 1, 2), light)
+			elif kind == "clouds" and height > int(layer.get("low", 0)) + 2:
+				var y: int = int(layer.get("y", 40))
+				draw_rect(Rect2(x, y - height / 2, step + 6, height / 2 + 2), color)
+				draw_rect(Rect2(x + 4, y - height / 2 - 3, step - 6, 3), color)
+				draw_rect(Rect2(x, y, step + 6, 2), shade)
+	var ground: Dictionary = _backdrop.get("ground", {})
+	draw_rect(Rect2(-8, line, SCREEN.x + 16, SimSideView.GROUND + 8), Color.html(ground.get("fill", "#4a4231")))
+	draw_rect(Rect2(-8, line, SCREEN.x + 16, 1), Color.html(ground.get("top", "#847b5a")))
+	var marks: int = int(_ground_run)
+	for mark: int in range(-1, 10):
+		draw_rect(Rect2(mark * 32 - posmod(marks, 32), line + 4, 12, 2), Color.html(ground.get("mark", "#6b634a")))
+
+
+## Side view's backdrop: the stage's own (`_draw_backdrop`), or with none the plain stand-in: bands of sky, far
+## hills that run at a quarter of the ground's pace, and the ground with marks that run at its pace.
 func _draw_land() -> void:
 	var line: int = int(SCREEN.y - SimSideView.GROUND)
+	if not _backdrop.is_empty():
+		_draw_backdrop(line)
+		return
 	for i: int in SKY.size():
 		var top: int = SKY_BANDS[i]
 		var foot: int = SKY_BANDS[i + 1] if i + 1 < SKY_BANDS.size() else line

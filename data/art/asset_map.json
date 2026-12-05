@@ -270,7 +270,12 @@
   "take_b_progressive": "assets/audio/music/take_b_progressive.ogg",
   "take_e_trance": "assets/audio/music/take_e_trance.ogg"
  },
- "backdrop": {},
+ "backdrop": {
+  "earth_day": "data/art/backdrops/earth_day.json",
+  "earth_dusk": "data/art/backdrops/earth_dusk.json",
+  "earth_desert": "data/art/backdrops/earth_desert.json",
+  "earth_storm": "data/art/backdrops/earth_storm.json"
+ },
  "effect": {
   "explosion_small": [
    "assets/effects/explosion_small_00.png",

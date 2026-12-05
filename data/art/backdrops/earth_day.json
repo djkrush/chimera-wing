@@ -1,0 +1,58 @@
+{
+ "name": "Day over the hills",
+ "sky": [
+  [
+   0,
+   "#213a84"
+  ],
+  [
+   60,
+   "#3a63ad"
+  ],
+  [
+   120,
+   "#6b94ce"
+  ],
+  [
+   165,
+   "#a5c5e6"
+  ]
+ ],
+ "layers": [
+  {
+   "kind": "clouds",
+   "color": "#e6eef7",
+   "shade": "#a5c5e6",
+   "pace": 0.06,
+   "y": 46,
+   "low": 0,
+   "high": 14,
+   "step": 22,
+   "seed": 5
+  },
+  {
+   "kind": "hills",
+   "color": "#5273a5",
+   "pace": 0.12,
+   "low": 18,
+   "high": 52,
+   "step": 24,
+   "seed": 2
+  },
+  {
+   "kind": "hills",
+   "color": "#3a5a52",
+   "shade": "#294a42",
+   "pace": 0.3,
+   "low": 8,
+   "high": 30,
+   "step": 16,
+   "seed": 3
+  }
+ ],
+ "ground": {
+  "fill": "#4a4231",
+  "top": "#847b5a",
+  "mark": "#6b634a"
+ }
+}

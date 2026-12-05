@@ -42,13 +42,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--step", type=int, default=6)
     ap.add_argument("--name", required=True)
     ap.add_argument("--replay", type=Path)
+    ap.add_argument("--backdrop", default="")
     a = ap.parse_args(argv)
     try:
         ticks = ticks_between(a.first, a.last, a.step)
     except ValueError as e:
         print(e)
         return 1
-    code = capture.main([a.stage, "--ticks", ",".join(str(t) for t in ticks)] + (["--replay", str(a.replay)] if a.replay else []))
+    code = capture.main([a.stage, "--ticks", ",".join(str(t) for t in ticks)] + (["--replay", str(a.replay)] if a.replay else []) + (["--backdrop", a.backdrop] if a.backdrop else []))
     if code != 0:
         return code
     frames = [SHOTS / f"{a.stage}_tick{t}.png" for t in ticks]

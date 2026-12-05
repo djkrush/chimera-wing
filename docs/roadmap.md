@@ -19,12 +19,16 @@ What is done, what is waiting on the owner, and what is next. A new session read
   `fixture_side`, recordings, the bot's side-view play. The bot clears the mission on 2 seeds of 20, in 4:05.
   **Changed from the plan page, told to him:** the core takes 360 (the page said 120) and three waves were added,
   so the mission reaches 4 minutes (G11).
-- **With him now: the page "Chimera Wing: side-view art, first takes"**
-  (https://claude.ai/artifact/VtqNXJzHaEdn77AiL8JrRc; description `tools/review/pages/phase-g-side-art.json`):
-  the CHIMERA from the side (A1), the planes (A2), the ground machines (A3), the bunker's parts (A4), the backdrop
-  (A5), and **his yes or no to $0.20 for four RD Lite prototypes of the bunker's walls (W)**; the request is
-  written and not sent (`tools/art/requests/bunker_walls_lite.json`; balance $8.10). All of it is in the build
-  as placeholders (`assets/placeholder/side/`).
+- **His answers on the first art page (2026-12-05; `docs/decisions.md`):** the seven planes from the side are
+  approved and installed; the Battloid, the ground machines and the bunker's parts were sent back (round 1); he
+  wants backdrop takes; four RD Lite wall prototypes were bought at his yes ($0.20, balance $7.90, in the vault
+  `tools/art/bought/bunker_walls/`, task 6eeae7d2-9077-4f1f-b9e1-97e7b19314a7, **never send it again**).
+- **With him now: the page "Chimera Wing: side-view art, second takes, backdrops and wall prototypes"**
+  (https://claude.ai/artifact/JzSqKn96ji2YvzRofH1VcG; description `tools/review/pages/phase-g-side-art-2.json`):
+  a new standing Battloid (A1; and whether the Fighter and Guardian are approved, which Claude read from his
+  answer), larger and more detailed ground machines (A3) and bunker parts (A4), four backdrop takes (A5:
+  `data/art/backdrops/`; the stages use `earth_day` until he picks), and his pick of a wall with **his yes or no
+  to $0.54 for RD Pro in three pieces (W)**. Second takes are in the build as placeholders.
 - **Still to do in Phase G after his answers:** install what he approves (`assets/`, `approved`); the walls
   (prototypes, his pick, RD Pro with its total asked first, the parts moved onto its towers); a sound page if he
   wants sounds for the missile and flak (they are silent until they hit); the budget run; the sign-off page

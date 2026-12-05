@@ -1084,6 +1084,22 @@
   "assets/ships/chimera_morph_guardian_battloid_4.png": {
    "status": "approved",
    "note": "CHIMERA changing from Guardian to Battloid, frame 4 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04; the gun pod taken off the Guardian at the owner's word and confirmed by him, 2026-12-05)"
+  },
+  "data/art/backdrops/earth_day.json": {
+   "status": "placeholder",
+   "note": "Side-view backdrop take, drawn by the game from this file (earth_day; first take, 2026-12-05)"
+  },
+  "data/art/backdrops/earth_desert.json": {
+   "status": "placeholder",
+   "note": "Side-view backdrop take, drawn by the game from this file (earth_desert; first take, 2026-12-05)"
+  },
+  "data/art/backdrops/earth_dusk.json": {
+   "status": "placeholder",
+   "note": "Side-view backdrop take, drawn by the game from this file (earth_dusk; first take, 2026-12-05)"
+  },
+  "data/art/backdrops/earth_storm.json": {
+   "status": "placeholder",
+   "note": "Side-view backdrop take, drawn by the game from this file (earth_storm; first take, 2026-12-05)"
   }
  }
 }
