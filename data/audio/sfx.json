@@ -102,6 +102,20 @@
       { "inst": "boom", "hz": 300, "dur": 1.8, "slide": 110, "vol": 1, "echo": 0.5 },
       { "inst": "timp", "hz": 44, "dur": 1.6, "vol": 0.9 },
       { "inst": "sine", "hz": 90, "dur": 0.9, "slide": 30, "vol": 0.5 } ] },
+    "laserChargeA": { "voices": [
+      { "inst": "saw", "hz": 160, "dur": 0.66, "slide": 1500, "vol": 0.2, "vib": 0.02, "swell": true },
+      { "inst": "sine", "hz": 80, "dur": 0.66, "slide": 760, "vol": 0.3, "swell": true } ] },
+    "laserChargeB": { "voices": [
+      { "inst": "sine", "hz": 300, "dur": 0.66, "slide": 2400, "vol": 0.28, "vib": 0.08, "swell": true },
+      { "inst": "noise", "hz": 400, "dur": 0.66, "slide": 5000, "vol": 0.12, "swell": true } ] },
+    "laserFireA": { "voices": [
+      { "inst": "saw", "hz": 1800, "dur": 0.4, "slide": 220, "vol": 0.3 },
+      { "inst": "sine", "hz": 900, "dur": 0.45, "slide": 110, "vol": 0.35 },
+      { "inst": "boom", "hz": 240, "dur": 0.5, "slide": 80, "vol": 0.6 } ] },
+    "laserFireB": { "voices": [
+      { "inst": "saw", "hz": 2600, "dur": 0.3, "slide": 500, "vol": 0.28 },
+      { "inst": "noise", "hz": 3000, "dur": 0.35, "slide": 300, "vol": 0.2 },
+      { "inst": "sine", "hz": 140, "dur": 0.4, "slide": 50, "vol": 0.5 } ] },
     "item": { "voices": [
       { "inst": "bell", "hz": 880, "dur": 0.25, "vol": 0.3 },
       { "inst": "bell", "hz": 1320, "dur": 0.4, "delay": 0.08, "vol": 0.3 } ] },

@@ -11,10 +11,41 @@ var journal_on: bool = false
 var looks_seed: int = 1
 ## Whether the field shakes when something big blows up (the PAUSE panel's SHAKE line). Kept for the run only.
 var shake: bool = true
+## How loud the music and the sounds are, 0 to VOLUME_STEPS (the PAUSE panel's MUSIC and SOUND lines). Kept between
+## runs in user://settings.cfg, except with no screen (tests and bot runs), where they are always full.
+const VOLUME_STEPS: int = 10
+const SAVED: String = "user://settings.cfg"
+var music_volume: int = VOLUME_STEPS
+var sound_volume: int = VOLUME_STEPS
 
 
 func _ready() -> void:
+	if DisplayServer.get_name() != "headless":
+		var saved: ConfigFile = ConfigFile.new()
+		if saved.load(SAVED) == OK:
+			music_volume = clampi(int(saved.get_value("volume", "music", VOLUME_STEPS)), 0, VOLUME_STEPS)
+			sound_volume = clampi(int(saved.get_value("volume", "sound", VOLUME_STEPS)), 0, VOLUME_STEPS)
 	journal_on = journal_allowed(from_source(), build_stamp().get("branch", ""), DisplayServer.get_name() == "headless")
+
+
+## A volume one step up or down, kept inside 0 to VOLUME_STEPS.
+static func stepped(volume: int, by: int) -> int:
+	return clampi(volume + by, 0, VOLUME_STEPS)
+
+
+## A volume as decibels for a player: full is 0, each step down is quieter by an even share of loudness, 0 is silent.
+static func volume_db(volume: int) -> float:
+	return -80.0 if volume <= 0 else linear_to_db(float(volume) / float(VOLUME_STEPS))
+
+
+## Writes the volumes where the next run reads them. Nothing is written with no screen.
+func save_volumes() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var saved: ConfigFile = ConfigFile.new()
+	saved.set_value("volume", "music", music_volume)
+	saved.set_value("volume", "sound", sound_volume)
+	saved.save(SAVED)
 
 
 static func journal_allowed(source: bool, branch: String, headless: bool) -> bool:

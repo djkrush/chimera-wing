@@ -72,7 +72,7 @@ class Enemies(unittest.TestCase):
             self.assertIn(name, blender_enemies.PIECES)
             self.assertTrue(blender_enemies.piece(name).shapes, name)
         self.assertNotIn("boss_hull", blender_enemies.PIECES, "the hull is a bought picture")
-        self.assertNotIn("boss_gun", blender_enemies.installed(), "the boss is not approved yet")
+        self.assertEqual(blender_enemies.installed()["boss_gun"], "assets/boss/boss_gun.png", "approved 2026-12-04")
 
     def test_a_wreck_is_the_same_part_burnt(self) -> None:
         whole = {color for _v, _f, color in blender_enemies.piece("boss_gun").shapes}
@@ -93,32 +93,30 @@ class BossInstall(unittest.TestCase):
         self.assertEqual(sorted(files), sorted(f"boss_hull_{t}.png" for t in boss_install.TAKES))
         for name in files:
             self.assertTrue((boss_install.BOUGHT / name).is_file(), name)
-        self.assertEqual(round(sum(r["cost"] for r in records), 2), 0.4, "what the owner agreed to on 2026-12-04")
+        self.assertEqual(round(sum(r["cost"] for r in records), 2), 0.8, "what the owner agreed to on 2026-12-04: $0.40 twice")
         for record in records:
             self.assertNotIn("rdpk", json.dumps(record), "no key in a record")
 
-    def test_it_writes_the_hull_by_the_rules_and_the_four_parts(self) -> None:
+    def test_it_writes_the_hull_by_the_rules(self) -> None:
         import tempfile
         import boss_install
         from PIL import Image
         with tempfile.TemporaryDirectory() as folder:
-            parts, to = Path(folder) / "parts", Path(folder) / "to"
-            parts.mkdir()
-            for name in boss_install.PARTS:
-                Image.new("RGBA", (9, 9), (200, 0, 0, 255)).save(parts / f"{name}.png")
-            made = boss_install.install("b_2", parts, to)
-            self.assertEqual(sorted(made), sorted(["hull.png"] + [f"{n}.png" for n in boss_install.PARTS]))
-            with Image.open(to / "hull.png") as hull:
+            made = boss_install.install("b_1", Path(folder) / "to")
+            with Image.open(made) as hull:
                 self.assertEqual(hull.size, (160, 480))
                 self.assertEqual({a for _r, _g, _b, a in hull.convert("RGBA").getdata()}, {0, 255}, "no partly clear pixels")
+            with self.assertRaises(FileNotFoundError):
+                boss_install.install("z_9", Path(folder) / "to")
+        self.assertEqual(boss_install.main(["--take", "b_1", "--to", str(Path(folder) / "again")]), 0)
 
-    def test_a_missing_part_is_named(self) -> None:
+    def test_the_hull_in_the_game_is_the_one_the_owner_called_b2(self) -> None:
         import tempfile
         import boss_install
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaises(FileNotFoundError) as caught:
-                boss_install.install("b_2", Path(folder), Path(folder) / "to")
-            self.assertIn("boss_gun.png", str(caught.exception))
+            made = boss_install.install("b_1", Path(folder))
+            self.assertEqual(made.read_bytes(), (ROOT / "assets/placeholder/boss/hull.png").read_bytes(),
+                             "the page showed b_0 to b_3 as B1 to B4: his B2 is b_1")
 
 
 class Lean(unittest.TestCase):

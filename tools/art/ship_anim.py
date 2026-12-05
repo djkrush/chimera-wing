@@ -20,6 +20,8 @@ BACK = (16, 16, 40, 255)
 TICK_MS = 1000.0 / 60.0
 # Ticks a frame of the change is held in the game (docs/designs/phase-f.md section 9).
 CHANGE_TICKS = 3
+# The game comes about in 72 ticks over six frames.
+FLIP_TICKS = 12
 # One sweep of the stick: (frame's ending, milliseconds).
 BANKING = [("", 500), ("_bank_r1", 80), ("_bank_r2", 450), ("_bank_r1", 80), ("", 250), ("_bank_l1", 80), ("_bank_l2", 450),
            ("_bank_l1", 80)]
@@ -34,6 +36,13 @@ def change_order() -> list[tuple[str, bool]]:
         after = forms[(i + 1) % len(forms)]
         out += [(f"chimera_morph_{form}_{after}_{step}", False) for step in range(1, blender_ship.MORPH_STEPS + 1)]
     return out
+
+
+def flip_order() -> list[tuple[str, bool, bool]]:
+    """The frames of coming about and back, for one form: (frame name after the form, drawn the other way up, a rest)."""
+    steps = [f"flip_{k}" for k in range(1, blender_ship.FLIP_STEPS + 1)]
+    return ([("top", False, True)] + [(n, False, False) for n in steps] + [("top", True, True)]
+            + [(n, False, False) for n in reversed(steps)])
 
 
 def on_back(pictures: list[Image.Image]) -> Image.Image:
@@ -67,7 +76,13 @@ def main(argv: list[str] | None = None) -> int:
     pictures = [on_back([frame(name)]) for name, _rest in order]
     save_gif(a.frames / "chimera_change.gif", pictures, [900 if rest else round(CHANGE_TICKS * TICK_MS) for _n, rest in order])
     save_gif(a.frames / "chimera_change_slow.gif", pictures, [900 if rest else 260 for _n, rest in order])
-    print(f"4 pictures in {a.frames}")
+    # Coming about: the three forms side by side, up the screen, round, down the screen, and round again.
+    order = flip_order()
+    rows = [on_back([frame(f"chimera_{form}_{name}").transpose(Image.FLIP_TOP_BOTTOM) if upside else frame(f"chimera_{form}_{name}")
+                     for form in blender_ship.FORMS]) for name, upside, _rest in order]
+    save_gif(a.frames / "chimera_flip.gif", rows, [800 if rest else round(FLIP_TICKS * TICK_MS) for _n, _u, rest in order])
+    save_gif(a.frames / "chimera_flip_slow.gif", rows, [800 if rest else 300 for _n, _u, rest in order])
+    print(f"6 pictures in {a.frames}")
     return 0
 
 

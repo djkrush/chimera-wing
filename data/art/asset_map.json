@@ -19,7 +19,15 @@
        "assets/ships/chimera_morph_fighter_guardian_3.png",
        "assets/ships/chimera_morph_fighter_guardian_4.png"
       ]
-     }
+     },
+     "flip": [
+      "assets/placeholder/chimera_flip/chimera_fighter_flip_1.png",
+      "assets/placeholder/chimera_flip/chimera_fighter_flip_2.png",
+      "assets/placeholder/chimera_flip/chimera_fighter_flip_3.png",
+      "assets/placeholder/chimera_flip/chimera_fighter_flip_4.png",
+      "assets/placeholder/chimera_flip/chimera_fighter_flip_5.png",
+      "assets/placeholder/chimera_flip/chimera_fighter_flip_6.png"
+     ]
     }
    },
    "guardian": {
@@ -40,7 +48,15 @@
        "assets/ships/chimera_morph_guardian_battloid_3.png",
        "assets/ships/chimera_morph_guardian_battloid_4.png"
       ]
-     }
+     },
+     "flip": [
+      "assets/placeholder/chimera_flip/chimera_guardian_flip_1.png",
+      "assets/placeholder/chimera_flip/chimera_guardian_flip_2.png",
+      "assets/placeholder/chimera_flip/chimera_guardian_flip_3.png",
+      "assets/placeholder/chimera_flip/chimera_guardian_flip_4.png",
+      "assets/placeholder/chimera_flip/chimera_guardian_flip_5.png",
+      "assets/placeholder/chimera_flip/chimera_guardian_flip_6.png"
+     ]
     }
    },
    "battloid": {
@@ -61,7 +77,15 @@
        "assets/ships/chimera_morph_battloid_fighter_3.png",
        "assets/ships/chimera_morph_battloid_fighter_4.png"
       ]
-     }
+     },
+     "flip": [
+      "assets/placeholder/chimera_flip/chimera_battloid_flip_1.png",
+      "assets/placeholder/chimera_flip/chimera_battloid_flip_2.png",
+      "assets/placeholder/chimera_flip/chimera_battloid_flip_3.png",
+      "assets/placeholder/chimera_flip/chimera_battloid_flip_4.png",
+      "assets/placeholder/chimera_flip/chimera_battloid_flip_5.png",
+      "assets/placeholder/chimera_flip/chimera_battloid_flip_6.png"
+     ]
     }
    }
   }
@@ -171,8 +195,8 @@
    "assets/effects/shot_helix_3.png"
   ],
   "shot_laser": [
-   "assets/effects/shot_laser_0.png",
-   "assets/effects/shot_laser_1.png"
+   "assets/placeholder/effects/shot_laser_0.png",
+   "assets/placeholder/effects/shot_laser_1.png"
   ],
   "shot_shotgun": [
    "assets/effects/shot_shotgun_0.png",
@@ -250,12 +274,12 @@
    "hull": "assets/placeholder/boss/hull.png",
    "parts": {
     "gun": {
-     "whole": "assets/placeholder/boss/boss_gun.png",
-     "wreck": "assets/placeholder/boss/boss_gun_wreck.png"
+     "whole": "assets/boss/boss_gun.png",
+     "wreck": "assets/boss/boss_gun_wreck.png"
     },
     "bridge": {
-     "whole": "assets/placeholder/boss/boss_bridge.png",
-     "wreck": "assets/placeholder/boss/boss_bridge_wreck.png"
+     "whole": "assets/boss/boss_bridge.png",
+     "wreck": "assets/boss/boss_bridge_wreck.png"
     }
    }
   }

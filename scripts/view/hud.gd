@@ -23,13 +23,14 @@ const FORMS: Dictionary = {"fighter": "FIGHTER", "guardian": "GUARDIAN", "battlo
 const LETTERS: Dictionary = {"fighter": "F", "guardian": "G", "battloid": "B"}
 ## A panel's choices, as [what it does, the words shown].
 const PANELS: Dictionary = {
-	"pause": [["resume", "RESUME"], ["restart", "RESTART"], ["shake", "SHAKE ON"], ["list", "STAGE LIST"]],
+	"pause": [["resume", "RESUME"], ["restart", "RESTART"], ["music", "MUSIC %d"], ["sound", "SOUND %d"], ["shake", "SHAKE ON"], ["list", "STAGE LIST"]],
 	"failed": [["restart", "RETRY"], ["list", "STAGE LIST"]],
 	"clear": [["restart", "AGAIN"], ["list", "STAGE LIST"]],
 }
 ## Every text the HUD can show, for the test that each fits the screen and the font.
 const TEXTS: Array[String] = [SCORE, PAUSE, CLEARED, FAILED, FAULT, SAVED, TIME, HITS, DOWN, PERCENT, "FIGHTER", "GUARDIAN",
-		"BATTLOID", "RESUME", "RESTART", "STAGE LIST", "RETRY", "AGAIN", "F", "G", "B", "SHAKE ON", SHAKE_OFF, "SQUADRON BONUS 1000"]
+		"BATTLOID", "RESUME", "RESTART", "STAGE LIST", "RETRY", "AGAIN", "F", "G", "B", "SHAKE ON", SHAKE_OFF, "SQUADRON BONUS 1000",
+		"< MUSIC 10 >", "< SOUND 10 >"]
 
 ## The layout, in screen pixels.
 const TOP_Y: int = 3
@@ -75,6 +76,9 @@ var show_percent: bool = false
 var note_ticks: int = 0
 ## Whether the shake is on, for the PAUSE panel's line.
 var shake_on: bool = true
+## The volumes, 0 to 10, for the PAUSE panel's MUSIC and SOUND lines (left and right change the picked one).
+var music_volume: int = 10
+var sound_volume: int = 10
 ## A bonus just paid, as shown, and the ticks left to show it.
 var bonus_line: String = ""
 var bonus_ticks: int = 0
@@ -160,10 +164,12 @@ func bonus(name: String, points: int) -> void:
 
 ## The words of one of a panel's choices as they stand now.
 func words_of(entry: Array) -> String:
+	if entry[0] == "music" or entry[0] == "sound":
+		return "< " + String(entry[1]) % (music_volume if entry[0] == "music" else sound_volume) + " >"
 	return SHAKE_OFF if entry[0] == "shake" and not shake_on else String(entry[1])
 
 
-## What the picked choice does: "resume", "restart", "shake" or "list"; "" with no panel open.
+## What the picked choice does: "resume", "restart", "music", "sound", "shake" or "list"; "" with no panel open.
 func choice() -> String:
 	return String(PANELS[panel][pick][0]) if PANELS.has(panel) else ""
 

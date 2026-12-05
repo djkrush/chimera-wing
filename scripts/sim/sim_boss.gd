@@ -3,15 +3,15 @@ extends RefCounted
 ## A boss: a parent with a position and no hit points, and parts that are targets in the one target list, each
 ## placed at the parent's position plus its own offset. There are two kinds. One with `enter` flies in, then holds
 ## and sways. One with `pass` is a long hull the ship flies over: it runs down the field at a steady speed, and
-## when its far end has gone by with parts still alive it comes about (`turn_ticks` with nothing on the field) and
-## is flown over again from its other end, turned half round, as many times as it takes. Each part fires by a
+## when its far end has gone by with parts still alive the ship comes about (`turn_ticks`, nothing on the field)
+## and the hull runs back up the field from under it; and so on, down and up, as many times as it takes. Each part fires by a
 ## fixed program off the boss's clock; no random number is drawn here, so a fight is the same every time. The
 ## format is docs/designs/phase-f.md sections 3, 4 and 15.
 ##   aimed  `count` bullets fanned `spread` apart about the line to where the ship is
 ##   fan    `count` bullets fanned `spread` apart about straight down the field, turned by `angle`
 ##   ring   `count` bullets evenly all round, each ring turned `turn` from the one before
 
-## An aimed step of a hull flown over fires only from a gun at least this far up the field from the ship.
+## An aimed step of a hull flown over fires only from a gun at least this far ahead of the ship.
 const AIM_AHEAD: float = 24.0
 const FIRES: Array[String] = ["aimed", "fan", "ring"]
 const STEP_FIELDS: Array[String] = ["t", "fire", "kind", "count", "spread", "speed", "angle", "turn"]
@@ -26,10 +26,10 @@ var age: int = 0
 var clock: int = -1
 ## Its parts, in the data's order.
 var parts: Array[SimTarget] = []
-## A hull flown over: which pass this is (from 1), whether it is turned half round (every second pass), and the
-## ticks left of its coming about (-1 while it is on the field).
+## A hull flown over: which pass this is (from 1), which way it runs (1 down the field, -1 back up it, every second
+## pass), and the ticks left of the ship's coming about between passes (-1 during a pass).
 var passes: int = 1
-var flip: bool = false
+var way: int = 1
 var turning: int = -1
 ## True on the one tick a turn starts and on the one tick a new pass starts.
 var turn_began: bool = false
@@ -110,7 +110,7 @@ func move() -> void:
 				part.protected = true
 
 
-## One tick of a hull flown over. It keeps running down the field while it breaks up, and does not come about then.
+## One tick of a hull flown over. It keeps running while it breaks up, and the ship does not come about for it then.
 func _move_flown() -> void:
 	turn_began = false
 	pass_began = false
@@ -118,34 +118,32 @@ func _move_flown() -> void:
 	if turning >= 0:
 		turning -= 1
 		if turning < 0:
-			flip = not flip
+			way = -way
 			passes += 1
-			y = _pass_start()
 			pass_began = true
 	else:
 		if dying < 0:
 			clock += 1
-		y -= float(_pass()["speed"])
-		if dying < 0 and y < -half:
+		y -= float(_pass()["speed"]) * way
+		if dying < 0 and (y < -half if way > 0 else y > SimTopDown.FORWARD + half):
 			turning = int(_pass()["turn_ticks"])
 			turn_began = true
-	var way: float = -1.0 if flip else 1.0
 	var live: Dictionary = {}
 	for part: SimTarget in parts:
 		live[part.part] = part.alive
 	for part: SimTarget in parts:
-		part.x = x + way * part.start_x
-		part.y = y + way * part.start_y
+		part.x = x + part.start_x
+		part.y = y + part.start_y
 		part.protected = not holding() or part.y < 0.0 or part.y > SimTopDown.FORWARD
 		for other: String in part.waits_on:
 			if live.get(other, false):
 				part.protected = true
 
 
-## True when a part of a hull flown over may fire a step: an aimed step only at a ship still ahead of the gun
-## (a gun the ship has passed does not turn to fire up the field after it).
-func may_fire(part: SimTarget, step: Dictionary, ship_y: float) -> bool:
-	return not flown() or step.get("fire", "") != "aimed" or part.y >= ship_y + AIM_AHEAD
+## True when a part of a hull flown over may fire a step: an aimed step only at a ship the gun is still ahead of,
+## the way the ship faces (a gun the ship has passed does not turn to fire after it).
+func may_fire(part: SimTarget, step: Dictionary, ship_y: float, facing: int = 1) -> bool:
+	return not flown() or step.get("fire", "") != "aimed" or (part.y - ship_y) * facing >= AIM_AHEAD
 
 
 ## How many parts still live.

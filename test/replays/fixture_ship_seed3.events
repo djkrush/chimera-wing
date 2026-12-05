@@ -54,20 +54,21 @@
 1020 state 101770955 120 28 4 0 1
 1040 form guardian
 1042 form battloid
-1080 state 101770955 127 77 4 1 1
-1113 kill heavy laser
-1114 form fighter
-1140 state 101770955 115 54 4 1 0
-1200 state 101770955 115 28 6 0 0
-1260 state 101770955 115 28 6 0 0
+1080 state 101770955 127 77 2 1 1
+1140 kill heavy laser
+1140 state 101770955 130 119 1 2 0
+1141 form fighter
+1200 state 101770955 137 28 6 1 0
+1260 state 101770955 137 28 6 0 0
 1300 spawn fighter 60 236
-1320 state 1140391503 67 28 6 0 1
+1320 state 1140391503 89 28 6 0 1
 1324 spawn fighter 106 236
-1324 kill fighter twin
-1346 kill fighter twin
+1342 kill fighter twin
 1348 spawn fighter 152 236
+1354 kill fighter twin
 1372 spawn fighter 198 236
-1380 state 156826788 137 28 6 0 2
-1401 kill fighter twin
-1433 kill fighter twin
-1433 stage_end cleared 1433 0 19 19 2800
+1380 state 156826788 123 28 6 0 2
+1408 kill fighter twin
+1440 kill fighter twin
+1440 stage_end cleared 1440 0 19 19 2800
+1440 state 156826788 199 28 5 2 0

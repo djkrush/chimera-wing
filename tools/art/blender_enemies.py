@@ -227,10 +227,11 @@ def frames() -> list[tuple[str, int, int, float]]:
 
 
 def installed() -> dict[str, str]:
-    """What the owner approved (2026-12-04) and where it lives in the game: the seven enemies and the shield item.
-    The boss's pieces are not installed: he sent the boss back."""
+    """What the owner approved (2026-12-04) and where it lives in the game: the seven enemies, the shield item, and
+    the boss's guns and bridge (their third take)."""
     out = {n: f"assets/enemies/{n}.png" for n, _w, _h, _r in frames() if "_top" in n}
     out.update({n: f"assets/effects/{n}.png" for n in PIECES if n.startswith("item_")})
+    out.update({n: f"assets/boss/{n}.png" for n in PIECES if n.startswith("boss_")})
     return out
 
 

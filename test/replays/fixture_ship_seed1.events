@@ -54,22 +54,25 @@
 1020 state 87470069 192 28 6 0 1
 1040 form guardian
 1043 form battloid
-1080 state 87470069 128 76 2 1 1
+1080 state 87470069 128 76 0 1 1
 1094 kill heavy special
 1094 special 1 1 1
 1098 form fighter
 1140 state 87470069 125 28 6 0 0
-1200 state 87470069 125 28 6 0 0
+1200 state 87470069 125 28 4 0 0
 1260 state 87470069 125 28 6 0 0
 1300 spawn fighter 60 236
 1320 state 3385103793 77 28 6 0 1
 1324 spawn fighter 106 236
-1336 kill fighter twin
+1344 kill fighter twin
 1348 spawn fighter 152 236
-1348 kill fighter twin
 1372 spawn fighter 198 236
-1380 state 321008529 137 28 6 1 2
-1404 kill fighter twin
-1440 state 321008529 197 28 6 3 1
-1442 kill fighter twin
-1442 stage_end cleared 1442 2 14 19 2300
+1380 form guardian
+1380 state 321008529 106 28 6 0 3
+1383 kill fighter twin
+1423 kill fighter spread
+1430 form battloid
+1433 form fighter
+1440 state 321008529 185 28 10 2 1
+1457 kill fighter twin
+1457 stage_end cleared 1457 2 14 19 2300

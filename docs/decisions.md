@@ -904,3 +904,41 @@ And, while the stage was being built:
   round barrels in a lighter tone; a three-tier tower with lit windows on its front walls.
 - **For later, his words:** boss ships can have elevators that launch fighters, and missile batteries
   (roadmap, Open).
+
+## 2026-12-04: the pass back runs backward with a flip; guns and bridge approved; RD Core bought; notes on build E584607
+
+> Chimera Wing: the boss flown over
+> F: Second pass should run backward (hull comes back up from under me) | Each ship form should have a cool
+> animation when the ship flips around to run backward.
+> T: Approve the guns and bridge
+> P: RD Core: four full-size takes ($0.40)
+
+His notes on build E584607 (`Playtest Notes.md`): volume adjusters for music and game sound in the pause menu,
+"like in The Last Shogunate"; too much time between waves ("almost constant"); the Battloid laser should charge
+and release one long, very powerful beam, with a charging sound and a glow on its right gun; the boss looked like
+placeholders and did not let him fly over and return.
+
+- **The pass back runs backward.** At the hull's end the ship comes about and flies back down the screen, facing
+  and firing down it; the hull comes back up from under it; at the other end it comes about again. The hull is
+  never turned. While it comes about the ship is carried to the same distance from the other edge (Claude's
+  choice, so the guns have room ahead), cannot fire, and takes 72 ticks.
+- **Each form has its own way of coming about** (first take, Blender, with him on a page; in the build as
+  stand-ins): the Fighter a half loop with a half roll, the Guardian a flat banked skid, the Battloid a swing
+  round the other way leaning back.
+- **Guns and bridge approved** (third take): installed to `assets/boss/`, marked approved.
+- **RD Core bought at his yes:** four takes, $0.40, balance after $9.98, task id
+  1531df8b-34f3-4933-9dba-c20b2f2d8305, kept in `tools/art/bought/boss_hull/boss_hull_core_*.png`. **Never send it
+  again.**
+- **A mistake of Claude's, told to him:** the page of the eight hulls showed files `b_0` to `b_3` as B1 to B4, so
+  his "B2" is file `b_1`. Claude then used file `b_2` (his B3) as "B2": in build E584607, on the page "the boss
+  flown over", and as the reference picture for the RD Core takes he paid for. So those four takes are like B3,
+  not B2. The build now carries the real B2 (`b_1`). Whether to buy four more from the real B2 ($0.40) is his.
+- **The boss "looking like placeholders":** the journal of his session shows he opened PROVING: BOSS (the block
+  test boss that holds still), not ORBIT PATROL's boss; the exported build was checked and draws the real boss.
+  A stage that starts at the real boss now exists, `Top-Down Boss.cmd`.
+- **Waves:** 26 groups of fighters added in the gaps of ORBIT PATROL, one about every 3.5 seconds; the approved
+  waves keep their times. 126 enemies, was 55.
+- **Charge laser** (was the piercing laser): hold fire 40 ticks, then one beam 80 pixels long that does 24 and
+  goes through everything; then it charges again. A glow grows on the right gun while it charges (drawn by code
+  for now). The beam's picture and the charging and release sounds are with him on pages.
+- **Volumes:** MUSIC and SOUND lines on the PAUSE panel, 0 to 10, left and right; kept between runs.

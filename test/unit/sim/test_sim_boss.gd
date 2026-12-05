@@ -254,29 +254,61 @@ func test_it_runs_down_the_field_from_the_top_and_a_part_can_be_hurt_only_on_the
 	assert_true(_part(s, "core").protected, "the core waits on the gun")
 
 
-func test_with_parts_left_it_comes_about_and_is_flown_again_turned_half_round() -> void:
+func test_with_parts_left_the_ship_comes_about_and_the_hull_runs_back_up_the_field() -> void:
 	var s: Simulation = _flown()
 	# 274 down to below -50 at 2 a tick: its 163rd move, and it moves first on tick 2.
 	SimFixture.steps(s, 2 + 161)
 	assert_eq(s.boss.turning, -1)
 	s.enemy_bullets.add(SimBullet.new())
+	var ship_y: float = s.ship.y
 	s.step(0)
 	assert_eq(s.boss.turning, 5, "its far end has gone by")
-	assert_eq(s.enemy_bullets.size(), 0, "the field is cleared of its fire as it comes about")
-	assert_true(_part(s, "gun").protected, "nothing can be hurt while it comes about")
+	assert_eq(s.enemy_bullets.size(), 0, "the field is cleared of its fire")
+	assert_eq(s.ship.turn, 5, "and the ship starts to come about")
+	assert_true(_part(s, "gun").protected, "nothing can be hurt meanwhile")
 	var clock: int = s.boss.clock
-	SimFixture.steps(s, 6)
-	assert_eq([s.boss.passes, s.boss.flip, s.boss.turning], [2, true, -1])
-	assert_eq(s.boss.y, 274.0)
-	assert_eq(s.boss.clock, clock, "its clock does not run while it comes about")
+	var y: float = s.boss.y
+	s.step(SimInput.FIRE | SimInput.UP)
+	assert_eq(s.player_bullets.size(), 0, "coming about, the ship cannot fire")
+	SimFixture.steps(s, 4)
+	assert_eq([s.ship.turn, s.ship.facing], [0, -1], "the ship now faces down the field")
+	assert_almost_eq(s.ship.y, SimTopDown.FORWARD - ship_y, 0.001, "as far from the top as it was from the foot")
+	s.step(0)
+	assert_eq([s.boss.passes, s.boss.way, s.boss.turning], [2, -1, -1])
+	assert_eq(s.boss.y, y, "the hull waited where it was")
+	assert_eq(s.boss.clock, clock, "and its clock did not run")
 	assert_has(s.events.lines, "%d boss_pass picket 2" % s.tick)
-	assert_eq([_part(s, "gun").x, _part(s, "gun").y], [148.0, 314.0], "turned half round: the gun is on the other side, at the far end")
-	assert_eq(_part(s, "core").y, 244.0)
+	s.step(SimInput.FIRE)
+	assert_eq(s.boss.y, y + 2.0, "it runs back up the field")
+	assert_eq(_part(s, "gun").x, 108.0, "it is not turned round: each part is where it was on the hull")
+	assert_gt(s.player_bullets.size(), 0)
+	assert_lt(s.player_bullets.items[0].vy, 0.0, "the ship fires down the field")
+	assert_lt(s.player_bullets.items[0].y, s.ship.y)
+
+
+func test_at_the_top_it_comes_about_again_and_a_boss_beaten_on_the_way_back_turns_the_ship_home() -> void:
+	var s: Simulation = _flown()
+	# The whole way back: from -52 up past 274 at 2 a tick, after the first pass and the turn.
+	SimFixture.steps(s, 2 + 162 + 6 + 164)
+	assert_eq(s.boss.turning, 5, "its end has gone off the top")
+	SimFixture.steps(s, 6)
+	assert_eq([s.boss.passes, s.boss.way, s.ship.facing], [3, 1, 1])
+	var back: Simulation = _flown()
+	SimFixture.steps(back, 2 + 162 + 8)
+	assert_eq(back.ship.facing, -1)
+	for part: SimTarget in back.boss.parts:
+		part.alive = false
+	back.boss.parts[0].alive = true
+	back.boss.parts[0].protected = false
+	back._hurt(back.boss.parts[0], 999, "twin", 0.0, 0.0)
+	assert_gt(back.ship.turn, 0, "beaten flying back: the ship comes about once more")
+	SimFixture.steps(back, 3)
+	assert_eq(back.ship.facing, 1)
 
 
 func test_it_never_leaves_and_is_beaten_on_any_pass() -> void:
 	var s: Simulation = _flown()
-	SimFixture.steps(s, 2 + 170 * 3)
+	SimFixture.steps(s, 2 + 172 * 3)
 	assert_eq(s.boss.passes, 4)
 	assert_false(s.ended, "it is flown over again and again until it is beaten")
 	for part: SimTarget in s.boss.parts:
@@ -287,7 +319,7 @@ func test_it_never_leaves_and_is_beaten_on_any_pass() -> void:
 	assert_true(s.boss.beaten())
 	var y: float = s.boss.y
 	s.step(0)
-	assert_lt(s.boss.y, y, "it runs on down the field while it breaks up")
+	assert_ne(s.boss.y, y, "it runs on while it breaks up")
 	SimFixture.steps(s, 5)
 	assert_eq(s.result, "cleared")
 
@@ -302,6 +334,8 @@ func test_a_gun_the_ship_has_passed_holds_its_aimed_fire_and_fires_its_other_ste
 	assert_false(s.boss.may_fire(gun, {"fire": "aimed"}, s.ship.y))
 	assert_true(s.boss.may_fire(gun, {"fire": "fan"}, s.ship.y))
 	assert_true(s.boss.may_fire(gun, {"fire": "ring"}, s.ship.y))
+	assert_true(s.boss.may_fire(gun, {"fire": "aimed"}, gun.y + SimBoss.AIM_AHEAD, -1), "flying back, ahead is down the field")
+	assert_false(s.boss.may_fire(gun, {"fire": "aimed"}, gun.y - SimBoss.AIM_AHEAD, -1))
 	var held: Simulation = _sim()
 	SimFixture.steps(held, 2)
 	_part(held, "gun").y = 0.0

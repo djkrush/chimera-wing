@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy0apo6xkqmqx"
-path="res://.godot/imported/boss_bridge.png-b15954d0e24a1d470c7352b16383446f.ctex"
+uid="uid://b6soni7pl3rs8"
+path="res://.godot/imported/chimera_guardian_flip_2.png-3d60f0fd943fac100fc521295da9aba1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/boss/boss_bridge.png"
-dest_files=["res://.godot/imported/boss_bridge.png-b15954d0e24a1d470c7352b16383446f.ctex"]
+source_file="res://assets/placeholder/chimera_flip/chimera_guardian_flip_2.png"
+dest_files=["res://.godot/imported/chimera_guardian_flip_2.png-3d60f0fd943fac100fc521295da9aba1.ctex"]
 
 [params]
 

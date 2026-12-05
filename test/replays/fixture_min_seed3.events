@@ -48,7 +48,7 @@
 983 kill fighter spread
 984 form battloid
 987 form fighter
-1004 kill fighter twin
-1020 state 3100882058 219 28 5 4 1
+1010 kill fighter twin
+1020 state 3100882058 200 28 3 4 1
 1080 state 3100882058 161 28 6 2 1
 1088 stage_end cleared 1088 0 13 14 1300

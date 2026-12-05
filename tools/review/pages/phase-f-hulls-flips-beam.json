@@ -1,0 +1,93 @@
+{
+ "title": "Chimera Wing: the hulls, the flips and the beam",
+ "intro": "First, a mistake of mine that cost you $0.40. On the page of eight hulls the files were shown one number higher than their names, so your B2 was my file 'b_1'. I then used file 'b_2', which is your B3, as if it were B2: in the last build, on the last page, and as the reference picture for the four RD Core takes you paid for. So those four are more-detailed versions of B3, not B2. The build now has the real B2. Spent on these: $0.40. Balance now: $9.98. Nothing else has been bought.\n\nAlso here: the fight with the pass back running backward, each form's flip as it comes about, and the laser's new long beam. The flips and the beam are in the build as stand-ins until you approve them. Blender costs nothing.",
+ "cards": [
+  {
+   "id": "F",
+   "heading": "The fight, with the pass back",
+   "text": "The game itself, the bot flying, on the real B2. At the stern the ship comes about, then flies back down the screen over the hull, firing down; at the bow it comes about again. While it comes about it is carried to the same distance from the other edge, so the guns have room ahead of it; that is my choice and yours to overrule.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/boss_back.gif",
+     "caption": "First pass, coming about, the pass back"
+    }
+   ],
+   "choices": [
+    "This is the fight",
+    "Leave my ship where it is when it comes about",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "X",
+   "heading": "Coming about: one flip for each form",
+   "text": "Left to right: Fighter, Guardian, Battloid. Each turns from facing up the screen to facing down it, rests, and turns back. The Fighter pulls up and over in a half loop and rolls upright. The Guardian skids round flat, banked into the turn. The Battloid swings round the other way, leaning back. In the game a flip takes 1.2 seconds over six frames.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/ship/chimera_flip.gif",
+     "caption": "At the game's speed"
+    },
+    {
+     "path": "../../../tools/out/art/ship/chimera_flip_slow.gif",
+     "caption": "Slowed"
+    }
+   ],
+   "choices": [
+    "Approve the three flips",
+    "Some, not all (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "L",
+   "heading": "The charge laser's beam",
+   "text": "One beam 80 pixels long, hot at the head, with knots of light running down it. It leaves the Battloid's right gun after two thirds of a second of charging. The glow on the gun while it charges is drawn by code for now (a small square that grows); if you want it made in Blender like the shots, say so.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/shots/laser.gif",
+     "caption": "Charging and firing, at the game's pace"
+    }
+   ],
+   "choices": [
+    "Approve the beam",
+    "Approve, and make the charging glow in Blender",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "H",
+   "heading": "The hull",
+   "text": "The real B2 beside the four RD Core takes (drawn from B3, by my mistake). Any of the five can be the boss's hull; the guns and bridge you approved go on whichever you pick. Or I can buy what you actually asked for: four RD Core takes drawn from the real B2, $0.40, which would leave $9.58.",
+   "images": [
+    {
+     "path": "../../../assets/placeholder/boss/hull.png",
+     "caption": "B2 (in the build)"
+    },
+    {
+     "path": "../../../tools/out/art/boss/core_0/hull.png",
+     "caption": "Core 1"
+    },
+    {
+     "path": "../../../tools/out/art/boss/core_1/hull.png",
+     "caption": "Core 2"
+    },
+    {
+     "path": "../../../tools/out/art/boss/core_2/hull.png",
+     "caption": "Core 3"
+    },
+    {
+     "path": "../../../tools/out/art/boss/core_3/hull.png",
+     "caption": "Core 4"
+    }
+   ],
+   "choices": [
+    "B2",
+    "Core 1",
+    "Core 2",
+    "Core 3",
+    "Core 4",
+    "Buy four RD Core takes from the real B2 ($0.40)"
+   ]
+  }
+ ]
+}

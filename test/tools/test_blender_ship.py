@@ -54,6 +54,25 @@ class BlenderShip(unittest.TestCase):
         self.assertTrue({n for n, _rest in order} <= names)
         self.assertTrue({f"chimera_{f}_top{end}" for f in blender_ship.FORMS for end, _ms in ship_anim.BANKING} <= names)
 
+    def test_each_form_comes_about_its_own_way_and_ends_facing_the_other_way(self) -> None:
+        names = [name for name, _pose, _spin in blender_ship.flips()]
+        self.assertEqual(len(names), 3 * blender_ship.FLIP_STEPS)
+        self.assertIn("chimera_guardian_flip_3", names)
+        spins = {form: blender_ship.flip_spin(form, 0.5) for form in blender_ship.FORMS}
+        self.assertEqual(len(set(spins.values())), 3, "three different turns")
+        nose = [(0.0, 10.0, 0.0), (3.0, 0.0, 1.0)]
+        for form in blender_ship.FORMS:
+            self.assertEqual(blender_ship.turned(nose, blender_ship.flip_spin(form, 0.0)), nose)
+            done = blender_ship.turned(nose, blender_ship.flip_spin(form, 1.0))
+            for (x, y, z), (ex, ey, ez) in zip(done, [(0.0, -10.0, 0.0), (-3.0, 0.0, 1.0)]):
+                self.assertAlmostEqual(x, ex), self.assertAlmostEqual(y, ey), self.assertAlmostEqual(z, ez)
+
+    def test_the_moving_flip_goes_round_and_back(self) -> None:
+        import ship_anim
+        order = ship_anim.flip_order()
+        self.assertEqual([(n, up) for n, up, rest in order if rest], [("top", False), ("top", True)])
+        self.assertEqual(len(order), 2 + 2 * blender_ship.FLIP_STEPS)
+
     def test_banking_left_is_the_mirror_of_banking_right(self) -> None:
         self.assertEqual(blender_ship.BANKS["bank_l1"], -blender_ship.BANKS["bank_r1"])
         self.assertEqual(blender_ship.BANKS["bank_l2"], -blender_ship.BANKS["bank_r2"])

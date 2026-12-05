@@ -114,6 +114,71 @@
    "mirror": true
   },
   {
+   "t": 820,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    -12,
+    175
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 1030,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    180,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 1240,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    268,
+    160
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 1450,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    20,
+    236
+   ],
+   "step": [
+    30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once"
+  },
+  {
    "t": 1800,
    "spawn": "fighter",
    "count": 3,
@@ -194,6 +259,104 @@
    "pattern": "curtain3"
   },
   {
+   "t": 2160,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    70,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 2370,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    236,
+    236
+   ],
+   "step": [
+    -30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 2580,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    -12,
+    175
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 2790,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    180,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 3000,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    268,
+    160
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 3210,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    20,
+    236
+   ],
+   "step": [
+    30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once"
+  },
+  {
    "t": 3480,
    "spawn": "fighter_red",
    "count": 5,
@@ -213,6 +376,39 @@
     "drop": "shield",
     "points": 1000
    }
+  },
+  {
+   "t": 3760,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    70,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 3970,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    236,
+    236
+   ],
+   "step": [
+    -30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once",
+   "mirror": true
   },
   {
    "t": 4200,
@@ -245,6 +441,104 @@
    ],
    "path": "cross",
    "pattern": "aimed_single"
+  },
+  {
+   "t": 4720,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    -12,
+    175
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 4930,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    180,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 5140,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    268,
+    160
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 5350,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    20,
+    236
+   ],
+   "step": [
+    30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 5560,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    70,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 5770,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    236,
+    236
+   ],
+   "step": [
+    -30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once",
+   "mirror": true
   },
   {
    "t": 6120,
@@ -329,6 +623,55 @@
    "mirror": true
   },
   {
+   "t": 6560,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    -12,
+    175
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 6770,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    180,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 6980,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    268,
+    160
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
    "t": 7320,
    "spawn": "gunship",
    "count": 1,
@@ -392,6 +735,87 @@
    ],
    "path": "column_fast",
    "pattern": "aimed_soon"
+  },
+  {
+   "t": 7820,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    20,
+    236
+   ],
+   "step": [
+    30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 8030,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    70,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 8240,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 25,
+   "at": [
+    236,
+    236
+   ],
+   "step": [
+    -30,
+    0
+   ],
+   "path": "slash",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 8450,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    -12,
+    175
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 8660,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    180,
+    236
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "column_down",
+   "pattern": "aimed_once"
   },
   {
    "t": 8880,

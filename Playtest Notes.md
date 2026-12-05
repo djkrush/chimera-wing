@@ -17,6 +17,26 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build E584607, 2026-12-04 22:59
 
+* The start menu (pause) should include a music volume and game volume adjuster like in The Last Shogunate.
+* In patrol mode there is too much time between waves. Enemies should almost always be dropping in to fight. It should be almost constant.
+* When the battleoid laser weapon hits the enemies don't seem to react. Also it should be very powerful but not shoot fast. It should kill the bigger enemies that usually take multiple hits in one or two hits. Also it should be a laser beam that is much longer and the sound effect when it shoots should be like a charge up and then release. Like the battleoid is charging the laser and then releases it. The batteloid can have a small effect on the right gun of the batteloid to show his gun charging while it waits to release. Once released the player can start the warmup and release process again.
+* When trying the boss the renders on the ship didn't work. Everything looks like a placeholder. Make sure you imported everything into GoDot. This was a common mistake when making The Last Shogunate. Also the boss didn't let me fly over and then return the opposite way. When the ship turns around to go at the boss again it should have an animation of the form it is using flipping around to face the boss again.
+
+Claude, 2026-12-04:
+- Volume: done. The PAUSE panel has MUSIC and SOUND lines, 0 to 10; left and right change the picked one, and
+  the choice is kept between runs. I did not open The Last Shogunate to copy its layout; say if it should match.
+- Waves: done. 26 groups of fighters now come in the gaps, one about every 3.5 seconds; the waves you approved
+  keep their times. 126 enemies in the stage, was 55.
+- Laser: now a charge laser. Hold fire two thirds of a second and it releases one beam 80 pixels long that goes
+  through everything and does 24 (fighters, bombers, snipers and gunships die to one; the heavy to two). A glow
+  grows on the right gun while it charges. The beam's picture and the charging and release sounds are on pages
+  for you; until you choose, charging is silent.
+- The boss as placeholders: your journal shows that flight was PROVING: BOSS on the stage list, which is my block
+  test boss that holds still, not ORBIT PATROL's boss. I checked the exported build itself and it draws the real
+  hull, guns and bridge. `Top-Down Boss.cmd` now starts at the real boss so you need not fly the stage to see it.
+- Flying back: done as you chose on the page. At the hull's end your ship comes about with its form's own flip,
+  then flies back down the screen over the hull; again at the other end.
+
 ### Build 6FDC96E, 2026-12-04 22:23
 
 ### Build 3F732DC, 2026-12-04 22:00

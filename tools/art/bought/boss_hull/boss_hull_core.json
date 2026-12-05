@@ -1,0 +1,24 @@
+{
+ "request": {
+  "prompt": "a huge space warship hull seen from directly above, the same ship as the reference picture drawn with far more detail: armoured deck, dense hull plating and panel lines, pipes, vents, hatches, hangar doors, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, flat open deck space along the centre line for gun turrets, no weapons, no turrets, no bridge tower, symmetrical, machine built, dark and menacing, plain black space background, bow pointing down, the hull runs the full height of the picture",
+  "prompt_style": "rd_core__topdown",
+  "width": 160,
+  "height": 480,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": true,
+  "reference_files": [
+   "tools/art/bought/boss_hull/boss_hull_b_2.png"
+  ]
+ },
+ "task_id": "1531df8b-34f3-4933-9dba-c20b2f2d8305",
+ "files": [
+  "boss_hull_core_0.png",
+  "boss_hull_core_1.png",
+  "boss_hull_core_2.png",
+  "boss_hull_core_3.png"
+ ],
+ "cost": 0.4,
+ "balance_after": 9.98,
+ "date": "2026-12-04"
+}

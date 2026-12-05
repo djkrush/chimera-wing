@@ -29,6 +29,7 @@ RAMPS = 5
 FORMS = ("fighter", "guardian", "battloid")
 BANKS = {"bank_l1": -20.0, "bank_l2": -40.0, "bank_r1": 20.0, "bank_r2": 40.0}
 MORPH_STEPS = 4
+FLIP_STEPS = 6
 COLORS = {"white": "#d8e0f0", "lgray": "#a0a8b8", "gray": "#687080", "sky": "#3cbcfc", "red": "#f83800", "dark": "#303848", "yellow": "#f8b800"}
 
 # A pose: where the shared parts are. Every value is a number, so two poses can be mixed, and no part grows from
@@ -78,6 +79,36 @@ def frames() -> list[tuple[str, dict, float]]:
         after = FORMS[(i + 1) % len(FORMS)]
         for step in range(1, MORPH_STEPS + 1):
             out.append((f"chimera_morph_{form}_{after}_{step}", mix(POSES[form], POSES[after], step / (MORPH_STEPS + 1.0)), 0.0))
+    return out
+
+
+def flip_spin(form: str, share: float) -> tuple[float, float, float]:
+    """How the ship is turned `share` of the way through coming about, as (roll, pitch, yaw) in degrees. Each form
+    comes about its own way: the Fighter pulls up and over and rolls upright (a half loop with a half roll), the
+    Guardian skids round flat, banked into the turn, and the Battloid swings round the other way leaning back."""
+    lean = math.sin(math.pi * share)
+    if form == "fighter":
+        return (180.0 * share, 180.0 * share, 0.0)
+    if form == "guardian":
+        return (32.0 * lean, 0.0, 180.0 * share)
+    return (0.0, -24.0 * lean, -180.0 * share)
+
+
+def flips() -> list[tuple[str, dict, tuple[float, float, float]]]:
+    """The in-between frames of coming about: (name, pose, (roll, pitch, yaw))."""
+    return [(f"chimera_{form}_flip_{step}", POSES[form], flip_spin(form, step / (FLIP_STEPS + 1.0)))
+            for form in FORMS for step in range(1, FLIP_STEPS + 1)]
+
+
+def turned(verts: list, spin: tuple[float, float, float]) -> list:
+    """Points rolled about the ship's long axis, then pitched nose up toward the eye, then turned flat."""
+    roll, pitch, yaw = (math.radians(v) for v in spin)
+    out = []
+    for x, y, z in verts:
+        x, z = x * math.cos(roll) + z * math.sin(roll), -x * math.sin(roll) + z * math.cos(roll)
+        y, z = y * math.cos(pitch) - z * math.sin(pitch), y * math.sin(pitch) + z * math.cos(pitch)
+        x, y = x * math.cos(yaw) - y * math.sin(yaw), x * math.sin(yaw) + y * math.cos(yaw)
+        out.append((x, y, z))
     return out
 
 
@@ -265,12 +296,11 @@ def setup(size: int) -> None:
 def render_all(folder: str, size: int) -> None:
     setup(size)
     scene = bpy.context.scene
-    for name, pose, bank in frames():
+    for name, pose, spin in [(n, p, (b, 0.0, 0.0)) for n, p, b in frames()] + flips():
         made = []
-        c, s = math.cos(math.radians(bank)), math.sin(math.radians(bank))
         for i, (verts, faces, color) in enumerate(build(pose).shapes):
-            # banking: the whole ship rolls about its long axis
-            rolled = [(x * c + z * s, y, -x * s + z * c) for x, y, z in verts]
+            # banking is a roll about the long axis; coming about turns the whole ship
+            rolled = turned(verts, spin)
             data = bpy.data.meshes.new(f"part{i}")
             data.from_pydata(rolled, [], faces)
             data.materials.append(material(color))
@@ -314,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
     big = a.out / "renders"
     big.mkdir(parents=True, exist_ok=True)
     done = subprocess.run(command(blender, big, SPRITE * OVERSIZE), capture_output=True, text=True, encoding="utf-8", errors="replace")
-    names = [name for name, _pose, _bank in frames()]
+    names = [name for name, _pose, _spin in frames() + flips()]
     missing = [n for n in names if not (big / f"{n}.png").is_file()]
     if done.returncode != 0 or missing:
         print(f"Blender did not render {', '.join(missing) or 'cleanly'}:\n" + (done.stdout + done.stderr)[-3000:])

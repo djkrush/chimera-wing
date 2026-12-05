@@ -49,9 +49,9 @@ func test_the_panels_choices_go_round_and_say_what_they_do() -> void:
 	hud.move(1)
 	assert_eq(hud.choice(), "restart")
 	hud.move(1)
-	assert_eq(hud.choice(), "shake")
-	hud.move(1)
-	assert_eq(hud.choice(), "list")
+	assert_eq(hud.choice(), "music")
+	hud.move(-3)
+	assert_eq(hud.choice(), "list", "up from the top goes round to the foot")
 	hud.move(1)
 	assert_eq(hud.choice(), "resume")
 	hud.open("failed")
@@ -207,14 +207,28 @@ func test_every_gun_enemy_shot_enemy_and_item_has_its_pictures_in_the_map() -> v
 
 
 
-func test_a_hull_flown_over_is_drawn_under_the_ship_then_small_and_turning_then_closing() -> void:
-	var middle: Vector2 = Vector2(128, 40)
-	assert_eq(StageView.hull_place(-1, 180, false, middle, 480.0), [middle, 0.0, 1.0], "on a pass: where it is, full size")
-	assert_eq(StageView.hull_place(-1, 180, true, middle, 480.0)[1], PI, "every second pass it is turned half round")
-	var far: Array = StageView.hull_place(180, 180, false, middle, 480.0)
-	assert_eq([far[0], far[1], far[2]], [Vector2(128, StageView.TURN_Y), 0.0, StageView.TURN_SCALE], "coming about: small and far off")
-	var turned: Array = StageView.hull_place(108, 180, false, middle, 480.0)
-	assert_almost_eq(float(turned[1]), PI, 0.0001, "it has turned half round before it closes")
-	var near: Array = StageView.hull_place(0, 180, false, middle, 480.0)
-	assert_almost_eq(float(near[2]), 1.0, 0.0001)
-	assert_almost_eq((near[0] as Vector2).y, -240.0, 0.0001, "and ends where the next pass starts: its end at the top of the field")
+func test_coming_about_plays_its_frames_forward_and_then_backward_and_the_stars_turn_with_it() -> void:
+	assert_eq(StageView.flip_frame(72, 72, 6, 1), 0)
+	assert_eq(StageView.flip_frame(1, 72, 6, 1), 5)
+	assert_eq(StageView.flip_frame(72, 72, 6, -1), 5, "turning back to face up the field: the same frames backward")
+	assert_eq(StageView.flip_frame(1, 72, 6, -1), 0)
+	assert_eq(StageView.star_pace(1, 0, 72), 1.0)
+	assert_eq(StageView.star_pace(-1, 0, 72), -1.0, "flying back, the stars run the other way")
+	assert_eq(StageView.star_pace(1, 72, 72), 1.0)
+	assert_eq(StageView.star_pace(1, 36, 72), 0.0, "half way through coming about they stand still")
+	assert_eq(StageView.star_pace(1, 0, 0), 1.0)
+
+
+func test_the_pause_panel_has_a_music_and_a_sound_volume_and_they_step_inside_their_range() -> void:
+	var hud: Hud = Hud.new()
+	add_child_autofree(hud)
+	hud.music_volume = 7
+	hud.sound_volume = 0
+	assert_eq(hud.words_of(["music", "MUSIC %d"]), "< MUSIC 7 >")
+	assert_eq(hud.words_of(["sound", "SOUND %d"]), "< SOUND 0 >")
+	var does: Array = (Hud.PANELS["pause"] as Array).map(func(entry: Array) -> String: return entry[0])
+	assert_true(does.has("music") and does.has("sound"))
+	assert_eq([Settings.stepped(10, 1), Settings.stepped(0, -1), Settings.stepped(5, -1)], [10, 0, 4])
+	assert_eq(Settings.volume_db(10), 0.0)
+	assert_eq(Settings.volume_db(0), -80.0, "the bottom step is silent")
+	assert_almost_eq(Settings.volume_db(5), linear_to_db(0.5), 0.0001)

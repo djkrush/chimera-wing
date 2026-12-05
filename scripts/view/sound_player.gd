@@ -26,6 +26,12 @@ func setup(map: Dictionary) -> void:
 		_players.append(player)
 
 
+## How loud every sound plays, in decibels.
+func set_volume(db: float) -> void:
+	for player: AudioStreamPlayer in _players:
+		player.volume_db = db
+
+
 func play(key: String) -> void:
 	var stream: AudioStream = _streams.get(key) as AudioStream
 	if stream == null or _players.is_empty():
@@ -40,6 +46,9 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 	if sim.ship.fired and sim.tick - _gun_at >= GUN_GAP:
 		_gun_at = sim.tick
 		play("gun:" + gun)
+	if sim.ship.charge == 1:
+		# A gun starts to charge (silent until the owner has chosen its sound).
+		play("event:charge")
 	if not sim.struck.is_empty():
 		play("event:struck")
 	if sim.ship.special_denied:

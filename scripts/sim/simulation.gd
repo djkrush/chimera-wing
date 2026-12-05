@@ -99,6 +99,7 @@ func _gun_or_dash(form: String) -> String:
 
 func _take_form(form: String) -> void:
 	ship.form = form
+	ship.charge = 0
 	var role: Dictionary = (data.roles.get(form, {}) as Dictionary).get(_mode, {})
 	var hit: Array = role.get("hit", [1, 1])
 	ship.speed = float(role.get("speed", 0))
@@ -225,9 +226,10 @@ func _fly_boss() -> void:
 		return
 	boss.move()
 	if boss.turn_began:
-		# It comes about: the field is cleared of its fire, as when a part of the old game's battleship went by.
+		# The hull's end has gone by: the field is cleared of its fire and the ship comes about to fly back over it.
 		for bullet: SimBullet in enemy_bullets.items:
 			bullet.alive = false
+		ship.come_about(int((boss.def["pass"] as Dictionary)["turn_ticks"]))
 	if boss.pass_began:
 		events.add(tick, "boss_pass", [boss.id, boss.passes])
 	if not boss.holding():
@@ -237,7 +239,7 @@ func _fly_boss() -> void:
 			continue
 		for due: Array in SimBoss.steps_due(part.program, part.offset, boss.clock):
 			var step: Dictionary = due[0]
-			if not boss.may_fire(part, step, ship.y):
+			if not boss.may_fire(part, step, ship.y, ship.facing):
 				continue
 			var kind: Dictionary = data.patterns["kinds"][step["kind"]]
 			for velocity: Array in SimBoss.volley(step, part.x, part.y, ship.x, ship.y, due[1]):
@@ -258,6 +260,9 @@ func _boss_beaten() -> void:
 	for bullet: SimBullet in enemy_bullets.items:
 		bullet.alive = false
 	boss.dying = int(boss.def.get("dying_ticks", 0))
+	if ship.facing < 0 and ship.turn == 0:
+		# Beaten on a pass flown back: the ship comes about once more, to leave the way it came.
+		ship.come_about(mini(int((boss.def.get("pass", {}) as Dictionary).get("turn_ticks", 1)), maxi(1, boss.dying)))
 	ship.invulnerable = maxi(ship.invulnerable, boss.dying + 1)
 
 
@@ -273,6 +278,15 @@ func _fly_ship(now: int) -> void:
 			ship.plates += 1
 			if ship.plates < ship.plates_max:
 				ship.mend = int((_hull.get("armor", {}) as Dictionary).get("mend_ticks", 0))
+	if ship.turn > 0:
+		# Coming about: it can still slide across; everything else waits.
+		form_ticks[ship.form] = int(form_ticks.get(ship.form, 0)) + 1
+		ship.special_denied = false
+		ship.x = SimTopDown.move(ship.x, ship.y, now, ship.speed)[0]
+		ship.moved_across = SimInput.across(now)
+		ship.turn_step(SimTopDown.FORWARD, SimTopDown.EDGE)
+		ship.charge = 0
+		return
 	if SimInput.pressed(now, _before, SimInput.TRANSFORM) and ship.next_form() != ship.form:
 		_take_form(ship.next_form())
 		events.add(tick, "form", [ship.form])
@@ -286,8 +300,24 @@ func _fly_ship(now: int) -> void:
 	ship.x = at[0]
 	ship.y = at[1]
 	ship.moved_across = SimInput.across(now)
+	# A gun with `charge` fires when fire has been held that long, and charges again while it stays held; letting
+	# go loses the charge. Other guns fire as soon as their wait is over.
+	ship.charge_full = _charge_ticks()
+	if not SimInput.held(now, SimInput.FIRE) or ship.charge_full == 0:
+		ship.charge = 0
 	if SimInput.held(now, SimInput.FIRE) and ship.wait == 0:
-		_fire_gun()
+		if ship.charge_full > 0 and ship.charge < ship.charge_full:
+			ship.charge += 1
+		if ship.charge >= ship.charge_full:
+			_fire_gun()
+			if ship.fired:
+				ship.charge = 0
+
+
+## The ticks the gun in hand must charge before it fires; 0 for a gun that does not charge.
+func _charge_ticks() -> int:
+	var gun_id: String = gun_of(ship.form)
+	return int((data.guns[gun_id][_mode] as Dictionary).get("charge", 0)) if gun_id != "" else 0
 
 
 ## The special, a bomb: every enemy bullet is removed, every target on the field takes its damage, and the ship
@@ -327,9 +357,9 @@ func _fire_gun() -> void:
 		var bullet: SimBullet = SimBullet.new()
 		bullet.gun = gun_id
 		bullet.x = ship.x + float(shot["from"][0])
-		bullet.y = ship.y + float(shot["from"][1])
+		bullet.y = ship.y + float(shot["from"][1]) * ship.facing
 		bullet.vx = float(shot["velocity"][0])
-		bullet.vy = float(shot["velocity"][1])
+		bullet.vy = float(shot["velocity"][1]) * ship.facing
 		bullet.hw = float(shot["hit"][0])
 		bullet.hh = float(shot["hit"][1])
 		bullet.damage = int(shot["damage"])

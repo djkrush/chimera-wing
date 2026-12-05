@@ -1,0 +1,56 @@
+{
+ "title": "Chimera Wing: the charge laser's sounds",
+ "intro": "You asked for the Battloid's laser to charge up and then release. It now does: hold fire for two thirds of a second and it lets go one long beam, then charges again. In the build the charging is silent and the release still plays the old laser sound, until you choose here. I cannot hear any of these: each is built from a description on the instruments of the effects you kept. Nothing here costs money.",
+ "cards": [
+  {
+   "id": "C",
+   "heading": "Charging",
+   "text": "Plays from the moment you hold fire until the beam lets go, 0.66 seconds. A: a low buzz and hum climbing together. B: a clean whine climbing higher with a rising hiss. Also here: CHARGE, the browser game's own charging sound.",
+   "takes": [
+    {
+     "sfx": "laserChargeA",
+     "caption": "A: buzz and hum climbing"
+    },
+    {
+     "sfx": "laserChargeB",
+     "caption": "B: whine and hiss climbing"
+    },
+    {
+     "sfx": "charge",
+     "caption": "The browser game's CHARGE"
+    }
+   ],
+   "choices": [
+    "Take A",
+    "Take B",
+    "The browser game's CHARGE",
+    "None (see my note)"
+   ]
+  },
+  {
+   "id": "R",
+   "heading": "The release",
+   "text": "Plays as the beam lets go. A: a heavy falling blast with a thump under it. B: a sharper crack and hiss with a low thud. Also here: the laser sound you chose on 2026-12-03, which plays now.",
+   "takes": [
+    {
+     "sfx": "laserFireA",
+     "caption": "A: heavy falling blast"
+    },
+    {
+     "sfx": "laserFireB",
+     "caption": "B: crack and thud"
+    },
+    {
+     "sfx": "laser",
+     "caption": "Playing now: the laser you chose"
+    }
+   ],
+   "choices": [
+    "Take A",
+    "Take B",
+    "Keep the laser I chose",
+    "None (see my note)"
+   ]
+  }
+ ]
+}

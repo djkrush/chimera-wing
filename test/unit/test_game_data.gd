@@ -43,7 +43,7 @@ func test_the_three_forms_starting_numbers() -> void:
 	var per_hit: Array = []
 	for gun: String in ["spread", "twin", "laser"]:
 		per_hit.append(int(data.guns[gun]["top_down"]["bullets"][0]["damage"]))
-	assert_eq(per_hit, [1, 2, 8], "the Guardian much weaker per hit, the Battloid very strong")
+	assert_eq(per_hit, [1, 2, 24], "the Guardian much weaker per hit, the Battloid very strong")
 	assert_eq(int(data.enemies["fighter"]["hp"]), 2, "one bolt of the twin cannon (the owner, 2026-12-04)")
 
 
@@ -73,8 +73,11 @@ func test_every_gun_the_chimera_lists_fires_the_volley_its_data_gives() -> void:
 			while sim.ship.form != form:
 				sim.step(SimInput.TRANSFORM)
 				sim.step(0)
-			sim.step(SimInput.FIRE)
 			var block: Dictionary = data.guns[gun]["top_down"]
+			# A gun that charges fires when fire has been held for its charge.
+			for i: int in maxi(1, int(block.get("charge", 0))):
+				assert_eq(sim.player_bullets.size(), 0, gun)
+				sim.step(SimInput.FIRE)
 			assert_eq(sim.player_bullets.size(), (block["bullets"] as Array).size(), gun)
 			assert_eq(sim.ship.wait, int(block["every"]), gun)
 			for bullet: SimBullet in sim.player_bullets.items:

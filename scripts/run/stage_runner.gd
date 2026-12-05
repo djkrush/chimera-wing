@@ -71,6 +71,9 @@ func setup(stage_id: String, seed_value: int, source: Variant = null, hull: Stri
 			(music.stream as AudioStreamOggVorbis).loop = true
 		add_child(music)
 		music.play()
+	hud.music_volume = Settings.music_volume
+	hud.sound_volume = Settings.sound_volume
+	_set_volumes()
 	PlayJournal.feed(sim.events.lines, 0)
 	return faults
 
@@ -85,6 +88,10 @@ func _physics_process(_delta: float) -> void:
 			hud.move(-1)
 		if Input.is_action_just_pressed("move_down"):
 			hud.move(1)
+		if Input.is_action_just_pressed("move_left"):
+			turn_volume(-1)
+		if Input.is_action_just_pressed("move_right"):
+			turn_volume(1)
 		if Input.is_action_just_pressed("fire"):
 			choose()
 	if sim.ended and hud.panel == "":
@@ -98,6 +105,30 @@ func _physics_process(_delta: float) -> void:
 		hud.note_ticks = 90
 	if not paused:
 		tick()
+
+
+## Left or right on the PAUSE panel's MUSIC or SOUND line: one step quieter or louder, heard at once and kept.
+func turn_volume(by: int) -> void:
+	var what: String = hud.choice()
+	if what == "music":
+		Settings.music_volume = Settings.stepped(Settings.music_volume, by)
+	elif what == "sound":
+		Settings.sound_volume = Settings.stepped(Settings.sound_volume, by)
+	else:
+		return
+	hud.music_volume = Settings.music_volume
+	hud.sound_volume = Settings.sound_volume
+	_set_volumes()
+	Settings.save_volumes()
+	if what == "sound":
+		sound.play("event:pickup")
+	hud.queue_redraw()
+
+
+func _set_volumes() -> void:
+	if music != null:
+		music.volume_db = Settings.volume_db(Settings.music_volume)
+	sound.set_volume(Settings.volume_db(Settings.sound_volume))
 
 
 ## Pause is outside the simulation: the PAUSE panel opens and no tick runs.
@@ -116,6 +147,8 @@ func choose() -> void:
 		hud.shake_on = Settings.shake
 		view.shake_on = Settings.shake
 		hud.queue_redraw()
+	elif what == "music" or what == "sound":
+		turn_volume(1)
 	elif what != "":
 		chose.emit(what)
 

@@ -69,12 +69,16 @@ func next(sim: Simulation) -> int:
 ## The row the bot holds: its home row, or as a Battloid closing to CLOSE below a heavy target, since the Battloid's
 ## job is focused fire and one of its guns is short-ranged.
 static func home_row(sim: Simulation) -> float:
-	if sim.ship.form != "battloid":
-		return HOME_FORWARD
-	for target: SimTarget in sim.targets.items:
-		if target.hp_max >= HEAVY_HP and target.y <= SimTopDown.FORWARD:
-			return clampf(target.y - CLOSE, HOME_FORWARD, CLOSE_LIMIT)
-	return HOME_FORWARD
+	var back: bool = sim.ship.facing < 0
+	var home: float = HOME_FORWARD
+	if sim.ship.form == "battloid":
+		for target: SimTarget in sim.targets.items:
+			var ahead: float = SimTopDown.FORWARD - target.y if back else target.y
+			if target.hp_max >= HEAVY_HP and ahead <= SimTopDown.FORWARD:
+				home = clampf(ahead - CLOSE, HOME_FORWARD, CLOSE_LIMIT)
+				break
+	# Flying back over a hull it faces down the field, so its row is as far from the top as it was from the foot.
+	return SimTopDown.FORWARD - home if back else home
 
 
 ## The form the role table calls for with what is on the field now.
@@ -133,9 +137,9 @@ func _nearest_ahead(sim: Simulation) -> SimTarget:
 	var best: SimTarget = null
 	var best_distance: float = INF
 	for target: SimTarget in sim.targets.items:
-		if target.y <= sim.ship.y or target.protected:
+		if (target.y - sim.ship.y) * sim.ship.facing <= 0.0 or target.protected:
 			continue
-		var distance: float = absf(target.x - sim.ship.x) + (target.y - sim.ship.y) * 0.5
+		var distance: float = absf(target.x - sim.ship.x) + absf(target.y - sim.ship.y) * 0.5
 		if distance < best_distance:
 			best = target
 			best_distance = distance

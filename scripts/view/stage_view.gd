@@ -48,15 +48,16 @@ const BLINK_FAST: int = 2
 ## The boss seen far below before it is fought (the stage's `sighting`): a small dark hull crossing the backdrop.
 const FAR_HULL: Color = Color8(24, 33, 58)
 const FAR_LIGHT: Color = Color8(82, 90, 132)
-## The boss's hull seen far off: its size as it is sighted below, its darkening there, and, while it comes about,
-## its size, how many of the turn's ticks it spends turning (the rest it closes), and where its middle is.
+## The boss's hull sighted far below: its size and its darkening there.
 const FAR_SCALE: float = 0.125
 const FAR_TINT: Color = Color(0.45, 0.5, 0.7)
-const TURN_SCALE: float = 0.16
-const TURN_SHARE: float = 0.4
-const TURN_Y: float = 74.0
 ## A part that cannot be hurt yet is drawn darker.
 const PART_SHUT: Color = Color(0.55, 0.55, 0.7)
+## A charging gun's glow: where it sits from the ship's middle (the right-hand gun, ahead), its two colors, and
+## the most it grows to.
+const CHARGE_AT: Vector2 = Vector2(7, -9)
+const CHARGE: Array[Color] = [Color8(255, 132, 49), Color8(248, 224, 96)]
+const CHARGE_MOST: int = 3
 const PICKUP: Color = Color8(66, 230, 189)
 const WRECK: Color = Color8(33, 24, 33)
 const FIRE: Array[Color] = [Color8(255, 214, 66), Color8(247, 115, 33)]
@@ -104,6 +105,9 @@ var _moving: Dictionary = {}
 var _boss_hull: Texture2D = null
 var _boss_parts: Dictionary = {}
 var _safe_ticks: int = 1
+## How far the stars have run, in ticks of flying up the field; and each form's frames of coming about.
+var _scroll: float = 0.0
+var _flip: Dictionary = {}
 var _morph_from: String = ""
 var _form: String = ""
 ## gun id -> its form's shot color.
@@ -120,6 +124,7 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 		var pictures: Dictionary = AssetMap.ship(map, sim.ship.hull, form, mode)
 		_ship[form] = {"level": _texture(pictures.get("level", "")), "left": _textures(pictures.get("bank_left", [])),
 				"right": _textures(pictures.get("bank_right", []))}
+		_flip[form] = _textures(pictures.get("flip", []))
 		var change: Dictionary = pictures.get("change_to", {})
 		for to: String in change:
 			_change[form + ">" + to] = _textures(change[to])
@@ -187,21 +192,22 @@ static func sighting_x(since: int, ticks: int) -> int:
 	return -40 + (int(SCREEN.x) + 80) * since / maxi(1, ticks)
 
 
-## Where a hull flown over is drawn: [its middle on screen, its turn in radians, its scale]. On a pass (`turning`
-## below 0) it is at `middle`, full size. Coming about, with `turning` of `whole` ticks to go: for the first
-## TURN_SHARE it is small, far off, and turns half round; then it grows until its end is at the top of the field,
-## which is where the next pass starts.
-static func hull_place(turning: int, whole: int, flip: bool, middle: Vector2, length: float) -> Array:
-	var base: float = PI if flip else 0.0
-	if turning < 0 or whole < 1:
-		return [middle, base, 1.0]
-	var done: float = 1.0 - float(turning) / float(whole)
-	if done < TURN_SHARE:
-		var k: float = done / TURN_SHARE
-		return [Vector2(middle.x, TURN_Y), base + PI * k * k * (3.0 - 2.0 * k), TURN_SCALE]
-	var e: float = pow((done - TURN_SHARE) / (1.0 - TURN_SHARE), 2.0)
-	var scale: float = TURN_SCALE + (1.0 - TURN_SCALE) * e
-	return [Vector2(middle.x, TURN_Y * (1.0 - e) - scale * length / 2.0 * e), base + PI, scale]
+## Which of the frames of coming about shows with `left` ticks of `whole` to go. The frames run from facing up
+## the field to facing down it; a ship turning back to face up the field (`facing` -1 as it starts) plays them backward.
+static func flip_frame(left: int, whole: int, frames: int, facing: int) -> int:
+	var at: int = clampi((whole - left) * frames / maxi(1, whole), 0, frames - 1)
+	return at if facing > 0 else frames - 1 - at
+
+
+## How large a charging gun's glow is with `charge` of `full` ticks charged: 0 at first, CHARGE_MOST when full.
+static func charge_size(charge: int, full: int) -> int:
+	return clampi(charge * (CHARGE_MOST + 1) / maxi(1, full), 0, CHARGE_MOST)
+
+
+## How fast the stars run, as a share of their speed: 1 flying up the field, -1 flying back down it, and through
+## nothing in between while the ship comes about.
+static func star_pace(facing: int, turn: int, whole: int) -> float:
+	return float(facing) if turn <= 0 else float(facing) * (2.0 * float(turn) / float(maxi(1, whole)) - 1.0)
 
 
 ## Which way a plane is moving across from how far it moved this tick: -1 left, 1 right, 0 when it is slower than
@@ -223,6 +229,7 @@ static func burst_frame(left: int, frames: int) -> int:
 
 ## Called by the runner after each tick with the tick's new event lines.
 func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
+	_scroll += star_pace(sim.ship.facing, sim.ship.turn, sim.ship.turn_whole)
 	_shake = maxi(_shake - 1, 0)
 	for line: String in new_lines:
 		var parts: PackedStringArray = line.split(" ")
@@ -333,7 +340,7 @@ func _draw() -> void:
 		shift = Vector2(size if (sim.tick / 2) % 2 == 0 else -size, size if (sim.tick / 3) % 2 == 0 else -size)
 		draw_set_transform(shift)
 	for star: Vector3 in _stars:
-		var y: int = (int(star.y) + sim.tick * int(star.z) / 2) % int(SCREEN.y)
+		var y: int = posmod(int(star.y) + int(_scroll * star.z / 2.0), int(SCREEN.y))
 		draw_rect(Rect2(star.x, y, 1, 1), STAR_BRIGHT if star.z > 2 else STAR_DIM)
 	var sighting: Dictionary = sim.data.stage.get("sighting", {})
 	var since: int = sim.tick - int(sighting.get("from", 0))
@@ -351,17 +358,12 @@ func _draw() -> void:
 		draw_rect(Rect2(far_x - 9, 152, 1, 1), FAR_LIGHT)
 		draw_rect(Rect2(far_x + 7, 152, 1, 1), FAR_LIGHT)
 	if sim.boss != null and not sim.boss.done and sim.boss.flown() and _boss_hull != null:
-		# A hull flown over: its picture under the ship, turned half round on every second pass; while it comes
-		# about it is seen small and far off, turning, then closing until its end is at the top of the field.
-		var place: Array = hull_place(sim.boss.turning, int((sim.boss.def["pass"] as Dictionary)["turn_ticks"]), sim.boss.flip,
-				project(sim.boss.x, sim.boss.y), _boss_hull.get_size().y)
-		draw_set_transform(shift + (place[0] as Vector2), float(place[1]), Vector2(float(place[2]), float(place[2])))
-		draw_texture(_boss_hull, -_boss_hull.get_size() / 2.0)
-		draw_set_transform(shift)
+		# A hull flown over: its picture under the ship, running down the field and, on every second pass, back up it.
+		draw_texture(_boss_hull, project(sim.boss.x, sim.boss.y) - Vector2(Vector2i(_boss_hull.get_size() / 2.0)))
 		for part: SimTarget in sim.boss.parts:
 			var look: Dictionary = _boss_parts.get(part.part.get_slice("_", 0), {})
 			var at: Vector2 = project(part.x, part.y)
-			if sim.boss.turning >= 0 or look.is_empty():
+			if look.is_empty():
 				continue
 			if part.alive:
 				var picture: Texture2D = look["whole"] as Texture2D
@@ -449,13 +451,26 @@ func _draw() -> void:
 		draw_rect(Rect2(spark.x - size, spark.y - size, size * 2, size * 2), SPARK, spark.z > 2)
 	if sim.ship.alive and blink_shows(sim.ship.invulnerable, _safe_ticks, sim.tick):
 		var between: Array[Texture2D] = _change.get(_morph_from + ">" + sim.ship.form, [] as Array[Texture2D])
-		if _morph > 0 and not between.is_empty():
-			_sprite(between[morph_frame(_morph, between.size())], project(sim.ship.x, sim.ship.y), false)
+		var about: Array[Texture2D] = _flip.get(sim.ship.form, [] as Array[Texture2D])
+		# Flying back down the field it faces down the screen: its pictures are drawn the other way up.
+		var back: bool = sim.ship.facing < 0
+		if sim.ship.turn > 0 and not about.is_empty():
+			_sprite(about[flip_frame(sim.ship.turn, sim.ship.turn_whole, about.size(), sim.ship.facing)], project(sim.ship.x, sim.ship.y), false)
+		elif sim.ship.turn > 0:
+			_sprite(_ship_picture(), project(sim.ship.x, sim.ship.y), back != (sim.ship.turn * 2 < sim.ship.turn_whole))
+		elif _morph > 0 and not between.is_empty():
+			_sprite(between[morph_frame(_morph, between.size())], project(sim.ship.x, sim.ship.y), back)
 		elif _morph > 0:
 			var step: Array = morph_step(_morph, _morph_from, sim.ship.form)
-			_sprite((_ship.get(step[0], {}) as Dictionary).get("level") as Texture2D, project(sim.ship.x, sim.ship.y), false, step[1])
+			_sprite((_ship.get(step[0], {}) as Dictionary).get("level") as Texture2D, project(sim.ship.x, sim.ship.y), back, step[1])
 		else:
-			_sprite(_ship_picture(), project(sim.ship.x, sim.ship.y), false)
+			_sprite(_ship_picture(), project(sim.ship.x, sim.ship.y), back)
+	if sim.ship.alive and sim.ship.charge > 0 and sim.ship.charge_full > 0:
+		# The gun charging: a glow at the right-hand gun that grows and brightens until it fires.
+		var glow: Vector2 = project(sim.ship.x, sim.ship.y) + Vector2(CHARGE_AT.x, CHARGE_AT.y * sim.ship.facing)
+		var size: int = charge_size(sim.ship.charge, sim.ship.charge_full)
+		draw_rect(Rect2(glow.x - size, glow.y - size, size * 2 + 1, size * 2 + 1), CHARGE[(sim.tick / 2) % 2])
+		draw_rect(Rect2(glow.x - size + 1, glow.y - size + 1, maxi(1, size * 2 - 1), maxi(1, size * 2 - 1)), SHOT_CORE)
 	draw_set_transform(Vector2.ZERO)
 	if _flash > 0 and not _bomb.is_empty():
 		_sprite(_bomb[clampi((FLASH_TICKS - _flash) * _bomb.size() / FLASH_TICKS, 0, _bomb.size() - 1)], project(sim.ship.x, sim.ship.y), false)

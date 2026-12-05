@@ -1,0 +1,32 @@
+{
+ "name": "BOSS: METHYL PICKET",
+ "shortcut": "Top-Down Boss",
+ "mode": "top_down",
+ "target_ticks": 4000,
+ "caps": {
+  "player": 100,
+  "enemy": 200,
+  "targets": 40
+ },
+ "song": "take_b_progressive",
+ "timeline": [
+  {
+   "t": 60,
+   "spawn": "fighter",
+   "count": 2,
+   "gap": 18,
+   "at": [
+    -12,
+    180
+   ],
+   "step": [
+    0,
+    -14
+   ],
+   "path": "cross",
+   "pattern": "aimed_once"
+  }
+ ],
+ "boss": "methyl_picket",
+ "ends": "boss_beaten"
+}

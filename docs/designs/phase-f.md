@@ -235,12 +235,13 @@ opposite way ... until the boss is destroyed"). This changes the phase's "simple
 - **A pass.** The hull starts with its near end at the top of the field and runs down it at `speed`. A part can
   be hurt and fires only while it is on the field. An `aimed` step is not fired by a gun the ship has passed
   (less than 24 up the field from it); fans and rings fire wherever the ship is.
-- **Coming about.** When the far end has gone by with parts alive: enemy fire is cleared, nothing can be hurt
-  for `turn_ticks`, the boss's clock stops, then event `boss_pass` and the next pass starts from the top with
-  the hull turned half round (every part mirrored through its middle). There is no limit on passes: it never
+- **Coming about** (changed the same day at his word: the pass back runs backward). When the far end has gone
+  by with parts alive: enemy fire is cleared, nothing can be hurt for `turn_ticks`, the boss's clock stops and
+  the ship comes about (tech-design F36); then event `boss_pass` and the hull runs back up the field from under
+  the ship. It is never turned. There is no limit on passes: it never
   escapes. Beaten, it runs on down the field while it breaks up.
 - **Drawn** from the hull's picture and the parts' pictures (asset map `boss.<id>`); a destroyed part stays as a
-  burning wreck; a part that cannot be hurt yet is darker. Coming about is shown as the old game did: the hull
-  small and far off, turning half round, then closing. The HUD names the coming pass.
+  burning wreck; a part that cannot be hurt yet is darker. While the ship comes about its form's own
+  frames play and the stars slow, stop and run the other way. The HUD names the coming pass.
 - **METHYL PICKET** on hull B2: guns at the bow pair, fore pair, aft pair and stern; the bridge amidships, shut
   until the seven guns are gone.

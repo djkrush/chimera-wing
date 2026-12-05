@@ -12,47 +12,45 @@
 223 form battloid
 225 form fighter
 240 spawn fighter 128 236
-240 state 3819972634 162 28 7 5 3
-243 kill fighter laser
-252 kill fighter twin
+240 state 3819972634 162 28 8 5 3
+250 kill fighter twin
+253 kill fighter twin
 254 spawn fighter 128 236
+256 kill fighter twin
 268 spawn fighter 128 236
-277 kill fighter twin
 282 spawn fighter 128 236
-290 form guardian
-300 state 1401905590 198 28 8 4 3
-357 kill fighter spread
-358 form battloid
-360 form fighter
-360 state 1401905590 133 28 8 3 2
-367 kill fighter twin
-377 kill fighter twin
-378 boss_start test_boss
-420 state 1401905590 121 28 4 2 3
-436 form guardian
-438 form battloid
-480 state 1401905590 121 83 1 0 3
-540 state 1401905590 104 103 1 4 3
-600 state 1401905590 84 103 1 4 3
-660 state 1401905590 141 103 1 12 3
-690 armor straight battloid 0
-720 state 1401905590 127 103 1 9 3
-743 boss_part test_boss gun_left laser
-780 state 1401905590 151 103 1 6 2
-840 state 1401905590 120 103 1 2 2
-900 state 1401905590 117 103 1 2 2
-900 sum 253 180 467 132 8 0 17
-939 boss_part test_boss gun_right laser
-960 state 1401905590 99 111 0 0 1
-1020 state 1401905590 119 111 1 6 1
-1080 state 1401905590 167 111 1 3 1
-1140 state 1401905590 176 111 1 0 1
-1200 state 1401905590 156 111 1 8 1
-1260 state 1401905590 151 111 1 5 1
-1320 state 1401905590 90 111 1 4 1
-1345 boss_part test_boss core laser
-1345 boss_end test_boss 818
-1346 form fighter
-1380 state 1401905590 84 30 4 0 0
-1440 state 1401905590 84 30 6 0 0
-1466 stage_end cleared 1466 0 8 8 4800
+282 kill fighter twin
+300 state 1401905590 198 28 5 4 2
+348 kill fighter twin
+350 kill fighter twin
+351 boss_start test_boss
+360 state 1401905590 129 28 4 2 3
+409 form guardian
+411 form battloid
+420 state 1401905590 154 40 6 2 3
+480 state 1401905590 154 114 0 0 3
+540 state 1401905590 184 103 0 4 3
+600 state 1401905590 202 103 0 4 3
+611 boss_part test_boss gun_right laser
+660 state 1401905590 196 103 0 5 2
+720 state 1401905590 149 103 0 5 2
+780 state 1401905590 76 103 0 0 2
+840 state 1401905590 83 103 0 2 2
+900 state 1401905590 55 103 0 2 2
+900 sum 296 112 492 98 8 0 17
+960 state 1401905590 88 103 0 5 2
+967 armor straight battloid 0
+1019 boss_part test_boss gun_left laser
+1020 state 1401905590 119 105 1 4 1
+1080 state 1401905590 172 114 0 0 1
+1140 state 1401905590 171 114 0 0 1
+1200 state 1401905590 164 114 0 8 1
+1260 state 1401905590 115 114 0 4 1
+1320 state 1401905590 83 114 0 2 1
+1380 state 1401905590 85 114 1 8 1
+1427 boss_part test_boss core laser
+1427 boss_end test_boss 927
+1428 form fighter
+1440 state 1401905590 106 83 2 0 0
+1500 state 1401905590 106 30 6 0 0
+1548 stage_end cleared 1548 0 8 8 4800

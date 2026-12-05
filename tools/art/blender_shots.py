@@ -20,8 +20,11 @@ OVERSIZE = 8
 RAMPS = 5
 BACK = (16, 16, 40, 255)
 # name -> (width, height, frames, ticks a frame is held)
-SHOTS = {"twin": (5, 13, 2, 2), "vulcan": (3, 9, 2, 2), "spread": (7, 9, 2, 3), "helix": (9, 9, 4, 3), "laser": (9, 23, 2, 2),
+SHOTS = {"twin": (5, 13, 2, 2), "vulcan": (3, 9, 2, 2), "spread": (7, 9, 2, 3), "helix": (9, 9, 4, 3), "laser": (11, 83, 2, 2),
          "shotgun": (5, 5, 2, 3), "enemy_aim": (7, 7, 2, 4), "enemy_straight": (5, 9, 2, 4), "bomb": (224, 224, 8, 2)}
+# Shots changed since the owner approved the set (2026-12-04) and not yet approved again: the laser is now a long
+# charged beam, at his note on build E584607.
+PENDING = ("laser",)
 GUNS = ("twin", "vulcan", "spread", "helix", "laser", "shotgun")
 
 try:
@@ -46,9 +49,12 @@ def shapes(name: str, frame: int) -> list[tuple]:
                 ("ball", math.cos(turn) * 3.0, math.sin(turn) * 3.0, 1.1, 1.1, "#c0f0ff"),
                 ("ball", -math.cos(turn) * 3.0, -math.sin(turn) * 3.0, 0.8, 0.8, "#3cbcfc")]
     if name == "laser":
-        side = 3.4 if f == 0 else -3.4
-        return [("ball", 0, 0, 3.8, 11.0, "#a02808"), ("ball", 0, 0, 2.8, 10.4, "#ff8431"), ("ball", 0, 0.4, 1.8, 9.6, "#f8e060"),
-                ("ball", 0, 0.8, 0.8, 8.8, "#ffffff"), ("ball", side, 4.0, 0.8, 0.8, "#f8e060"), ("ball", -side, -3.0, 0.8, 0.8, "#f8e060")]
+        # the charged beam: a long lance, hot at the head, with knots of light running along it
+        side = 3.6 if f == 0 else -3.6
+        return [("ball", 0, 0, 4.6, 40.5, "#a02808"), ("ball", 0, 0, 3.4, 39.5, "#ff8431"), ("ball", 0, 1.0, 2.2, 38.0, "#f8e060"),
+                ("ball", 0, 2.0, 1.0, 36.0, "#ffffff"), ("ball", 0, 34.0, 4.4, 5.0, "#f8e060"), ("ball", 0, 35.0, 2.6, 3.4, "#ffffff"),
+                ("ball", side, 18.0 - 8.0 * f, 1.0, 2.4, "#f8e060"), ("ball", -side, -4.0 - 8.0 * f, 1.0, 2.4, "#f8e060"),
+                ("ball", side, -24.0 - 6.0 * f, 0.9, 2.0, "#ff8431")]
     if name == "shotgun":
         return [("ball", 0, 0, 2.3 - 0.4 * f, 2.3 - 0.4 * f, "#c03810"), ("ball", 0, 0, 1.6 - 0.2 * f, 1.6 - 0.2 * f, "#f89020"),
                 ("ball", 0, 0, 0.8, 0.8, "#f8f8f8")]
@@ -69,8 +75,10 @@ def shapes(name: str, frame: int) -> list[tuple]:
 
 
 def installed(name: str) -> list[str]:
-    """Where a shot's frames live in the game once approved, from the repository root."""
-    return [f"assets/effects/{n}.png" for n in names(name)]
+    """Where a shot's frames live in the game, from the repository root: approved ones in assets/effects/, one the
+    owner has not yet approved (PENDING) among the placeholders."""
+    folder = "assets/placeholder/effects" if name in PENDING else "assets/effects"
+    return [f"{folder}/{n}.png" for n in names(name)]
 
 
 def names(name: str) -> list[str]:
@@ -203,11 +211,12 @@ def main(argv: list[str] | None = None) -> int:
     ships = {form: Image.open(root / f"assets/ships/chimera_{form}_top.png").convert("RGBA") for form in ("fighter", "guardian", "battloid")}
     step = 2                                       # ticks a frame of the moving picture: 30 a second
     for gun in GUNS:
-        block, held = guns[gun]["top_down"], SHOTS[gun][3]
+        block, held = dict(guns[gun]["top_down"]), SHOTS[gun][3]
+        block["every"] += block.get("charge", 0)      # a charged gun fires once a charge and a wait
         frames = []
         for tick in range(0, block["every"] * 6, step):
             back = Image.new("RGBA", (96, 150), BACK)
-            for fired in range(tick % block["every"] - block["every"] * 12, tick + 1, block["every"]):
+            for fired in range(-block["every"] * 12, tick + 1, block["every"]):      # the gun fires on every multiple of its wait
                 age = tick - fired
                 if age < 0 or (block["bullets"][0].get("life") and age > block["bullets"][0]["life"]):
                     continue
@@ -243,9 +252,10 @@ def main(argv: list[str] | None = None) -> int:
             x += SHOTS[name][0] + 6
     sheet.convert("RGB").save(a.out / "shots_side_by_side.png")
     if a.install:
-        (root / "assets/effects").mkdir(parents=True, exist_ok=True)
-        for n in every:
-            shutil.copyfile(a.out / f"{n}.png", root / f"assets/effects/{n}.png")
+        for name in SHOTS:
+            for n, to in zip(names(name), installed(name)):
+                (root / to).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(a.out / f"{n}.png", root / to)
     print(f"{len(every)} frames and {len(GUNS) + 2} moving pictures in {a.out}")
     return 0
 

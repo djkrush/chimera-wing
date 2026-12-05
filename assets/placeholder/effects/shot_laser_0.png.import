@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cit0nkf1sxb2h"
-path="res://.godot/imported/boss_gun_wreck.png-91fae2760d95bdce817e62b95600316b.ctex"
+uid="uid://b4rq05ou3ckli"
+path="res://.godot/imported/shot_laser_0.png-22c7edc93c2a86def0c2b4127488a98e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/boss/boss_gun_wreck.png"
-dest_files=["res://.godot/imported/boss_gun_wreck.png-91fae2760d95bdce817e62b95600316b.ctex"]
+source_file="res://assets/placeholder/effects/shot_laser_0.png"
+dest_files=["res://.godot/imported/shot_laser_0.png-22c7edc93c2a86def0c2b4127488a98e.ctex"]
 
 [params]
 

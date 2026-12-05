@@ -50,7 +50,13 @@ What is done, what is waiting on the owner, and what is next. A new session read
   (built: phase plan section 15, tech-design F33 to F35). Hull B2 and the third guns and bridge are in the
   build as placeholders (`assets/placeholder/boss/`, `tools/art/boss_install.py`). The eight bought hulls are
   kept in `tools/art/bought/boss_hull/`, **never to be bought again**.
-- **With him now:** the page "the boss flown over" (https://claude.ai/artifact/Nh4v717XLSBS63e8ZeND5Y: the fight moving, the third guns and bridge, and the price
+- **Done since (2026-12-04, his answers and his notes on build E584607; `docs/decisions.md`):** the pass back runs
+  backward and the ship comes about with a flip for each form; guns and bridge approved and installed; four RD
+  Core hulls bought ($0.40, balance $9.98, **never again**: they were drawn from his B3 by Claude's mistake);
+  the real B2 is in the build; waves filled; charge laser; MUSIC and SOUND on the PAUSE panel; `Top-Down Boss.cmd`.
+- **With him now:** "the hulls, the flips and the beam" (https://claude.ai/artifact/L5JsdZUWc7GU15y5nGbvdU) and "the charge laser's sounds" (https://claude.ai/artifact/RXHDMbKapCeHEXCVAmfWgE). **After his
+  answers:** install what he picks as approved, re-make recordings, then the sign-off page.
+- **Superseded:** the page "the boss flown over" (https://claude.ai/artifact/Nh4v717XLSBS63e8ZeND5Y: the fight moving, the third guns and bridge, and the price
   of an RD Pro hull: nothing is bought until his yes). **After his answers:** buy and show the RD Pro take if
   he says yes; install what he approves to `assets/boss/` as approved; move the parts to that hull's deck;
   re-make the recordings; then the sign-off page (`python tools/review/build_signoff.py orbit_patrol`).

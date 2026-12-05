@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cb2bwa5c6l543"
-path="res://.godot/imported/boss_gun.png-eebbf44e95ae473f91107ee5738f7ecf.ctex"
+uid="uid://0hgo85owqr5c"
+path="res://.godot/imported/chimera_fighter_flip_4.png-e190814a524a162b20a7f19c2f5d832a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/boss/boss_gun.png"
-dest_files=["res://.godot/imported/boss_gun.png-eebbf44e95ae473f91107ee5738f7ecf.ctex"]
+source_file="res://assets/placeholder/chimera_flip/chimera_fighter_flip_4.png"
+dest_files=["res://.godot/imported/chimera_fighter_flip_4.png-e190814a524a162b20a7f19c2f5d832a.ctex"]
 
 [params]
 
