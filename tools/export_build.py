@@ -1,5 +1,5 @@
 """Makes the Windows build the owner plays: writes the build stamp, exports the "Windows" preset to
-export/windows/, and copies it to play/build/ ("Play Chimera Wing.cmd" runs it from there).
+export/windows/, and copies it to play/build/ ("Test Chimera Wing.cmd" runs it from there).
 
   python tools/export_build.py           build
   python tools/export_build.py --check   build, then start the build for two seconds to prove that it starts

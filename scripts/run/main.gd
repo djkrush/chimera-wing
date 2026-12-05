@@ -1,7 +1,7 @@
 extends Node2D
 ## The boot scene. Shows the stage list (the stage, its boss on or off, the gun of each form), then flies the
 ## chosen stage; RESTART on a panel flies it again and STAGE LIST comes back here. Command line, after `--`:
-##   --stage <id>            the stage the list starts on (play.cmd <stage id>, and the stage shortcuts)
+##   --stage <id>            the stage the list starts on (play.cmd <stage id>)
 ##   --guns twin,spread,laser   the guns; skips the list        --boss off   without the stage's boss; skips the list
 ##   --bot                   the policy bot flies; skips the list
 ##   --replay <file.rec>     a recording is flown (its stage, seed, guns and boss); skips the list
@@ -11,7 +11,7 @@ extends Node2D
 ##   --budget                the budget test (scripts/run/budget.gd), then quits
 
 const STAGE_SCENE: PackedScene = preload("res://scenes/stage/stage.tscn")
-const DEFAULT_STAGE: String = "fixture_ship"
+const DEFAULT_STAGE: String = "orbit_patrol"
 const HULL: String = "chimera"
 ## With the bot flying, ticks after a stage ends before the next flight starts.
 const BOT_AGAIN_AFTER: int = 135

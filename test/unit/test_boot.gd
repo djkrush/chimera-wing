@@ -5,10 +5,10 @@ const MAIN: GDScript = preload("res://scripts/run/main.gd")
 
 
 func test_the_stage_named_on_the_command_line_or_the_fixture() -> void:
-	assert_eq(MAIN.stage_from(PackedStringArray([])), "fixture_ship")
+	assert_eq(MAIN.stage_from(PackedStringArray([])), "orbit_patrol")
 	assert_eq(MAIN.stage_from(PackedStringArray(["--stage", "fixture_min"])), "fixture_min")
-	assert_eq(MAIN.stage_from(PackedStringArray(["--stage", "no_such_stage"])), "fixture_ship")
-	assert_eq(MAIN.stage_from(PackedStringArray(["--stage"])), "fixture_ship")
+	assert_eq(MAIN.stage_from(PackedStringArray(["--stage", "no_such_stage"])), "orbit_patrol")
+	assert_eq(MAIN.stage_from(PackedStringArray(["--stage"])), "orbit_patrol")
 
 
 func test_the_guns_named_on_the_command_line() -> void:

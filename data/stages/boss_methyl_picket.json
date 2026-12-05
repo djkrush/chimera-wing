@@ -1,6 +1,5 @@
 {
  "name": "BOSS: METHYL PICKET",
- "shortcut": "Top-Down Boss",
  "mode": "top_down",
  "target_ticks": 4000,
  "caps": {

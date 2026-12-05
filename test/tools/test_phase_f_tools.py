@@ -13,7 +13,6 @@ import budget
 import build_report
 import build_signoff
 import capture
-import make_shortcuts
 import read as journal
 
 
@@ -38,41 +37,6 @@ class Capture(unittest.TestCase):
 
     def test_an_unknown_stage_is_refused_before_godot_starts(self) -> None:
         self.assertEqual(capture.main(["no_such_stage", "--ticks", "10"]), 1)
-
-
-class Shortcuts(unittest.TestCase):
-    def _root(self, tmp: str, stages: dict) -> Path:
-        root = Path(tmp)
-        (root / "data/stages").mkdir(parents=True)
-        for stage, data in stages.items():
-            (root / "data/stages" / f"{stage}.json").write_text(json.dumps(data), encoding="utf-8")
-        return root
-
-    def test_a_stage_that_names_a_shortcut_gets_one_and_the_rest_do_not(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = self._root(tmp, {"orbit": {"shortcut": "Play Top-Down Stage"}, "fixture_min": {}})
-            self.assertEqual(make_shortcuts.differences(root), ["missing: Play Top-Down Stage.cmd"])
-            self.assertEqual(make_shortcuts.main([], root), 0)
-            body = (root / "Play Top-Down Stage.cmd").read_bytes().decode("utf-8")
-            self.assertIn('start "" "play\\build\\ChimeraWing.exe" -- --stage orbit', body)
-            self.assertIn("\r\n", body, ".cmd files are CRLF")
-            self.assertNotIn("\n", body.replace("\r\n", ""))
-            self.assertEqual(make_shortcuts.main(["--check"], root), 0)
-
-    def test_a_stale_or_left_over_shortcut_is_found_and_a_left_over_one_removed(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = self._root(tmp, {"orbit": {"shortcut": "Play A"}})
-            make_shortcuts.main([], root)
-            (root / "play.cmd").write_bytes(b"@echo off\r\nrem not a shortcut\r\n")
-            (root / "data/stages/orbit.json").write_text(json.dumps({"shortcut": "Play B"}), encoding="utf-8")
-            self.assertEqual(sorted(make_shortcuts.differences(root)), ["left over: Play A.cmd", "missing: Play B.cmd"])
-            make_shortcuts.main([], root)
-            self.assertFalse((root / "Play A.cmd").exists())
-            self.assertTrue((root / "play.cmd").exists(), "a .cmd it did not write is never touched")
-            self.assertEqual(make_shortcuts.differences(root), [])
-
-    def test_the_repositorys_shortcuts_match_its_stages(self) -> None:
-        self.assertEqual(make_shortcuts.differences(), [])
 
 
 def _line(ev: str, tick: int, **fields) -> dict:

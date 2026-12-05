@@ -49,7 +49,7 @@ class Readme(unittest.TestCase):
         claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
         for command in ("tools/test_fast.py --changed", "tools/test.sh", "tools/godot.sh", "tools/export_build.py",
                         "tools/build_stamp.py", "tools/review/build_page.py", "tools/art/registry.py", "play.cmd",
-                        "Play Chimera Wing.cmd"):
+                        "Test Chimera Wing.cmd"):
             self.assertIn(command, claude, command)
 
 

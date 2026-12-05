@@ -313,7 +313,7 @@ list directly and write their results under `tools/out/`.
 | `scripts/sim/sim_boss.gd`, `data/bosses/bosses.json`, `data/stages/fixture_boss.json` | Bosses: the parent, its parts and their fire programs; the test boss; its proving stage |
 | `scripts/view/stage_list.gd`, `scripts/view/hud.gd` | The stage list (stage, boss on or off, guns); the HUD's two rows and the PAUSE, FAILED and CLEAR panels |
 | `scripts/run/budget.gd`, `tools/budget.py` | The budget test in the game, and the tool that runs it in the exported build |
-| `tools/capture.py`, `tools/make_shortcuts.py` | Frame capture; the stage shortcuts |
+| `tools/capture.py` | Frame capture |
 | `tools/journal/read.py`, `tools/review/build_report.py`, `.claude/skills/playtest-report/SKILL.md` | The journal reader, the playtest report page and its skill |
 | `tools/review/build_signoff.py` | The sign-off page of a mode's stage |
 | `data/art/registry.json` | The art registry: the chosen sounds (approved) and the starting art (placeholder) |
@@ -560,4 +560,5 @@ The plan is `docs/designs/phase-f.md`. What is the owner's (the stage's plan, ev
 | F46 | A gun with `charge` is idle at 0; fire held with the charge at 0 sets it to 1, it then counts up by itself and fires when full (and the wait is over), held or not; fire still held starts the next. Replaces F41 | His note of 2026-12-05: "the laser shouldn't automatically charge" |
 | F47 | `SimTarget.hurt_at` is the tick a target last survived a hit. The view draws a boss's part washed to white for 4 ticks after it (`StageView.part_flashes`), and the sound player plays `event_sound.boss_struck` (the `bossHit` he chose) in place of the ordinary hit when a part was hit that tick. No event is added | His note: a hit on the bridge showed only on the HUD bar. The spark was too small to read on a part 41 pixels wide |
 | F48 | The input byte's eighth bit, unused until now, is `TRANSFORM_BACK` (the pad's L, the form before); `TRANSFORM` is the pad's R. A recording made before this never has the bit set, so every old recording still reads | The owner, 2026-12-05: L and R change form in place of Select. Using the spare bit keeps the record one byte |
+| F49 | There is one shortcut, `Test Chimera Wing.cmd`, which opens the build's stage list. The per-stage shortcuts, a stage's `shortcut` field and the tool that wrote them are removed. Replaces F14 | The owner, 2026-12-05: two shortcuts that differed only in where the list started were one too many |
 | F32 | The approved Blender tools install with `--install` (`blender_shots.py`, `blender_enemies.py`, `blender_explosion.py`); the browser game's enemy pictures stay in `assets/placeholder/enemies/`, loaded by nothing in top-down | As F18 for the ship |

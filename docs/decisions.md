@@ -1235,3 +1235,12 @@ His words are in `Playtest Notes.md` under build 414C073. Done: the vulcan's sho
 side (about 27 pixels wide at the top of the screen, the ship is 33) and no longer sway; the boss seen far below
 runs up the screen from under its foot and off the top, bow up, in place of crossing left to right
 (`StageView.sighting_y`).
+
+## 2026-12-05: one shortcut
+
+His words: "Why are there two shortcuts Top-Down Boss and Top-Down Stage? The game just needs one "Test Chimera
+Wing.cmd" and the player chooses on the menu what they are testing. Both of the current shortcuts seem to do the
+same thing except they default to different settings".
+
+Done: `Play Chimera Wing.cmd` is renamed `Test Chimera Wing.cmd` and is the only shortcut; the two stage shortcuts,
+the `shortcut` field and the tool that wrote them are removed (tech-design F49).

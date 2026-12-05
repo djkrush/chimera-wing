@@ -26,7 +26,7 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | Use the special (the bomb, two a stage) | A on the pad, X on the keyboard |
 | Change form in flight | R on the pad or S on the keyboard: Fighter, Guardian, Battloid, Fighter. L on the pad or A on the keyboard: Fighter, Battloid, Guardian, Fighter. (C still works as R; Select does nothing) |
 | Watch the bot fly it | `.\tools\godot.cmd --path . -- --bot` (add `--guns twin,spread,laser` to name the Fighter's, Guardian's and Battloid's gun) |
-| Run the last build | Double-click `Play Chimera Wing.cmd` |
+| Run the last build | Double-click `Test Chimera Wing.cmd` and pick what to test on its stage list |
 | Make a build | `python tools\export_build.py` (add `--check` to have it start the build for two seconds) |
 | Play the browser game | Open `legacy\index.html` |
 
@@ -56,9 +56,7 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | Tool | What it does | PowerShell |
 |---|---|---|
 | `play.cmd` | Runs the game from source; with a stage id, starts that stage | `.\play.cmd` |
-| `Play Chimera Wing.cmd` | Runs the last exported build in `play\build\` | double-click |
-| `Top-Down Stage.cmd` | Runs the last exported build straight into the top-down stage, ORBIT PATROL (written by `tools/make_shortcuts.py`) | double-click |
-| `Top-Down Boss.cmd` | Runs the last exported build straight to the boss METHYL PICKET (off ORBIT PATROL for now) after two fighters (written by `tools/make_shortcuts.py`) | double-click |
+| `Test Chimera Wing.cmd` | Runs the last exported build in `play\build\` at its stage list: the one shortcut for testing | double-click |
 | `tools/export_build.py` | Writes the build stamp, exports the Windows build to `export\windows\`, copies it to `play\build\`. Stops with a message if the export templates are missing or the game is running | `python tools\export_build.py` |
 | `tools/build_stamp.py` | Writes `data\play\build.json`: commit, date, branch, journal version, a hash of the data files. Claude | `python tools\build_stamp.py --print` |
 | `tools/test_fast.py` | The test command. `--changed` runs the tests that guard what changed; `--full` runs everything. The last line is `RESULT: PASS`, `FAIL` or `HUNG`. Claude | `python tools\test_fast.py --changed` |
@@ -71,7 +69,6 @@ Git Bash forms are in `CLAUDE.md`. You should never need the ones marked "Claude
 | `tools/bot_run.gd` | One bot flight of a stage with no window; writes the recording and its list of play events to `tools\out\bot\`. Claude | `.\tools\godot.cmd --headless --path . -s tools/bot_run.gd -- --stage fixture_min --seed 1` (`--guns a,b,c` names the three forms' guns; `--boss off` flies a stage without its boss) |
 | `tools/capture.py` | Frame capture: saves frames of a stage with the bot flying, or of a stored recording, to `tools\out\shots\`, so Claude can look at a stage without your screen and a sign-off page can show it. Claude | `python tools\capture.py fixture_boss --ticks 60,560` |
 | `tools/review/flight_gif.py` | A moving picture of a stretch of a flight for an approval page: the game itself, captured every few ticks and joined (`<stage> --from 9000 --to 10300 --step 8 --name boss_fight`), into `tools\out\shots\`. |
-| `tools/make_shortcuts.py` | Writes a `Play <name>.cmd` at the top of the folder for every stage that names a shortcut; double-clicking one opens the last build on that stage. None exists until the top-down stage is built. Claude | `python tools\make_shortcuts.py` |
 | `tools/journal/read.py` | The journal reader: what the build's play journal recorded, as numbers (flights, time, hits and their causes, time in each form, failures, F flags). Claude | `python tools\journal\read.py --all` |
 | `tools/review/build_report.py` | Builds the playtest report page from the journal reader's numbers. Claude publishes it and sends you the link | `python tools\review\build_report.py --build <commit>` |
 | `tools/budget.py` | The budget test, run for a sign-off: starts the build with every pool full (100 of your bullets, 200 enemy bullets, 40 targets) and checks one tick of play takes under 2 ms. Claude | `python tools\budget.py` |

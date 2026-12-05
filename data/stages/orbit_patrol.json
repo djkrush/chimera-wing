@@ -1,6 +1,5 @@
 {
  "name": "ORBIT PATROL",
- "shortcut": "Top-Down Stage",
  "mode": "top_down",
  "target_ticks": 13800,
  "caps": {

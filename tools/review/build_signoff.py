@@ -189,7 +189,7 @@ def description(stage_id: str, stage: dict, facts: dict) -> dict:
          "table": {"columns": ["Bullet kind", "Fired by"], "rows": [[k, ", ".join(v) or "NOBODY"] for k, v in sorted(kinds.items())]}},
         {"id": "3", "heading": "3. With its boss and without",
          "text": "" if stage.get("boss") else "This stage names no boss, so this item cannot be met on it. A boss kept on a stage of "
-                                                     "its own is flown from that stage's shortcut.",
+                                                     "its own is picked on the stage list.",
          "table": {"columns": ["Stored recording", "Boss", "How it ended"], "rows": [[e["name"], e["boss"], e["end"]] for e in f["ends"]]}},
         {"id": "4", "heading": "4. The HUD, pause, defeat and clear",
          "text": "Tests: test/integration/test_stage_with_drawing.gd walks pause and resume, defeat to the FAILED panel and its "

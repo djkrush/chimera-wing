@@ -1,5 +1,5 @@
 @echo off
-rem Runs the last exported build (made by: python tools\export_build.py).
+rem Runs the last exported build at its stage list, where you pick what to test (made by: python tools\export_build.py).
 setlocal
 cd /d "%~dp0"
 if not exist "play\build\ChimeraWing.exe" (

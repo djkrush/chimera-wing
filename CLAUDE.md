@@ -75,7 +75,9 @@ A planet is two missions, one in space and one on the planet, each ending in a b
 - **Kept current in every phase:** `CHANGELOG.md`, `docs/roadmap.md`, `README.md`, `docs/tech-design.md`,
   `docs/decisions.md`, `docs/research/shooters.md`, `data/art/registry.json`. `README.md` is the owner's map of
   every tool and shortcut: update it in the same commit (`test/tools/test_readme.py`).
-- **Playtests.** Give the owner the build's shortcut as a **full path** and a "what to try" list. His notes on
+- **Playtests.** Give the owner the build's shortcut as a **full path** and a "what to try" list. There is one
+  shortcut, `Test Chimera Wing.cmd`; what to test is picked on the stage list, never by a shortcut of its own
+  (the owner, 2026-12-05). His notes on
   a build go in `Playtest Notes.md`; re-read it whole every round. Builds from `develop` write the play journal;
   builds from `main` never do.
 
@@ -85,7 +87,7 @@ A planet is two missions, one in space and one on the planet, each ending in a b
 - Godot: `tools/godot.sh --path .` (the game from source; also `play.cmd`, and `play.cmd <stage id>` from
   Phase D); `tools/godot.sh --headless --import` after adding assets or scripts with a `class_name`.
 - Build: `python tools/export_build.py` (stamp, export, copy to `play/build/`; `--check` also starts it);
-  `Play Chimera Wing.cmd` runs that build. `python tools/build_stamp.py --print` shows the stamp.
+  `Test Chimera Wing.cmd` runs that build at its stage list: the one shortcut the owner tests from. `python tools/build_stamp.py --print` shows the stamp.
 - Approval page: `python tools/review/build_page.py <description.json>` writes `tools/out/pages/<name>/index.html`.
 - Art registry: `python tools/art/registry.py` (`--status placeholder`, `--check`; `--stage <id>` lists what a
   stage loads, and with `--approved-only` fails on a placeholder). Which file an id means: `data/art/asset_map.json`.
@@ -97,7 +99,7 @@ A planet is two missions, one in space and one on the planet, each ending in a b
   flies; `--replay <file.rec>` flies a recording) saves frames to `tools/out/shots/`. Never take a screenshot of
   his desktop.
 - Sign-off: `python tools/budget.py` (the budget test, in the exported build); `python tools/review/build_signoff.py
-  <stage>` (the page); `python tools/make_shortcuts.py` (a `Play <name>.cmd` per stage that names a `shortcut`).
+  <stage>` (the page).
 - Playtest report: skill `playtest-report` (`python tools/journal/read.py --all`, `tools/review/build_report.py`).
 - Art: `python tools/art/snes_convert.py <in> <out> [--to WxH] [--ramps N] [--outline]` takes a picture to the
   rules (`--check` reports); `python tools/legacy_export/import.py` re-brings the browser game's art into

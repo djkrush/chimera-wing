@@ -174,7 +174,7 @@ failures and their causes, every number read from the journal. The journal's ver
 ## Builds
 
 `python tools/export_build.py` writes the stamp, exports the "Windows" preset to `export/windows/` and copies
-it to `play/build/`. `Play Chimera Wing.cmd` runs it. Give the owner the shortcut as a full path.
+it to `play/build/`. `Test Chimera Wing.cmd` runs it at its stage list; there is no shortcut per stage (the owner, 2026-12-05). Give the owner the shortcut as a full path.
 
 ## Git
 
