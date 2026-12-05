@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 86552DD, 2026-12-05 08:52
+
 ### Build 25575F8, 2026-12-05 08:49
 
 * The boss didn't export and there should be music when fighting the boss
