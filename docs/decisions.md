@@ -1197,3 +1197,9 @@ His words are in `Playtest Notes.md` under that build. Done:
 right shoulder button for its L and the right trigger axis for its R, as The Last Shogunate's
 `data/input/pad_bindings.json` records. A layout entry may now be an axis (`+a5`), and his pad's layout has
 `l: b10`, `r: +a5`. Lesson: before binding a new button on his pad, read that file.
+
+## 2026-12-05: a change of form played backward
+
+"The buttons work now but the animations going from F->G->B->F and different than going F->B->G->F. The later
+should simply play the former animation in reverse." Done in the view (`StageView.with_reverses`): each change
+back plays the approved forward frames in reverse; no new pictures.

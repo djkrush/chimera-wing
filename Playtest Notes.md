@@ -17,6 +17,14 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 08DDFA5, 2026-12-05 09:11
 
+* The buttons work now but the animations going from F->G->B->F and different than going F->B->G->F. The later should simply play the former animation in reverse.
+
+(Given in chat, 2026-12-05.)
+
+Claude, 2026-12-05: done. The game had in-between frames only for the forward changes, and going back fell to
+the plain squash it uses when a change has no frames. Each change back now plays its forward frames in reverse.
+
+
 ### Build 7BA1B26, 2026-12-05 09:07
 
 * L button behaves like R button should behave and R button doesn't do anything.

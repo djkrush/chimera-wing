@@ -235,3 +235,10 @@ func test_a_boss_part_flashes_for_four_ticks_after_a_hit() -> void:
 	assert_true(StageView.part_flashes(13, 10))
 	assert_false(StageView.part_flashes(14, 10))
 	assert_false(StageView.part_flashes(3, -1), "never hit")
+
+
+func test_a_change_of_form_played_backward_is_the_same_frames_in_reverse() -> void:
+	var all: Dictionary = StageView.with_reverses({"fighter>guardian": [1, 2, 3, 4], "guardian>battloid": [5, 6], "battloid>guardian": [9]})
+	assert_eq(all["guardian>fighter"], [4, 3, 2, 1])
+	assert_eq(all["fighter>guardian"], [1, 2, 3, 4], "the way forward is untouched")
+	assert_eq(all["battloid>guardian"], [9], "a way back with frames of its own keeps them")

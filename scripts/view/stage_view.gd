@@ -136,6 +136,7 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 		var change: Dictionary = pictures.get("change_to", {})
 		for to: String in change:
 			_change[form + ">" + to] = _textures(change[to])
+	_change = with_reverses(_change)
 	for entry: Dictionary in (sim.data.stage.get("timeline", []) as Array):
 		var type: String = entry.get("spawn", "")
 		for kind: String in [type, String((entry.get("launch", {}) as Dictionary).get("spawn", type))]:
@@ -214,6 +215,20 @@ static func sighting_x(since: int, ticks: int) -> int:
 static func flip_frame(left: int, whole: int, frames: int, facing: int) -> int:
 	var at: int = clampi((whole - left) * frames / maxi(1, whole), 0, frames - 1)
 	return at if facing > 0 else frames - 1 - at
+
+
+## The frames between forms with each change's way back added: the same frames in reverse (the owner,
+## 2026-12-05: going back through the forms "should simply play the former animation in reverse"). A way back that
+## has frames of its own keeps them.
+static func with_reverses(changes: Dictionary) -> Dictionary:
+	var out: Dictionary = changes.duplicate()
+	for key: String in changes:
+		var back: String = key.get_slice(">", 1) + ">" + key.get_slice(">", 0)
+		if not out.has(back):
+			var frames: Array = (changes[key] as Array).duplicate()
+			frames.reverse()
+			out[back] = frames
+	return out
 
 
 ## Whether a boss's part hit on `hurt_at` still shows its flash on `tick`.
