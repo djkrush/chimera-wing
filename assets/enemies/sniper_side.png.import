@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cud6qouh5mism"
-path="res://.godot/imported/fighter_gold_side.png-555ecbfdfe1aba7036c2b3c242b60902.ctex"
+uid="uid://cashisujmvn3g"
+path="res://.godot/imported/sniper_side.png-4a38ad2b98c2edde89618754b339e6b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/side/fighter_gold_side.png"
-dest_files=["res://.godot/imported/fighter_gold_side.png-555ecbfdfe1aba7036c2b3c242b60902.ctex"]
+source_file="res://assets/enemies/sniper_side.png"
+dest_files=["res://.godot/imported/sniper_side.png-4a38ad2b98c2edde89618754b339e6b0.ctex"]
 
 [params]
 

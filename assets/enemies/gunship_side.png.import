@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqcu5cl0cqv5v"
-path="res://.godot/imported/bomber_side.png-7332e146fd19924b72bf8dcf58ab632c.ctex"
+uid="uid://cr304vh26knjd"
+path="res://.godot/imported/gunship_side.png-6edbcdbe6430db9a494641cfd8ebf1ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/side/bomber_side.png"
-dest_files=["res://.godot/imported/bomber_side.png-7332e146fd19924b72bf8dcf58ab632c.ctex"]
+source_file="res://assets/enemies/gunship_side.png"
+dest_files=["res://.godot/imported/gunship_side.png-6edbcdbe6430db9a494641cfd8ebf1ba.ctex"]
 
 [params]
 

@@ -171,7 +171,7 @@
     "assets/enemies/fighter_top.png"
    ],
    "side_view": [
-    "assets/placeholder/side/fighter_side.png"
+    "assets/enemies/fighter_side.png"
    ]
   },
   "heavy": {
@@ -179,7 +179,7 @@
     "assets/enemies/heavy_top.png"
    ],
    "side_view": [
-    "assets/placeholder/side/heavy_side.png"
+    "assets/enemies/heavy_side.png"
    ]
   },
   "fighter_red": {
@@ -187,7 +187,7 @@
     "assets/enemies/fighter_red_top.png"
    ],
    "side_view": [
-    "assets/placeholder/side/fighter_red_side.png"
+    "assets/enemies/fighter_red_side.png"
    ]
   },
   "fighter_gold": {
@@ -195,7 +195,7 @@
     "assets/enemies/fighter_gold_top.png"
    ],
    "side_view": [
-    "assets/placeholder/side/fighter_gold_side.png"
+    "assets/enemies/fighter_gold_side.png"
    ]
   },
   "bomber": {
@@ -203,7 +203,7 @@
     "assets/enemies/bomber_top.png"
    ],
    "side_view": [
-    "assets/placeholder/side/bomber_side.png"
+    "assets/enemies/bomber_side.png"
    ]
   },
   "sniper": {
@@ -211,7 +211,7 @@
     "assets/enemies/sniper_top.png"
    ],
    "side_view": [
-    "assets/placeholder/side/sniper_side.png"
+    "assets/enemies/sniper_side.png"
    ]
   },
   "gunship": {
@@ -219,7 +219,7 @@
     "assets/enemies/gunship_top.png"
    ],
    "side_view": [
-    "assets/placeholder/side/gunship_side.png"
+    "assets/enemies/gunship_side.png"
    ]
   },
   "missile_site": {

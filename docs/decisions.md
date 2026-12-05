@@ -1298,12 +1298,32 @@ What follows:
 - **Costs he has seen but not yet said yes to:** RD Lite prototypes of the walls $0.20, RD Pro $0.54 a try; each
   goes to him as a total on its own page before anything is bought. Balance $8.10.
 
-## 2026-12-05: side-view art, first takes, put to him
+## 2026-12-05: side-view art, first takes: his answers
 
-Not a decision yet. The page "Chimera Wing: side-view art, first takes"
-(https://claude.ai/artifact/VtqNXJzHaEdn77AiL8JrRc) shows, all by Blender and free: the CHIMERA from the side
-(Claude's choices on it: the Guardian's legs hang down, the Battloid stands upright with its gun level, coming
-about is half a loop with half a roll), the seven planes, the tank, flak gun, missile site, missile and shell,
-the bunker's five parts whole and destroyed, and the stand-in backdrop. It asks his yes to $0.20 for four RD Lite
-prototypes of the bunker's walls (balance $8.10); nothing is sent. Told to him with it: the core takes 360 where
-the plan page said 120, and three waves were added, so that the mission measures 4 minutes.
+On the page "Chimera Wing: side-view art, first takes" (https://claude.ai/artifact/VtqNXJzHaEdn77AiL8JrRc), in his
+words:
+- A1 (the CHIMERA from the side): "Some, not all (see my note) | The battleoid needs improvement. The side stages
+  offer the most opportunity to show the battleoid form because you should be able to see his head, arms, legs,
+  and gun from the side view whereas the top-down only shows his back. Review the veritech images again for the
+  batteloid reference."
+- A2: "Approve the planes"
+- A3 (ground machines, missile, shell): "Revise (see my note) | These are not good. They need way more detail like
+  a 16-bit shooter has on all enemies. They can be bigger if it helps add the detail"
+- A4 (the bunker's parts): "Revise (see my note) | The look bad. They need way more detail. They need to look like
+  other 16 bit game base enemy targets"
+- A5 (the backdrop): "Bring me backdrop takes (see my note for what)". No note came with it.
+- W: "Yes: buy the four prototypes ($0.20, leaves $7.90)"
+
+What follows:
+- **The seven planes from the side are approved** and installed: `assets/enemies/<plane>_side.png`.
+- **The CHIMERA from the side stays a placeholder as a package.** Claude's reading, to be confirmed on the next
+  page: the Fighter and the Guardian are accepted and only the Battloid is sent back. The Battloid must show its
+  head, arms, legs and gun from the side. His six Robotech pictures of 2026-12-04 are on his machine, not in the
+  repository, so Claude cannot open them again; the redo works from what is written of them here and from the
+  machine's known shape, and says so on the page.
+- **Ground machines and bunker parts: revise, round 1.** More detail, the standard of a 16-bit shooter's base
+  targets; they may be bigger.
+- **Backdrop:** he wants takes; what of, he did not say. Takes of Claude's own choosing go to him with the question.
+- **Bought at his yes:** four RD Lite prototypes of the bunker's walls, 512 by 96, $0.20, balance after $7.90,
+  task id 6eeae7d2-9077-4f1f-b9e1-97e7b19314a7. **Never send it again.** Kept in the vault as
+  `tools/art/bought/bunker_walls/bunker_walls_lite_0.png` to `_3.png`; the page shows them under those numbers.

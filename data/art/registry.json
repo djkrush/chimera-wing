@@ -389,6 +389,10 @@
    "status": "approved",
    "note": "The vulcan's shot, frame 2 of 2: a round shot 4 pixels across (Blender, tools/art/blender_shots.py; made smaller at the owner's word 2026-12-05)"
   },
+  "assets/enemies/bomber_side.png": {
+   "status": "approved",
+   "note": "Enemy bomber from the side, by Blender (the owner, 2026-12-05: \"Approve the planes\")"
+  },
   "assets/enemies/bomber_top.png": {
    "status": "approved",
    "note": "bomber top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
@@ -400,6 +404,10 @@
   "assets/enemies/bomber_top_bank_r.png": {
    "status": "approved",
    "note": "bomber top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_gold_side.png": {
+   "status": "approved",
+   "note": "Enemy fighter_gold from the side, by Blender (the owner, 2026-12-05: \"Approve the planes\")"
   },
   "assets/enemies/fighter_gold_top.png": {
    "status": "approved",
@@ -413,6 +421,10 @@
    "status": "approved",
    "note": "fighter gold top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
   },
+  "assets/enemies/fighter_red_side.png": {
+   "status": "approved",
+   "note": "Enemy fighter_red from the side, by Blender (the owner, 2026-12-05: \"Approve the planes\")"
+  },
   "assets/enemies/fighter_red_top.png": {
    "status": "approved",
    "note": "fighter red top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
@@ -424,6 +436,10 @@
   "assets/enemies/fighter_red_top_bank_r.png": {
    "status": "approved",
    "note": "fighter red top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/fighter_side.png": {
+   "status": "approved",
+   "note": "Enemy fighter from the side, by Blender (the owner, 2026-12-05: \"Approve the planes\")"
   },
   "assets/enemies/fighter_top.png": {
    "status": "approved",
@@ -437,6 +453,10 @@
    "status": "approved",
    "note": "fighter top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
   },
+  "assets/enemies/gunship_side.png": {
+   "status": "approved",
+   "note": "Enemy gunship from the side, by Blender (the owner, 2026-12-05: \"Approve the planes\")"
+  },
   "assets/enemies/gunship_top.png": {
    "status": "approved",
    "note": "gunship top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
@@ -449,6 +469,10 @@
    "status": "approved",
    "note": "gunship top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
   },
+  "assets/enemies/heavy_side.png": {
+   "status": "approved",
+   "note": "Enemy heavy from the side, by Blender (the owner, 2026-12-05: \"Approve the planes\")"
+  },
   "assets/enemies/heavy_top.png": {
    "status": "approved",
    "note": "heavy top (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
@@ -460,6 +484,10 @@
   "assets/enemies/heavy_top_bank_r.png": {
    "status": "approved",
    "note": "heavy top bank r (Blender, tools/art/blender_enemies.py; approved by the owner 2026-12-04)"
+  },
+  "assets/enemies/sniper_side.png": {
+   "status": "approved",
+   "note": "Enemy sniper from the side, by Blender (the owner, 2026-12-05: \"Approve the planes\")"
   },
   "assets/enemies/sniper_top.png": {
    "status": "approved",
@@ -661,10 +689,6 @@
    "status": "placeholder",
    "note": "CHIMERA Guardian banking right, full (the browser game's sprite)"
   },
-  "assets/placeholder/side/bomber_side.png": {
-   "status": "placeholder",
-   "note": "Enemy bomber from the side, by Blender (first take, 2026-12-05)"
-  },
   "assets/placeholder/side/bunker_battery.png": {
    "status": "placeholder",
    "note": "The HISTONE BUNKER's battery, by Blender (first take, 2026-12-05)"
@@ -861,18 +885,6 @@
    "status": "placeholder",
    "note": "Side view: guardian to battloid, frame 4"
   },
-  "assets/placeholder/side/fighter_gold_side.png": {
-   "status": "placeholder",
-   "note": "Enemy fighter_gold from the side, by Blender (first take, 2026-12-05)"
-  },
-  "assets/placeholder/side/fighter_red_side.png": {
-   "status": "placeholder",
-   "note": "Enemy fighter_red from the side, by Blender (first take, 2026-12-05)"
-  },
-  "assets/placeholder/side/fighter_side.png": {
-   "status": "placeholder",
-   "note": "Enemy fighter from the side, by Blender (first take, 2026-12-05)"
-  },
   "assets/placeholder/side/flak.png": {
    "status": "placeholder",
    "note": "flak, by Blender (first take, 2026-12-05)"
@@ -881,14 +893,6 @@
    "status": "placeholder",
    "note": "The flak gun's shell, by Blender (first take, 2026-12-05)"
   },
-  "assets/placeholder/side/gunship_side.png": {
-   "status": "placeholder",
-   "note": "Enemy gunship from the side, by Blender (first take, 2026-12-05)"
-  },
-  "assets/placeholder/side/heavy_side.png": {
-   "status": "placeholder",
-   "note": "Enemy heavy from the side, by Blender (first take, 2026-12-05)"
-  },
   "assets/placeholder/side/missile.png": {
    "status": "placeholder",
    "note": "missile, by Blender (first take, 2026-12-05)"
@@ -896,10 +900,6 @@
   "assets/placeholder/side/missile_site.png": {
    "status": "placeholder",
    "note": "missile_site, by Blender (first take, 2026-12-05)"
-  },
-  "assets/placeholder/side/sniper_side.png": {
-   "status": "placeholder",
-   "note": "Enemy sniper from the side, by Blender (first take, 2026-12-05)"
   },
   "assets/placeholder/side/tank.png": {
    "status": "placeholder",
