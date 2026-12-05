@@ -54,12 +54,13 @@ func setup(offered: Array[Dictionary], data: SimData, p_hull: String, stage_id: 
 
 
 ## The stages a list offers, from each stage's data: those with a `name`, proving stages (name starting
-## "PROVING") last, each group by name.
-static func offered_from(all: Dictionary) -> Array[Dictionary]:
+## "PROVING") last, each group by name. Without `proving` the proving stages are left out: they are test stages
+## drawn as blocks, and a build's list shows only real ones (the owner twice took PROVING: BOSS for the boss).
+static func offered_from(all: Dictionary, proving: bool = true) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for id: String in all:
 		var name: String = (all[id] as Dictionary).get("name", "")
-		if name != "":
+		if name != "" and (proving or not name.begins_with("PROVING")):
 			out.append({"id": id, "name": name, "boss": String((all[id] as Dictionary).get("boss", ""))})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		var a_last: bool = String(a["name"]).begins_with("PROVING")

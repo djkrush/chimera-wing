@@ -17,6 +17,16 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 25575F8, 2026-12-05 08:49
 
+* The boss didn't export and there should be music when fighting the boss
+
+(Given in chat, 2026-12-05.)
+
+Claude, 2026-12-05: the journal shows the flight after this build was made was PROVING: BOSS on the stage list:
+my block-drawn test boss, which holds still and has no art and no music. The real boss is BOSS: METHYL PICKET
+(`Top-Down Boss.cmd`), and it plays the stage's song. This is the second time that list entry has passed for
+the boss, so the fault is the list's, not yours: a build's stage list no longer shows the three PROVING stages.
+
+
 ### Build B84BD5E, 2026-12-05 08:41
 
 * The guns on the far left and right of this picture are wrong because you can see the original guns underneat and they don't move and cannot be shot. Try and move the gun placement for these up so it covers the turret of the original guns and then erase any cannon barrels that stick out from the original.

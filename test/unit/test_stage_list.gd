@@ -116,3 +116,11 @@ func test_every_text_of_the_list_and_every_shipped_name_is_in_the_font_and_fits(
 	for text: String in texts:
 		assert_eq(BitmapText.missing(text, chars), "", text)
 		assert_lte(text.length(), 27, text + ": inside the row's frame")
+
+
+func test_a_builds_list_leaves_the_proving_stages_out() -> void:
+	var shown: Array[Dictionary] = StageList.offered_from(DataLoader.stages(), false)
+	assert_gt(shown.size(), 0)
+	for offered: Dictionary in shown:
+		assert_false(String(offered["name"]).begins_with("PROVING"), offered["name"])
+	assert_gt(StageList.offered_from(DataLoader.stages()).size(), shown.size(), "from source they are still listed")

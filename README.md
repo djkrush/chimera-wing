@@ -3,8 +3,8 @@
 A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for Windows. You fly the CHIMERA
 (Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
 
-The game is being rebuilt in Godot. What runs today (Phase F, in progress) is a stage list of proving stages, not
-yet a level: the CHIMERA in its three forms, in the art you approved, with two guns a form and the bomb, against placeholder enemies and a test boss drawn as blocks. Controls: arrow keys or D-pad to move, Z or the
+The game is being rebuilt in Godot. What runs today (Phase F, at its sign-off) is a stage list with two stages:
+ORBIT PATROL, the top-down stage, and BOSS: METHYL PICKET, the capital ship flown over, both in the art and sound you approved, with the CHIMERA in its three forms, two guns a form and the bomb. The block-drawn proving stages are test stages; a build's list no longer shows them. Controls: arrow keys or D-pad to move, Z or the
 pad's B to fire, X or the pad's A for the special, C or Select to change form, Enter or Start to pause. The plan and what is waiting on you are in `docs/roadmap.md`.
 
 The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is
@@ -19,7 +19,7 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | What | How |
 |---|---|
 | Run the game from source | `.\play.cmd` |
-| Run one stage | `.\play.cmd <stage id>` opens the stage list on that stage: `fixture_boss` (the test boss), `fixture_ship` (three forms) or `fixture_min` (the first proving stage) |
+| Run one stage | `.\play.cmd <stage id>` opens the stage list on that stage: `orbit_patrol`, `boss_methyl_picket`, or from source the block-drawn proving stages `fixture_boss` (a test boss that holds still, no music), `fixture_ship` and `fixture_min` |
 | Choose the stage, its boss and each form's gun | The STAGE LIST the game opens on: up and down pick a row, left and right change it (the stage; BOSS ON or OFF; each form's gun), fire (Z, or B on the pad) on START flies. There is no hangar yet |
 | Pause, start again, or go back to the list | Start (Enter): RESUME, RESTART, STAGE LIST, picked with the D-pad and fire. The FAILED and CLEAR panels offer the same two ways on |
 | Find the build number | Pause (Enter, or Start on the pad): it is under the PAUSE panel, and at the foot of the STAGE LIST, as `BUILD <commit> <date>` |

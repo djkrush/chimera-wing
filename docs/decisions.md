@@ -1165,3 +1165,9 @@ turrets (`gun_port`, `gun_starboard` at -40 and 40, -97) and the painted barrels
 his word (`hull_halves.py join --clear 18,333,33,346 --clear 127,333,142,346`, with the four wake boxes); the boss's
 health bar removed from the HUD; the form-and-gun line removed from the HUD. No picture reached Claude with the
 note, so "the far left and right" was read as the sponson guns.
+
+## 2026-12-05: "The boss didn't export and there should be music when fighting the boss"
+
+The journal shows he flew PROVING: BOSS (`fixture_boss`) from the stage list, as on 2026-12-04. A build's stage
+list now leaves the PROVING stages out (`StageList.offered_from(all, proving)`; from source they are listed).
+The real boss's stage plays the stage's song, Progressive B. Whether the boss gets a song of its own is his call.

@@ -85,7 +85,7 @@ func _next() -> void:
 	var map: Dictionary = AssetMap.read()
 	var font: Dictionary = AssetMap.font(map)
 	_list.text = BitmapText.new(font, load("res://" + String(font.get("image", ""))) as Texture2D if font.has("image") else null)
-	_list.setup(StageList.offered_from(DataLoader.stages()), data, HULL, _stage_id, _picks, _with_boss)
+	_list.setup(StageList.offered_from(DataLoader.stages(), Settings.from_source()), data, HULL, _stage_id, _picks, _with_boss)
 	add_child(_list)
 	_list.chosen.connect(func(stage_id: String, picks: Dictionary, with_boss: bool) -> void:
 		_stage_id = stage_id
