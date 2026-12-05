@@ -43,7 +43,7 @@ def flights(entries: list[dict], source: str = "") -> list[dict]:
         elif ev == "stage_start":
             cur = {"file": source, "build": build.get("commit", ""), "started": e.get("time", ""), "stage": e.get("stage", ""),
                    "guns": [e.get("gun_fighter", "-"), e.get("gun_guardian", "-"), e.get("gun_battloid", "-")],
-                   "boss": e.get("boss", "-"), "result": "unfinished", "ticks": 0, "hits": [], "armor": [], "kills": {},
+                   "boss": e.get("boss", "-"), "result": "unfinished", "ticks": 0, "hits": [], "kills": {},
                    "forms": [], "form_ticks": dict.fromkeys(FORMS, 0), "specials": [], "flags": [], "boss_parts": [],
                    "boss_ticks": None, "boss_passes": 0, "spawned": 0, "killed": 0, "score": None, "_form": "fighter", "_at": 0}
             out.append(cur)
@@ -58,8 +58,6 @@ def flights(entries: list[dict], source: str = "") -> list[dict]:
                 cur["forms"].append({"tick": tick, "form": e.get("form", "")})
             elif ev == "hit":
                 cur["hits"].append({"tick": tick, "by": e.get("by", ""), "form": e.get("form", ""), "shields": e.get("shields")})
-            elif ev == "armor":
-                cur["armor"].append({"tick": tick, "by": e.get("by", "")})
             elif ev == "kill":
                 by = e.get("by", "")
                 cur["kills"][by] = cur["kills"].get(by, 0) + 1
@@ -109,7 +107,6 @@ def summary(all_flights: list[dict]) -> dict:
             "cleared": sum(f["result"] == "cleared" for f in all_flights), "failed": len(failures),
             "unfinished": sum(f["result"] == "unfinished" for f in all_flights),
             "hits": sum(len(f["hits"]) for f in all_flights), "hit_causes": causes,
-            "armor_hits": sum(len(f["armor"]) for f in all_flights),
             "form_ticks": {form: sum(f["form_ticks"].get(form, 0) for f in all_flights) for form in FORMS},
             "form_changes": sum(len(f["forms"]) for f in all_flights),
             "specials": sum(len(f["specials"]) for f in all_flights), "kills_by": kills,
@@ -139,7 +136,7 @@ def read(paths: list[Path]) -> tuple[list[dict], dict]:
 def as_text(all_flights: list[dict], s: dict) -> str:
     out = [f"{s['flights']} flights, {clock(s['ticks'])} played: {s['cleared']} cleared, {s['failed']} failed, {s['unfinished']} unfinished"
            + (f"; build {', '.join(s['builds'])}" if s["builds"] else ""),
-           f"hits taken {s['hits']} ({', '.join(f'{k} {v}' for k, v in sorted(s['hit_causes'].items())) or 'none'}); plate hits {s['armor_hits']}",
+           f"hits taken {s['hits']} ({', '.join(f'{k} {v}' for k, v in sorted(s['hit_causes'].items())) or 'none'})",
            "time in each form: " + ", ".join(f"{form} {clock(t)}" for form, t in s["form_ticks"].items())
            + f"; {s['form_changes']} changes; special used {s['specials']} times; {s['flags']} flags"]
     for i, f in enumerate(all_flights, 1):

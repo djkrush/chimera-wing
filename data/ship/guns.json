@@ -255,7 +255,7 @@
   "form": "battloid",
   "top_down": {
    "every": 12,
-   "charge": 40,
+   "charge": 30,
    "cap": 2,
    "bullets": [
     {

@@ -36,7 +36,6 @@ def description(flights: list[dict], s: dict, files: list[str]) -> dict:
              ["Time played (in flight; pauses and menus are not counted)", c(s["ticks"])],
              ["Flights", f"{s['flights']}: {s['cleared']} cleared, {s['failed']} failed, {s['unfinished']} left unfinished"],
              ["Hits taken (a shield lost)", str(s["hits"])],
-             ["Hits the Battloid's plate took", str(s["armor_hits"])],
              ["Changes of form", str(s["form_changes"])],
              ["Special used", f"{s['specials']} times"],
              ["Moments flagged with F", str(s["flags"])],

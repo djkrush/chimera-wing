@@ -272,7 +272,7 @@ func test_with_parts_left_the_ship_comes_about_and_the_hull_runs_back_up_the_fie
 	assert_eq(s.player_bullets.size(), 0, "coming about, the ship cannot fire")
 	SimFixture.steps(s, 4)
 	assert_eq([s.ship.turn, s.ship.facing], [0, -1], "the ship now faces down the field")
-	assert_almost_eq(s.ship.y, SimTopDown.FORWARD - ship_y, 0.001, "as far from the top as it was from the foot")
+	assert_eq(s.ship.y, ship_y, "it comes about where it is (the owner, 2026-12-05)")
 	s.step(0)
 	assert_eq([s.boss.passes, s.boss.way, s.boss.turning], [2, -1, -1])
 	assert_eq(s.boss.y, y, "the hull waited where it was")

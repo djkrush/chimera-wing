@@ -22,8 +22,6 @@ var result: String = ""
 var shots: int = 0
 var kills: int = 0
 var hits: int = 0
-## Hits a plate took in place of a shield; not counted in `hits`.
-var armor_hits: int = 0
 var spawned: int = 0
 var most_bullets: int = 0
 var form_ticks: Dictionary = {"fighter": 0, "guardian": 0, "battloid": 0}
@@ -75,8 +73,6 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	ship.y = SimTopDown.START_FORWARD
 	ship.shields = shields if shields >= 0 else int(_hull.get("shields", 0))
 	shields_max = ship.shields
-	ship.plates_max = int((_hull.get("armor", {}) as Dictionary).get("plates", 0))
-	ship.plates = ship.plates_max
 	loadout = data.loadout(hull_id, picks)
 	_special = _hull.get("special", {})
 	ship.specials = int(_special.get("uses", 0))
@@ -272,19 +268,13 @@ func _fly_ship(now: int) -> void:
 		ship.invulnerable -= 1
 	if ship.wait > 0:
 		ship.wait -= 1
-	if ship.mend > 0:
-		ship.mend -= 1
-		if ship.mend == 0 and ship.plates < ship.plates_max:
-			ship.plates += 1
-			if ship.plates < ship.plates_max:
-				ship.mend = int((_hull.get("armor", {}) as Dictionary).get("mend_ticks", 0))
 	if ship.turn > 0:
 		# Coming about: it can still slide across; everything else waits.
 		form_ticks[ship.form] = int(form_ticks.get(ship.form, 0)) + 1
 		ship.special_denied = false
 		ship.x = SimTopDown.move(ship.x, ship.y, now, ship.speed)[0]
 		ship.moved_across = SimInput.across(now)
-		ship.turn_step(SimTopDown.FORWARD, SimTopDown.EDGE)
+		ship.turn_step()
 		ship.charge = 0
 		return
 	if SimInput.pressed(now, _before, SimInput.TRANSFORM) and ship.next_form() != ship.form:
@@ -300,18 +290,17 @@ func _fly_ship(now: int) -> void:
 	ship.x = at[0]
 	ship.y = at[1]
 	ship.moved_across = SimInput.across(now)
-	# A gun with `charge` fires when fire has been held that long, and charges again while it stays held; letting
-	# go loses the charge. Other guns fire as soon as their wait is over.
+	# A gun with `charge` charges by itself, waits full, and fires when fire is held: a tap releases a charged
+	# shot, and holding fire releases one every `charge` ticks. Other guns fire as soon as their wait is over.
 	ship.charge_full = _charge_ticks()
-	if not SimInput.held(now, SimInput.FIRE) or ship.charge_full == 0:
+	if ship.charge_full == 0:
 		ship.charge = 0
-	if SimInput.held(now, SimInput.FIRE) and ship.wait == 0:
-		if ship.charge_full > 0 and ship.charge < ship.charge_full:
-			ship.charge += 1
-		if ship.charge >= ship.charge_full:
-			_fire_gun()
-			if ship.fired:
-				ship.charge = 0
+	elif ship.charge < ship.charge_full:
+		ship.charge += 1
+	if SimInput.held(now, SimInput.FIRE) and ship.wait == 0 and ship.charge >= ship.charge_full:
+		_fire_gun()
+		if ship.fired:
+			ship.charge = 0
 
 
 ## The ticks the gun in hand must charge before it fires; 0 for a gun that does not charge.
@@ -561,15 +550,6 @@ func _hits() -> void:
 
 
 func _ship_hit(by: String) -> void:
-	var armor: Dictionary = _hull.get("armor", {})
-	if ship.plates > 0 and armor.get("form", "") == ship.form:
-		ship.plates -= 1
-		if ship.mend == 0:
-			ship.mend = int(armor.get("mend_ticks", 0))
-		ship.invulnerable = int(_hull.get("invulnerable_ticks", 0))
-		armor_hits += 1
-		events.add(tick, "armor", [by, ship.form, ship.plates])
-		return
 	hits += 1
 	if ship.shields <= 0:
 		events.add(tick, "hit", [by, ship.form, 0])

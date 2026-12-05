@@ -78,13 +78,6 @@ func test_bullet_faults() -> void:
 			{"pierce": 3, "life": 9, "blast": {"radius": 9, "damage": 1}, "sway": [4, 8, 0.5]})).size(), 0)
 
 
-func test_armor_faults() -> void:
-	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "fighter", "plates": 1, "mend_ticks": 60}).size(), 0)
-	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "battloid", "plates": 1, "mend_ticks": 60}).size(), 1, "a form the hull lacks")
-	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "fighter", "plates": 0, "mend_ticks": 60}).size(), 1)
-	assert_eq(_faults(func(d: SimData) -> void: d.hulls["chimera"]["armor"] = {"form": "fighter", "plates": 1}).size(), 1)
-
-
 func test_a_top_down_stage_has_no_ground_enemy() -> void:
 	assert_eq(_faults(func(d: SimData) -> void: d.enemies["fighter"]["layer"] = "ground"),
 			PackedStringArray(["stage unit: the ground enemy fighter cannot be in a top-down stage"]))

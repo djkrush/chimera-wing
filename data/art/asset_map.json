@@ -21,12 +21,12 @@
       ]
      },
      "flip": [
-      "assets/placeholder/chimera_flip/chimera_fighter_flip_1.png",
-      "assets/placeholder/chimera_flip/chimera_fighter_flip_2.png",
-      "assets/placeholder/chimera_flip/chimera_fighter_flip_3.png",
-      "assets/placeholder/chimera_flip/chimera_fighter_flip_4.png",
-      "assets/placeholder/chimera_flip/chimera_fighter_flip_5.png",
-      "assets/placeholder/chimera_flip/chimera_fighter_flip_6.png"
+      "assets/ships/chimera_fighter_flip_1.png",
+      "assets/ships/chimera_fighter_flip_2.png",
+      "assets/ships/chimera_fighter_flip_3.png",
+      "assets/ships/chimera_fighter_flip_4.png",
+      "assets/ships/chimera_fighter_flip_5.png",
+      "assets/ships/chimera_fighter_flip_6.png"
      ]
     }
    },
@@ -142,7 +142,7 @@
   "hit": "assets/audio/sfx/armor.wav",
   "failed": "assets/audio/sfx/die.wav",
   "form": "assets/audio/sfx/transform.wav",
-  "armor": "assets/audio/sfx/plate.wav",
+  "charge": "assets/audio/sfx/laserCharge.wav",
   "struck": "assets/audio/sfx/hit.wav",
   "special": "assets/audio/sfx/bomb.wav",
   "denied": "assets/audio/sfx/denied.wav",
@@ -195,8 +195,8 @@
    "assets/effects/shot_helix_3.png"
   ],
   "shot_laser": [
-   "assets/placeholder/effects/shot_laser_0.png",
-   "assets/placeholder/effects/shot_laser_1.png"
+   "assets/effects/shot_laser_0.png",
+   "assets/effects/shot_laser_1.png"
   ],
   "shot_shotgun": [
    "assets/effects/shot_shotgun_0.png",

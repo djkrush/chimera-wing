@@ -40,7 +40,8 @@ decisions with his words, `docs/decisions.md` (a journal, grep it).
 ## Three words
 A **mode** is a kind of play (top-down, side-view, ring, behind-the-ship). A **stage** is one built level in a
 mode. A **mission** is what the player flies between a takeoff and a landing: a stage, or a stage and its boss.
-A planet is four missions (`docs/GDD.md`).
+A planet is two missions, one in space and one on the planet, each ending in a boss (the owner, 2026-12-05;
+`docs/GDD.md`).
 
 ## How we work
 - **Start of a session:** `git status`, `git worktree list`; read `CHANGELOG.md` and `docs/roadmap.md` "Now"

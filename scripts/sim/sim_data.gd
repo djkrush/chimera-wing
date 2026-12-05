@@ -183,10 +183,6 @@ func problems(hull_id: String) -> PackedStringArray:
 				out.append("gun %s: needs a %s block with every and cap of 1 or more and at least one bullet" % [gun_id, mode])
 			for bullet: Dictionary in bullets:
 				out.append_array(bullet_problems(gun_id, bullet))
-	if hull.has("armor"):
-		var armor: Dictionary = hull["armor"]
-		if not forms.has(armor.get("form", "")) or int(armor.get("plates", 0)) < 1 or int(armor.get("mend_ticks", 0)) < 1:
-			out.append("hull %s: armor needs a form the hull has, and plates and mend_ticks of 1 or more" % hull_id)
 	if hull.has("special"):
 		var special: Dictionary = hull["special"]
 		if special.get("kind", "") != "bomb" or int(special.get("uses", -1)) < 0 or int(special.get("damage", 0)) < 1 or int(special.get("safe_ticks", -1)) < 0 or int(special.get("wait_ticks", -1)) < 0:

@@ -44,7 +44,11 @@
   },
   {
    "sfx": "laser",
-   "use": "Battloid laser (the owner, 2026-12-03)"
+   "use": "Battloid charge laser, the release (take B of the charge laser's page; the owner, 2026-12-05)"
+  },
+  {
+   "sfx": "laserCharge",
+   "use": "Battloid charge laser, charging (take A, made half a second long with the charge; the owner, 2026-12-05)"
   },
   {
    "sfx": "vulcan",
@@ -65,10 +69,6 @@
   {
    "sfx": "shotgun",
    "use": "Battloid shotgun (take B, low blast; the owner, 2026-12-04)"
-  },
-  {
-   "sfx": "plate",
-   "use": "The Battloid's armor plate breaks (take B; the owner, 2026-12-04)"
   },
   {
    "sfx": "hit",

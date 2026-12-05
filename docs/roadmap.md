@@ -54,8 +54,20 @@ What is done, what is waiting on the owner, and what is next. A new session read
   backward and the ship comes about with a flip for each form; guns and bridge approved and installed; four RD
   Core hulls bought ($0.40, balance $9.98, **never again**: they were drawn from his B3 by Claude's mistake);
   the real B2 is in the build; waves filled; charge laser; MUSIC and SOUND on the PAUSE panel; `Top-Down Boss.cmd`.
-- **With him now:** "the hulls, the flips and the beam" (https://claude.ai/artifact/L5JsdZUWc7GU15y5nGbvdU) and "the charge laser's sounds" (https://claude.ai/artifact/RXHDMbKapCeHEXCVAmfWgE). **After his
-  answers:** install what he picks as approved, re-make recordings, then the sign-off page.
+- **Done 2026-12-05 (his answers to both pages and his notes on build CA4DC90; `docs/decisions.md`):** the ship
+  stays where it is when it comes about; the Fighter's flip, the beam and the two laser sounds approved and
+  installed; the Guardian's and Battloid's flips redone as a backflip with a half twist; the gun pod taken off
+  the Guardian; the Battloid's armor plate removed; the laser charges by itself and fires every half second with
+  fire held; volumes rescaled; four RD Core takes bought from the real B2 ($0.40, balance $9.58, task id
+  ece30460-db04-4f36-a003-915efb10b75a, **never again**; they came back almost the same as B2); the tests run in
+  about 20 seconds.
+- **With him now:** "the B2 hulls, the backflips and the Guardian" (https://claude.ai/artifact/L5JsdZUWc7GU15y5nGbvdU,
+  the earlier page's next version). **After his answers:** install the hull he picks to `assets/boss/` as
+  approved and the two flips; re-make recordings; then the sign-off page.
+- **His change to the whole game, 2026-12-05:** every mission ends in a boss, a planet is two missions (space,
+  then the planet), 4 to 5 minutes each, and the briefing tells the enemies and the boss (`docs/GDD.md`,
+  `docs/rules.md`). **The phase table below is not yet re-planned for it** (O12, O13): phases H, I and K were
+  built on four missions.
 - **Superseded:** the page "the boss flown over" (https://claude.ai/artifact/Nh4v717XLSBS63e8ZeND5Y: the fight moving, the third guns and bridge, and the price
   of an RD Pro hull: nothing is bought until his yes). **After his answers:** buy and show the RD Pro take if
   he says yes; install what he approves to `assets/boss/` as approved; move the parts to that hull's deck;
@@ -92,7 +104,9 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O11 | His pick of a hull for the boss, and his word on the rebuilt guns and bridge | The page in "Now" | Before Phase F's sign-off |
+| O11 | His pick of a hull for the boss; the Guardian's and Battloid's flips; whether the Guardian without its gun pod is what he meant | The page in "Now" | Before Phase F's sign-off |
+| O12 | With two boss missions a planet, what becomes of the ring and behind-the-ship modes (they were the two missions without a boss): dropped, kept for repeatable missions, or given bosses | Chat | Before Phase G ends |
+| O13 | ORBIT PATROL with its boss runs about three and a half minutes; his new length is 4 to 5. Lengthen it now (a plan of the added waves for him first) or at Earth's assembly | Chat | Before Phase F's sign-off |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |

@@ -7,7 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/audio"))
+sys.path.insert(0, str(ROOT / "test/tools"))
 import compose
+import kept
 import render
 
 LEGACY_SFX = ("shoot", "spread", "missile", "hit", "tink", "explode", "boom", "die", "transform", "denied", "armor", "beam",
@@ -47,8 +49,10 @@ class Data(unittest.TestCase):
 
     def test_stage_songs_are_loud_enough_and_not_clipped(self) -> None:
         for path in sorted(render.SONG_DIR.glob("*.json")) if render.SONG_DIR.is_dir() else []:
-            x = render.render_song(render.load_song(path))
-            self.assertTrue(0.5 < abs(x).max() < 0.94, f"{path.stem}: peak {abs(x).max():.2f}")
+            # Rendering a song takes a quarter of a minute: its peak is kept until the song or the sound tool changes.
+            peak = kept.answer("peak_" + path.stem, [path] + kept.sound_tool(),
+                               lambda: float(abs(render.render_song(render.load_song(path))).max()))
+            self.assertTrue(0.5 < peak < 0.94, f"{path.stem}: peak {peak:.2f}")
 
     def test_song_ids_are_their_file_names(self) -> None:
         for path in sorted(render.SONG_DIR.glob("*.json")) if render.SONG_DIR.is_dir() else []:

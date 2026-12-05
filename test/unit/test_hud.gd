@@ -17,7 +17,6 @@ func test_the_rows_keep_to_the_top_and_the_bottom_of_the_screen() -> void:
 	assert_lte(Hud.BOSS_BAR.end.x, 256 - 8)
 	assert_gt(Hud.BOSS_BAR.position.x, 8 + (Hud.SCORE % 0).length() * 8, "the bar starts clear of the score")
 	assert_gt(Hud.FORM_X[0], Hud.SHIELD_AT.x + 5 * Hud.MARK_STEP, "the forms start clear of five shields")
-	assert_lt(Hud.PLATE_AT.x + 5, Hud.SPECIAL_RIGHT - 3 * Hud.MARK_STEP, "three bombs stay clear of the plate")
 
 
 func test_the_lines() -> void:
@@ -229,6 +228,8 @@ func test_the_pause_panel_has_a_music_and_a_sound_volume_and_they_step_inside_th
 	var does: Array = (Hud.PANELS["pause"] as Array).map(func(entry: Array) -> String: return entry[0])
 	assert_true(does.has("music") and does.has("sound"))
 	assert_eq([Settings.stepped(10, 1), Settings.stepped(0, -1), Settings.stepped(5, -1)], [10, 0, 4])
-	assert_eq(Settings.volume_db(10), 0.0)
-	assert_eq(Settings.volume_db(0), -80.0, "the bottom step is silent")
-	assert_almost_eq(Settings.volume_db(5), linear_to_db(0.5), 0.0001)
+	assert_eq(Settings.volume_db(7, Settings.MUSIC_UNITY), 0.0, "MUSIC 7 plays the song as rendered: the old scale's 10")
+	assert_almost_eq(Settings.volume_db(6, Settings.SOUND_UNITY), linear_to_db(0.2), 0.0001, "SOUND 6 is the old scale's 2")
+	assert_eq(Settings.volume_db(0, Settings.MUSIC_UNITY), -80.0, "the bottom step is silent")
+	assert_gt(Settings.volume_db(10, Settings.MUSIC_UNITY), 0.0, "room above for the music")
+	assert_eq([Settings.MUSIC_START, Settings.SOUND_START], [7, 6])

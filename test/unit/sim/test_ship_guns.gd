@@ -85,62 +85,50 @@ func test_a_wave_sways_across_its_flight() -> void:
 	assert_almost_eq(bullet.x, 118.0, 0.0001, "three quarters of a turn")
 
 
-# ---- the armor plate
+# ---- no armor (the owner, 2026-12-05: the Battloid works like the other forms)
 
-func _armored(timeline: Array, mend: int = 20) -> Simulation:
+func test_a_hit_as_a_battloid_costs_a_shield_like_any_form() -> void:
 	var d: SimData = SimFixture.data()
 	d.roles["battloid"] = {"top_down": {"speed": 1.0, "hit": [6, 7], "job": "test"}}
 	d.guns["laser"] = {"form": "battloid", "top_down": {"every": 14, "cap": 4, "bullets": [{"from": [0, 8], "velocity": [0, 9], "damage": 4, "hit": [1, 7], "pierce": 3}]}}
 	d.hulls["chimera"]["guns"]["battloid"] = ["laser"]
-	d.hulls["chimera"]["armor"] = {"form": "battloid", "plates": 1, "mend_ticks": mend}
-	d.stage["timeline"] = timeline
-	return Simulation.new(d, SimRng.new(1))
-
-
-func test_a_new_ship_has_its_plate_whole() -> void:
-	var s: Simulation = _armored([SimFixture.entry(500, [128, 200])])
-	assert_eq([s.ship.plates, s.ship.plates_max, s.ship.mend], [1, 1, 0])
-	assert_eq(SimFixture.sim([SimFixture.entry(500, [128, 200])]).ship.plates_max, 0, "a hull with no armor has none")
-
-
-func test_as_a_battloid_the_plate_takes_the_hit_and_no_shield_is_lost() -> void:
-	var s: Simulation = _armored([SimFixture.entry(2, [128, 28])])
+	d.stage["timeline"] = [SimFixture.entry(2, [128, 28])]
+	var s: Simulation = Simulation.new(d, SimRng.new(1))
 	s.step(SimInput.TRANSFORM)
 	assert_eq(s.ship.form, "battloid")
 	s.step(0)
-	assert_eq(s.events.lines[-2], "2 armor fighter battloid 0")
-	assert_eq([s.ship.shields, s.ship.plates, s.ship.mend, s.ship.invulnerable, s.hits, s.armor_hits], [3, 0, 20, 5, 0, 1])
-	assert_eq(s.ship.form, "battloid", "it is not thrown out of the form")
+	assert_eq(s.events.lines[-2], "2 hit fighter battloid 2")
+	assert_eq([s.ship.shields, s.hits], [2, 1])
 
 
-func test_with_the_plate_broken_the_next_hit_costs_a_shield() -> void:
-	var s: Simulation = _armored([SimFixture.entry(2, [128, 28]), SimFixture.entry(10, [128, 28])])
-	s.step(SimInput.TRANSFORM)
-	SimFixture.steps(s, 9)
-	assert_eq(s.events.lines[-2], "10 hit fighter battloid 2")
-	assert_eq([s.ship.shields, s.hits, s.armor_hits], [2, 1, 1])
+# ---- a gun that charges
+
+func _charging() -> Simulation:
+	var d: SimData = SimFixture.data()
+	d.guns["twin"] = {"form": "fighter", "top_down": {"every": 4, "charge": 10, "cap": 9, "bullets": [{"from": [0, 6], "velocity": [0, 8], "damage": 3, "hit": [1, 3]}]}}
+	d.stage["timeline"] = [SimFixture.entry(500, [128, 200])]
+	return Simulation.new(d, SimRng.new(1))
 
 
-func test_the_plate_is_whole_again_after_its_mending_ticks_in_any_form() -> void:
-	var s: Simulation = _armored([SimFixture.entry(2, [128, 28]), SimFixture.entry(30, [128, 28])])
-	s.step(SimInput.TRANSFORM)
-	s.step(0)
-	s.step(SimInput.TRANSFORM)
-	assert_eq(s.ship.form, "fighter")
-	SimFixture.steps(s, 18)
-	assert_eq([s.tick, s.ship.plates], [21, 0])
-	s.step(0)
-	assert_eq([s.tick, s.ship.plates, s.ship.mend], [22, 1, 0], "broken on tick 2, twenty ticks to mend")
-	s.step(SimInput.TRANSFORM)
-	SimFixture.steps(s, 7)
-	assert_eq(s.events.lines[-2], "30 armor fighter battloid 0", "and it takes a hit again")
+func test_a_charging_gun_charges_by_itself_and_waits_full() -> void:
+	var s: Simulation = _charging()
+	SimFixture.steps(s, 5)
+	assert_eq([s.ship.charge, s.ship.charge_full], [5, 10], "no button held")
+	SimFixture.steps(s, 20)
+	assert_eq(s.ship.charge, 10, "full, and it waits")
+	s.step(SimInput.FIRE)
+	assert_true(s.ship.fired, "a tap releases the charged shot at once")
+	assert_eq(s.ship.charge, 0)
 
 
-func test_in_another_form_a_whole_plate_does_not_help() -> void:
-	var s: Simulation = _armored([SimFixture.entry(1, [128, 28])])
-	s.step(0)
-	assert_eq(s.events.lines[-2], "1 hit fighter fighter 2")
-	assert_eq(s.ship.plates, 1)
+func test_fire_held_releases_a_charged_shot_every_charge_ticks() -> void:
+	var s: Simulation = _charging()
+	var fired_at: Array[int] = []
+	for i: int in 35:
+		s.step(SimInput.FIRE)
+		if s.ship.fired:
+			fired_at.append(s.tick)
+	assert_eq(fired_at, [10, 20, 30])
 
 
 # ---- the loadout

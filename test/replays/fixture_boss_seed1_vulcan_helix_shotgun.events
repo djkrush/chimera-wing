@@ -35,24 +35,22 @@
 600 state 245592337 234 103 8 2 3
 660 state 245592337 186 103 4 4 3
 720 state 245592337 205 103 5 5 3
-771 armor straight battloid 0
-779 boss_part test_boss gun_right shotgun
-780 state 245592337 195 103 4 9 2
-840 state 245592337 119 103 4 8 2
-900 state 245592337 66 103 4 2 2
-900 sum 335 171 394 338 6 1 18
-960 state 245592337 67 103 4 2 2
-998 boss_part test_boss gun_left shotgun
-1020 state 245592337 82 111 6 0 1
-1080 state 245592337 118 111 4 8 1
-1140 state 245592337 157 111 5 5 1
-1200 state 245592337 174 111 5 2 1
-1260 state 245592337 164 111 5 8 1
-1320 state 245592337 160 111 7 6 1
-1379 boss_part test_boss core shotgun
-1379 boss_end test_boss 779
-1380 form fighter
-1380 state 245592337 96 109 5 0 0
-1440 state 3403740097 96 27 9 0 0
-1500 stage_end cleared 1500 1 6 8 4600
-1500 state 4149881838 96 27 9 0 0
+771 hit straight battloid 1
+772 boss_part test_boss gun_right special
+772 special 1 9 2
+780 state 245592337 179 103 7 0 2
+840 state 245592337 101 103 3 0 2
+899 boss_part test_boss gun_left shotgun
+900 state 245592337 67 105 4 0 1
+900 sum 335 171 394 338 6 2 18
+960 state 245592337 82 111 5 0 1
+1020 state 245592337 93 111 5 0 1
+1070 special 0 8 1
+1080 state 245592337 126 111 4 0 1
+1140 state 245592337 161 111 5 0 1
+1179 boss_part test_boss core shotgun
+1179 boss_end test_boss 579
+1180 form fighter
+1200 state 3803229018 173 61 4 0 0
+1260 state 1617268974 173 30 10 0 0
+1300 stage_end cleared 1300 2 6 8 4600

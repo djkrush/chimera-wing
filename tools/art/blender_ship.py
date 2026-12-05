@@ -30,6 +30,8 @@ FORMS = ("fighter", "guardian", "battloid")
 BANKS = {"bank_l1": -20.0, "bank_l2": -40.0, "bank_r1": 20.0, "bank_r2": 40.0}
 MORPH_STEPS = 4
 FLIP_STEPS = 6
+# The share of the Guardian's backflip that is over before its twist starts.
+TWIST_FROM = 0.4
 COLORS = {"white": "#d8e0f0", "lgray": "#a0a8b8", "gray": "#687080", "sky": "#3cbcfc", "red": "#f83800", "dark": "#303848", "yellow": "#f8b800"}
 
 # A pose: where the shared parts are. Every value is a number, so two poses can be mixed, and no part grows from
@@ -43,7 +45,8 @@ COLORS = {"white": "#d8e0f0", "lgray": "#a0a8b8", "gray": "#687080", "sky": "#3c
 #   leg_x, leg_y, leg_turn, leg_len   the two engine nacelles, which are the legs: where the hip is, how far they
 #               splay outward (degrees), how long they look from above; foot how far the nozzles open into feet
 #   arm_x, arm_y, arm_turn   the arms: where the shoulder is, and their swing (0 points forward, 180 back)
-#   gun         how far the gun pod is out of its place under the body
+#   gun         how far the gun pod is out of its place under the body: only the Battloid holds it (the owner,
+#               2026-12-05: "remove the gun from the guardian form. Keep the gun only for battleoid")
 #   head_y      where the head is (under the chest until the Battloid raises it)
 POSES = {
     "fighter": {"nose": 11.0, "chest": 4.3, "chest_y": 0.0, "pack_y": -0.5, "fin": 1.0, "sweep": 0.0, "wing_x": 4.2, "wing_y": -1.0,
@@ -51,7 +54,7 @@ POSES = {
                 "gun": 0.0, "head_y": 2.6},
     "guardian": {"nose": 11.0, "chest": 4.3, "chest_y": 0.0, "pack_y": -0.5, "fin": 1.0, "sweep": -28.0, "wing_x": 4.2, "wing_y": -1.0,
                  "leg_x": 4.6, "leg_y": 1.5, "leg_turn": 24.0, "leg_len": 11.5, "foot": 1.0, "arm_x": 6.0, "arm_y": 2.0, "arm_turn": 10.0,
-                 "gun": 1.0, "head_y": 2.6},
+                 "gun": 0.0, "head_y": 2.6},
     "battloid": {"nose": 0.0, "chest": 5.4, "chest_y": 3.0, "pack_y": 6.0, "fin": 0.7, "sweep": 24.0, "wing_x": 3.6, "wing_y": 3.5,
                  "leg_x": 2.9, "leg_y": -1.5, "leg_turn": 5.0, "leg_len": 15.0, "foot": 0.35, "arm_x": 6.9, "arm_y": 6.2, "arm_turn": 163.0,
                  "gun": 1.0, "head_y": 10.4},
@@ -83,15 +86,16 @@ def frames() -> list[tuple[str, dict, float]]:
 
 
 def flip_spin(form: str, share: float) -> tuple[float, float, float]:
-    """How the ship is turned `share` of the way through coming about, as (roll, pitch, yaw) in degrees. Each form
-    comes about its own way: the Fighter pulls up and over and rolls upright (a half loop with a half roll), the
-    Guardian skids round flat, banked into the turn, and the Battloid swings round the other way leaning back."""
-    lean = math.sin(math.pi * share)
+    """How the ship is turned `share` of the way through coming about, as (roll, pitch, yaw) in degrees. Every form
+    goes over backward and twists upright (the owner, 2026-12-05: "a backflip with a half twist"). The Fighter
+    rolls evenly through its half loop (approved); the Guardian is over the top before it twists; the Battloid
+    twists the other way, evenly."""
     if form == "fighter":
         return (180.0 * share, 180.0 * share, 0.0)
     if form == "guardian":
-        return (32.0 * lean, 0.0, 180.0 * share)
-    return (0.0, -24.0 * lean, -180.0 * share)
+        late = min(1.0, max(0.0, (share - TWIST_FROM) / (1.0 - TWIST_FROM)))
+        return (180.0 * late * late * (3.0 - 2.0 * late), 180.0 * share, 0.0)
+    return (-180.0 * share, 180.0 * share, 0.0)
 
 
 def flips() -> list[tuple[str, dict, tuple[float, float, float]]]:
@@ -251,7 +255,7 @@ def build(pose: dict) -> Model:
         m.box(0.0, 8.2, -0.9, 0.8, 0.7, 0.7, "gray")
         m.turn = 0.0
         if sign == 1:
-            # the gun pod: under the body's middle in the Fighter, in the right hand otherwise, always pointing forward
+            # the gun pod: under the body's middle in the Fighter and the Guardian, in the Battloid's right hand, always pointing forward
             g = pose["gun"]
             turn = math.radians(-pose["arm_turn"])
             hand = (pose["arm_x"] - math.sin(turn) * 8.2 + 1.3, pose["arm_y"] + math.cos(turn) * 8.2 - 4.2)

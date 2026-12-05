@@ -245,3 +245,7 @@ opposite way ... until the boss is destroyed"). This changes the phase's "simple
   frames play and the stars slow, stop and run the other way. The HUD names the coming pass.
 - **METHYL PICKET** on hull B2: guns at the bow pair, fore pair, aft pair and stern; the bridge amidships, shut
   until the seven guns are gone.
+
+**2026-12-05, after his answers and his notes on build CA4DC90:** the ship stays where it is when it comes about;
+no armor plate (the HUD has no plate mark); the laser charges by itself; volumes rescaled. Tech-design F40 to F44
+and `docs/decisions.md` hold the detail and replace what sections 5, 9 and 15 above say on those points.

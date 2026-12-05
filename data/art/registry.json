@@ -79,15 +79,15 @@
   },
   "assets/audio/sfx/laser.wav": {
    "status": "approved",
-   "note": "Battloid laser (the owner, 2026-12-03)"
+   "note": "Battloid charge laser, the release (take B of the charge laser's page; the owner, 2026-12-05)"
+  },
+  "assets/audio/sfx/laserCharge.wav": {
+   "status": "approved",
+   "note": "Battloid charge laser, charging (take A, made half a second long with the charge; the owner, 2026-12-05)"
   },
   "assets/audio/sfx/move.wav": {
    "status": "approved",
    "note": "Menu: move (the owner, 2026-12-03)"
-  },
-  "assets/audio/sfx/plate.wav": {
-   "status": "approved",
-   "note": "The Battloid's armor plate breaks (take B; the owner, 2026-12-04)"
   },
   "assets/audio/sfx/select.wav": {
    "status": "approved",
@@ -120,6 +120,22 @@
   "assets/audio/sfx/whoosh.wav": {
    "status": "approved",
    "note": "Near miss (the owner, 2026-12-03)"
+  },
+  "assets/boss/boss_bridge.png": {
+   "status": "approved",
+   "note": "The boss's bridge (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
+  },
+  "assets/boss/boss_bridge_wreck.png": {
+   "status": "approved",
+   "note": "The boss's bridge, destroyed (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
+  },
+  "assets/boss/boss_gun.png": {
+   "status": "approved",
+   "note": "The boss's gun (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
+  },
+  "assets/boss/boss_gun_wreck.png": {
+   "status": "approved",
+   "note": "The boss's gun, destroyed (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
   },
   "assets/effects/explosion_large_00.png": {
    "status": "approved",
@@ -267,11 +283,11 @@
   },
   "assets/effects/shot_laser_0.png": {
    "status": "approved",
-   "note": "The laser gun's shot, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04); not loaded since the laser became a charged beam (2026-12-04), kept until he approves the beam"
+   "note": "The charge laser's long beam, frame 1 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
   },
   "assets/effects/shot_laser_1.png": {
    "status": "approved",
-   "note": "The laser gun's shot, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-04); not loaded since the laser became a charged beam (2026-12-04), kept until he approves the beam"
+   "note": "The charge laser's long beam, frame 2 of 2 (Blender, tools/art/blender_shots.py; approved by the owner 2026-12-05)"
   },
   "assets/effects/shot_shotgun_0.png": {
    "status": "approved",
@@ -392,6 +408,58 @@
   "assets/font/font.png": {
    "status": "approved",
    "note": "The game's font: the browser game's, 54 characters, layout in data/art/font.json (the owner, 2026-12-04)"
+  },
+  "assets/placeholder/boss/hull.png": {
+   "status": "placeholder",
+   "note": "The boss's hull: RD Lite take b_1, the owner's B2 (the look he picked 2026-12-04); a stand-in until he picks the final hull"
+  },
+  "assets/placeholder/chimera_flip/chimera_battloid_flip_1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA battloid coming about, frame 1 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_battloid_flip_2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA battloid coming about, frame 2 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_battloid_flip_3.png": {
+   "status": "placeholder",
+   "note": "CHIMERA battloid coming about, frame 3 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_battloid_flip_4.png": {
+   "status": "placeholder",
+   "note": "CHIMERA battloid coming about, frame 4 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_battloid_flip_5.png": {
+   "status": "placeholder",
+   "note": "CHIMERA battloid coming about, frame 5 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_battloid_flip_6.png": {
+   "status": "placeholder",
+   "note": "CHIMERA battloid coming about, frame 6 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_guardian_flip_1.png": {
+   "status": "placeholder",
+   "note": "CHIMERA guardian coming about, frame 1 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_guardian_flip_2.png": {
+   "status": "placeholder",
+   "note": "CHIMERA guardian coming about, frame 2 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_guardian_flip_3.png": {
+   "status": "placeholder",
+   "note": "CHIMERA guardian coming about, frame 3 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_guardian_flip_4.png": {
+   "status": "placeholder",
+   "note": "CHIMERA guardian coming about, frame 4 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_guardian_flip_5.png": {
+   "status": "placeholder",
+   "note": "CHIMERA guardian coming about, frame 5 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
+  },
+  "assets/placeholder/chimera_flip/chimera_guardian_flip_6.png": {
+   "status": "placeholder",
+   "note": "CHIMERA guardian coming about, frame 6 of 6: a backflip with a half twist at the owner's note (Blender, tools/art/blender_ship.py; second take, with the owner on a page 2026-12-05)"
   },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",
@@ -597,6 +665,30 @@
    "status": "approved",
    "note": "CHIMERA Battloid from above, banking right, full (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04)"
   },
+  "assets/ships/chimera_fighter_flip_1.png": {
+   "status": "approved",
+   "note": "CHIMERA fighter coming about, frame 1 of 6 (Blender, tools/art/blender_ship.py; approved by the owner 2026-12-05)"
+  },
+  "assets/ships/chimera_fighter_flip_2.png": {
+   "status": "approved",
+   "note": "CHIMERA fighter coming about, frame 2 of 6 (Blender, tools/art/blender_ship.py; approved by the owner 2026-12-05)"
+  },
+  "assets/ships/chimera_fighter_flip_3.png": {
+   "status": "approved",
+   "note": "CHIMERA fighter coming about, frame 3 of 6 (Blender, tools/art/blender_ship.py; approved by the owner 2026-12-05)"
+  },
+  "assets/ships/chimera_fighter_flip_4.png": {
+   "status": "approved",
+   "note": "CHIMERA fighter coming about, frame 4 of 6 (Blender, tools/art/blender_ship.py; approved by the owner 2026-12-05)"
+  },
+  "assets/ships/chimera_fighter_flip_5.png": {
+   "status": "approved",
+   "note": "CHIMERA fighter coming about, frame 5 of 6 (Blender, tools/art/blender_ship.py; approved by the owner 2026-12-05)"
+  },
+  "assets/ships/chimera_fighter_flip_6.png": {
+   "status": "approved",
+   "note": "CHIMERA fighter coming about, frame 6 of 6 (Blender, tools/art/blender_ship.py; approved by the owner 2026-12-05)"
+  },
   "assets/ships/chimera_fighter_top.png": {
    "status": "approved",
    "note": "CHIMERA Fighter from above (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
@@ -619,23 +711,23 @@
   },
   "assets/ships/chimera_guardian_top.png": {
    "status": "approved",
-   "note": "CHIMERA Guardian from above (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA Guardian from above (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_guardian_top_bank_l1.png": {
    "status": "approved",
-   "note": "CHIMERA Guardian from above, banking left, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA Guardian from above, banking left, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_guardian_top_bank_l2.png": {
    "status": "approved",
-   "note": "CHIMERA Guardian from above, banking left, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA Guardian from above, banking left, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_guardian_top_bank_r1.png": {
    "status": "approved",
-   "note": "CHIMERA Guardian from above, banking right, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA Guardian from above, banking right, half (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_guardian_top_bank_r2.png": {
    "status": "approved",
-   "note": "CHIMERA Guardian from above, banking right, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA Guardian from above, banking right, full (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_battloid_fighter_1.png": {
    "status": "approved",
@@ -655,135 +747,35 @@
   },
   "assets/ships/chimera_morph_fighter_guardian_1.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Fighter to Guardian, frame 1 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA changing from Fighter to Guardian, frame 1 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_fighter_guardian_2.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Fighter to Guardian, frame 2 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA changing from Fighter to Guardian, frame 2 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_fighter_guardian_3.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Fighter to Guardian, frame 3 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA changing from Fighter to Guardian, frame 3 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_fighter_guardian_4.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Fighter to Guardian, frame 4 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04)"
+   "note": "CHIMERA changing from Fighter to Guardian, frame 4 of 4 (Blender, tools/art/blender_ship.py; the owner approved the package, 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_guardian_battloid_1.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 1 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04)"
+   "note": "CHIMERA changing from Guardian to Battloid, frame 1 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_guardian_battloid_2.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 2 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04)"
+   "note": "CHIMERA changing from Guardian to Battloid, frame 2 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_guardian_battloid_3.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 3 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04)"
+   "note": "CHIMERA changing from Guardian to Battloid, frame 3 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   },
   "assets/ships/chimera_morph_guardian_battloid_4.png": {
    "status": "approved",
-   "note": "CHIMERA changing from Guardian to Battloid, frame 4 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04)"
-  },
-  "assets/placeholder/boss/hull.png": {
-   "status": "placeholder",
-   "note": "The boss's hull: RD Lite take b_1, the owner's B2 (the look he picked 2026-12-04); a stand-in until he picks the final hull"
-  },
-  "assets/boss/boss_gun.png": {
-   "status": "approved",
-   "note": "The boss's gun (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
-  },
-  "assets/boss/boss_gun_wreck.png": {
-   "status": "approved",
-   "note": "The boss's gun, destroyed (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
-  },
-  "assets/boss/boss_bridge.png": {
-   "status": "approved",
-   "note": "The boss's bridge (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
-  },
-  "assets/boss/boss_bridge_wreck.png": {
-   "status": "approved",
-   "note": "The boss's bridge, destroyed (Blender, tools/art/blender_enemies.py; third take, approved by the owner 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_fighter_flip_1.png": {
-   "status": "placeholder",
-   "note": "CHIMERA fighter coming about, frame 1 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_fighter_flip_2.png": {
-   "status": "placeholder",
-   "note": "CHIMERA fighter coming about, frame 2 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_fighter_flip_3.png": {
-   "status": "placeholder",
-   "note": "CHIMERA fighter coming about, frame 3 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_fighter_flip_4.png": {
-   "status": "placeholder",
-   "note": "CHIMERA fighter coming about, frame 4 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_fighter_flip_5.png": {
-   "status": "placeholder",
-   "note": "CHIMERA fighter coming about, frame 5 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_fighter_flip_6.png": {
-   "status": "placeholder",
-   "note": "CHIMERA fighter coming about, frame 6 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_guardian_flip_1.png": {
-   "status": "placeholder",
-   "note": "CHIMERA guardian coming about, frame 1 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_guardian_flip_2.png": {
-   "status": "placeholder",
-   "note": "CHIMERA guardian coming about, frame 2 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_guardian_flip_3.png": {
-   "status": "placeholder",
-   "note": "CHIMERA guardian coming about, frame 3 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_guardian_flip_4.png": {
-   "status": "placeholder",
-   "note": "CHIMERA guardian coming about, frame 4 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_guardian_flip_5.png": {
-   "status": "placeholder",
-   "note": "CHIMERA guardian coming about, frame 5 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_guardian_flip_6.png": {
-   "status": "placeholder",
-   "note": "CHIMERA guardian coming about, frame 6 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_battloid_flip_1.png": {
-   "status": "placeholder",
-   "note": "CHIMERA battloid coming about, frame 1 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_battloid_flip_2.png": {
-   "status": "placeholder",
-   "note": "CHIMERA battloid coming about, frame 2 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_battloid_flip_3.png": {
-   "status": "placeholder",
-   "note": "CHIMERA battloid coming about, frame 3 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_battloid_flip_4.png": {
-   "status": "placeholder",
-   "note": "CHIMERA battloid coming about, frame 4 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_battloid_flip_5.png": {
-   "status": "placeholder",
-   "note": "CHIMERA battloid coming about, frame 5 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/chimera_flip/chimera_battloid_flip_6.png": {
-   "status": "placeholder",
-   "note": "CHIMERA battloid coming about, frame 6 of 6 (Blender, tools/art/blender_ship.py; first take, with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/effects/shot_laser_0.png": {
-   "status": "placeholder",
-   "note": "The charge laser's long beam, frame 1 of 2 (Blender, tools/art/blender_shots.py; with the owner on a page 2026-12-04)"
-  },
-  "assets/placeholder/effects/shot_laser_1.png": {
-   "status": "placeholder",
-   "note": "The charge laser's long beam, frame 2 of 2 (Blender, tools/art/blender_shots.py; with the owner on a page 2026-12-04)"
+   "note": "CHIMERA changing from Guardian to Battloid, frame 4 of 4 (Blender, tools/art/blender_ship.py; the redrawn Battloid, approved by the owner 2026-12-04; the gun pod taken off the Guardian at the owner's word 2026-12-05, shown to him on a page)"
   }
  }
 }

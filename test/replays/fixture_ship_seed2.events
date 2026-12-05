@@ -67,11 +67,11 @@
 1300 spawn fighter 60 236
 1320 state 2319215614 78 28 6 0 1
 1324 spawn fighter 106 236
-1338 kill fighter twin
+1340 kill fighter twin
+1344 kill fighter twin
 1348 spawn fighter 152 236
-1351 kill fighter twin
 1372 spawn fighter 198 236
-1380 state 444256053 131 28 6 0 2
+1380 state 444256053 138 28 6 0 2
 1408 kill fighter twin
 1440 kill fighter twin
 1440 stage_end cleared 1440 2 16 19 2500

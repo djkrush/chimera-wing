@@ -145,6 +145,10 @@ a real Earth mission.
 - One run at a time. Never wrap a run in `timeout`: it has its own deadline (10 minutes; the bot tests have 30
   of their own) and ends every Godot it started.
 - HUNG: run the named folder alone and fix it. Do not run everything again.
+- Keep them fast (the owner, 2026-12-05): everything but the bots runs in about 20 seconds. The Python tests run
+  beside GUT. A test that needs a slow answer (a rendered song) keeps it with `test/tools/kept.py`, which works
+  it out again only when a file it comes from changes; a new slow test does the same. `python -m unittest
+  discover -s test/tools -p "test_*.py" --durations 10` shows the slowest.
 - Tests never hold the owner up: give him the build and the next question first, then test.
 - GUT tests live in `test/unit` (pure rules), `test/integration` (scenes), `test/replays` (stored recordings),
   `test/bots` (the policy bot over 20 seeds; full suite only). Python tool tests live in `test/tools`.

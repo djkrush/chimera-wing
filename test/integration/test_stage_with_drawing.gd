@@ -113,10 +113,11 @@ func test_pause_opens_its_panel_stops_the_ticks_and_resume_closes_it() -> void:
 	Settings.music_volume = 10
 	runner.turn_volume(-1)
 	assert_eq([Settings.music_volume, runner.hud.music_volume], [9, 9], "left on MUSIC: one step quieter, shown at once")
-	assert_almost_eq(runner.music.volume_db if runner.music != null else Settings.volume_db(9), Settings.volume_db(9), 0.001)
+	assert_almost_eq(runner.music.volume_db if runner.music != null else Settings.volume_db(9, Settings.MUSIC_UNITY), Settings.volume_db(9, Settings.MUSIC_UNITY), 0.001)
 	runner.turn_volume(1)
 	runner.hud.move(1)
 	assert_eq(runner.hud.choice(), "sound")
+	Settings.sound_volume = 10
 	runner.turn_volume(-1)
 	assert_eq(Settings.sound_volume, 9)
 	runner.turn_volume(1)

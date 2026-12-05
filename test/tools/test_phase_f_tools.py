@@ -87,7 +87,6 @@ JOURNAL = [
     _line("hit", 300, by="aim", form="guardian", shields=2),
     _line("flag", 310),
     _line("form", 500, form="battloid"),
-    _line("armor", 520, by="straight", form="battloid", plates=0),
     _line("special", 600, left=1, bullets_cleared=4, targets_hurt=2),
     _line("boss_start", 400, boss="picket"),
     _line("boss_pass", 600, boss="picket", **{"pass": 2}),
@@ -122,7 +121,7 @@ class JournalReader(unittest.TestCase):
     def test_the_summary_counts_and_never_estimates(self) -> None:
         s = self.sum
         self.assertEqual([s["flights"], s["cleared"], s["failed"], s["unfinished"]], [3, 1, 1, 1])
-        self.assertEqual([s["ticks"], s["hits"], s["armor_hits"], s["form_changes"], s["specials"], s["flags"]], [970, 3, 1, 2, 1, 1])
+        self.assertEqual([s["ticks"], s["hits"], s["form_changes"], s["specials"], s["flags"]], [970, 3, 2, 1, 1])
         self.assertEqual(s["hit_causes"], {"aim": 2, "fighter": 1})
         self.assertEqual(s["form_ticks"], {"fighter": 350, "guardian": 300, "battloid": 320})
         self.assertEqual(s["failures"], [{"stage": "orbit", "tick": 90, "by": "aim", "form": "fighter"}])

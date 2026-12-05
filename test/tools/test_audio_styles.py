@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/audio"))
 import compose
 import hifi
+import kept
 import measure
 import render
 import styles
@@ -302,7 +303,9 @@ class Measuring(unittest.TestCase):
         for path in sorted(render.SONG_DIR.glob("*.json")):
             if path.stem not in ("take_b_techno", "take_g_downtempo"):           # two are measured on every run; all of them for a page
                 continue
-            self.assertEqual(measure.measure(render.load_song(path))[1], [], path.stem)
+            problems = kept.answer("problems_" + path.stem, [path] + kept.sound_tool(),
+                                   lambda: measure.measure(render.load_song(path))[1])
+            self.assertEqual(problems, [], path.stem)
 
 
 if __name__ == "__main__":

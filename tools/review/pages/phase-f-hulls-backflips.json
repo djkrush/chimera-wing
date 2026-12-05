@@ -1,0 +1,68 @@
+{
+ "title": "Chimera Wing: the B2 hulls, the backflips and the Guardian",
+ "intro": "Bought at your yes: four RD Core takes drawn from the real B2, $0.40. Balance now: $9.58. Nothing else has been bought, and nothing on this page costs anything unless a card says so.\n\nInstalled from your last answers, so not asked again here: the Fighter's flip, the beam, the two laser sounds, your ship staying where it is when it comes about, and the Battloid with no armor plate.",
+ "cards": [
+  {
+   "id": "H",
+   "heading": "The hull: B2 and the four takes drawn from it",
+   "text": "Plainly: the four takes came back almost the same picture as B2. RD Core kept so close to its reference that I can find only small differences in the plating. They are not the 'far more detail' the request asked for, so the $0.40 bought very little. Any of the five can be the hull. If you want real added detail I would next try RD's edit tool on B2 ($0.12 a try); I will not spend on it unless you pick that.",
+   "images": [
+    { "path": "../../../assets/placeholder/boss/hull.png", "caption": "B2 (in the build)" },
+    { "path": "../../../tools/out/art/boss/core_b2_0/hull.png", "caption": "Take 1" },
+    { "path": "../../../tools/out/art/boss/core_b2_1/hull.png", "caption": "Take 2" },
+    { "path": "../../../tools/out/art/boss/core_b2_2/hull.png", "caption": "Take 3" },
+    { "path": "../../../tools/out/art/boss/core_b2_3/hull.png", "caption": "Take 4" }
+   ],
+   "choices": [
+    "B2 as it is: approve it as the hull",
+    "Take 1",
+    "Take 2",
+    "Take 3",
+    "Take 4",
+    "Try the edit tool on B2 for more detail, two tries ($0.24, leaves $9.34)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "X",
+   "heading": "Coming about: a backflip with a half twist",
+   "text": "Left to right: Fighter (approved, here to compare), Guardian, Battloid. All three now go over backward and twist upright. So they are not three copies of one move: the Guardian is over the top before it twists, and the Battloid twists the other way. Those two differences are my choice. In the game a flip takes 1.2 seconds over six frames.",
+   "images": [
+    { "path": "../../../tools/out/art/ship/chimera_flip.gif", "caption": "At the game's speed" },
+    { "path": "../../../tools/out/art/ship/chimera_flip_slow.gif", "caption": "Slowed" }
+   ],
+   "choices": [
+    "Approve the Guardian's and the Battloid's",
+    "Make both exactly the Fighter's move",
+    "Some, not all (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "G",
+   "heading": "The Guardian without its gun",
+   "text": "I read 'remove the gun from the guardian form, keep the gun only for battleoid' as the gun pod the Guardian's model held in its right hand. It is now tucked under the body as in the Fighter, and only the Battloid holds it. Because you asked for it, this is already in the build. The Guardian's weapons (spread shot, helix wave) are unchanged. If you meant something else, say so and I will put the picture back.",
+   "images": [
+    { "path": "../../../tools/out/art/ship/chimera_flying.gif", "caption": "Fighter, Guardian, Battloid banking" },
+    { "path": "../../../tools/out/art/ship/chimera_change_slow.gif", "caption": "The change of form, slowed" }
+   ],
+   "choices": [
+    "Yes, that is what I meant",
+    "No, put the pod back; I meant something else (see my note)",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "S",
+   "heading": "Your ship stays where it is",
+   "text": "The game itself, the bot flying as the Battloid. At the hull's end the ship flips in place and the hull comes back up from under it. One thing to know: a ship that turned low on the screen faces down with little room ahead, so you have to fly up the screen to get the guns ahead of you (the bot does that here). The boss's aimed guns still hold fire until they are ahead of you.",
+   "images": [
+    { "path": "../../../tools/out/shots/boss_stays.gif", "caption": "The end of pass 1, the flip, the start of pass 2" }
+   ],
+   "choices": [
+    "Good",
+    "Revise (see my note)"
+   ]
+  }
+ ]
+}

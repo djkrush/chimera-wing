@@ -8,7 +8,7 @@ The guns and bridge are installed by tools/art/blender_enemies.py --install.
 
 The takes' names: the page of 2026-12-04 showed a_0 to a_3 as A1 to A4 and b_0 to b_3 as B1 to B4, so the
 owner's "B2" is b_1. core_0 to core_3 are the RD Core takes (drawn with b_2 as their reference, by mistake for
-b_1: docs/decisions.md).
+b_1: docs/decisions.md); core_b2_0 to core_b2_3 are the RD Core takes drawn from the real B2 (2026-12-05).
 """
 import argparse
 import sys
@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BOUGHT = ROOT / "tools/art/bought/boss_hull"
 RAMPS = 5
 # Every bought take of the hull.
-TAKES = ("a_0", "a_1", "a_2", "a_3", "b_0", "b_1", "b_2", "b_3", "core_0", "core_1", "core_2", "core_3")
+TAKES = ("a_0", "a_1", "a_2", "a_3", "b_0", "b_1", "b_2", "b_3", "core_0", "core_1", "core_2", "core_3",
+         "core_b2_0", "core_b2_1", "core_b2_2", "core_b2_3")
 
 
 def install(take: str, to: Path) -> Path:

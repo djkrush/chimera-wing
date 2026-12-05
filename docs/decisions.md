@@ -942,3 +942,56 @@ placeholders and did not let him fly over and return.
   goes through everything; then it charges again. A glow grows on the right gun while it charges (drawn by code
   for now). The beam's picture and the charging and release sounds are with him on pages.
 - **Volumes:** MUSIC and SOUND lines on the PAUSE panel, 0 to 10, left and right; kept between runs.
+
+## 2026-12-05: the page "the hulls, the flips and the beam", the laser's sounds, and his notes on build CA4DC90
+
+His answers, in his words:
+- The fight: "Leave my ship where it is when it comes about".
+- The flips: "Some, not all (see my note) | Approved for the fighter. The guardian and battleoid need to do a
+  backflip with a half twist. Also remove the gun from the guardian form. Keep the gun only for battleoid. Also
+  remove the battleoid armor point and recharge armor rules. It should work like the other forms."
+- The beam: "Approve the beam".
+- The hull: "Buy four RD Core takes from the real B2 ($0.40)".
+- The charge laser's sounds: charging "Take A", release "Take B".
+
+His notes on build CA4DC90 (`Playtest Notes.md`), in his words:
+- "The laser is better but the player shouldn't have to hold down the attack button to charge. Also when the
+  player does hold down the attack button it should rapid fire like all weapons and it should charge and shoot
+  every 0.5 seconds."
+- "Is there any way to speed up the tests? The Last Shogunate project put a lot of time into making the tests
+  fast to reduce the feedback loop from game changes and myself."
+- "I want to change something fundamental. Each mission should end in a boss fight. Each planet then only needs
+  two missions to conquer it. One should always be in space and the other on the planet. This should work for
+  top-down like 1943 and this should work in side-view like UN Squadron. The player does not land back on the
+  carrier until the boss is defeated. This means each mission should be longer (4-5 mins) but there will be less
+  of them so the overall game time will decrease. The pre-mission briefing should detail the types of enemies
+  the player is up against and also information about the boss."
+- "Volume levels for Music 10 and Sound 2 are how I like it. This means that needs to be more headway for Music
+  so the current 10 setting is more like 7 and less headway for the sound setting so the current 2 setting is
+  more like 6."
+
+What was done:
+- **The ship stays where it is** when it comes about (tech-design F40).
+- **Fighter's flip approved:** installed to `assets/ships/`, marked approved. **Guardian and Battloid:** redone as
+  a backflip with a half twist (the Fighter's own move). So they are not three copies, the Guardian is over the
+  top before it twists and the Battloid twists the other way: Claude's choice, on the page for him.
+- **"Remove the gun from the guardian form":** Claude read this as the gun pod drawn in the Guardian's right hand,
+  not its weapons. The pod is now under the body in the Guardian as in the Fighter; only the Battloid holds it.
+  Installed at once because he asked for it (the Guardian's level, banking and change-of-form frames), and
+  shown to him on the page with a choice to put it back.
+- **The Battloid's armor plate and its mending are removed** from the rules, data, HUD, sounds and journal tools
+  (F42). The plate's sound is no longer installed.
+- **Beam approved:** installed to `assets/effects/shot_laser_0/1.png`, marked approved.
+- **Laser sounds:** charging take A (shortened from 0.66 to 0.5 s to fit the new charge: Claude's change, told to
+  him), release take B; installed through `data/audio/chosen.json`.
+- **The laser charges by itself** (F41): a tap releases a charged beam; fire held releases one every 30 ticks.
+- **Volumes rescaled** (F43): his MUSIC 10 is now 7 and his SOUND 2 is now 6, and a new player starts there.
+- **Tests** (F44): everything but the bots went from 231 s to 21 s.
+- **RD Core bought at his yes:** four takes with the real B2 (`b_1`) as reference, $0.40, balance after $9.58,
+  task id ece30460-db04-4f36-a003-915efb10b75a, kept as `tools/art/bought/boss_hull/boss_hull_core_b2_*.png`.
+  **Never send it again.** They came back almost the same picture as B2; told to him on the page.
+- **Two missions a planet, each ending in a boss:** written into `docs/GDD.md`, `docs/rules.md` and `CLAUDE.md`.
+  The phases after G are not yet re-planned for it; what becomes of the ring and behind-the-ship modes, and
+  whether ORBIT PATROL is lengthened now, are asked of him (`docs/roadmap.md` O12, O13).
+- The page for his answers: "the B2 hulls, the backflips and the Guardian",
+  https://claude.ai/artifact/L5JsdZUWc7GU15y5nGbvdU.

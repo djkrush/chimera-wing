@@ -5,7 +5,11 @@ Add a rule when the owner states one; never drop one without him.
 
 ## The game
 
-- The player liberates the galaxy system by system, planet by planet; a planet is four missions. (design)
+- The player liberates the galaxy system by system, planet by planet; a planet is two missions, one in space and one on
+  the planet. (owner, 2026-12-05; was four)
+- Every mission ends in a boss fight, and the player does not land on the carrier until the boss is beaten. A
+  mission is 4 to 5 minutes. (owner, 2026-12-05)
+- The briefing before a mission tells the kinds of enemies in it and about its boss. (owner, 2026-12-05)
 - Every takeoff is with full shields and weapons. Every landing saves. (design)
 - A failed mission restarts at that mission's briefing on the carrier. (design)
 - The game ends when the player controls every planet in every system that exists in the build. (brief, decision 20)
@@ -26,7 +30,14 @@ Add a rule when the owner states one; never drop one without him.
 - Every gun can be fired by holding the button down. (brief)
 - Every Guardian gun is a spread: the nose fires straight and each arm fires on a diagonal; the angle is the gun's.
   (owner, 2026-12-04)
-- The Battloid is armored: one plate takes a hit in place of a shield and mends in 10 seconds. (owner, 2026-12-04)
+- No form has armor: a hit costs a shield in every form. (owner, 2026-12-05; the Battloid's mending plate of
+  2026-12-04 is removed)
+- A gun that charges does so by itself: a tap releases a charged shot, and holding fire fires as fast as it
+  charges (the charge laser: every half second). (owner, 2026-12-05)
+- Coming about over a boss's hull, the ship stays where it is on the screen; every form does a backflip with a
+  half twist. (owner, 2026-12-05)
+- Only the Battloid holds the gun pod in its hand; the Fighter and the Guardian carry it under the body.
+  (owner, 2026-12-05; Claude's reading of "remove the gun from the guardian form", on a page for him)
 - One special, a bomb, two uses a mission: it clears enemy bullets, hurts everything on screen and keeps the ship
   safe for 45 ticks. (owner, 2026-12-04)
 - A top-down stage has no ground targets: nothing there that a form cannot shoot. (owner, 2026-12-04)

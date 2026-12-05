@@ -11,7 +11,24 @@ epigeneticist who controls the galaxy's pilots by switching their genes on and o
 galaxy system by system and planet by planet. The game ends when the player controls every planet in every
 system that exists in the build, so after every approved system there is a finished game of a known size.
 
-## A planet: four missions
+## A planet: two missions (the owner, 2026-12-05)
+
+His words: "Each mission should end in a boss fight. Each planet then only needs two missions to conquer it. One
+should always be in space and the other on the planet. This should work for top-down like 1943 and this should
+work in side-view like UN Squadron. The player does not land back on the carrier until the boss is defeated. This
+means each mission should be longer (4-5 mins) but there will be less of them so the overall game time will
+decrease. The pre-mission briefing should detail the types of enemies the player is up against and also
+information about the boss."
+
+| Mission | Where | Ends in | Mode | Target length |
+|---|---|---|---|---|
+| 1 | In space | The space boss | Top-down or side-view | 4 to 5 minutes |
+| 2 | On the planet | The planet's boss | Top-down or side-view | 4 to 5 minutes |
+
+Not yet decided by him: what becomes of the ring and behind-the-ship modes, which were the two missions with no
+boss (`docs/roadmap.md`, Open). The table below is the plan this replaces, kept until the phases are re-planned.
+
+### The plan before 2026-12-05: four missions
 
 Each mission has its own briefing, hangar loadout, carrier takeoff and carrier landing.
 

@@ -22,9 +22,9 @@ BACK = (16, 16, 40, 255)
 # name -> (width, height, frames, ticks a frame is held)
 SHOTS = {"twin": (5, 13, 2, 2), "vulcan": (3, 9, 2, 2), "spread": (7, 9, 2, 3), "helix": (9, 9, 4, 3), "laser": (11, 83, 2, 2),
          "shotgun": (5, 5, 2, 3), "enemy_aim": (7, 7, 2, 4), "enemy_straight": (5, 9, 2, 4), "bomb": (224, 224, 8, 2)}
-# Shots changed since the owner approved the set (2026-12-04) and not yet approved again: the laser is now a long
-# charged beam, at his note on build E584607.
-PENDING = ("laser",)
+# Shots changed since the owner last approved them, which install among the placeholders until he does. (The laser's
+# long charged beam was here; he approved it 2026-12-05.)
+PENDING = ()
 GUNS = ("twin", "vulcan", "spread", "helix", "laser", "shotgun")
 
 try:

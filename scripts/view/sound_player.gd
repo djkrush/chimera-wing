@@ -1,6 +1,6 @@
 class_name SoundPlayer
 extends Node
-## Plays the gun's sound when the ship fired and the sounds of play events (a kill, a hit, a plate broken, a
+## Plays the gun's sound when the ship fired and the sounds of play events (a kill, a hit, a
 ## change of form, failure). It reads; it never changes play.
 
 const VOICES: int = 6
@@ -47,7 +47,7 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 		_gun_at = sim.tick
 		play("gun:" + gun)
 	if sim.ship.charge == 1:
-		# A gun starts to charge (silent until the owner has chosen its sound).
+		# A gun starts to charge.
 		play("event:charge")
 	if not sim.struck.is_empty():
 		play("event:struck")
@@ -57,7 +57,7 @@ func after_tick(sim: Simulation, gun: String, new_lines: PackedStringArray) -> v
 		var parts: PackedStringArray = line.split(" ")
 		if parts[1] == "kill" and int((sim.data.enemies.get(parts[2], {}) as Dictionary).get("points", 0)) >= BIG_POINTS:
 			play("event:big" if _streams.has("event:big") else "event:kill")
-		elif parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "armor" or parts[1] == "special" or parts[1] == "pickup":
+		elif parts[1] == "kill" or parts[1] == "hit" or parts[1] == "form" or parts[1] == "special" or parts[1] == "pickup":
 			play("event:" + parts[1])
 		elif parts[1] == "boss_part":
 			play("event:big" if _streams.has("event:big") else "event:kill")

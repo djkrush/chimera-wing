@@ -132,8 +132,8 @@ what in this section they change.
 *   **Hits.** The ship is not a target in the target list; enemy bullets and enemy bodies are tested against
     its hit shape. A hit costs one shield and gives a short spell of invulnerability; a hit at zero shields
     fails the mission.
-*   **Armored** (Phase E, E3): the Battloid carries one armor plate. A hit taken as a Battloid with the plate
-    whole breaks the plate in place of a shield; the plate is whole again 600 ticks later.
+*   **No armor** (the owner, 2026-12-05, F42): a hit costs a shield in every form. The Battloid's mending plate of
+    Phase E (E3) is removed.
 *   **A flight's loadout** is one gun per form, given to the simulation when it is built, named in
     `stage_start` and kept in the recording. The gun format is `docs/designs/phase-e.md` section 5.
 *   **Controls.**
@@ -304,7 +304,7 @@ list directly and write their results under `tools/out/`.
 | `scripts/autoload/settings.gd`, `play_journal.gd` | Where output goes and whether the journal is on; the journal and its writing thread |
 | `scripts/run/stage_runner.gd`, `scenes/stage/stage.tscn` | One stage: steps the simulation each physics tick, records the input, feeds drawing, sound and journal; pause; F and F9 |
 | `scripts/view/` | `stage_view.gd` (draws the state), `hud.gd`, `bitmap_text.gd` (text from the font sheet), `sound_player.gd` |
-| `data/ship/`, `data/enemies/`, `data/stages/`, `data/art/asset_map.json` | The three forms, their guns and the armor plate; three enemies (a plane, a ground gun, a heavy), four paths, one pattern; the stages `fixture_min` and `fixture_ship`; the asset table |
+| `data/ship/`, `data/enemies/`, `data/stages/`, `data/art/asset_map.json` | The three forms, their guns; three enemies (a plane, a ground gun, a heavy), four paths, one pattern; the stages `fixture_min` and `fixture_ship`; the asset table |
 | `tools/bot_run.gd`, `tools/make_replays.py`, `test/replays/` | A bot flight with no window; the command that re-makes the stored recordings; the recordings of both proving stages on seeds 1 to 3 with their event lists |
 | `test/unit/sim/`, `test/integration/`, `test/bots/` | A test file per simulation script; runs with the drawing attached; the bot on seeds 1 to 20 |
 | `addons/gut/` | GUT 9.7.1, unchanged from its GitHub release |
@@ -550,4 +550,9 @@ The plan is `docs/designs/phase-f.md`. What is the owner's (the stage's plan, ev
 | F37 | A gun block may have `charge`: fire must be held that many ticks (counted only when the gun's wait is over), then it fires and the count starts again; letting go, changing form or coming about loses it (`SimShip.charge`, `charge_full`). The laser's shot leaves from the right-hand gun | The owner's charge-and-release laser |
 | F38 | Volumes are `Settings.music_volume` and `sound_volume`, 0 to 10, kept in `user://settings.cfg` (never read or written with no screen, so tests and bot runs are always full) | His pause-menu note |
 | F39 | The stars' scroll is the view's own running sum (`StageView._scroll`), not the tick, so it can slow, stop and reverse while the ship comes about | F36 |
+| F40 | Coming about no longer carries the ship: `SimShip.turn_step()` only counts the turn down and flips `facing`; the ship keeps its row and still slides across | The owner, 2026-12-05 ("Leave my ship where it is when it comes about"); replaces the carry in F36 |
+| F41 | A gun with `charge` charges by itself every tick it is in hand (not while coming about), waits full, and fires on the first tick fire is held with the charge full; taking a form starts its charge from nothing. The laser's `charge` is 30 | His note on build CA4DC90; replaces the held charge in F37. Starting from nothing on a change of form stops a free shot from flicking forms |
+| F42 | The armor plate is gone from the rules, the data, the HUD, the sounds and the journal tools: no `armor` block in a hull, no `armor` event, no `plates`/`mend` on the ship. Journal version 6 | The owner, 2026-12-05; replaces E3. Code for a rule nobody flies is upkeep with no use |
+| F43 | Volume scale 2: MUSIC plays its file as rendered at 7 (`MUSIC_UNITY`), SOUND at 30 (`SOUND_UNITY`, so 10 is a third); a new player starts at 7 and 6; levels saved on the first scale are dropped | His note: his liked MUSIC 10 and SOUND 2 should sit at 7 and 6 |
+| F44 | Tests: the Python tool tests run beside GUT's one Godot, and an answer that takes long to work out (a whole song rendered to measure it) is kept in `tools/out/test_kept/` under a hash of every file it comes from (`test/tools/kept.py`), so it is worked out again only when a song or the sound tool changes. Everything but the bots: 231 s before, 21 s after | His note asking for faster tests. One test rendered every song on every run and took 180 s |
 | F32 | The approved Blender tools install with `--install` (`blender_shots.py`, `blender_enemies.py`, `blender_explosion.py`); the browser game's enemy pictures stay in `assets/placeholder/enemies/`, loaded by nothing in top-down | As F18 for the ship |

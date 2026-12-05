@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4rq05ou3ckli"
-path="res://.godot/imported/shot_laser_0.png-22c7edc93c2a86def0c2b4127488a98e.ctex"
+uid="uid://oxxmch0ahdvh"
+path="res://.godot/imported/chimera_fighter_flip_2.png-8b380f24b942c44520e14f6f7bedbdcd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/effects/shot_laser_0.png"
-dest_files=["res://.godot/imported/shot_laser_0.png-22c7edc93c2a86def0c2b4127488a98e.ctex"]
+source_file="res://assets/ships/chimera_fighter_flip_2.png"
+dest_files=["res://.godot/imported/chimera_fighter_flip_2.png-8b380f24b942c44520e14f6f7bedbdcd.ctex"]
 
 [params]
 

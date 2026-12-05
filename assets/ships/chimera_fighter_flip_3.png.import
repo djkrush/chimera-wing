@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gbfvrmaapq8f"
-path="res://.godot/imported/chimera_fighter_flip_1.png-e90a11d4c444ecaddee4d0070203aea6.ctex"
+uid="uid://djdh3q0d04lj8"
+path="res://.godot/imported/chimera_fighter_flip_3.png-da1d7b225e8a04e1ee0a4a8e93c32f4b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/chimera_flip/chimera_fighter_flip_1.png"
-dest_files=["res://.godot/imported/chimera_fighter_flip_1.png-e90a11d4c444ecaddee4d0070203aea6.ctex"]
+source_file="res://assets/ships/chimera_fighter_flip_3.png"
+dest_files=["res://.godot/imported/chimera_fighter_flip_3.png-da1d7b225e8a04e1ee0a4a8e93c32f4b.ctex"]
 
 [params]
 

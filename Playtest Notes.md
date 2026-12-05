@@ -17,6 +17,24 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build CA4DC90, 2026-12-04 23:46
 
+* The laser is better but the player shouldn't have to hold down the attack button to charge. Also when the player does hold down the attack button it should rapid fire like all weapons and it should charge and shoot every 0.5 seconds.
+* Is there any way to speed up the tests? The Last Shogunate project put a lot of time into making the tests fast to reduce the feedback loop from game changes and myself.
+* I want to change something fundamental. Each mission should end in a boss fight. Each planet then only needs two missions to conquer it. One should always be in space and the other on the planet. This should work for top-down like 1943 and this should work in side-view like UN Squadron. The player does not land back on the carrier until the boss is defeated. This means each mission should be longer (4-5 mins) but there will be less of them so the overall game time will decrease. The pre-mission briefing should detail the types of enemies the player is up against and also information about the boss.
+* Volume levels for Music 10 and Sound 2 are how I like it. This means that needs to be more headway for Music so the current 10 setting is more like 7 and less headway for the sound setting so the current 2 setting is more like 6.
+
+Claude, 2026-12-05:
+- Laser: done. It charges by itself in half a second and waits. A tap releases the beam; holding fire releases
+  one every half second. Taking the Battloid form starts the charge from nothing, so the first beam comes half a
+  second after the change.
+- Tests: done. Everything but the bot tests ran in 231 seconds and now runs in 21. One test rendered every song
+  on every run; it now does that only when a song or the sound tool has changed.
+- Two missions a planet, each ending in a boss: written into the design and the rules. Two things are yours to
+  decide before I re-plan the later phases: what becomes of the ring and behind-the-ship modes (they were the
+  two missions without a boss), and whether ORBIT PATROL, now about three and a half minutes with its boss, is
+  lengthened to 4 to 5 now.
+- Volume: done. Your MUSIC 10 is now 7 and your SOUND 2 is now 6, and the game starts there. Your saved
+  levels were on the old scale and are reset to 7 and 6.
+
 ### Build E584607, 2026-12-04 22:59
 
 * The start menu (pause) should include a music volume and game volume adjuster like in The Last Shogunate.

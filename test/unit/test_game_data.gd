@@ -39,7 +39,7 @@ func test_the_three_forms_starting_numbers() -> void:
 	assert_eq(data.hulls["chimera"]["special"], {"kind": "bomb", "uses": 2.0, "damage": 24.0, "safe_ticks": 45.0, "wait_ticks": 45.0},
 			"the owner's special, 2026-12-04")
 	assert_eq(data.guns["shotgun"]["name"], "SHOTGUN", "his name for the canister shot")
-	assert_eq(data.hulls["chimera"]["armor"], {"form": "battloid", "plates": 1.0, "mend_ticks": 600.0})
+	assert_false((data.hulls["chimera"] as Dictionary).has("armor"), "no armor: the Battloid works like the other forms (the owner, 2026-12-05)")
 	var per_hit: Array = []
 	for gun: String in ["spread", "twin", "laser"]:
 		per_hit.append(int(data.guns[gun]["top_down"]["bullets"][0]["damage"]))
@@ -74,10 +74,12 @@ func test_every_gun_the_chimera_lists_fires_the_volley_its_data_gives() -> void:
 				sim.step(SimInput.TRANSFORM)
 				sim.step(0)
 			var block: Dictionary = data.guns[gun]["top_down"]
-			# A gun that charges fires when fire has been held for its charge.
-			for i: int in maxi(1, int(block.get("charge", 0))):
-				assert_eq(sim.player_bullets.size(), 0, gun)
+			# A gun that charges has charged by itself since the form was taken; with fire held it fires when full.
+			var held: int = 0
+			while sim.player_bullets.size() == 0 and held < 200:
 				sim.step(SimInput.FIRE)
+				held += 1
+			assert_lte(held, maxi(1, int(block.get("charge", 0))), gun)
 			assert_eq(sim.player_bullets.size(), (block["bullets"] as Array).size(), gun)
 			assert_eq(sim.ship.wait, int(block["every"]), gun)
 			for bullet: SimBullet in sim.player_bullets.items:

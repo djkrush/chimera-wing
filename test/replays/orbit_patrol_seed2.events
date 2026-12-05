@@ -450,32 +450,25 @@
 8900 form guardian
 8903 form battloid
 8940 state 4245621403 128 75 2 0 1
-8989 spawn fighter 122 188
-8989 spawn fighter 146 188
-9000 kill heavy laser
-9000 kill fighter laser
-9000 kill fighter laser
-9000 state 3151023452 119 116 1 5 0
-9000 sum 7287 1566 147 1779 102 3 25
-9001 boss_start methyl_picket
-9001 form fighter
-9060 state 3151023452 119 30 4 5 8
-9114 form guardian
-9117 form battloid
-9120 state 3151023452 109 33 7 0 8
-9180 state 3151023452 119 99 0 4 8
-9240 state 3151023452 148 48 0 10 8
-9265 boss_part methyl_picket gun_bow_right laser
-9268 boss_part methyl_picket gun_fore_right laser
-9293 armor straight battloid 0
-9300 state 3151023452 142 30 0 8 6
-9360 state 3151023452 153 30 0 8 6
-9420 state 3151023452 161 30 1 8 6
-9480 state 3151023452 142 30 0 3 6
-9520 boss_part methyl_picket gun_aft_right laser
-9540 state 3151023452 115 30 0 7 5
-9600 state 3151023452 142 30 0 8 5
-9660 state 3151023452 150 30 0 6 5
-9720 state 3151023452 128 30 0 0 5
-9728 hit straight battloid 0
-9728 stage_end failed 9728 4 102 126 14000
+8962 kill heavy laser
+8963 boss_start methyl_picket
+8964 form fighter
+9000 state 4245621403 128 28 4 0 8
+9000 sum 7324 1566 110 1785 100 3 25
+9060 state 4245621403 128 28 6 0 8
+9076 form guardian
+9078 form battloid
+9120 state 4245621403 147 82 0 4 8
+9137 boss_part methyl_picket gun_bow_right laser
+9180 state 4245621403 173 67 0 4 7
+9240 state 4245621403 179 28 0 8 7
+9300 state 4245621403 192 28 0 4 7
+9360 state 4245621403 194 28 0 11 7
+9420 state 4245621403 150 28 0 3 7
+9468 boss_part methyl_picket gun_aft_right laser
+9480 state 4245621403 129 28 0 7 6
+9527 boss_part methyl_picket gun_aft_left laser
+9530 boss_part methyl_picket gun_stern laser
+9540 state 4245621403 123 28 0 14 4
+9565 hit straight battloid 0
+9565 stage_end failed 9565 4 100 124 14300

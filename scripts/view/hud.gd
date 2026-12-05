@@ -1,7 +1,7 @@
 class_name Hud
 extends Node2D
 ## The HUD (docs/designs/phase-f.md section 6): a top row with the score and, while a boss lives, its bar; a
-## bottom row with the shields, the three forms, the Battloid's plate and the special's uses; and the PAUSE,
+## bottom row with the shields, the three forms and the special's uses; and the PAUSE,
 ## FAILED and CLEAR panels with their choices. It reads the simulation and never changes it. Its marks are plain
 ## blocks and letters until the HUD's art is approved.
 
@@ -41,7 +41,6 @@ const SHIELD_AT: Vector2i = Vector2i(8, 212)
 const SHIELD_SIZE: Vector2i = Vector2i(6, 8)
 const MARK_STEP: int = 9
 const FORM_X: Array[int] = [100, 124, 148]
-const PLATE_AT: Vector2i = Vector2i(160, 213)
 const SPECIAL_RIGHT: int = 248
 const GUN_LINE_Y: int = 198
 const GUN_LINE_TICKS: int = 90
@@ -207,8 +206,6 @@ func _draw() -> void:
 		text.draw(self, LETTERS.get(form, "?"), FORM_X[i], BOTTOM_Y, INK if flown else DIM)
 		if flown:
 			draw_rect(Rect2(FORM_X[i] - 3, BOTTOM_Y - 2, 13, 13), INK, false)
-	if sim.ship.plates_max > 0:
-		draw_rect(Rect2(PLATE_AT.x, PLATE_AT.y, 5, 6), BOMB, sim.ship.plates > 0)
 	for i: int in sim.ship.specials:
 		draw_rect(Rect2(SPECIAL_RIGHT - 6 - i * MARK_STEP, SHIELD_AT.y, 6, 8), BOMB)
 	if _line_ticks > 0 and panel == "":

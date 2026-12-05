@@ -127,8 +127,8 @@ func turn_volume(by: int) -> void:
 
 func _set_volumes() -> void:
 	if music != null:
-		music.volume_db = Settings.volume_db(Settings.music_volume)
-	sound.set_volume(Settings.volume_db(Settings.sound_volume))
+		music.volume_db = Settings.volume_db(Settings.music_volume, Settings.MUSIC_UNITY)
+	sound.set_volume(Settings.volume_db(Settings.sound_volume, Settings.SOUND_UNITY))
 
 
 ## Pause is outside the simulation: the PAUSE panel opens and no tick runs.

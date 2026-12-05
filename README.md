@@ -4,8 +4,7 @@ A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for
 (Fighter, Guardian, Battloid) off a space carrier and free the galaxy planet by planet from Dr. Helena Voss.
 
 The game is being rebuilt in Godot. What runs today (Phase F, in progress) is a stage list of proving stages, not
-yet a level: the CHIMERA in its three forms, in the art you approved, with two guns a form, the bomb and the armor
-plate, against placeholder enemies and a test boss drawn as blocks. Controls: arrow keys or D-pad to move, Z or the
+yet a level: the CHIMERA in its three forms, in the art you approved, with two guns a form and the bomb, against placeholder enemies and a test boss drawn as blocks. Controls: arrow keys or D-pad to move, Z or the
 pad's B to fire, X or the pad's A for the special, C or Select to change form, Enter or Start to pause. The plan and what is waiting on you are in `docs/roadmap.md`.
 
 The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is

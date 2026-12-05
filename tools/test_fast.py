@@ -8,7 +8,8 @@ time, and ends with one line to read: `RESULT: PASS|FAIL|HUNG in N s (...)` (exi
                                                 (tools/test.sh and tools/test.cmd run this)
 
 Rules it keeps (docs/process.md "Tests"):
-  - one Godot at a time, and one test run at a time in this checkout: a second run says so and stops;
+  - one Godot at a time, and one test run at a time in this checkout: a second run says so and stops (the Python
+    tests, which start no Godot, run beside it);
   - a 10-minute deadline (--deadline); past it everything is stopped and the result is HUNG. Never wrap it
     in `timeout`: every Godot and Python it starts dies with it (a Windows job object);
   - the project is imported first when a script, scene or asset changed since the last import (--import
@@ -21,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -291,16 +293,23 @@ def main() -> int:
         IMPORT_STAMP.write_text(str(time.time()), encoding="utf-8")
         began = time.time()  # the deadline counts the tests, not the import
 
+    # The Python tests start no Godot, so they run beside GUT's one Godot and not after it.
+    python_run = None
+    python_out: list[dict] = []
+    if PY_FOLDER in want:
+        print("Python: test/tools ...", flush=True)
+        python_run = threading.Thread(target=lambda: python_out.append(run_python(left())))
+        python_run.start()
     if gut_folders:
         print(f"GUT: {', '.join(gut_folders)} ...", flush=True)
         r = run_gut("main", gut_folders, left())
         gut_tests, gut_failing, verdict_hung = r["tests"], r["failing"], r["hung"]
         report += r["lines"]
         print(f"GUT: {r['tests']} tests, {r['failing']} failing ({time.time() - began:.0f} s)", flush=True)
-    if PY_FOLDER in want and not verdict_hung:
-        print("Python: test/tools ...", flush=True)
-        py = run_python(left())
-        verdict_hung = py["hung"]
+    if python_run is not None:
+        python_run.join()
+        py = python_out[0]
+        verdict_hung = verdict_hung or py["hung"]
         report += py["lines"]
         print(f"Python: {py['tests']} tests, {'OK' if py['ok'] else 'FAILED'} ({time.time() - began:.0f} s)", flush=True)
     if bots and not verdict_hung:

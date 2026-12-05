@@ -465,12 +465,5 @@
 8901 form guardian
 8903 form battloid
 8940 state 1626445376 129 76 0 0 1
-8989 spawn fighter 122 188
-8989 spawn fighter 146 188
-8999 kill heavy laser
-8999 kill fighter laser
-9000 form fighter
-9000 state 757258710 121 114 1 5 1
-9000 sum 7377 1476 147 1769 109 4 27
-9001 kill fighter laser
-9001 stage_end cleared 9001 4 110 126 14500
+8962 kill heavy laser
+8962 stage_end cleared 8962 4 108 124 14300

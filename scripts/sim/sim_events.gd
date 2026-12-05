@@ -9,7 +9,6 @@ const FIELDS: Dictionary = {
 	"spawn": ["type", "across", "forward"],
 	"form": ["form"],
 	"hit": ["by", "form", "shields"],
-	"armor": ["by", "form", "plates"],
 	"kill": ["type", "by"],
 	"special": ["left", "bullets_cleared", "targets_hurt"],
 	"state": ["rng", "across", "forward", "player_bullets", "enemy_bullets", "targets"],
