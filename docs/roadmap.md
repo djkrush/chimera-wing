@@ -4,6 +4,14 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 ## Now
 
+- **With him now (2026-12-05): the re-plan of phases G to L for two missions a planet**, on the page "Chimera
+  Wing: the phases re-planned for two missions a planet" (https://claude.ai/artifact/HiF5dDh5DH6VHPLvDhQHM3;
+  description `tools/review/pages/replan-two-missions.json`). Four choices are his: Earth's two missions and
+  whether G builds the HISTONE BUNKER itself (E); ring and behind-the-ship before or after the milestone (H);
+  ORBIT PATROL's length (L, O13); whether METHYL PICKET's fight is made longer (D). **Phase G does not start
+  until he answers.** After his answers: rewrite the phase table below, the design's tables, `docs/GDD.md` and
+  the idea rows that name Phase I; then Phase G (research UN Squadron, `docs/designs/phase-g.md`, the stage's
+  plan page).
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in

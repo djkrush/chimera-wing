@@ -1,0 +1,70 @@
+{
+ "title": "Chimera Wing: the phases re-planned for two missions a planet",
+ "intro": "On 2026-12-05 you changed the game's shape: every mission ends in a boss; a planet is two missions, one in space and one on the planet; each is 4 to 5 minutes; no landing until the boss is beaten; the briefing tells the kinds of enemies and about the boss; ring and behind-the-ship missions get bosses too. The phase table and the design were written for four missions a planet. This page is the plan for phases G to L under your shape.\n\nCard P is the whole plan. Cards E, H, L and D are the four choices in it that are yours; my recommendation is the first choice on each, with the reason. Nothing here is built and nothing costs money. Phase G does not start until you have answered.",
+ "cards": [
+  {
+   "id": "P",
+   "heading": "The plan: what each phase was, what it becomes, and its exit check",
+   "text": "The order is G, I, J, K, H, L if you take my recommendation on card H; with the other choice it is G, H, I, J, K, L. A phase keeps its letter whichever order you choose, so every note that already says \"Phase J\" or \"Phase L\" stays right.\n\nWhat moves: the two bosses out of their own phase and into the mission each belongs to; ring and behind-the-ship to after the milestone (card H); silencing's redesign to after all four modes exist, because your own brief says it must work in every mode.\n\nWhat is dropped: the two short missions without a boss (the old missions 1 and 3); the idea of a \"simple boss\" built for a sign-off and then replaced by the real one (Phase F showed it turns into the real one anyway); Phase I as a phase about bosses; two of Earth's four briefings, takeoffs and landings; the rule line \"ring and behind-the-ship missions have no boss\".\n\nThe milestone gets shorter, as you said it would: about 9 to 10 minutes of flying for Earth, where four missions would have been about 14.",
+   "table": {
+    "columns": ["Phase", "It was", "It becomes", "Exit check"],
+    "rows": [
+     ["G: side-view", "A side-view stage with a simple ground boss, signed off", "Earth's planet mission: a UN Squadron-style side-view stage of 4 to 5 minutes that ends in a ground fortress (card E), signed off", "You approved the stage's plan page (waves in order, the boss, which ideas from which shooters). The sign-off list is met: three forms and six guns, an enemy for each bullet kind, flown with the boss and without, HUD and panels, every event written, replay, bot and budget tests, everything loaded approved. The mission measures 4 to 5 minutes with its boss. Your outcome is recorded"],
+     ["I: Earth's space mission at its new shape", "Earth's two bosses: the battleship in orbit and the HISTONE BUNKER, a document each", "No longer a phase about bosses: the battleship was built in F and the fortress is built in G. What is left is ORBIT PATROL: lengthened (card L) and its boss retuned (card D). If you answer \"leave it\" to both, this phase is empty and is struck", "You approved a plan page for the added waves and the boss's new numbers. The mission measures 4 to 5 minutes by the bot and by your flight. Recordings re-made. Your outcome on a short sign-off page"],
+     ["J: the carrier", "Briefing with the Voss and Mira story, hangar, takeoff and landing with save, title screen, pilot choice", "The same, with your new rule: each briefing shows the mission's kinds of enemy and its boss (their approved pictures and what each does) beside Mira's piece of science. Earth has two briefings, not four. A landing comes only after the boss; takeoff and landing happen twice a planet, not four times", "You approved the text of Earth's two briefings (every science fact checked, with its source) and the art and sound of each screen. One flight goes title, pilot, briefing, hangar, takeoff, mission, boss, landing, save; a failure returns to that mission's briefing; a saved game loads"],
+     ["K: the Planet 1 milestone", "Earth's four missions assembled and played by you", "Earth's two missions assembled and played by you, from the title screen to Earth freed", "You play it through on one build. Both missions measure 4 to 5 minutes. The top-down and side-view approvals stop being provisional, or you send one back. A memory reading of the build. A playtest report. Your verdict recorded"],
+     ["H: ring and behind-the-ship", "Each mode as a stage of 2 to 3 minutes with no boss, one at a time", "Each mode as a mission of 4 to 5 minutes that ends in a boss, one at a time. Research first: Gyruss for the ring, After Burner for behind-the-ship. As far as I know After Burner has no boss fights, so I will also research a behind-the-ship game that has them and bring you what I find", "For each mode: a short design document; your approval of its plan page; the same sign-off list as G; your outcome (approved, revise, or left out)"],
+     ["L: the pause", "Rebalance, silencing and TET capsules, more specials, shop, star map, repeatable missions", "The same goal. Two things change: it comes after H, so silencing is designed for all four modes at once; and whether a repeatable mission also ends in a boss is a question I bring you then", "Planned when reached, as before"]
+    ]
+   },
+   "choices": ["Approve the plan (with my answers on the other cards)", "Revise (see my note)"]
+  },
+  {
+   "id": "E",
+   "heading": "Earth's two missions",
+   "text": "Mission 1 uses what you signed off this morning. Mission 2 is what Phase G builds. This keeps your art rule as it stands: capital ships are the top-down bosses, ground fortresses the side-view ones.\n\nMy recommendation is that Phase G builds the real thing: the stage is Earth's planet mission and its boss is the HISTONE BUNKER, not a small proving fortress to be replaced later. In Phase F the \"simple boss\" became METHYL PICKET with eleven guns, a bought hull and four pages of yours; building a throwaway first would cost that twice. The fortress's design still comes to you on the stage's plan page before anything is built, and its name is yours to change there.\n\nThe second choice keeps the design's first idea: G signs off the mode on a short fortress, and the HISTONE BUNKER is built afterward in Phase I.",
+   "table": {
+    "columns": ["Mission", "Where", "Mode", "Stage", "Boss", "Song (approved 2026-12-03)", "Built in"],
+    "rows": [
+     ["1", "In space, in orbit over Earth", "Top-down", "ORBIT PATROL", "METHYL PICKET, a capital ship flown over in passes", "Progressive B", "Phase F (done); Phase I for its length"],
+     ["2", "On the planet", "Side-view", "New; named on its plan page", "HISTONE BUNKER, a ground fortress", "Trance E", "Phase G"]
+    ]
+   },
+   "choices": ["Yes: these two, and Phase G builds the HISTONE BUNKER itself", "These two, but Phase G builds a small proving fortress and the HISTONE BUNKER comes in Phase I", "Revise (see my note)"]
+  },
+  {
+   "id": "H",
+   "heading": "Ring and behind-the-ship: before the milestone, or after it",
+   "text": "This one reverses a decision of yours, so it is plainly yours. In the brief you ruled that all modes are tested and signed off before any mission is built. When you made that ruling Earth needed all four modes: its missions 1 and 3 were ring or behind-the-ship. Under two missions a planet, Earth needs only top-down and side-view.\n\nWhy I recommend after: each of these modes is now a bigger job than it was (a full mission and a boss in a view the game has never drawn, with new art for the ship and every enemy), and nothing on Earth would use them. With them moved, the road to you playing Earth from title screen to landing is three phases after G (I, J, K) instead of five. Your sign-offs of top-down and side-view are provisional until played in a real mission, so reaching that sooner tests what is already built. The two modes then arrive as what the second planet's missions are made of.\n\nWhy you might keep them first: you would know before the milestone whether the game has four modes or fewer, and the milestone build would show all of them on the stage list.",
+   "choices": ["After the milestone: order G, I, J, K, H, L", "Before, as I decided: order G, H, I, J, K, L"]
+  },
+  {
+   "id": "L",
+   "heading": "Is ORBIT PATROL lengthened to 4 to 5 minutes?",
+   "text": "What it is now, from your journal: the patrol is 2 minutes 32 seconds and the boss came after it. Your one full clear (build 4D8B900, twin cannon, spread, laser) ended at 2:55. The bot's clears end between 2:41 and 2:55. Your rule is 4 to 5 minutes, so it is short by about a minute and a half.\n\nMy recommendation is yes, in Phase I after side-view is signed off, with a plan page first. I would not stretch it with more of the same: the 1943 notes say reviewers found long stages of repeated waves tiresome. The page would offer new things for the added time (for example a second kind of large plane, or the picket's escorts) and part of the time should come from a longer boss fight (card D).",
+   "choices": ["Yes, in Phase I, with a plan page first", "Yes, and before Phase G", "No: leave it near 3 minutes"]
+  },
+  {
+   "id": "D",
+   "heading": "Is METHYL PICKET too easy now that its guns take 8?",
+   "text": "I cannot judge feel; these are the numbers. The guns went from 30 to 8 at your word (one laser blast, two twin volleys, three spreads), and that rule is kept in every choice below.\n\nReading them: the fight now lasts 20 to 35 seconds, about a ninth of the mission. In your two full flights the boss itself hit you once; what nearly stopped you was reaching it with one shield or none after the patrol. The bot, flown today on seeds 1 to 20, clears the mission on 4: it fails 5 times in the patrol and 11 times in the first seconds of the boss, having reached it with a shield or none. So the boss is quick rather than harmless, and the danger of the mission sits in the patrol.\n\nMy recommendation is to make the fight longer and leave the guns as they are. The things I can change without touching your gun rule: what the bridge takes (120 now), how fast and how thickly the guns' programs fire, and what the hull launches. I would bring numbers on the Phase I plan page, not change anything now.",
+   "table": {
+    "columns": ["Flight", "Guns took", "The boss fight lasted", "Passes over the hull", "Hits you took from the boss"],
+    "rows": [
+     ["Boss alone, build CA4DC90", "30", "48 seconds", "4", "0"],
+     ["Boss alone, build 92C6EF3", "30", "49 seconds", "4", "2"],
+     ["Boss alone, build 86552DD", "8", "34 seconds", "3", "0"],
+     ["Whole mission, build 4D8B900, cleared", "8", "20 seconds", "2", "0 (you reached it with 1 shield of 3)"],
+     ["Whole mission, build 4D8B900, failed", "8", "6 seconds, three guns down", "1", "1, the last (you reached it with one shield or none)"],
+     ["The bot, whole mission, 20 seeds, today", "8", "9 to 23 seconds on its 4 clears", "1", "4 clears, 5 failures in the patrol, 11 as the boss arrives"]
+    ]
+   },
+   "choices": ["Longer fight, guns stay at 8: numbers on the Phase I page", "Leave it: it is the first boss", "Revise (see my note)"]
+  },
+  {
+   "id": "W",
+   "heading": "What in the design was wrong, and what I am fixing without asking",
+   "text": "Wrong for the new shape, and rewritten once you have answered: the design's four-mission table and its phase table; Phase G's \"simple ground boss\"; the open question that counts takeoff and landing as eight times a planet (it is four); the rule line that ring and behind-the-ship missions have no boss; the roadmap rows that send boss ideas to Phase I.\n\nStale already, found while reading, and mine to fix today: the game document still says Select changes form, A fires and B is the special, and that the Battloid is armored. Your pad and your rules say R and L change form, B fires, A is the special, and no form has armor.\n\nStill open and not asked today, because each belongs to a later page: whether a boss has a song of its own (Phase G's sound page); how short takeoff and landing are and whether they can be skipped (Phase J); whether ring and behind-the-ship are first judged on stand-in art (Phase H)."
+  }
+ ]
+}

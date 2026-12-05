@@ -13,7 +13,8 @@ Add a rule when the owner states one; never drop one without him.
 - Every takeoff is with full shields and weapons. Every landing saves. (design)
 - A failed mission restarts at that mission's briefing on the carrier. (design)
 - The game ends when the player controls every planet in every system that exists in the build. (brief, decision 20)
-- Boss missions are top-down or side-view; ring and behind-the-ship missions have no boss. (design, alternative 11)
+- A mission may be in any of the four modes; ring and behind-the-ship missions end in a boss too. (owner,
+  2026-12-05; the design had them without one)
 - No Galaga-style formation stages. (brief, decision 5)
 - No on-foot stages, first-person exploring, generational RPG, squadron management or pilots' lounge. (brief)
 

@@ -1244,3 +1244,13 @@ same thing except they default to different settings".
 
 Done: `Play Chimera Wing.cmd` is renamed `Test Chimera Wing.cmd` and is the only shortcut; the two stage shortcuts,
 the `shortcut` field and the tool that wrote them are removed (tech-design F49).
+
+## 2026-12-05: the re-plan for two missions a planet, put to him
+
+Not a decision yet. The page "Chimera Wing: the phases re-planned for two missions a planet"
+(https://claude.ai/artifact/HiF5dDh5DH6VHPLvDhQHM3) proposes: Earth is ORBIT PATROL ending in METHYL PICKET
+(space, top-down) and a side-view mission ending in the HISTONE BUNKER (planet), the bunker built in Phase G
+itself; bosses stop being a phase of their own; ring and behind-the-ship move after the milestone, each with a
+boss; ORBIT PATROL is lengthened and its boss's fight made longer in Phase I, with the guns left at 8. His four
+choices and his words are written here when he answers. The bot's numbers on the page were flown the same day:
+4 clears of 20, 5 failures in the patrol, 11 as the boss arrives.

@@ -22,11 +22,11 @@ information about the boss."
 
 | Mission | Where | Ends in | Mode | Target length |
 |---|---|---|---|---|
-| 1 | In space | The space boss | Top-down or side-view | 4 to 5 minutes |
-| 2 | On the planet | The planet's boss | Top-down or side-view | 4 to 5 minutes |
+| 1 | In space | The space boss | Any of the four | 4 to 5 minutes |
+| 2 | On the planet | The planet's boss | Any of the four | 4 to 5 minutes |
 
-Not yet decided by him: what becomes of the ring and behind-the-ship modes, which were the two missions with no
-boss (`docs/roadmap.md`, Open). The table below is the plan this replaces, kept until the phases are re-planned.
+Ring and behind-the-ship missions get bosses too (the owner, 2026-12-05). The phases re-planned for this shape
+are with him on a page (`docs/roadmap.md`, Now). The table below is the plan this replaces, kept until he answers.
 
 ### The plan before 2026-12-05: four missions
 
@@ -56,23 +56,23 @@ Each mission has its own briefing, hangar loadout, carrier takeoff and carrier l
 
 ## The ship
 
-The CHIMERA has three forms, changed at any time with Select: Fighter, Guardian, Battloid, then Fighter again.
+The CHIMERA has three forms, changed at any time: R takes the next (Fighter, Guardian, Battloid, then Fighter
+again) and L the one before.
 
 | Form | Top-down | Side-view |
 |---|---|---|
 | Fighter | Fast, small target, strong forward-only gun: for dodging and single targets ahead | Fast, strong forward-only gun: for air targets and getting past heavy fire |
 | Guardian | A wide spread, much weaker per hit: for clearing groups | Fires forward and down at the ground, much weaker per hit: for turrets, tanks and base parts |
-| Battloid | Slow, armored, very strong focused fire: for boss parts | Slow, armored, very strong focused fire: for boss parts |
+| Battloid | Slow, very strong focused fire: for boss parts | Slow, very strong focused fire: for boss parts |
 
-- **Guns.** The CHIMERA's own three: twin cannon (Fighter), spread shot (Guardian), laser (Battloid). A second
-  gun per form is chosen by the owner in Phase E (*open*), so the hangar offers two per form, all owned from the
-  start.
-- **Special.** One, refilled at takeoff. Proposed: a bomb that clears enemy bullets on screen and damages every
-  target in view (*open*, Phase E).
-- **Shields.** A hit costs one shield and gives a short spell of invulnerability; a hit at zero shields fails
-  the mission.
-- **Controls.** D-pad moves; A fires (held down fires continuously); B uses the special; Select changes form;
-  Start pauses.
+- **Guns.** Two per form, all owned from the start (the owner, Phase E): twin cannon and vulcan (Fighter), 3-way
+  spread and helix wave (Guardian), charge laser and shotgun (Battloid).
+- **Special.** One, a bomb, two uses a mission, refilled at takeoff: it clears enemy bullets on screen, hurts
+  every target in view and keeps the ship safe for 45 ticks.
+- **Shields.** A hit costs one shield in every form (no form has armor) and gives a short spell of
+  invulnerability; a hit at zero shields fails the mission.
+- **Controls.** D-pad moves; B fires (held down fires continuously); A uses the special; R and L change form;
+  Start pauses; Select does nothing.
 - Nothing is earned in flight: no weapon levels or upgrades from pickups.
 
 ## Silencing (*open*, Phase L)
