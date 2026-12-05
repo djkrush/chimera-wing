@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build B84BD5E, 2026-12-05 08:41
+
 ### Build 9F095FD, 2026-12-05 01:49
 
 ### Build CBC20B7, 2026-12-05 01:43
