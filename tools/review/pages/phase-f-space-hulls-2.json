@@ -1,0 +1,41 @@
+{
+ "title": "Chimera Wing: Wedge 2 and Slab 3 in the game",
+ "intro": "Your two picks in the game itself, with the guns and bridge you approved, the bot flying. Nothing was bought for this page. Balance: $9.18. The guns sit where they were tuned for the old hull B2; I move them to fit whichever hull goes forward. The build you have still shows B2.\n\nYou picked one of each but left 'which one goes forward' unanswered, so that is the one question here.",
+ "cards": [
+  {
+   "id": "W",
+   "heading": "Wedge 2",
+   "text": "The two bow guns hang over the edge of the narrow bow where they sit now; I would move them back to where the hull is wide enough. Its own tower sits under your bridge.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/boss_space_wedge_1.gif",
+     "caption": "The first pass"
+    }
+   ]
+  },
+  {
+   "id": "S",
+   "heading": "Slab 3",
+   "text": "Wide enough for the guns along its whole length.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/boss_space_slab_2.gif",
+     "caption": "The first pass"
+    }
+   ]
+  },
+  {
+   "id": "N",
+   "heading": "Which one goes forward, and how",
+   "text": "RD Pro draws at most 256 pixels a side and costs $0.18 a picture. A full-size hull is two pictures joined (bow half and stern half, $0.36 a try, and the join may show), or one picture drawn at half size and doubled ($0.18 a try, coarser pixels than the rest of the game). I recommend two tries of the two-halves way on one hull: $0.72, which would leave $8.46. The other hull stays in the vault.",
+   "choices": [
+    "Wedge 2 as it is: no RD Pro",
+    "Slab 3 as it is: no RD Pro",
+    "Wedge 2 to RD Pro, two tries in halves ($0.72, leaves $8.46)",
+    "Slab 3 to RD Pro, two tries in halves ($0.72, leaves $8.46)",
+    "Both to RD Pro, one try each in halves ($0.72, leaves $8.46)",
+    "Something else (see my note)"
+   ]
+  }
+ ]
+}

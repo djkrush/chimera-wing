@@ -1032,3 +1032,10 @@ boss can wait until later. For now don't give it a boss."
 - **ORBIT PATROL has no boss for now** (Claude read "ORBIT CONTROL" as ORBIT PATROL): the stage ends when its last
   wave is gone. The boss METHYL PICKET stays playable on its own stage (`Top-Down Boss.cmd`) while its hull is
   chosen, and its recordings are now of that stage. Its length (O13) waits with the boss.
+
+## 2026-12-05: his picks among the space-hull prototypes
+
+"W: Wedge 2", "S: Slab 3", and no choice yet on which goes forward. The page showed file `_0` as 1, so **Wedge 2 is
+`boss_hull_space_wedge_1.png` and Slab 3 is `boss_hull_space_slab_2.png`**. Both shown to him in the game with the
+approved guns and bridge, with RD Pro's price ($0.18 a picture, 256 pixels a side at most: a hull in two halves
+is $0.36 a try); nothing bought. The build keeps B2 as its stand-in until he says which goes forward.
