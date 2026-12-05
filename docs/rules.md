@@ -8,7 +8,7 @@ Add a rule when the owner states one; never drop one without him.
 - The player liberates the galaxy system by system, planet by planet; a planet is two missions, one in space and one on
   the planet. (owner, 2026-12-05; was four)
 - Every mission ends in a boss fight, and the player does not land on the carrier until the boss is beaten. A
-  mission is 4 to 5 minutes. (owner, 2026-12-05)
+  mission is 4 to 5 minutes; ORBIT PATROL, Earth's first, stays near 3 by his word. (owner, 2026-12-05)
 - The briefing before a mission tells the kinds of enemies in it and about its boss. (owner, 2026-12-05)
 - Every takeoff is with full shields and weapons. Every landing saves. (design)
 - A failed mission restarts at that mission's briefing on the carrier. (design)
@@ -53,6 +53,7 @@ Add a rule when the owner states one; never drop one without him.
 ## Enemies and bosses
 
 - Every enemy is a machine: no animals, fish or bugs. (owner's art direction)
+- A boss is built whole with its mission; no small stand-in boss is built first. (owner, 2026-12-05)
 - Side-view bosses are ground fortresses, never ships. Capital ships are the top-down bosses. (owner, M5)
 - Bosses never escape. (owner, M5 interview)
 - A capital ship is flown over, not fought at a standstill: the ship flies its length fighting its guns, and comes

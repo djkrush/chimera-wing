@@ -4,14 +4,13 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 ## Now
 
-- **With him now (2026-12-05): the re-plan of phases G to L for two missions a planet**, on the page "Chimera
-  Wing: the phases re-planned for two missions a planet" (https://claude.ai/artifact/HiF5dDh5DH6VHPLvDhQHM3;
-  description `tools/review/pages/replan-two-missions.json`). Four choices are his: Earth's two missions and
-  whether G builds the HISTONE BUNKER itself (E); ring and behind-the-ship before or after the milestone (H);
-  ORBIT PATROL's length (L, O13); whether METHYL PICKET's fight is made longer (D). **Phase G does not start
-  until he answers.** After his answers: rewrite the phase table below, the design's tables, `docs/GDD.md` and
-  the idea rows that name Phase I; then Phase G (research UN Squadron, `docs/designs/phase-g.md`, the stage's
-  plan page).
+- **The phases are re-planned for two missions a planet: he approved the plan 2026-12-05** (the page "Chimera
+  Wing: the phases re-planned for two missions a planet", https://claude.ai/artifact/HiF5dDh5DH6VHPLvDhQHM3; his
+  answers in `docs/decisions.md`). The order is **G, I, J, K, H, L**; a phase keeps its letter. Earth is ORBIT
+  PATROL ending in METHYL PICKET (space, top-down) and a side-view mission ending in the HISTONE BUNKER (planet),
+  and **Phase G builds the HISTONE BUNKER itself**. ORBIT PATROL stays near 3 minutes (his exception to 4 to 5).
+  METHYL PICKET's fight is made longer in Phase I with its guns left at 8; numbers go to him on a page first.
+- **Phase G, the side-view mode, is in progress** (plan `docs/designs/phase-g.md`).
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in
@@ -128,8 +127,9 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O13 | Whether ORBIT PATROL is lengthened to 4 to 5 minutes (with its boss, back on it since 2026-12-05, it runs about 2:50) | Chat | With his sign-off outcome |
-| O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
+| O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H (after the milestone) |
+| O14 | Whether a boss has a song of its own (the boss's stage plays the stage's song now) | Phase G's sound page | Phase G |
+| O15 | Whether a repeatable mission also ends in a boss | Chat | Phase L |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |
 | O8 | The economy's unit (a rule per system is proposed) | Chat | Phase L |
@@ -139,8 +139,8 @@ Claude's, not yet done:
 | # | What | When |
 |---|---|---|
 | C1 | Done 2026-12-04: 1943 is in `docs/research/shooters.md`. How its turrets fire and how its HUD is laid out could not be found in writing | - |
-| C2 | Research Gyruss and Afterburner | Before Phase H's plans |
-| C3 | Decide which approach mode comes first, ring or behind-the-ship | After Phase G |
+| C2 | Research Gyruss and Afterburner, and a behind-the-ship game that has boss fights (After Burner is believed to have none: check) | Before Phase H's plans |
+| C3 | Decide which approach mode comes first, ring or behind-the-ship | Start of Phase H |
 | C4 | A memory check on the Godot build (playtest note 24) | Phase K, and at each later sign-off |
 
 ## Phases
@@ -153,14 +153,29 @@ Claude's, not yet done:
 | D | Simulation core, with a ship flying on screen (a first look for the owner, not a sign-off) | **Built 2026-12-04; the first-look build is with the owner** |
 | E | The ship: three forms, a second gun per form chosen, one special | **Done 2026-12-04: approved on build 40C13CD** |
 | F | Top-down mode, signed off | **Done 2026-12-05: approved on build 4D8B900** |
-| G | Side-view mode, signed off | |
-| H | Ring mode and behind-the-ship mode, one at a time | |
-| I | Earth's two bosses: the battleship in orbit and the HISTONE BUNKER | |
-| J | Briefing with the Voss and Mira story, hangar, carrier takeoff and landing with save, title screen and pilot choice | |
-| K | Earth's four missions assembled: **the Planet 1 milestone, played by the owner** | |
+| G | Side-view mode: Earth's planet mission, 4 to 5 minutes, ending in the HISTONE BUNKER, signed off | In progress |
+| I | METHYL PICKET's fight made longer, its guns left at 8 (ORBIT PATROL itself stays near 3 minutes) | |
+| J | The carrier: briefings that show the mission's enemies and its boss with the Voss and Mira story, hangar, takeoff and landing with save, title screen and pilot choice | |
+| K | Earth's two missions assembled: **the Planet 1 milestone, played by the owner** | |
+| H | Ring mode and behind-the-ship mode, each a mission of 4 to 5 minutes ending in a boss, one at a time | |
 | L | A pause in planet building: rebalance, silencing and TET capsules, more specials, shop, star map, repeatable missions | |
 
-Each phase's goal and exit check are in the design. Sign-off outcomes are recorded here as they happen.
+**The order is the table's: G, I, J, K, H, L** (the owner, 2026-12-05). A phase keeps its letter so older notes
+stay right. Bosses are no longer a phase: each is built with its mission. Exit checks since the re-plan:
+
+- **G:** the stage's plan page approved; the sign-off list of the design's section 12 met; the mission measures 4
+  to 5 minutes with its boss; his outcome recorded.
+- **I:** a page with the boss's new numbers approved; recordings re-made; his outcome on a short sign-off page.
+- **J:** the text of Earth's two briefings approved (every science fact checked, with its source) and each screen's
+  art and sound; one flight goes title, pilot, briefing, hangar, takeoff, mission, boss, landing, save; a failure
+  returns to that mission's briefing; a saved game loads.
+- **K:** he plays title to Earth freed on one build; the top-down and side-view approvals stop being provisional or
+  one is sent back; a memory reading; a playtest report; his verdict recorded.
+- **H:** for each mode a short design document, its plan page approved, the sign-off list, his outcome (approved,
+  revise or left out).
+- **L:** planned when reached.
+
+Phases A to F: goal and exit check are in the design. Sign-off outcomes are recorded here as they happen.
 
 ## Ideas
 
@@ -169,7 +184,7 @@ stands. **Status: confirmed by the owner on 2026-12-03, every row as written** (
 "Decided" were his before that day; rows marked "Proposal" were Claude's and are now his too. A proposal that
 says "offered on a plan page" is still his to take or leave on that page. P numbers are the notes' own.
 
-Three places: **a phase** (A to K, the road to the Planet 1 milestone), **Phase L** (the pause right after
+Three places: **a phase** (A to G and I to K, the road to the Planet 1 milestone; H follows it), **Phase L** (the pause right after
 it), **after the milestone, unscheduled** (a candidate, with no date), or **dropped**.
 
 ### In a phase before the milestone
@@ -177,12 +192,12 @@ it), **after the milestone, unscheduled** (a candidate, with no date), or **drop
 | ID | Idea | Place | Note |
 |---|---|---|---|
 | P1 | Hangar: choose the loadout for a mission | Phase J | Decided. Two guns per form. "Each ship may excel at different mission types" waits for more hulls (F15) |
-| P3 | Side-view boss should not look like a beached battleship | Phases G and I | Decided. Ground fortresses |
+| P3 | Side-view boss should not look like a beached battleship | Phase G | Decided. Ground fortresses |
 | P4a | More mission types: "Galaxian circle play" | Phase H | Decided. The ring mode, Gyruss style |
 | P4b | More mission types: trench run | Phase H | Proposal: a trench is a stage theme for the behind-the-ship mode, raised on that mode's plan page |
-| P13 | Space battle, then sky battle, then land battle | Phases H to K | Decided. The four missions of a planet. The "exit ship" part is dropped |
+| P13 | Space battle, then sky battle, then land battle | Phases F, G and K | Decided 2026-12-05: two missions a planet, space then planet, each ending in a boss. The "exit ship" part is dropped |
 | P19 | Hide shots and effects when the ship lands | Phase J | Decided |
-| P21a | Boss art as good as the carrier's | Phase I | Proposal: the quality bar for Earth's two bosses, judged on their art pages |
+| P21a | Boss art as good as the carrier's | Phases F and G | The quality bar for Earth's two bosses, judged on their art pages |
 | P23 | Too easy; weapons maxed after the first stage | Phases E to G | Decided. No weapon levels earned in flight; difficulty set by playtesting from the first mode |
 | P24 | Check memory use | Phase K | Proposal: one memory reading on the milestone build, repeated at each later sign-off |
 | P25 | Remove the Galaga-style stages; planet on top | Phase H | Decided: Galaga stages removed, the ring mode replaces them. Proposal: "planet on top" is a backdrop question for the ring mode's plan page |
@@ -196,12 +211,12 @@ it), **after the milestone, unscheduled** (a candidate, with no date), or **drop
 | F13 | Bullet kinds by color: aimed, straight, splitting, seeking (M3) | Phases D and F | The design's sign-off list counts enemy-bullet kinds |
 | F14 | Screen shake by distance, near-miss sound, readable invulnerability (M3) | Phase F | Proposal: part of the first sign-off's feel |
 | F12 | Shot-down percent on the clear screen (M3) | Phase F | Proposal: shown on the CLEAR panel (the journal already counts it). What it pays waits for Phase L |
-| F19 | Ground fortresses flown in passes (M5) | Phases G and I | Proposal: the simple side-view boss is short, one pass; passes arrive with the HISTONE BUNKER |
-| F21 | Boss parts that change the fight: weak point, loose part, hidden bonus (M5) | Phase I | Proposal: offered on each boss's plan page |
-| F23 | Readable turret programs and scripted volleys (M5) | Phases F, G and I | Standing rule |
-| F24 | PASSES bonus (M5) | Phase I | Proposal: shown when the HISTONE BUNKER is built; what it pays waits for Phase L |
+| F19 | Ground fortresses flown in passes (M5) | Phase G | Offered on the side-view stage's plan page: the HISTONE BUNKER is built in G |
+| F21 | Boss parts that change the fight: weak point, loose part, hidden bonus (M5) | Phases G and I | Proposal: offered on each boss's plan page |
+| F23 | Readable turret programs and scripted volleys (M5) | Every boss | Standing rule |
+| F24 | PASSES bonus (M5) | Phase G | Proposal: offered on the side-view plan page if the bunker is flown in passes; what it pays waits for Phase L |
 | F33 | Acetylated (gold) enemies: faster, fire more | Phase F | Proposal: offered on the top-down plan page as the theme's first enemy variant |
-| F41 | Hand-written briefings | Phase J | The design gives every mission its own briefing; Earth's four are written in Phase J |
+| F41 | Hand-written briefings | Phase J | Every mission has its own briefing, which also shows its enemies and its boss; Earth's two are written in Phase J |
 | F45 | Mission cards: a typed title card at takeoff, a stats card on failure | Phase J | Proposal: offered with the takeoff and the FAILED panel |
 | F58 | Distinct sounds per gun | Phase B | Proposal: Phase B's plan maps each sound the first stages need; the browser game shared three shot sounds |
 
@@ -293,7 +308,7 @@ it), **after the milestone, unscheduled** (a candidate, with no date), or **drop
 | F71 | Boss in a band; fair-homing changes; bosses that escape | Decided (M5 interview) |
 | F72 | Signature moves per hull | Decided (dropped in M4) |
 | F37 | Hazards: crushing ceilings, rotating walls, lava mazes | Proposal: drop. They are the terrain collisions and memorized routes you turned down with R-Type as the side-view model. A dam that breaks with its guns could return as a boss part |
-| F30 | Checkpoints inside a stage | Proposal: drop. Missions are 2 to 5 minutes and a failure restarts at the briefing |
+| F30 | Checkpoints inside a stage | Proposal: drop. Missions are 3 to 5 minutes and a failure restarts at the briefing |
 | F73 | Cloud saves | Proposal: drop. The game is offline with no network |
 | F74 | The browser game's tuning notes: the "to revisit" lists of M2 to M5, the stats patch, its price tables, the rear rail gun | Proposal: reference only. The restart tunes from its own bot and your play |
 | F75 | The 424 x 240 widescreen field, the three-galaxy map of 84 planets, saves from the browser game | Decided: the restart is 256 x 224, grows system by system, and reads no old saves |

@@ -2,6 +2,14 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
+## 2026-12-05: the phases re-planned for two missions a planet (Matt approved the plan)
+
+The order is now G, I, J, K, H, L, each phase keeping its letter. Earth is ORBIT PATROL ending in METHYL PICKET and
+a side-view mission ending in the HISTONE BUNKER, which Phase G builds itself. Bosses are no longer a phase; Phase I
+is METHYL PICKET's longer fight, guns left at 8. Ring and behind-the-ship come after the milestone, each with a
+boss. ORBIT PATROL stays near 3 minutes. The table and exit checks are in `docs/roadmap.md`; his words in
+`docs/decisions.md`.
+
 ## 2026-12-05: Phase F, the top-down mode (done: Matt approved it on build 4D8B900)
 
 ORBIT PATROL, a 1943-style top-down stage of two and a half minutes that ends in METHYL PICKET, a capital ship

@@ -29,6 +29,11 @@ merged and cleaned up.
 *   A **mission** is what the player flies between a takeoff and a landing: one stage, or for a boss mission
     a stage followed by its boss.
 
+> **Changed by the owner, 2026-12-05.** A planet is two missions, one in space and one on the planet, each ending
+> in a boss; ring and behind-the-ship missions get bosses; the phases after F run G, I, J, K, H, L. What follows
+> on missions, on phases G to L and on a "simple boss" is kept as written and is replaced by `docs/GDD.md` and
+> the phase table and exit checks in `docs/roadmap.md`. The technical plan is unchanged.
+
 **How the game is put together.** The player liberates the galaxy system by system and planet by planet. A
 planet takes four missions, each with its own briefing, hangar loadout, carrier takeoff and carrier landing:
 
@@ -761,7 +766,9 @@ test/replays/<name>.events 120 spawn fighter 280 200
 ### Phase G: Side-view mode
 
 *   **Goal.** A U.N. Squadron and Carrier Air Wing-style side-view stage with a simple ground boss, signed off.
-*   **Exit check.** As Phase F, for the side-view stage.
+    *Since 2026-12-05:* Earth's planet mission, 4 to 5 minutes, ending in the HISTONE BUNKER, signed off.
+*   **Exit check.** As Phase F, for the side-view stage. *Since 2026-12-05:* and the mission measures 4 to 5
+    minutes with its boss.
 *   **Read first.** `docs/research/shooters.md`; `legacy/js/side.js` and `legacy/js/bosses.js`.
 *   **Starting notes.**
     *   The Guardian's guns fire forward and down. The simple boss is a short ground base; the HISTONE BUNKER

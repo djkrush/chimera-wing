@@ -1245,12 +1245,27 @@ same thing except they default to different settings".
 Done: `Play Chimera Wing.cmd` is renamed `Test Chimera Wing.cmd` and is the only shortcut; the two stage shortcuts,
 the `shortcut` field and the tool that wrote them are removed (tech-design F49).
 
-## 2026-12-05: the re-plan for two missions a planet, put to him
+## 2026-12-05: the re-plan for two missions a planet, approved
 
-Not a decision yet. The page "Chimera Wing: the phases re-planned for two missions a planet"
-(https://claude.ai/artifact/HiF5dDh5DH6VHPLvDhQHM3) proposes: Earth is ORBIT PATROL ending in METHYL PICKET
-(space, top-down) and a side-view mission ending in the HISTONE BUNKER (planet), the bunker built in Phase G
-itself; bosses stop being a phase of their own; ring and behind-the-ship move after the milestone, each with a
-boss; ORBIT PATROL is lengthened and its boss's fight made longer in Phase I, with the guns left at 8. His four
-choices and his words are written here when he answers. The bot's numbers on the page were flown the same day:
-4 clears of 20, 5 failures in the patrol, 11 as the boss arrives.
+On the page "Chimera Wing: the phases re-planned for two missions a planet"
+(https://claude.ai/artifact/HiF5dDh5DH6VHPLvDhQHM3), his answers in his words:
+- P: "Approve the plan (with my answers on the other cards)"
+- E: "Yes: these two, and Phase G builds the HISTONE BUNKER itself"
+- H: "After the milestone: order G, I, J, K, H, L"
+- L: "No: leave it near 3 minutes"
+- D: "Longer fight, guns stay at 8: numbers on the Phase I page"
+- W (what was wrong in the design; it asked nothing): no choice.
+
+What follows:
+- **Earth:** mission 1 is ORBIT PATROL ending in METHYL PICKET (in orbit, top-down); mission 2 is a side-view
+  mission ending in the HISTONE BUNKER, a ground fortress (on the planet). Phase G builds the bunker itself; no
+  proving fortress first. Bosses are no longer a phase of their own.
+- **Order G, I, J, K, H, L.** Ring and behind-the-ship come after the milestone, each a 4 to 5 minute mission with
+  a boss. This replaces his ruling in the brief that all modes are signed off before any mission.
+- **ORBIT PATROL stays near 3 minutes:** his exception to his 4 to 5 minute rule; the rule holds for other missions.
+- **METHYL PICKET's fight is made longer in Phase I**, guns left at 8; the numbers go to him on a page first.
+  Nothing about the boss is changed before then.
+- The page's numbers: the bot, flown that day on seeds 1 to 20, cleared 4, failed 5 in the patrol and 11 as the
+  boss arrived; his one full clear ended at 2:55 with a boss fight of 20 seconds.
+- Written into `docs/roadmap.md` (phase table and exit checks), `docs/GDD.md`, `docs/rules.md` and a dated note at
+  the head of the design.

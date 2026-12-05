@@ -25,34 +25,30 @@ information about the boss."
 | 1 | In space | The space boss | Any of the four | 4 to 5 minutes |
 | 2 | On the planet | The planet's boss | Any of the four | 4 to 5 minutes |
 
-Ring and behind-the-ship missions get bosses too (the owner, 2026-12-05). The phases re-planned for this shape
-are with him on a page (`docs/roadmap.md`, Now). The table below is the plan this replaces, kept until he answers.
+Ring and behind-the-ship missions get bosses too (the owner, 2026-12-05).
 
-### The plan before 2026-12-05: four missions
-
-Each mission has its own briefing, hangar loadout, carrier takeoff and carrier landing.
-
-| Mission | Objective | Kind | Mode | Target length |
-|---|---|---|---|---|
-| 1 | Destroy the enemy fighters in space | Action, no boss | Ring or behind-the-ship | 2 to 3 minutes |
-| 2 | Fight through to the space boss and defeat it | Boss | Top-down or side-view | 4 to 5 minutes |
-| 3 | Destroy the defending forces in the atmosphere | Action, no boss | Ring or behind-the-ship | 2 to 3 minutes |
-| 4 | Fight through to the enemy base and defeat it | Boss | Top-down or side-view | 4 to 5 minutes |
-
+- Each mission has its own briefing (which shows its kinds of enemy and its boss), hangar loadout, carrier
+  takeoff and, once the boss is beaten, carrier landing.
 - Every takeoff is with full shields and weapons. Every landing saves the game.
 - A failed mission restarts at that mission's briefing on the carrier.
-- A taken planet offers repeatable missions (patrol, repel a counter-attack) for earning money. The mode is
-  picked at random on each visit, sometimes with a boss.
-- Earth's bosses: a battleship in orbit (mission 2) and the HISTONE BUNKER, a ground fortress (mission 4).
+- A taken planet offers repeatable missions (patrol, repel a counter-attack) for earning money (Phase L; whether
+  each ends in a boss is open, O15).
+
+### Earth (the owner, 2026-12-05)
+
+| Mission | Where | Mode | Stage | Boss | Song |
+|---|---|---|---|---|---|
+| 1 | In orbit | Top-down | ORBIT PATROL (near 3 minutes: his exception) | METHYL PICKET, a capital ship flown over in passes | Progressive B |
+| 2 | On the planet | Side-view | Built in Phase G | HISTONE BUNKER, a ground fortress | Trance E |
 
 ## The four modes
 
 | Mode | Model | The ship | Status |
 |---|---|---|---|
-| Top-down | 1942, 1943 | Moves across and forward; enemies come from ahead | Phase F |
+| Top-down | 1942, 1943 | Moves across and forward; enemies come from ahead | Approved 2026-12-05 (Phase F) |
 | Side-view | U.N. Squadron, Carrier Air Wing | Moves forward and up over a ground line; open sky, no terrain to hit | Phase G |
-| Ring | Gyruss | Flies a circle and fires toward the center of the screen | Phase H |
-| Behind-the-ship | Afterburner | Seen from behind, enemies at depth | Phase H |
+| Ring | Gyruss | Flies a circle and fires toward the center of the screen | Phase H, after the milestone |
+| Behind-the-ship | Afterburner | Seen from behind, enemies at depth | Phase H, after the milestone |
 
 ## The ship
 
@@ -102,8 +98,9 @@ fresh research when briefings are built (Phase J). The text below is the startin
 
 ## The first milestone: Planet 1
 
-Earth's four missions played by the owner, with briefing and the Voss and Mira story, the hangar (two guns per
-form), carrier takeoff and landing with save, and a title screen with pilot choice. Not in it: the shop, the
+Earth's two missions played by the owner, with briefing and the Voss and Mira story, the hangar (two guns per
+form), carrier takeoff and landing with save, and a title screen with pilot choice. Not in it: the ring and
+behind-the-ship modes (Phase H, after it), the shop, the
 star map, repeatable missions, silencing and TET capsules, more than one special, more hulls and guns, Hard
 mode.
 
