@@ -16,8 +16,10 @@ What is done, what is waiting on the owner, and what is next. A new session read
   `tools/review/pages/phase-g-stage-plan.json`). His to answer: the outline (S1), the enemies (S2), the Guardian
   firing forward and down (R), the HISTONE BUNKER (B), coming about or always flying right (B2), the seeking
   missile (N1), planes from behind (N2), the radar mast and PASSES (N3), the art routes (A), a boss song (M, O14),
-  the mission's name (T). **Nothing of the stage is built before his answer.** Next while he reads: the phase
-  plan's order of work, steps 3 to 5 (the mode object, the side-view rule set, a block-drawn proving stage).
+  the mission's name (T). **Nothing of the stage is built before his answer.** Built while he reads: the mode
+  object and the side-view rule set (tech-design G1 to G3; top-down recordings unchanged). Still to do before or
+  after his answer: the `side_view` gun and role blocks, the ground path, the proving stage `fixture_side`, the
+  projection and a plain backdrop (phase plan section 8, steps 4 and 5).
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in

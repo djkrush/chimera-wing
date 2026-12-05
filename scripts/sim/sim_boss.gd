@@ -38,14 +38,25 @@ var pass_began: bool = false
 var dying: int = -1
 ## True once it has broken up: the stage is cleared.
 var done: bool = false
+## The axis a flown hull runs along (0 for `x`, 1 for `y`) and the field's length on it: the flight's mode. In side
+## view a flown boss stands on the ground, `across` above it.
+var axis: int = 1
+var span: float = SimTopDown.FORWARD
 
 
-func _init(p_id: String = "", p_def: Dictionary = {}) -> void:
+func _init(p_id: String = "", p_def: Dictionary = {}, mode: SimMode = null) -> void:
 	id = p_id
 	def = p_def
+	if mode != null:
+		axis = mode.axis
+		span = mode.span
 	if flown():
-		x = float(_pass()["across"])
-		y = _pass_start()
+		if axis == 1:
+			x = float(_pass()["across"])
+			y = _pass_start()
+		else:
+			x = _pass_start()
+			y = float(_pass()["across"]) + (mode.ground if mode != null else 0.0)
 		clock = 0
 		return
 	var from: Array = (def.get("enter", {}) as Dictionary).get("from", [0, 0])
@@ -62,9 +73,14 @@ func _pass() -> Dictionary:
 	return def.get("pass", {})
 
 
-## Where the hull's middle is as a pass starts: its near end just past the top of the field.
+## Where the hull's middle is as a pass starts: its near end just past the far edge of the field.
 func _pass_start() -> float:
-	return SimTopDown.FORWARD + float(_pass()["length"]) / 2.0
+	return span + float(_pass()["length"]) / 2.0
+
+
+## Its place along the axis it runs on.
+func _along() -> float:
+	return x if axis == 0 else y
 
 
 ## True once it has arrived and until it is beaten, and not while it comes about: its parts can be hurt and fire.
@@ -124,8 +140,11 @@ func _move_flown() -> void:
 	else:
 		if dying < 0:
 			clock += 1
-		y -= float(_pass()["speed"]) * way
-		if dying < 0 and (y < -half if way > 0 else y > SimTopDown.FORWARD + half):
+		if axis == 1:
+			y -= float(_pass()["speed"]) * way
+		else:
+			x -= float(_pass()["speed"]) * way
+		if dying < 0 and (_along() < -half if way > 0 else _along() > span + half):
 			turning = int(_pass()["turn_ticks"])
 			turn_began = true
 	var live: Dictionary = {}
@@ -134,7 +153,8 @@ func _move_flown() -> void:
 	for part: SimTarget in parts:
 		part.x = x + part.start_x
 		part.y = y + part.start_y
-		part.protected = not holding() or part.y < 0.0 or part.y > SimTopDown.FORWARD
+		var at: float = part.x if axis == 0 else part.y
+		part.protected = not holding() or at < 0.0 or at > span
 		for other: String in part.waits_on:
 			if live.get(other, false):
 				part.protected = true
@@ -142,8 +162,10 @@ func _move_flown() -> void:
 
 ## True when a part of a hull flown over may fire a step: an aimed step only at a ship the gun is still ahead of,
 ## the way the ship faces (a gun the ship has passed does not turn to fire after it).
-func may_fire(part: SimTarget, step: Dictionary, ship_y: float, facing: int = 1) -> bool:
-	return not flown() or step.get("fire", "") != "aimed" or (part.y - ship_y) * facing >= AIM_AHEAD
+## `ship_along` is the ship's place on the axis the hull runs along.
+func may_fire(part: SimTarget, step: Dictionary, ship_along: float, facing: int = 1) -> bool:
+	var at: float = part.x if axis == 0 else part.y
+	return not flown() or step.get("fire", "") != "aimed" or (at - ship_along) * facing >= AIM_AHEAD
 
 
 ## How many parts still live.
@@ -188,6 +210,17 @@ static func volley(step: Dictionary, from_x: float, from_y: float, ship_x: float
 				base = atan2(dx, -dy) if dx * dx + dy * dy > 0.000001 else 0.0
 			angle = base + (float(i) - float(count - 1) / 2.0) * float(step.get("spread", 0))
 		out.append([sin(angle) * speed, -cos(angle) * speed])
+	return out
+
+
+## A step's bullets in a mode's own space. On the `y` axis this is `volley`. On the `x` axis (side view) "down the
+## field" is back toward the ship's side, and an angle turns upward: the same step, laid on its side.
+static func volley_along(p_axis: int, step: Dictionary, from_x: float, from_y: float, ship_x: float, ship_y: float, cycle: int) -> Array:
+	if p_axis == 1:
+		return volley(step, from_x, from_y, ship_x, ship_y, cycle)
+	var out: Array = []
+	for velocity: Array in volley(step, from_y, from_x, ship_y, ship_x, cycle):
+		out.append([velocity[1], velocity[0]])
 	return out
 
 

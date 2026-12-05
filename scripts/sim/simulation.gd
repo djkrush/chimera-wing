@@ -41,6 +41,9 @@ var boss: SimBoss = null
 ## The boss this flight is flown with: its id, or "" for none.
 var boss_id: String = ""
 
+## The rule set this flight is flown by (the stage's `mode`).
+var mode: SimMode = SimMode.new()
+
 var _mode: String = ""
 var _hull: Dictionary = {}
 var _before: int = 0
@@ -62,6 +65,7 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	rng = p_rng
 	stage = SimStage.new(data.stage)
 	_mode = data.stage.get("mode", "")
+	mode = SimMode.of(_mode)
 	_hull = data.hulls.get(hull_id, {})
 	var caps: Dictionary = data.stage.get("caps", {})
 	player_bullets = SimPool.new(int(caps.get("player", 0)))
@@ -69,8 +73,8 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	targets = SimPool.new(int(caps.get("targets", 0)))
 	ship.hull = hull_id
 	ship.forms = data.forms_of(hull_id)
-	ship.x = SimTopDown.START_ACROSS
-	ship.y = SimTopDown.START_FORWARD
+	ship.x = mode.start_x
+	ship.y = mode.start_y
 	ship.shields = shields if shields >= 0 else int(_hull.get("shields", 0))
 	shields_max = ship.shields
 	loadout = data.loadout(hull_id, picks)
@@ -183,7 +187,7 @@ func _add_target(due: Dictionary) -> void:
 
 ## The boss starts flying in; its parts take their places in the target list, protected until it arrives.
 func _start_boss() -> void:
-	boss = SimBoss.new(boss_id, data.boss_def())
+	boss = SimBoss.new(boss_id, data.boss_def(), mode)
 	var programs: Dictionary = data.bosses.get("programs", {})
 	var parts: Dictionary = boss.def.get("parts", {})
 	for part_id: String in parts:
@@ -235,10 +239,10 @@ func _fly_boss() -> void:
 			continue
 		for due: Array in SimBoss.steps_due(part.program, part.offset, boss.clock):
 			var step: Dictionary = due[0]
-			if not boss.may_fire(part, step, ship.y, ship.facing):
+			if not boss.may_fire(part, step, mode.along(ship.x, ship.y), ship.facing):
 				continue
 			var kind: Dictionary = data.patterns["kinds"][step["kind"]]
-			for velocity: Array in SimBoss.volley(step, part.x, part.y, ship.x, ship.y, due[1]):
+			for velocity: Array in SimBoss.volley_along(mode.axis, step, part.x, part.y, ship.x, ship.y, due[1]):
 				var bullet: SimBullet = SimBullet.new()
 				bullet.kind = step["kind"]
 				bullet.x = part.x
@@ -269,10 +273,14 @@ func _fly_ship(now: int) -> void:
 	if ship.wait > 0:
 		ship.wait -= 1
 	if ship.turn > 0:
-		# Coming about: it can still slide across; everything else waits.
+		# Coming about: it can still slide on the axis it does not face along; everything else waits.
 		form_ticks[ship.form] = int(form_ticks.get(ship.form, 0)) + 1
 		ship.special_denied = false
-		ship.x = SimTopDown.move(ship.x, ship.y, now, ship.speed)[0]
+		var slid: Array[float] = mode.move(ship.x, ship.y, now, ship.speed)
+		if mode.axis == 1:
+			ship.x = slid[0]
+		else:
+			ship.y = slid[1]
 		ship.moved_across = SimInput.across(now)
 		ship.turn_step()
 		ship.charge = 0
@@ -292,7 +300,7 @@ func _fly_ship(now: int) -> void:
 		ship.special_wait -= 1
 	if SimInput.pressed(now, _before, SimInput.SPECIAL) and ship.special_wait == 0 and not _special.is_empty():
 		_use_special()
-	var at: Array[float] = SimTopDown.move(ship.x, ship.y, now, ship.speed)
+	var at: Array[float] = mode.move(ship.x, ship.y, now, ship.speed)
 	ship.x = at[0]
 	ship.y = at[1]
 	ship.moved_across = SimInput.across(now)
@@ -336,7 +344,7 @@ func _use_special() -> void:
 			cleared += 1
 	var hurt: int = 0
 	for target: SimTarget in targets.items:
-		if target.alive and not target.protected and not SimTopDown.off_field(target.x, target.y, 0.0):
+		if target.alive and not target.protected and not mode.off_field(target.x, target.y, 0.0):
 			hurt += 1
 			_hurt(target, int(_special.get("damage", 0)), "special", target.x, target.y)
 	events.add(tick, "special", [ship.specials, cleared, hurt])
@@ -356,10 +364,13 @@ func _fire_gun() -> void:
 	for shot: Dictionary in (block["bullets"] as Array):
 		var bullet: SimBullet = SimBullet.new()
 		bullet.gun = gun_id
-		bullet.x = ship.x + float(shot["from"][0])
-		bullet.y = ship.y + float(shot["from"][1]) * ship.facing
-		bullet.vx = float(shot["velocity"][0])
-		bullet.vy = float(shot["velocity"][1]) * ship.facing
+		# A gun's pairs are in the mode's own space; facing turns them about the axis the ship faces along.
+		var face_x: float = float(ship.facing) if mode.axis == 0 else 1.0
+		var face_y: float = float(ship.facing) if mode.axis == 1 else 1.0
+		bullet.x = ship.x + float(shot["from"][0]) * face_x
+		bullet.y = ship.y + float(shot["from"][1]) * face_y
+		bullet.vx = float(shot["velocity"][0]) * face_x
+		bullet.vy = float(shot["velocity"][1]) * face_y
 		bullet.hw = float(shot["hit"][0])
 		bullet.hh = float(shot["hit"][1])
 		bullet.damage = int(shot["damage"])
@@ -397,7 +408,7 @@ func _fly_targets() -> void:
 			continue
 		target.x = target.start_x + target.flip * SimPath.across(target.path, target.age)
 		target.y = target.start_y + SimPath.forward(target.path, target.age)
-		if SimTopDown.off_field(target.x, target.y, SimTopDown.TARGET_PAST):
+		if mode.off_field(target.x, target.y, SimMode.TARGET_PAST):
 			target.alive = false
 			continue
 		if target.ammo > 0 and SimPattern.due(target.pattern, target.first_fire, target.age):
@@ -448,8 +459,11 @@ func _fly_bullets() -> void:
 	for pool: SimPool in [player_bullets, enemy_bullets]:
 		for bullet: SimBullet in pool.items:
 			bullet.move()
-			if SimTopDown.off_field(bullet.x, bullet.y, SimTopDown.BULLET_PAST):
+			if mode.off_field(bullet.x, bullet.y, SimMode.BULLET_PAST):
 				bullet.alive = false
+			elif mode.grounded(bullet.y):
+				# The ground stops a shot of either side; a blast goes off there.
+				_end_bullet(bullet)
 			elif bullet.spent():
 				_end_bullet(bullet)
 
@@ -494,16 +508,19 @@ func _group_kill(group: int, x: float, y: float) -> void:
 			events.add(tick, "drop", [pickup.kind, roundi(x), roundi(y)])
 
 
-## Items drift down the field; the ship takes one by touching it.
+## Items drift back along the axis the ship faces; the ship takes one by touching it.
 func _fly_pickups() -> void:
 	var kept: Array[SimPickup] = []
 	for pickup: SimPickup in pickups:
-		pickup.y -= SimPickup.FALL
+		if mode.axis == 1:
+			pickup.y -= SimPickup.FALL
+		else:
+			pickup.x -= SimPickup.FALL
 		if ship.alive and SimCollide.boxes(pickup.x, pickup.y, SimPickup.HALF, SimPickup.HALF, ship.x, ship.y, ship.hw, ship.hh):
 			if pickup.kind == "shield":
 				ship.shields = mini(ship.shields + 1, shields_max)
 			events.add(tick, "pickup", [pickup.kind, ship.shields])
-		elif not SimTopDown.off_field(pickup.x, pickup.y, SimTopDown.TARGET_PAST):
+		elif not mode.off_field(pickup.x, pickup.y, SimMode.TARGET_PAST):
 			kept.append(pickup)
 	pickups = kept
 
