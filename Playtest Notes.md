@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build BE114C9, 2026-12-05 01:35
+
 ### Build 9AD0CBC, 2026-12-05 01:24
 
 * The bridge of the ships should be able to be hit before all the guns. Also there are guns drawn from RD Pro that need to have Blender guns put on top of them or else we need to switch to a hull design that allows blender guns and enhancements to fit easier.
