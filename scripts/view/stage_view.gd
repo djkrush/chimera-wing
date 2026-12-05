@@ -42,11 +42,12 @@ const SHAKE_POINTS: int = 300
 ## After a hit the ship blinks slowly, then fast for the last third of its safe time: [ticks shown and hidden].
 const BLINK_SLOW: int = 6
 const BLINK_FAST: int = 2
-## The boss seen far below before it is fought (the stage's `sighting`): a small dark hull crossing the backdrop.
+## The boss seen far below before it is fought (the stage's `sighting`): a small dark hull running up the backdrop.
 const FAR_HULL: Color = Color8(24, 33, 58)
 const FAR_LIGHT: Color = Color8(82, 90, 132)
 ## The boss's hull sighted far below: its size and its darkening there.
 const FAR_SCALE: float = 0.125
+const FAR_X: int = 128
 const FAR_TINT: Color = Color(0.45, 0.5, 0.7)
 ## A part that cannot be hurt yet is drawn darker.
 const PART_SHUT: Color = Color(0.55, 0.55, 0.7)
@@ -198,9 +199,11 @@ static func shake_size(distance: float) -> int:
 	return roundi(SHAKE_MOST * clampf(1.0 - distance / SHAKE_REACH, 0.0, 1.0))
 
 
-## Where the boss seen far below is on screen `since` ticks into a sighting of `ticks`: it crosses left to right.
-static func sighting_x(since: int, ticks: int) -> int:
-	return -40 + (int(SCREEN.x) + 80) * since / maxi(1, ticks)
+## Where down the screen the boss seen far below is `since` ticks into a sighting of `ticks`: it comes up from
+## under the foot of the screen and leaves over the top, ahead of the ship, which later catches it up (the
+## owner, 2026-12-05; it crossed left to right before).
+static func sighting_y(since: int, ticks: int) -> int:
+	return int(SCREEN.y) + 40 - (int(SCREEN.y) + 80) * since / maxi(1, ticks)
 
 
 ## Which of the frames of coming about shows with `left` ticks of `whole` to go. The frames run from facing up
@@ -369,18 +372,19 @@ func _draw() -> void:
 	var sighting: Dictionary = sim.data.stage.get("sighting", {})
 	var since: int = sim.tick - int(sighting.get("from", 0))
 	if not sighting.is_empty() and sim.boss_id != "" and since >= 0 and since < int(sighting.get("ticks", 0)):
-		var far_x: int = sighting_x(since, int(sighting["ticks"]))
+		var far_y: int = sighting_y(since, int(sighting["ticks"]))
 		if _boss_hull != null:
-			# The real hull, small and far below, bow to the right.
-			draw_set_transform(shift + Vector2(far_x, 153), -PI / 2.0, Vector2(FAR_SCALE, FAR_SCALE))
+			# The real hull, small and far below, bow up the screen: it flies the way the ship does.
+			draw_set_transform(shift + Vector2(FAR_X, far_y), PI, Vector2(FAR_SCALE, FAR_SCALE))
 			draw_texture(_boss_hull, -_boss_hull.get_size() / 2.0, FAR_TINT)
 			draw_set_transform(shift)
-			far_x = -1000
-		draw_rect(Rect2(far_x - 16, 150, 32, 6), FAR_HULL)
-		draw_rect(Rect2(far_x + 16, 151, 5, 4), FAR_HULL)
-		draw_rect(Rect2(far_x - 6, 148, 8, 2), FAR_HULL)
-		draw_rect(Rect2(far_x - 9, 152, 1, 1), FAR_LIGHT)
-		draw_rect(Rect2(far_x + 7, 152, 1, 1), FAR_LIGHT)
+		else:
+			draw_rect(Rect2(FAR_X - 3, far_y - 16, 6, 32), FAR_HULL)
+			draw_rect(Rect2(FAR_X - 2, far_y - 21, 4, 5), FAR_HULL)
+			draw_rect(Rect2(FAR_X - 5, far_y - 2, 2, 8), FAR_HULL)
+			draw_rect(Rect2(FAR_X + 3, far_y - 2, 2, 8), FAR_HULL)
+			draw_rect(Rect2(FAR_X, far_y - 9, 1, 1), FAR_LIGHT)
+			draw_rect(Rect2(FAR_X, far_y + 7, 1, 1), FAR_LIGHT)
 	if sim.boss != null and not sim.boss.done and sim.boss.flown() and _boss_hull != null:
 		# A hull flown over: its picture under the ship, running down the field and, on every second pass, back up it.
 		var corner: Vector2 = project(sim.boss.x, sim.boss.y) - Vector2(Vector2i(_boss_hull.get_size() / 2.0))

@@ -131,10 +131,10 @@ func test_the_shake_is_most_beside_the_ship_and_nothing_far_away() -> void:
 	assert_eq(StageView.shake_size(400.0), 0)
 
 
-func test_the_boss_seen_far_below_crosses_the_whole_screen() -> void:
-	assert_lt(StageView.sighting_x(0, 720), 0)
-	assert_eq(StageView.sighting_x(360, 720), 128)
-	assert_gt(StageView.sighting_x(719, 720), 256)
+func test_the_boss_seen_far_below_runs_up_the_whole_screen() -> void:
+	assert_gt(StageView.sighting_y(0, 720), 224, "it starts under the foot of the screen")
+	assert_eq(StageView.sighting_y(360, 720), 112)
+	assert_lt(StageView.sighting_y(719, 720), 0, "and leaves over the top")
 
 
 func test_a_bonus_shows_its_line_for_a_while_and_the_pause_panel_names_the_shake() -> void:

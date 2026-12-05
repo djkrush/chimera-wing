@@ -1,74 +1,76 @@
 0 stage_start fixture_ship top_down 1 chimera vulcan helix shotgun 3 -
-60 state 1 128 28 9 0 0
+60 state 4283899417 128 28 9 0 0
 90 spawn fighter 40 236
 110 spawn fighter 84 236
-120 state 67634689 94 28 9 0 2
-128 kill fighter vulcan
+120 state 3048316442 94 28 9 0 2
 130 spawn fighter 128 236
+130 kill fighter vulcan
 150 spawn fighter 172 236
 162 form guardian
 170 spawn fighter 216 236
-180 state 2398689233 17 28 12 1 4
+180 state 369590227 17 28 12 1 4
 192 kill fighter helix
-240 state 2398689233 51 28 9 4 3
-295 kill fighter helix
-296 form battloid
-298 form fighter
-300 state 2398689233 153 28 11 6 2
-319 kill fighter vulcan
-340 kill fighter vulcan
-360 state 2398689233 230 28 7 3 0
+240 kill fighter helix
+240 state 369590227 105 28 8 3 2
+241 form battloid
+243 form fighter
+295 kill fighter vulcan
+300 state 1473112735 206 28 8 4 1
+321 kill fighter vulcan
+360 state 2895916176 218 28 10 2 0
 420 spawn fighter 128 236
-420 state 745495504 230 28 9 0 1
+420 state 2953606310 218 28 10 0 1
 434 spawn fighter 128 236
 448 spawn fighter 128 236
 456 form guardian
 462 spawn fighter 128 236
+473 kill fighter helix
 476 spawn fighter 128 236
-480 state 2916098932 130 28 13 1 5
-487 kill fighter helix
-502 kill fighter helix
-518 kill fighter helix
-519 form battloid
-521 form fighter
-540 state 2916098932 138 28 7 5 2
-600 state 2916098932 186 28 9 5 2
-660 state 2916098932 191 28 9 1 0
-720 state 2916098932 191 28 9 0 0
+480 state 3661279584 129 28 10 0 4
+488 kill fighter helix
+504 kill fighter helix
+508 form battloid
+510 form fighter
+520 kill fighter helix
+535 kill fighter vulcan
+540 state 3668345198 139 28 6 3 0
+600 state 3137890338 139 28 9 2 0
+660 state 1875518713 139 28 9 0 0
+720 state 1740766676 139 28 9 0 0
 760 spawn fighter 216 236
 780 spawn fighter 172 236
-780 state 1495045943 236 28 9 0 2
+780 state 3274952739 187 28 9 0 2
 800 spawn fighter 128 236
-801 kill fighter vulcan
+812 form guardian
+813 kill fighter vulcan
 820 spawn fighter 84 236
-832 form guardian
-840 state 82049198 173 28 12 1 3
-869 kill fighter helix
-873 kill fighter helix
-879 kill fighter helix
-882 form battloid
-884 form fighter
-900 state 82049198 149 28 8 2 0
-900 sum 647 247 6 312 12 0 19
-960 state 82049198 161 28 10 1 0
+832 kill fighter helix
+840 state 2709899751 189 28 10 1 2
+863 form battloid
+865 form fighter
+867 kill fighter helix
+900 state 3033043243 63 28 8 3 1
+900 sum 712 182 6 309 13 0 16
+910 kill fighter vulcan
+960 state 3816507827 61 28 9 2 0
 1000 spawn heavy 128 236
-1020 state 87470069 128 28 10 0 1
+1020 state 185846012 109 28 9 0 1
 1040 form guardian
 1043 form battloid
-1080 state 87470069 128 76 4 1 1
+1080 state 2264158222 128 76 4 1 1
 1125 kill heavy shotgun
 1126 form fighter
-1140 state 87470069 120 84 2 2 0
-1200 state 87470069 120 29 10 1 0
-1260 state 87470069 120 29 10 0 0
+1140 state 1382379352 116 84 2 1 0
+1200 state 1442108915 116 29 9 1 0
+1260 state 2971434574 116 29 9 0 0
 1300 spawn fighter 60 236
-1320 state 3385103793 72 29 10 0 1
+1320 state 518919467 68 29 9 0 1
 1324 spawn fighter 106 236
-1333 kill fighter vulcan
-1344 kill fighter vulcan
+1330 kill fighter vulcan
+1340 kill fighter vulcan
 1348 spawn fighter 152 236
 1372 spawn fighter 198 236
-1380 state 321008529 137 29 10 0 2
-1404 kill fighter vulcan
-1438 kill fighter vulcan
-1438 stage_end cleared 1438 0 17 19 2600
+1380 state 1071027214 138 29 9 0 2
+1403 kill fighter vulcan
+1437 kill fighter vulcan
+1437 stage_end cleared 1437 0 19 19 2800

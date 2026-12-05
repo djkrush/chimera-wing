@@ -1228,3 +1228,10 @@ His words are in `Playtest Notes.md` under that build. Done:
 
 Done: the vulcan's shot is 4 pixels across (3 comes out as a square or a cross, so 4 is the smallest round one);
 the shotgun's balls live 15 ticks, was 20, which is about 98 pixels of reach, was 130. Its ball's size is approved.
+
+## 2026-12-05: the vulcan's cone; the boss far below
+
+His words are in `Playtest Notes.md` under build 414C073. Done: the vulcan's shots scatter 0.07 radians either
+side (about 27 pixels wide at the top of the screen, the ship is 33) and no longer sway; the boss seen far below
+runs up the screen from under its foot and off the top, bow up, in place of crossing left to right
+(`StageView.sighting_y`).

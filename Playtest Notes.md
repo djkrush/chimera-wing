@@ -17,6 +17,18 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ### Build 414C073, 2026-12-05 09:42
 
+* Vulcan needs to slighlty cone from starting position to the end of the screen. No wider than the ship itself. Each shot shooting in a slightly different angle so it doesn't look uniform like a spread but effectively acts a very small horizontal ranged spread at rapid fire.
+* When the player sees the boss ship fly underneath it currently flies left to right. It should fly from below to top because then the player catches up to it and it comes from the top.
+
+(Given in chat, 2026-12-05.)
+
+Claude, 2026-12-05:
+- Vulcan: done. Each shot leaves at a random angle up to four degrees either side of straight, so the stream
+  opens to about 27 pixels at the top of the screen; your ship is 33 wide. The sway is gone.
+- The boss far below: done. It comes up from under the foot of the screen and leaves over the top, bow first,
+  down the middle. It crossed left to right before.
+
+
 ### Build 087AD30, 2026-12-05 09:38
 
 ### Build 4D8B900, 2026-12-05 09:14

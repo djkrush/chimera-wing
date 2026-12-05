@@ -383,11 +383,11 @@
   },
   "assets/effects/shot_vulcan_0.png": {
    "status": "approved",
-   "note": "The vulcan's shot, frame 1 of 2: a round shot 4 pixels across that waves (Blender, tools/art/blender_shots.py; made smaller at the owner's word 2026-12-05)"
+   "note": "The vulcan's shot, frame 1 of 2: a round shot 4 pixels across (Blender, tools/art/blender_shots.py; made smaller at the owner's word 2026-12-05)"
   },
   "assets/effects/shot_vulcan_1.png": {
    "status": "approved",
-   "note": "The vulcan's shot, frame 2 of 2: a round shot 4 pixels across that waves (Blender, tools/art/blender_shots.py; made smaller at the owner's word 2026-12-05)"
+   "note": "The vulcan's shot, frame 2 of 2: a round shot 4 pixels across (Blender, tools/art/blender_shots.py; made smaller at the owner's word 2026-12-05)"
   },
   "assets/enemies/bomber_top.png": {
    "status": "approved",
