@@ -1404,3 +1404,12 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
 - **Claude's reading, his to correct:** "all" means the clouds, the dust and the smoke. The page's first card
   (the parts on Base 1) is not counted as answered; it is asked again on the sign-off page.
 
+## 2026-12-05: SURFACE STRIKE's sign-off: revise, a total redo of the side view's look
+- **His words (build E54B1F6):** "The entire side view is bad. The graphics are not good. The animations are poor.
+  Besides the backgrounds and boss fortress graphic it needs a total redo".
+- **Outcome:** revise, round 1. Kept: the far backdrop, the ground strip, the bunker's base (all bought from Retro
+  Diffusion). To redo: the CHIMERA from the side and its animations, the planes from the side, the ground
+  machines, the missile and flak shell, the bunker's parts (all Blender, all approved by him on pages earlier the
+  same day: a page did not show him what play shows).
+- **Earlier the same day:** his pad did not work; Windows listed it as not present (no fault found in the game).
+

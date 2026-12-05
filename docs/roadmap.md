@@ -40,10 +40,11 @@ What is done, what is waiting on the owner, and what is next. A new session read
   the game when we have something to play first." The clouds, dust and smoke are out of the game (the tool
   `tools/art/blender_weather.py` and the `drift` layer stay for the revisit, O16). Claude reads "all" as the three
   effects; the fit of the parts on the base (card F) has no clear answer and is asked again on the sign-off page.
-- **With him now: the sign-off page of SURFACE STRIKE** (build E54B1F6; all items met but 4, which is his play;
-  budget 0.770 ms of 2.0; the bot clears 12 of 20 seeds). He also owes an answer on the fit of the parts on Base 1.
-  **After his outcome:** record it (`docs/decisions.md`), write the CHANGELOG's Phase G entry with the exit check,
-  and stop: Phase I is next, not H. Not done, his to ask for: sounds for the missile and flak (silent until they hit).
+- **Sign-off of SURFACE STRIKE, 2026-12-05: REVISE (round 1).** His words: "The entire side view is bad. The
+  graphics are not good. The animations are poor. Besides the backgrounds and boss fortress graphic it needs a
+  total redo". Kept: backdrop, ground, the bunker's base. To redo: every side-view sprite and animation (ship,
+  planes, ground machines, shots, the bunker's parts). **Phase G is not done.** Next: his answers on how the redo
+  is made (route, money, what is worst); nothing is built or bought before them.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in
