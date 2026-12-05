@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 9AD0CBC, 2026-12-05 01:24
+
 ### Build 92C6EF3, 2026-12-05 01:12
 
 * The laser charge effect should be at the front of the gun. Also the laser shouldn't automatically charge. The player needs to hit the attack button and then it charges and then attacks.
