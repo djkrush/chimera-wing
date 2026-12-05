@@ -1182,3 +1182,11 @@ not by a second copy of the stage: the stage list's BOSS switch still flies the 
 `Top-Down Boss.cmd` still starts at the boss. Shields are not given back before the boss (nothing is earned in
 flight); the bot reaches it with few left and clears the whole mission on 8 of 20 seeds. Stored recordings of the mission are on
 seeds 1, 4 and 5, because the bot does not beat the boss on 2 or 3.
+
+## 2026-12-05: notes on build 481C97E
+
+His words are in `Playtest Notes.md` under that build. Done:
+- **Two more guns** on the slab, right of the spine, level with the two on the left (eleven guns and the bridge).
+- **A second shield squadron** at tick 8550, mirrored, before the last waves and the boss; the first stays at 3480.
+- **L and R change form in place of Select** (R: Fighter, Guardian, Battloid; L: the other way). This changes a
+  hard number of `CLAUDE.md` at his word: the pad now needs L and R, and Select is unused. Tech-design F48.

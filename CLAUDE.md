@@ -29,7 +29,8 @@ decisions with his words, `docs/decisions.md` (a journal, grep it).
 - Screen **256 x 224**, square pixels, landscape, whole-number scaling, nearest filtering, pixel snap; window x4.
 - Play tick **60 a second, fixed**; every timing counts ticks. Physics interpolation off. Compatibility renderer.
 - Colors 15-bit; shading in 5-step ramps; no soft edges, gradients or partly transparent pixels.
-- Controls, on an SNES pad: D-pad, B (fire, Z), A (special, X), Select (change form, C), Start (pause, Enter).
+- Controls, on an SNES pad: D-pad, B (fire, Z), A (special, X), R (the next form: Fighter, Guardian, Battloid; S)
+  and L (the form before; A), Start (pause, Enter). Select does nothing (the owner, 2026-12-05; it changed form before).
   Pad buttons are positions: SNES B, the bottom button, is Godot's `JOY_BUTTON_A`; a pad that reports them
   wrongly gets a layout in `data/input/pad_bindings.json`. Nothing may need
   more buttons. Keyboard-only test keys: F (flag this moment in the journal), F9 (save a recording).
@@ -135,7 +136,7 @@ git. `legacy/`, `export/`, `play/build/` and `tools/out/` each hold a `.gdignore
   changes them. Collisions are our own code.
 - **One seeded random source for play** (xorshift32, shifts 13, 17, 5; seed 1 gives 270369, 67634689,
   2647435461), handed to the simulation; looks and the bot each have their own.
-- **Input is one byte a tick:** left, right, up, down, fire, special, transform, and a zero bit. Pause is
+- **Input is one byte a tick:** left, right, up, down, fire, special, next form, form before. Pause is
   outside the simulation.
 - **Play events, not the journal, are what a replay is checked against:** tick, name, whole numbers and ids; a
   `state` line every 60 ticks. The journal is fed from them by its own thread and adds the clock time.

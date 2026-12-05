@@ -50,7 +50,7 @@ func test_a_play_seed_is_never_zero() -> void:
 
 func test_every_action_is_defined_with_its_keyboard_key() -> void:
 	var keys: Dictionary = {"move_left": KEY_LEFT, "move_right": KEY_RIGHT, "move_up": KEY_UP, "move_down": KEY_DOWN,
-			"fire": KEY_Z, "special": KEY_X, "transform": KEY_C, "pause": KEY_ENTER, "flag": KEY_F, "save_recording": KEY_F9}
+			"fire": KEY_Z, "special": KEY_X, "transform": KEY_S, "transform_back": KEY_A, "pause": KEY_ENTER, "flag": KEY_F, "save_recording": KEY_F9}
 	for action: String in keys:
 		assert_true(InputMap.has_action(action), action)
 		var found: bool = false
@@ -68,7 +68,8 @@ func test_on_an_snes_pad_b_fires_and_a_is_the_special() -> void:
 	var none: Array[Dictionary] = []
 	assert_eq(InputSetup.pad_buttons("fire", none, {}), [[-1, JOY_BUTTON_A]] as Array[Array], "SNES B, the bottom button")
 	assert_eq(InputSetup.pad_buttons("special", none, {}), [[-1, JOY_BUTTON_B]] as Array[Array], "SNES A, the right button")
-	assert_eq(InputSetup.pad_buttons("transform", none, {}), [[-1, JOY_BUTTON_BACK]] as Array[Array], "Select")
+	assert_eq(InputSetup.pad_buttons("transform", none, {}), [[-1, JOY_BUTTON_RIGHT_SHOULDER]] as Array[Array], "R: the next form")
+	assert_eq(InputSetup.pad_buttons("transform_back", none, {}), [[-1, JOY_BUTTON_LEFT_SHOULDER]] as Array[Array], "L: the form before")
 	assert_eq(InputSetup.pad_buttons("pause", none, {}), [[-1, JOY_BUTTON_START]] as Array[Array], "Start")
 	assert_eq(InputSetup.pad_buttons("flag", none, {}), [] as Array[Array], "keyboard only")
 
@@ -81,7 +82,8 @@ func test_the_owners_pad_which_reports_b_and_a_swapped_has_its_own_layout() -> v
 			"his pad sends button 1 for its B; any other pad keeps Godot's own position")
 	assert_eq(InputSetup.pad_buttons("special", pads, layouts), [[0, 0], [1, JOY_BUTTON_B]] as Array[Array])
 	assert_eq(InputSetup.pad_buttons("pause", pads, layouts), [[0, 6], [1, JOY_BUTTON_START]] as Array[Array])
-	assert_eq(InputSetup.pad_buttons("transform", pads, layouts), [[0, 4], [1, JOY_BUTTON_BACK]] as Array[Array])
+	assert_eq(InputSetup.pad_buttons("transform", pads, layouts), [[0, JOY_BUTTON_RIGHT_SHOULDER], [1, JOY_BUTTON_RIGHT_SHOULDER]] as Array[Array],
+			"his pad's layout names no shoulder buttons, so they keep Godot's own")
 	assert_eq(InputSetup.pad_buttons("move_up", pads, layouts)[0], [0, 11])
 
 
@@ -109,11 +111,11 @@ func test_the_pad_needs_only_the_dpad_and_four_buttons() -> void:
 		for event: InputEvent in InputMap.action_get_events(action):
 			if event is InputEventJoypadButton:
 				buttons[(event as InputEventJoypadButton).button_index] = true
-	assert_eq(buttons.size(), 8, "four directions, B, A, Select, Start")
+	assert_eq(buttons.size(), 9, "four directions, B, A, L, R, Start")
 
 
 func test_the_input_reader_maps_actions_to_the_records_bits() -> void:
-	assert_eq(InputReader.BITS, {"move_left": 1, "move_right": 2, "move_up": 4, "move_down": 8, "fire": 16, "special": 32, "transform": 64})
+	assert_eq(InputReader.BITS, {"move_left": 1, "move_right": 2, "move_up": 4, "move_down": 8, "fire": 16, "special": 32, "transform": 64, "transform_back": 128})
 
 
 func test_output_goes_under_tools_out_from_source() -> void:

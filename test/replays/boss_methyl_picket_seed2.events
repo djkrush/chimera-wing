@@ -6,54 +6,56 @@
 120 state 134253570 54 28 4 0 1
 121 kill fighter twin
 122 boss_start methyl_picket
-180 state 134253570 56 28 6 0 10
-240 state 134253570 87 28 6 0 10
+180 state 134253570 56 28 6 0 12
+240 state 134253570 87 28 6 0 12
 290 boss_part methyl_picket gun_bow twin
 293 form guardian
-300 state 134253570 127 28 7 9 9
+300 state 134253570 127 28 7 9 11
 314 boss_part methyl_picket gun_fore twin
 342 form battloid
 344 form fighter
-360 state 134253570 89 28 8 9 8
+360 state 134253570 89 28 8 9 10
 366 boss_part methyl_picket gun_port twin
-420 state 134253570 123 28 6 13 7
+420 state 134253570 123 28 6 13 9
 430 hit straight fighter 2
-480 state 134253570 113 28 6 8 7
-505 form guardian
-508 form battloid
-513 boss_part methyl_picket gun_mid_low twin
-540 state 134253570 129 70 1 8 6
-600 state 134253570 129 73 1 13 6
-630 boss_part methyl_picket gun_stern laser
-660 state 134253570 119 29 1 12 5
-687 boss_part methyl_picket bridge laser
-688 form fighter
-690 form guardian
-720 state 134253570 115 29 5 25 4
-732 boss_part methyl_picket gun_mid_high spread
-733 hit straight guardian 1
-734 boss_part methyl_picket gun_aft_left special
-734 boss_part methyl_picket gun_aft_right special
-734 special 1 21 2
-744 form battloid
-746 form fighter
-780 state 134253570 116 29 6 0 1
-840 state 134253570 116 29 6 0 1
-900 state 134253570 116 29 6 0 1
-900 sum 610 106 184 150 2 2 31
-960 state 134253570 116 29 4 0 1
-1020 state 134253570 116 29 0 0 1
+466 form guardian
+480 state 134253570 110 28 8 8 9
+518 form battloid
+540 state 134253570 153 57 1 13 9
+547 boss_part methyl_picket gun_mid_low_right laser
+550 boss_part methyl_picket gun_mid_high_right laser
+569 hit straight battloid 1
+570 boss_part methyl_picket gun_mid_low special
+570 boss_part methyl_picket gun_mid_high special
+570 special 1 17 3
+600 state 134253570 129 73 0 0 5
+610 boss_part methyl_picket gun_stern laser
+660 state 134253570 129 29 0 5 4
+667 boss_part methyl_picket bridge laser
+668 form fighter
+671 form guardian
+720 state 134253570 167 29 10 11 3
+742 boss_part methyl_picket gun_aft_left special
+742 boss_part methyl_picket gun_aft_right special
+742 special 0 11 2
+743 form battloid
+745 form fighter
+780 state 134253570 165 29 6 0 1
+840 state 134253570 165 29 6 0 1
+900 state 134253570 165 29 6 0 1
+900 sum 573 173 154 162 2 2 23
+960 state 134253570 165 29 4 0 1
+1020 state 134253570 165 29 0 0 1
 1023 boss_pass methyl_picket 2
-1080 state 134253570 116 169 4 0 1
-1140 state 134253570 116 195 6 0 1
-1200 state 134253570 116 195 6 0 1
-1260 state 134253570 116 195 6 0 1
-1320 state 134253570 116 195 6 0 1
-1380 state 134253570 116 195 4 0 1
-1440 state 134253570 162 195 6 0 1
-1478 boss_part methyl_picket gun_starboard twin
-1478 boss_end methyl_picket 1284
-1500 state 134253570 167 195 2 0 0
-1560 state 134253570 167 171 2 0 0
-1620 state 134253570 167 29 4 0 0
-1629 stage_end cleared 1629 2 2 2 7700
+1080 state 134253570 165 169 4 0 1
+1140 state 134253570 165 195 6 0 1
+1200 state 134253570 165 195 6 0 1
+1260 state 134253570 165 195 6 0 1
+1320 state 134253570 165 195 6 0 1
+1380 state 134253570 165 195 4 0 1
+1438 boss_part methyl_picket gun_starboard twin
+1438 boss_end methyl_picket 1244
+1440 state 134253570 168 195 5 0 0
+1500 state 134253570 168 195 0 0 0
+1560 state 134253570 168 75 4 0 0
+1589 stage_end cleared 1589 2 2 2 8700

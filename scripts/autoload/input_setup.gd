@@ -1,7 +1,7 @@
 extends Node
 ## Defines the game's actions for an SNES-style pad: D-pad to move, B (the bottom button) fires, A (the right
-## button) is the special, Select changes form, Start pauses; and the two keyboard-only test keys. Nothing may
-## need more buttons.
+## button) is the special, R takes the next form and L the one before (the owner, 2026-12-05; Select did this
+## before and now does nothing), Start pauses; and the two keyboard-only test keys. Nothing may need more buttons.
 ##
 ## Pad buttons are positions, not labels: Godot calls the bottom button JOY_BUTTON_A and the right one
 ## JOY_BUTTON_B, so SNES B is JOY_BUTTON_A and SNES A is JOY_BUTTON_B. Some pads report the wrong positions
@@ -17,13 +17,15 @@ const ACTIONS: Dictionary = {
 	"move_down": [[KEY_DOWN], "dpdown"],
 	"fire": [[KEY_Z], "a"],            # SNES B, the bottom button
 	"special": [[KEY_X], "b"],         # SNES A, the right button
-	"transform": [[KEY_C], "back"],    # Select
+	"transform": [[KEY_S, KEY_C], "r"],     # R: Fighter, Guardian, Battloid, Fighter
+	"transform_back": [[KEY_A], "l"],       # L: Fighter, Battloid, Guardian, Fighter
 	"pause": [[KEY_ENTER], "start"],   # Start
 	"flag": [[KEY_F], ""],
 	"save_recording": [[KEY_F9], ""],
 }
 ## The button Godot reports for each position on a pad that reports them correctly.
 const POSITIONS: Dictionary = {"a": JOY_BUTTON_A, "b": JOY_BUTTON_B, "back": JOY_BUTTON_BACK, "start": JOY_BUTTON_START,
+		"l": JOY_BUTTON_LEFT_SHOULDER, "r": JOY_BUTTON_RIGHT_SHOULDER,
 		"dpup": JOY_BUTTON_DPAD_UP, "dpdown": JOY_BUTTON_DPAD_DOWN, "dpleft": JOY_BUTTON_DPAD_LEFT, "dpright": JOY_BUTTON_DPAD_RIGHT}
 
 ## pad id -> { position: button number } for the pads that need their own layout.

@@ -239,6 +239,20 @@
      "program": "deck_fan",
      "offset": 32
     },
+    "gun_mid_low_right": {
+     "at": [
+      26,
+      52
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "deck_fan",
+     "offset": 36
+    },
     "gun_mid_high": {
      "at": [
       -26,
@@ -252,6 +266,20 @@
      "points": 500,
      "program": "deck_gun",
      "offset": 40
+    },
+    "gun_mid_high_right": {
+     "at": [
+      26,
+      118
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "deck_gun",
+     "offset": 44
     },
     "gun_aft_left": {
      "at": [

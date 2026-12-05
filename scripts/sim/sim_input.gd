@@ -1,7 +1,7 @@
 class_name SimInput
 extends RefCounted
-## One input record is one byte a tick. Bits from the lowest: left, right, up, down, fire, special, transform,
-## and one unused bit that is always zero. Pause is not in the record.
+## One input record is one byte a tick. Bits from the lowest: left, right, up, down, fire, special, the form after
+## this one (the pad's R) and the form before it (the pad's L). Pause is not in the record.
 
 const LEFT: int = 1
 const RIGHT: int = 2
@@ -10,10 +10,11 @@ const DOWN: int = 8
 const FIRE: int = 16
 const SPECIAL: int = 32
 const TRANSFORM: int = 64
-const ALL: int = 127
+const TRANSFORM_BACK: int = 128
+const ALL: int = 255
 
 
-## The record as the simulation reads it: the unused bit cleared, and opposite directions cancelled.
+## The record as the simulation reads it: opposite directions cancelled.
 static func clean(record: int) -> int:
 	var out: int = record & ALL
 	if out & (LEFT | RIGHT) == LEFT | RIGHT:

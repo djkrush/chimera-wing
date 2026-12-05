@@ -28,7 +28,7 @@ weighed, the Alternatives section says why it was not taken; the owner can overr
 | Play tick | 60 per second, fixed | Every timing in the game counts ticks |
 | Physics interpolation | Off | The game draws exactly what the tick computed |
 | Colors | 15-bit; shading in 5-step ramps; no soft edges or gradients | The look the owner wants kept |
-| Controls | D-pad, A, B, Select, Start (table in section 6) | Keeps a phone version possible |
+| Controls | D-pad, A, B, L, R, Start (table in section 6; Select until 2026-12-05) | Keeps a phone version possible |
 | Test runner | GUT 9.7.1 | In use on The Last Shogunate |
 
 ## 3. Simulation and drawing are separate
@@ -143,7 +143,8 @@ what in this section they change.
 | D-pad | Move | Arrow keys |
 | B (the bottom button of an SNES pad) | Fire (held down fires continuously) | Z |
 | A (the right button) | Special | X |
-| Select | Change form: Fighter, Guardian, Battloid, then Fighter again | C |
+| R | The next form: Fighter, Guardian, Battloid, then Fighter again | S (and C) |
+| L | The form before: Fighter, Battloid, Guardian, then Fighter again | A |
 | Start | Pause | Enter |
 | (keyboard only, for testing) | Mark this moment in the journal; save a recording | F; F9 |
 
@@ -558,4 +559,5 @@ The plan is `docs/designs/phase-f.md`. What is the owner's (the stage's plan, ev
 | F45 | A flown boss's engine flames are the view's alone: the asset map's `boss.<id>.engines` gives the frames, the ticks a frame is held and each nozzle's mouth in the hull picture's pixels; `StageView` draws a flame standing on each mouth, past the picture's edge if need be | The owner approved Blender engine flames and asked for them on the slab, 2026-12-05. Flames change no rule, so nothing of them is in `data/bosses/` or the simulation |
 | F46 | A gun with `charge` is idle at 0; fire held with the charge at 0 sets it to 1, it then counts up by itself and fires when full (and the wait is over), held or not; fire still held starts the next. Replaces F41 | His note of 2026-12-05: "the laser shouldn't automatically charge" |
 | F47 | `SimTarget.hurt_at` is the tick a target last survived a hit. The view draws a boss's part washed to white for 4 ticks after it (`StageView.part_flashes`), and the sound player plays `event_sound.boss_struck` (the `bossHit` he chose) in place of the ordinary hit when a part was hit that tick. No event is added | His note: a hit on the bridge showed only on the HUD bar. The spark was too small to read on a part 41 pixels wide |
+| F48 | The input byte's eighth bit, unused until now, is `TRANSFORM_BACK` (the pad's L, the form before); `TRANSFORM` is the pad's R. A recording made before this never has the bit set, so every old recording still reads | The owner, 2026-12-05: L and R change form in place of Select. Using the spare bit keeps the record one byte |
 | F32 | The approved Blender tools install with `--install` (`blender_shots.py`, `blender_enemies.py`, `blender_explosion.py`); the browser game's enemy pictures stay in `assets/placeholder/enemies/`, loaded by nothing in top-down | As F18 for the ship |

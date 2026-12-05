@@ -432,41 +432,80 @@
 8468 spawn fighter -12 161
 8498 kill fighter vulcan
 8520 state 3007160544 99 28 9 0 1
-8580 state 3877850961 195 28 9 1 1
-8640 state 3102311352 248 28 9 1 0
+8550 spawn fighter_red -12 170
+8564 spawn fighter_red -12 170
+8578 spawn fighter_red -12 170
+8580 state 811374519 195 28 9 1 2
+8592 spawn fighter_red -12 170
+8606 spawn fighter_red -12 170
+8640 state 1909225957 248 28 9 1 0
 8660 spawn fighter 180 236
 8682 spawn fighter 180 236
-8700 state 729868453 178 28 9 0 2
+8700 state 2463410368 178 28 9 0 2
 8704 spawn fighter 180 236
 8714 kill fighter vulcan
 8722 kill fighter vulcan
-8732 kill fighter vulcan
-8760 state 1246194889 178 28 9 0 0
-8820 state 1696922371 178 28 9 0 0
+8735 kill fighter vulcan
+8760 state 593398265 178 28 9 0 0
+8820 state 2604621782 178 28 9 0 0
 8880 spawn heavy 128 236
-8880 state 2703677087 178 28 9 0 1
+8880 state 2852517369 178 28 9 0 1
 8901 form guardian
 8903 form battloid
-8940 state 1983575206 129 76 8 0 1
+8940 state 3758880311 129 76 8 0 1
 8989 spawn fighter 122 188
 8989 spawn fighter 146 188
 8991 kill heavy shotgun
 8992 form fighter
-9000 state 750015145 121 95 1 5 2
+9000 state 2819287381 121 95 2 5 2
 9000 sum 7504 1363 133 3074 104 3 25
-9017 kill fighter vulcan
-9046 kill fighter vulcan
-9047 boss_start methyl_picket
-9060 state 2762827019 159 28 9 5 10
-9120 state 3811650079 159 28 10 0 10
-9180 state 763248267 128 28 9 0 10
-9199 boss_part methyl_picket gun_bow vulcan
-9218 form guardian
-9238 boss_part methyl_picket gun_fore vulcan
-9240 state 1928889772 123 28 12 9 8
-9272 form battloid
-9274 form fighter
-9300 state 3407926256 89 28 4 15 8
-9308 boss_part methyl_picket gun_port vulcan
-9346 hit aim fighter 0
-9346 stage_end failed 9346 4 106 126 13900
+9021 kill fighter vulcan
+9053 kill fighter vulcan
+9054 boss_start methyl_picket
+9060 state 2930148372 157 28 8 6 12
+9120 state 291699064 147 28 10 1 12
+9180 state 2293923531 128 28 10 0 12
+9197 boss_part methyl_picket gun_bow vulcan
+9225 form guardian
+9240 state 4203335871 127 28 8 7 11
+9244 boss_part methyl_picket gun_fore vulcan
+9279 form battloid
+9282 form fighter
+9300 state 328541292 89 28 7 10 10
+9314 boss_part methyl_picket gun_port vulcan
+9360 state 3375661494 108 28 9 13 9
+9399 form guardian
+9420 state 2964027753 78 28 13 4 9
+9423 boss_part methyl_picket gun_mid_low helix
+9450 form battloid
+9478 boss_part methyl_picket gun_mid_low_right shotgun
+9480 state 2964027753 124 67 8 5 7
+9515 boss_part methyl_picket gun_mid_high shotgun
+9516 boss_part methyl_picket gun_mid_high_right shotgun
+9540 state 2964027753 126 67 3 13 5
+9581 boss_part methyl_picket gun_aft_left shotgun
+9600 state 2964027753 118 29 5 10 4
+9660 state 2964027753 100 29 4 21 4
+9673 boss_part methyl_picket gun_stern shotgun
+9720 state 2964027753 87 29 8 14 3
+9780 state 2964027753 39 29 8 2 3
+9840 state 2964027753 39 29 7 0 3
+9900 state 2964027753 39 29 0 0 3
+9900 sum 7845 1468 587 3401 106 3 31
+9955 boss_pass methyl_picket 2
+9960 state 2964027753 39 37 0 0 3
+10020 state 2964027753 39 115 8 0 3
+10080 state 2964027753 89 193 8 0 3
+10130 boss_part methyl_picket gun_aft_right shotgun
+10140 state 2964027753 154 194 8 2 2
+10200 state 2964027753 129 120 8 2 2
+10202 boss_part methyl_picket bridge shotgun
+10203 form fighter
+10260 state 1921907948 129 196 10 0 1
+10320 state 2658859610 129 196 10 0 1
+10380 state 2622244515 167 196 10 0 1
+10396 boss_part methyl_picket gun_starboard vulcan
+10396 boss_end methyl_picket 1270
+10440 state 4069374796 167 196 0 0 0
+10500 state 1596751777 167 119 4 0 0
+10547 stage_end cleared 10547 3 106 131 20900

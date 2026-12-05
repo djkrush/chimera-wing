@@ -46,7 +46,8 @@ Add a rule when the owner states one; never drop one without him.
 - A top-down stage has no ground targets: nothing there that a form cannot shoot. (owner, 2026-12-04)
 - A hit that does not destroy an enemy shows and sounds. (owner, 2026-12-04)
 - A change of form is animated. (owner, 2026-12-04)
-- The game is playable with a D-pad, A, B, Select and Start. (design)
+- The game is playable with a D-pad, A, B, L, R and Start; R takes the next form and L the one before. (owner,
+  2026-12-05; the design had Select change form)
 
 ## Enemies and bosses
 

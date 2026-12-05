@@ -802,6 +802,28 @@
    "pattern": "aimed_once"
   },
   {
+   "t": 8550,
+   "spawn": "fighter_red",
+   "count": 5,
+   "gap": 14,
+   "at": [
+    -12,
+    170
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "red_wave",
+   "pattern": "aimed_single",
+   "bonus": {
+    "name": "SQUADRON",
+    "drop": "shield",
+    "points": 1000
+   },
+   "mirror": true
+  },
+  {
    "t": 8660,
    "spawn": "fighter",
    "count": 3,

@@ -49,6 +49,14 @@ func turn_step() -> void:
 		facing = -facing
 
 
+## The form before this one, or this one when the hull has no other.
+func prev_form() -> String:
+	var at: int = forms.find(form)
+	if at < 0 or forms.size() < 2:
+		return form
+	return forms[(at + forms.size() - 1) % forms.size()]
+
+
 ## The form after this one, or this one when the hull has no other.
 func next_form() -> String:
 	var at: int = forms.find(form)

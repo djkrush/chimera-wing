@@ -14,8 +14,8 @@ func test_opposite_directions_cancel() -> void:
 
 
 func test_the_unused_bit_is_always_zero() -> void:
-	assert_eq(SimInput.clean(128 | SimInput.FIRE), SimInput.FIRE)
-	assert_eq(SimInput.clean(255), SimInput.FIRE | SimInput.SPECIAL | SimInput.TRANSFORM)
+	assert_eq(SimInput.clean(128 | SimInput.FIRE), SimInput.TRANSFORM_BACK | SimInput.FIRE, "the eighth bit is L")
+	assert_eq(SimInput.clean(255), SimInput.FIRE | SimInput.SPECIAL | SimInput.TRANSFORM | SimInput.TRANSFORM_BACK)
 
 
 func test_axes() -> void:

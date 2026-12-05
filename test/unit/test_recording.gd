@@ -33,7 +33,8 @@ func test_faults_are_named() -> void:
 	assert_eq(Recording.parse("journal x\nseed\nstage\nship a b\nguns twin\nboss\n").faults.size(), 6)
 	assert_eq(Recording.parse("journal 1\nseed 7\nstage fixture_min\nship chimera fighter 3\nguns twin - -\n00\n").faults.size(), 1, "a recording from before the boss line")
 	assert_eq(Recording.parse(TEXT + "zz\n").faults.size(), 1)
-	assert_eq(Recording.parse(TEXT + "80\n").faults.size(), 1, "the unused bit is never set")
+	assert_eq(Recording.parse(TEXT + "80\n").faults.size(), 0, "the eighth bit is L, the form before")
+	assert_eq(Recording.parse(TEXT + "100\n").faults.size(), 1, "more than a byte")
 	assert_eq(Recording.parse(TEXT + "1\n").faults.size(), 1)
 
 

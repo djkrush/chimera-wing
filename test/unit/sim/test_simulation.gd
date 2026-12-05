@@ -206,6 +206,18 @@ func test_transform_changes_form_on_a_fresh_press_when_the_hull_has_another() ->
 	assert_eq(s.form_ticks, {"fighter": 1, "guardian": 3, "battloid": 0})
 
 
+func test_r_goes_fighter_guardian_battloid_and_l_goes_the_other_way() -> void:
+	var s: Simulation = Simulation.new(DataLoader.stage_data("fixture_ship"), SimRng.new(1))
+	var seen: Array[String] = []
+	for press: int in [SimInput.TRANSFORM, SimInput.TRANSFORM, SimInput.TRANSFORM, SimInput.TRANSFORM_BACK, SimInput.TRANSFORM_BACK, SimInput.TRANSFORM_BACK]:
+		s.step(press)
+		seen.append(s.ship.form)
+		s.step(0)
+	assert_eq(seen, ["guardian", "battloid", "fighter", "battloid", "guardian", "fighter"])
+	s.step(SimInput.TRANSFORM | SimInput.TRANSFORM_BACK)
+	assert_eq(s.ship.form, "guardian", "both at once: R wins")
+
+
 func test_transform_does_nothing_on_a_hull_with_one_form() -> void:
 	var s: Simulation = SimFixture.sim([SimFixture.entry(500, [128, 200])])
 	s.step(SimInput.TRANSFORM)

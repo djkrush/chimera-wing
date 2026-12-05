@@ -4,7 +4,8 @@ extends RefCounted
 ## who is flying.
 
 const BITS: Dictionary = {"move_left": SimInput.LEFT, "move_right": SimInput.RIGHT, "move_up": SimInput.UP,
-		"move_down": SimInput.DOWN, "fire": SimInput.FIRE, "special": SimInput.SPECIAL, "transform": SimInput.TRANSFORM}
+		"move_down": SimInput.DOWN, "fire": SimInput.FIRE, "special": SimInput.SPECIAL, "transform": SimInput.TRANSFORM,
+		"transform_back": SimInput.TRANSFORM_BACK}
 
 
 ## The input for the simulation's next tick.

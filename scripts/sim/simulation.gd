@@ -277,8 +277,14 @@ func _fly_ship(now: int) -> void:
 		ship.turn_step()
 		ship.charge = 0
 		return
-	if SimInput.pressed(now, _before, SimInput.TRANSFORM) and ship.next_form() != ship.form:
-		_take_form(ship.next_form())
+	# R takes the form after this one (Fighter, Guardian, Battloid), L the one before; R wins when both go down.
+	var to: String = ship.form
+	if SimInput.pressed(now, _before, SimInput.TRANSFORM):
+		to = ship.next_form()
+	elif SimInput.pressed(now, _before, SimInput.TRANSFORM_BACK):
+		to = ship.prev_form()
+	if to != ship.form:
+		_take_form(to)
 		events.add(tick, "form", [ship.form])
 	form_ticks[ship.form] = int(form_ticks.get(ship.form, 0)) + 1
 	ship.special_denied = false

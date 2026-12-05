@@ -5,7 +5,7 @@ A transforming-fighter shooter in the SNES style, being rebuilt in Godot 4.7 for
 
 The game is being rebuilt in Godot. What runs today (Phase F, at its sign-off) is a stage list with two stages:
 ORBIT PATROL, the top-down stage, and BOSS: METHYL PICKET, the capital ship flown over, both in the art and sound you approved, with the CHIMERA in its three forms, two guns a form and the bomb. The block-drawn proving stages are test stages; a build's list no longer shows them. Controls: arrow keys or D-pad to move, Z or the
-pad's B to fire, X or the pad's A for the special, C or Select to change form, Enter or Start to pause. The plan and what is waiting on you are in `docs/roadmap.md`.
+pad's B to fire, X or the pad's A for the special, S or the pad's R for the next form and A or the pad's L for the one before, Enter or Start to pause. The plan and what is waiting on you are in `docs/roadmap.md`.
 
 The finished browser game is in `legacy/`. Open `legacy/index.html` in a browser to play it; its own guide is
 `legacy/README.md`.
@@ -24,7 +24,7 @@ Run these from PowerShell in the project folder, `C:\Users\matth\Projects\Chimer
 | Pause, start again, or go back to the list | Start (Enter): RESUME, RESTART, STAGE LIST, picked with the D-pad and fire. The FAILED and CLEAR panels offer the same two ways on |
 | Find the build number | Pause (Enter, or Start on the pad): it is under the PAUSE panel, and at the foot of the STAGE LIST, as `BUILD <commit> <date>` |
 | Use the special (the bomb, two a stage) | A on the pad, X on the keyboard |
-| Change form in flight | Select on the pad, C on the keyboard: Fighter, Guardian, Battloid, Fighter |
+| Change form in flight | R on the pad or S on the keyboard: Fighter, Guardian, Battloid, Fighter. L on the pad or A on the keyboard: Fighter, Battloid, Guardian, Fighter. (C still works as R; Select does nothing) |
 | Watch the bot fly it | `.\tools\godot.cmd --path . -- --bot` (add `--guns twin,spread,laser` to name the Fighter's, Guardian's and Battloid's gun) |
 | Run the last build | Double-click `Play Chimera Wing.cmd` |
 | Make a build | `python tools\export_build.py` (add `--check` to have it start the build for two seconds) |

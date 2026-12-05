@@ -16,6 +16,20 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 ## Notes
 
 ### Build 481C97E, 2026-12-05 08:57
+* There should be two more turrets opposite the bridge on the right side in the same vertical locations as the ones on the left side.
+* The patrol should have two opporunities to get a shield upgrade. One in the middle and one before the boss.
+* Instead of pressing SELECT to change forms make L button change from F->B->G->F and R button change from F->G->B->F
+
+Claude, 2026-12-05:
+- Turrets: done. Two more guns on the right of the spine, level with the two on the left: eleven guns and the
+  bridge.
+- Shields: done. A second red squadron comes in at 2:22, just before the last waves and the boss; destroy all
+  five and it drops a shield, as the first does at 0:58. The first was left at its approved time, which is two
+  fifths of the way through, not the exact middle; say if it should move. Your rule stands: a shield item gives
+  back one lost shield and never takes you above what you took off with.
+- L and R: done. R goes Fighter, Guardian, Battloid; L goes Fighter, Battloid, Guardian. Select now does nothing.
+  On the keyboard, S is R and A is L (C still works as R). Your pad's saved layout has no entry for its
+  shoulder buttons, so I used the standard ones; if L or R does nothing on your pad, tell me and I will add them.
 
 ### Build 86552DD, 2026-12-05 08:52
 
