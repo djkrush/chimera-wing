@@ -1,0 +1,9 @@
+{
+ "prompt": "a far background for a side-scrolling shooter: the skyline of a huge future city under enemy occupation at dusk, tall towers and arcologies in silhouette with a few lit windows, enemy control spires with violet lights rising among them, distant mountains behind, an orange and violet evening sky with long thin clouds; everything far away and hazy, low contrast, no foreground, no ground, no vehicles, no people, no text",
+ "prompt_style": "rd_lite__platformer",
+ "width": 512,
+ "height": 192,
+ "num_images": 4,
+ "seed": 1,
+ "remove_bg": false
+}

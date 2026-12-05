@@ -23,14 +23,21 @@ What is done, what is waiting on the owner, and what is next. A new session read
   approved and installed; the Battloid, the ground machines and the bunker's parts were sent back (round 1); he
   wants backdrop takes; four RD Lite wall prototypes were bought at his yes ($0.20, balance $7.90, in the vault
   `tools/art/bought/bunker_walls/`, task 6eeae7d2-9077-4f1f-b9e1-97e7b19314a7, **never send it again**).
-- **With him now: the page "Chimera Wing: side-view art, second takes, backdrops and wall prototypes"**
-  (https://claude.ai/artifact/JzSqKn96ji2YvzRofH1VcG; description `tools/review/pages/phase-g-side-art-2.json`):
-  a new standing Battloid (A1; and whether the Fighter and Guardian are approved, which Claude read from his
-  answer), larger and more detailed ground machines (A3) and bunker parts (A4), four backdrop takes (A5:
-  `data/art/backdrops/`; the stages use `earth_day` until he picks), and his pick of a wall with **his yes or no
-  to $0.54 for RD Pro in three pieces (W)**. Second takes are in the build as placeholders.
-- **Still to do in Phase G after his answers:** install what he approves (`assets/`, `approved`); the walls
-  (prototypes, his pick, RD Pro with its total asked first, the parts moved onto its towers); a sound page if he
+- **Approved and installed 2026-12-05 (second art page; `docs/decisions.md`):** the CHIMERA from the side as a
+  whole package, the ground machines with the missile and flak shell, the bunker's parts. Everything SURFACE
+  STRIKE loads is approved; what it lacks is the bunker's walls, a backdrop and a ground picture (the game draws
+  plain stand-ins).
+- **With him now: the page "buying the future base, the backdrop and the ground (costs)"**
+  (https://claude.ai/artifact/Do6k78ShZNxnSLR7S4ez21; description `tools/review/pages/phase-g-rd-costs.json`). He
+  turned down the four code-drawn backdrops (removed) and the four castle walls (kept in the vault): the bunker is
+  a base of the future, and backdrop and ground are to be bought, the ground moving faster than what is behind
+  it. Five RD Lite requests are written and **not sent** (`tools/art/requests/bunker_base_lite.json`,
+  `backdrop_*_lite.json`, `ground_strip_lite.json`; $0.20 each; balance $7.90). **Send only what he says yes
+  to.** Still to build once pictures exist: picture layers in a backdrop file (far layer at half the ground's
+  pace, a Blender middle layer at three quarters, the ground picture at full pace).
+- **Still to do in Phase G after his answers:** the base's walls
+  (prototypes, his pick, RD Pro with its total asked first, the parts moved onto its platforms); the backdrop, the
+  ground and the Blender middle layer; a sound page if he
   wants sounds for the missile and flak (they are silent until they hit); the budget run; the sign-off page
   (`python tools/review/build_signoff.py surface_strike`) and his outcome. Then stop: Phase I is next, not H.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot

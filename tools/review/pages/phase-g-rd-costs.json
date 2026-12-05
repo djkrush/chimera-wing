@@ -1,0 +1,49 @@
+{
+ "title": "Chimera Wing: buying the future base, the backdrop and the ground (costs, before anything is bought)",
+ "intro": "Your answers are recorded. Approved and installed: the CHIMERA from the side as a whole package, the ground machines with the missile and the flak shell, and the bunker's parts. With that, everything SURFACE STRIKE loads is approved except what this page is about.\n\nYou turned down my four backdrops and all four walls, and said to use Retro Diffusion for the foreground and backgrounds. That is money, so this page states each cost first. The balance is $7.90. Nothing is sent until you answer. All of these are RD Lite prototypes at $0.05 a picture, four takes a request; RD Pro on a pick comes later with its own total.\n\nHow the layers will move, as in The Last Shogunate's side-view stages (I read its notes; nothing is copied): the far backdrop at half the ground's speed; a middle layer of things that float (cloud, dust, smoke) at three quarters, made in Blender; the ground and everything on it at full speed.",
+ "cards": [
+  {
+   "id": "W",
+   "heading": "The HISTONE BUNKER as a base of the future: four prototypes, $0.20",
+   "text": "Your words: this fortress is a future base that would have lasers and guns and elevators that launch space ships and missile launchers, and not a medieval castle. My first request said \"fortress wall\", \"battlements\" and \"stone\", and that is what came back. The four castle walls stay in the vault.\n\nThe new request: a long armoured base of steel plating seen exactly from the side, built into the ground: blast doors, hangar bays, an open elevator shaft for launching spacecraft, sealed missile silo hatches, towers of different heights, a reactor housing with one large round viewport, vents, pipes, masts, warning lights, violet power lines. Not a castle, no stone, no battlements.\n\nOne thing for you to decide. Your lesson from the slab was to ask for clear decks with no guns painted on, because Blender guns sat badly over painted ones. So this request asks for flat empty mounting platforms and no guns or missiles drawn; your approved Blender towers, batteries, lift, mast and core then stand on it and are what you shoot. The other way is to let Retro Diffusion paint the guns and lasers too, as scenery that cannot be shot.",
+   "choices": [
+    "Yes: four prototypes, clear platforms, my Blender parts on top ($0.20)",
+    "Yes, but let it paint guns and lasers on as well ($0.20)",
+    "Change the request first (see my note); buy nothing yet"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "The far backdrop: which place? Each subject is four prototypes, $0.20",
+   "text": "The far layer: 512 by 192, the sky and what is far away, no ground. Earth is the first planet and is under Voss's machines, so I wrote three subjects. Pick one, or more than one at $0.20 each, or tell me the place you see.\n\nA city: the skyline of a huge future city under occupation at dusk, with the enemy's control spires among its towers.\n\nMountains: wide plains and a far range by day, enemy installations on the ridges.\n\nWasteland: refineries, cooling towers and pipelines built by the machines, under a dull amber sky.",
+   "choices": [
+    "The city ($0.20)",
+    "The mountains ($0.20)",
+    "The wasteland ($0.20)",
+    "The city and the mountains ($0.40)",
+    "All three ($0.60)",
+    "Another place (see my note); buy nothing yet"
+   ]
+  },
+  {
+   "id": "G",
+   "heading": "The ground in front: four prototypes, $0.20",
+   "text": "The strip the tanks and guns stand on, 512 by 48: a flat military road of worn concrete and steel plates over earth and rock with buried pipes, the same height all along so it can repeat. It moves at full speed, a little faster than everything behind it.\n\nRD Lite cannot be told to make a picture's ends meet. If the ends of your pick do not join, I will show you the join and ask before doing anything to it; Retro Diffusion sells a seam fix for $0.12 a picture.",
+   "choices": [
+    "Yes: four prototypes ($0.20)",
+    "No: keep my plain ground for now",
+    "Change the request first (see my note)"
+   ]
+  },
+  {
+   "id": "M",
+   "heading": "The middle layer by Blender: clouds and dust (free)",
+   "text": "Your words: Blender effects can also be added for clouds or dust and other things that accent the game assets. I would make, free and on a page for you once a backdrop is picked so they match it: a strip of cloud for the middle layer, dust kicked up behind the tanks, and smoke from wrecks.",
+   "choices": [
+    "Yes: clouds, dust and smoke",
+    "Clouds only",
+    "Wait until the backdrop is chosen"
+   ]
+  }
+ ]
+}

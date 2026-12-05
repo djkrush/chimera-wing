@@ -30,28 +30,28 @@
      ]
     },
     "side_view": {
-     "level": "assets/placeholder/side/chimera_fighter_side.png",
+     "level": "assets/ships/chimera_fighter_side.png",
      "pitch_up": [
-      "assets/placeholder/side/chimera_fighter_side_up.png"
+      "assets/ships/chimera_fighter_side_up.png"
      ],
      "pitch_down": [
-      "assets/placeholder/side/chimera_fighter_side_down.png"
+      "assets/ships/chimera_fighter_side_down.png"
      ],
      "change_to": {
       "guardian": [
-       "assets/placeholder/side/chimera_side_morph_fighter_guardian_1.png",
-       "assets/placeholder/side/chimera_side_morph_fighter_guardian_2.png",
-       "assets/placeholder/side/chimera_side_morph_fighter_guardian_3.png",
-       "assets/placeholder/side/chimera_side_morph_fighter_guardian_4.png"
+       "assets/ships/chimera_side_morph_fighter_guardian_1.png",
+       "assets/ships/chimera_side_morph_fighter_guardian_2.png",
+       "assets/ships/chimera_side_morph_fighter_guardian_3.png",
+       "assets/ships/chimera_side_morph_fighter_guardian_4.png"
       ]
      },
      "flip": [
-      "assets/placeholder/side/chimera_fighter_side_flip_1.png",
-      "assets/placeholder/side/chimera_fighter_side_flip_2.png",
-      "assets/placeholder/side/chimera_fighter_side_flip_3.png",
-      "assets/placeholder/side/chimera_fighter_side_flip_4.png",
-      "assets/placeholder/side/chimera_fighter_side_flip_5.png",
-      "assets/placeholder/side/chimera_fighter_side_flip_6.png"
+      "assets/ships/chimera_fighter_side_flip_1.png",
+      "assets/ships/chimera_fighter_side_flip_2.png",
+      "assets/ships/chimera_fighter_side_flip_3.png",
+      "assets/ships/chimera_fighter_side_flip_4.png",
+      "assets/ships/chimera_fighter_side_flip_5.png",
+      "assets/ships/chimera_fighter_side_flip_6.png"
      ]
     }
    },
@@ -84,28 +84,28 @@
      ]
     },
     "side_view": {
-     "level": "assets/placeholder/side/chimera_guardian_side.png",
+     "level": "assets/ships/chimera_guardian_side.png",
      "pitch_up": [
-      "assets/placeholder/side/chimera_guardian_side_up.png"
+      "assets/ships/chimera_guardian_side_up.png"
      ],
      "pitch_down": [
-      "assets/placeholder/side/chimera_guardian_side_down.png"
+      "assets/ships/chimera_guardian_side_down.png"
      ],
      "change_to": {
       "battloid": [
-       "assets/placeholder/side/chimera_side_morph_guardian_battloid_1.png",
-       "assets/placeholder/side/chimera_side_morph_guardian_battloid_2.png",
-       "assets/placeholder/side/chimera_side_morph_guardian_battloid_3.png",
-       "assets/placeholder/side/chimera_side_morph_guardian_battloid_4.png"
+       "assets/ships/chimera_side_morph_guardian_battloid_1.png",
+       "assets/ships/chimera_side_morph_guardian_battloid_2.png",
+       "assets/ships/chimera_side_morph_guardian_battloid_3.png",
+       "assets/ships/chimera_side_morph_guardian_battloid_4.png"
       ]
      },
      "flip": [
-      "assets/placeholder/side/chimera_guardian_side_flip_1.png",
-      "assets/placeholder/side/chimera_guardian_side_flip_2.png",
-      "assets/placeholder/side/chimera_guardian_side_flip_3.png",
-      "assets/placeholder/side/chimera_guardian_side_flip_4.png",
-      "assets/placeholder/side/chimera_guardian_side_flip_5.png",
-      "assets/placeholder/side/chimera_guardian_side_flip_6.png"
+      "assets/ships/chimera_guardian_side_flip_1.png",
+      "assets/ships/chimera_guardian_side_flip_2.png",
+      "assets/ships/chimera_guardian_side_flip_3.png",
+      "assets/ships/chimera_guardian_side_flip_4.png",
+      "assets/ships/chimera_guardian_side_flip_5.png",
+      "assets/ships/chimera_guardian_side_flip_6.png"
      ]
     }
    },
@@ -138,28 +138,28 @@
      ]
     },
     "side_view": {
-     "level": "assets/placeholder/side/chimera_battloid_side.png",
+     "level": "assets/ships/chimera_battloid_side.png",
      "pitch_up": [
-      "assets/placeholder/side/chimera_battloid_side_up.png"
+      "assets/ships/chimera_battloid_side_up.png"
      ],
      "pitch_down": [
-      "assets/placeholder/side/chimera_battloid_side_down.png"
+      "assets/ships/chimera_battloid_side_down.png"
      ],
      "change_to": {
       "fighter": [
-       "assets/placeholder/side/chimera_side_morph_battloid_fighter_1.png",
-       "assets/placeholder/side/chimera_side_morph_battloid_fighter_2.png",
-       "assets/placeholder/side/chimera_side_morph_battloid_fighter_3.png",
-       "assets/placeholder/side/chimera_side_morph_battloid_fighter_4.png"
+       "assets/ships/chimera_side_morph_battloid_fighter_1.png",
+       "assets/ships/chimera_side_morph_battloid_fighter_2.png",
+       "assets/ships/chimera_side_morph_battloid_fighter_3.png",
+       "assets/ships/chimera_side_morph_battloid_fighter_4.png"
       ]
      },
      "flip": [
-      "assets/placeholder/side/chimera_battloid_side_flip_1.png",
-      "assets/placeholder/side/chimera_battloid_side_flip_2.png",
-      "assets/placeholder/side/chimera_battloid_side_flip_3.png",
-      "assets/placeholder/side/chimera_battloid_side_flip_4.png",
-      "assets/placeholder/side/chimera_battloid_side_flip_5.png",
-      "assets/placeholder/side/chimera_battloid_side_flip_6.png"
+      "assets/ships/chimera_battloid_side_flip_1.png",
+      "assets/ships/chimera_battloid_side_flip_2.png",
+      "assets/ships/chimera_battloid_side_flip_3.png",
+      "assets/ships/chimera_battloid_side_flip_4.png",
+      "assets/ships/chimera_battloid_side_flip_5.png",
+      "assets/ships/chimera_battloid_side_flip_6.png"
      ]
     }
    }
@@ -224,22 +224,22 @@
   },
   "missile_site": {
    "side_view": [
-    "assets/placeholder/side/missile_site.png"
+    "assets/enemies/missile_site_side.png"
    ]
   },
   "tank": {
    "side_view": [
-    "assets/placeholder/side/tank.png"
+    "assets/enemies/tank_side.png"
    ]
   },
   "flak": {
    "side_view": [
-    "assets/placeholder/side/flak.png"
+    "assets/enemies/flak_side.png"
    ]
   },
   "missile": {
    "side_view": [
-    "assets/placeholder/side/missile.png"
+    "assets/enemies/missile_side.png"
    ]
   }
  },
@@ -270,12 +270,7 @@
   "take_b_progressive": "assets/audio/music/take_b_progressive.ogg",
   "take_e_trance": "assets/audio/music/take_e_trance.ogg"
  },
- "backdrop": {
-  "earth_day": "data/art/backdrops/earth_day.json",
-  "earth_dusk": "data/art/backdrops/earth_dusk.json",
-  "earth_desert": "data/art/backdrops/earth_desert.json",
-  "earth_storm": "data/art/backdrops/earth_storm.json"
- },
+ "backdrop": {},
  "effect": {
   "explosion_small": [
    "assets/effects/explosion_small_00.png",
@@ -449,31 +444,31 @@
   "histone_bunker": {
    "parts": {
     "tower": {
-     "whole": "assets/placeholder/side/bunker_tower.png",
-     "wreck": "assets/placeholder/side/bunker_tower_wreck.png"
+     "whole": "assets/boss/bunker_tower.png",
+     "wreck": "assets/boss/bunker_tower_wreck.png"
     },
     "battery": {
-     "whole": "assets/placeholder/side/bunker_battery.png",
-     "wreck": "assets/placeholder/side/bunker_battery_wreck.png"
+     "whole": "assets/boss/bunker_battery.png",
+     "wreck": "assets/boss/bunker_battery_wreck.png"
     },
     "lift": {
-     "whole": "assets/placeholder/side/bunker_lift.png",
-     "wreck": "assets/placeholder/side/bunker_lift_wreck.png"
+     "whole": "assets/boss/bunker_lift.png",
+     "wreck": "assets/boss/bunker_lift_wreck.png"
     },
     "mast": {
-     "whole": "assets/placeholder/side/bunker_mast.png",
-     "wreck": "assets/placeholder/side/bunker_mast_wreck.png"
+     "whole": "assets/boss/bunker_mast.png",
+     "wreck": "assets/boss/bunker_mast_wreck.png"
     },
     "core": {
-     "whole": "assets/placeholder/side/bunker_core.png",
-     "wreck": "assets/placeholder/side/bunker_core_wreck.png"
+     "whole": "assets/boss/bunker_core.png",
+     "wreck": "assets/boss/bunker_core_wreck.png"
     }
    }
   }
  },
  "effect_side_view": {
   "enemy_shot_flak": [
-   "assets/placeholder/side/flak_shot.png"
+   "assets/effects/shot_enemy_flak_0.png"
   ]
  }
 }

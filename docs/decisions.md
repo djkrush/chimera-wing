@@ -1328,12 +1328,29 @@ What follows:
   task id 6eeae7d2-9077-4f1f-b9e1-97e7b19314a7. **Never send it again.** Kept in the vault as
   `tools/art/bought/bunker_walls/bunker_walls_lite_0.png` to `_3.png`; the page shows them under those numbers.
 
-## 2026-12-05: side-view art, second takes, put to him
+## 2026-12-05: side-view art, second takes: his answers
 
-Not a decision yet. The page "Chimera Wing: side-view art, second takes, backdrops and wall prototypes"
-(https://claude.ai/artifact/JzSqKn96ji2YvzRofH1VcG) shows a new standing Battloid, larger ground machines (tank 39
-long, flak gun 27 by 27, missile site 37 long; hit boxes grown to match) and more detailed bunker parts, four
-backdrop takes of Claude's choosing (day over hills, dusk over a city, desert, storm), and the four bought wall
-prototypes under their file numbers 0 to 3. It asks his pick of a wall and his yes to $0.54 for RD Pro in three
-pieces (balance $7.90, would leave $7.36). It offers buying the machines and parts as another route, total to be
-brought first. It tells him Claude could not open his Robotech pictures again.
+On the page "Chimera Wing: side-view art, second takes, backdrops and wall prototypes"
+(https://claude.ai/artifact/JzSqKn96ji2YvzRofH1VcG), in his words:
+- A1: "Approve the whole package". A3: "Approve them". A4: "Approve the parts".
+- A5: "None of these (see my note) | All these fail. Use RD for making the foreground and backgrounds. Make sure
+  that the foreground scroll a little faster than the backgrounds like in The Last Shogunate side-view stages.
+  Blender effects can also be added for clouds or dust and other things that accent the game assets."
+- W: "None of them (see my note); buy nothing | This is like a castle in medieval times. This fortress is a future
+  base that would have lasers and guns and elevators that launch space ships and missile launchers and not a
+  medieval castle."
+
+What follows:
+- **Approved and installed:** the CHIMERA from the side, the whole package (`assets/ships/chimera_*side*`: three
+  forms, nose up and down, the changes of form, coming about; the Battloid is the standing model); the tank, flak
+  gun, missile site and missile (`assets/enemies/<name>_side.png`) and the flak shell
+  (`assets/effects/shot_enemy_flak_0.png`); the bunker's five parts whole and destroyed (`assets/boss/bunker_*`).
+- **The four code-drawn backdrops are removed** (the format stays). Backdrop and ground are to be bought from
+  Retro Diffusion, the ground moving a little faster than what is behind it. The Last Shogunate's notes (read, not
+  copied) put the backdrop at half the floor's speed and a middle layer of floating things at three quarters.
+- **The walls are to be a base of the future, not a castle.** The four castle prototypes stay in the vault. Claude's
+  mistake: the request said "fortress wall", "battlements" and "stone".
+- **Nothing more is bought yet.** New requests are written and estimated, not sent
+  (`tools/art/requests/bunker_base_lite.json`, `backdrop_city_lite`, `backdrop_mountains_lite`,
+  `backdrop_wasteland_lite`, `ground_strip_lite`: $0.20 each, balance $7.90); the totals go to him on the page
+  "buying the future base, the backdrop and the ground".

@@ -857,6 +857,5 @@
   }
  ],
  "boss": "histone_bunker",
- "ends": "boss_beaten",
- "backdrop": "earth_day"
+ "ends": "boss_beaten"
 }

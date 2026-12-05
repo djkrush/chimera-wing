@@ -1,0 +1,9 @@
+{
+ "prompt": "a far background for a side-scrolling shooter: wide plains and a distant mountain range by day, snow on the peaks, a few far-off enemy installations with antenna masts and violet lights on the ridges, a pale blue sky with layered clouds; everything far away and hazy, low contrast, no foreground, no ground, no vehicles, no people, no text",
+ "prompt_style": "rd_lite__platformer",
+ "width": 512,
+ "height": 192,
+ "num_images": 4,
+ "seed": 1,
+ "remove_bg": false
+}

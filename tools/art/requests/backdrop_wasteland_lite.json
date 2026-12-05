@@ -1,0 +1,9 @@
+{
+ "prompt": "a far background for a side-scrolling shooter: an industrial wasteland built by machines, distant refineries, cooling towers, pylons and pipelines in silhouette with violet lights, thin smoke columns, a dull amber overcast sky; everything far away and hazy, low contrast, no foreground, no ground, no vehicles, no people, no text",
+ "prompt_style": "rd_lite__platformer",
+ "width": 512,
+ "height": 192,
+ "num_images": 4,
+ "seed": 1,
+ "remove_bg": false
+}

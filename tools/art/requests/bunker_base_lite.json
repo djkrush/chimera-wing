@@ -1,0 +1,9 @@
+{
+ "prompt": "a long futuristic military base seen exactly from the side, flat side-on profile like a side-scrolling shooter boss stage: a huge armoured wall of steel and composite plating running the full width of the picture, built into the ground, with heavy blast doors, hangar bays, a large open elevator shaft for launching spacecraft, sealed missile silo hatches, raised armoured towers of different heights each ending in a flat empty weapon mounting platform, a central reactor housing with one large round empty viewport, cooling vents, pipes, conduits, antenna masts, warning lights, hazard stripes, glowing violet power lines, panel lines and rivets, science fiction, far future, machine built, dark gunmetal grey-blue with violet lights; flat empty mounting platforms and clear deck space for weapons to be added later, no guns, no cannons, no turrets, no missiles drawn, no people, no vehicles, not a castle, not medieval, no stone, no battlements; plain flat background",
+ "prompt_style": "rd_lite__platformer",
+ "width": 512,
+ "height": 96,
+ "num_images": 4,
+ "seed": 1,
+ "remove_bg": true
+}
