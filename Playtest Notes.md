@@ -15,6 +15,8 @@ Notes on the browser game from September and October 2026 are in `docs/designs/p
 
 ## Notes
 
+### Build 0438ADD, 2026-12-05 00:30
+
 ### Build CA4DC90, 2026-12-04 23:46
 
 * The laser is better but the player shouldn't have to hold down the attack button to charge. Also when the player does hold down the attack button it should rapid fire like all weapons and it should charge and shoot every 0.5 seconds.
