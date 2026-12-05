@@ -1,0 +1,26 @@
+{
+ "title": "Chimera Wing: the side view redone with Retro Diffusion: the cost",
+ "intro": "Your word on build E54B1F6: the side view's graphics and animations need a total redo, except the backdrops and the fortress base. You chose Retro Diffusion for the sprites and for the animations, priced first, and said the play itself stays.\n\nNothing has been bought. The balance is $6.90. This page asks for your yes to a first, small buy, and shows what the whole redo is likely to cost.",
+ "cards": [
+  {
+   "id": "T",
+   "heading": "First buy: one sprite of each kind, to settle the style ($0.80)",
+   "text": "Four prototypes each (RD Lite, $0.05 a picture) of four things, one from each group, so you can judge the look before anything else is bought:\n\n- the CHIMERA as a Fighter from the side, 64 by 32 (the present one is 37 wide; you said sprites may be bigger for detail)\n- one enemy plane, the drone fighter, 48 by 24\n- the tank, 64 by 32\n- a gun tower for the bunker's pedestals, 48 by 48\n\nTotal $0.80; the balance would be $6.10. The requests are written (`tools/art/requests/side_*_lite.json`) and priced by the service itself.\n\nWhat I ask of it, from your earlier notes: 16-bit shooter detail, every enemy a machine, the ship in the style of your variable-fighter pictures. Hit boxes do not change; only the pictures.",
+   "choices": [
+    "Yes: buy the four sets ($0.80, leaves $6.10)",
+    "Yes, but change what is asked (see my note)",
+    "No: buy nothing yet (see my note)"
+   ]
+  },
+  {
+   "id": "E",
+   "heading": "What the whole redo is likely to cost",
+   "text": "The service's own prices, asked today at no cost:\n\n- a still sprite, RD Lite: $0.05 (I buy four takes of each thing: $0.20)\n- an animation made from a sprite you picked (change of form, coming about): $0.25 each\n- a 'destroyed' animation from a sprite (a bunker part breaking up): $0.14 each\n\nThe whole list:\n- stills: 3 forms of the ship, 7 planes, the tank, flak gun, missile site and missile, 5 bunker parts = 19 things, about $3.80 (the first buy above is part of it)\n- animations: 2 changes of form and 3 turns about, $1.25; nose up and down for 3 forms, $0.75; 5 parts breaking up, $0.70 = about $2.70\n\nAbout $6.50 if every first buy is good enough to pick from. The balance is $6.90, so any second try of anything would need more money on the account. I will ask before every buy, with its own total.\n\nTwo honest risks:\n- The three forms must be one machine whose parts you can follow. RD draws each picture fresh; I will give it your picked Fighter as its reference for the Guardian and Battloid, but they may not match well enough, and its animation of a change of form is untested.\n- RD animation works on a picture of 32 to 256 pixels a side and returns its own frames; whether they hold a 16-bit look in motion I can only show you after one is bought.",
+   "choices": [
+    "Understood: go step by step, asking each time",
+    "Stop after the first buy and talk",
+    "Other (see my note)"
+   ]
+  }
+ ]
+}

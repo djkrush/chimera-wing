@@ -1412,4 +1412,11 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
   machines, the missile and flak shell, the bunker's parts (all Blender, all approved by him on pages earlier the
   same day: a page did not show him what play shows).
 - **Earlier the same day:** his pad did not work; Windows listed it as not present (no fault found in the game).
+- **How the redo is made (his answers in chat, same day):** sprites by "Retro Diffusion"; animations "RD
+  animation, priced first"; the play: "Look only" (it stays as it is).
+- **Prices asked of the service, free, 2026-12-05:** RD Lite still $0.05; advanced animation custom action $0.25,
+  destroy $0.14, rotate $0.10 (at 64 by 64). `tools/art/rd.py` cannot send an animation request yet.
+- **With him:** the cost page (https://claude.ai/artifact/C6M48AsTVfrvJ39CKRRjY4): a first buy of four prototype
+  sets ($0.80, would leave $6.10; requests `tools/art/requests/side_*_lite.json`, written, not sent) and the whole
+  redo's likely cost (about $6.50 of the $6.90). **Nothing bought.**
 
