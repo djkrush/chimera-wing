@@ -1,0 +1,861 @@
+{
+ "name": "SURFACE STRIKE",
+ "mode": "side_view",
+ "target_ticks": 16200,
+ "scroll": 1.0,
+ "caps": {
+  "player": 100,
+  "enemy": 200,
+  "targets": 40
+ },
+ "song": "take_e_trance",
+ "shot_down_percent": true,
+ "timeline": [
+  {
+   "t": 120,
+   "spawn": "fighter",
+   "count": 5,
+   "gap": 16,
+   "at": [
+    270,
+    150
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 420,
+   "spawn": "fighter",
+   "count": 5,
+   "gap": 16,
+   "at": [
+    270,
+    90
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 700,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 14,
+   "at": [
+    270,
+    200
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 900,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 14,
+   "at": [
+    270,
+    44
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 1140,
+   "spawn": "fighter",
+   "count": 5,
+   "gap": 16,
+   "at": [
+    270,
+    120
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 1420,
+   "spawn": "fighter_gold",
+   "count": 3,
+   "gap": 20,
+   "at": [
+    270,
+    170
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_column_fast",
+   "pattern": "aimed_soon"
+  },
+  {
+   "t": 1640,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 14,
+   "at": [
+    270,
+    200
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 1860,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 14,
+   "at": [
+    270,
+    44
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 2100,
+   "spawn": "fighter",
+   "count": 5,
+   "gap": 16,
+   "at": [
+    270,
+    140
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 2400,
+   "spawn": "fighter_gold",
+   "count": 3,
+   "gap": 20,
+   "at": [
+    270,
+    80
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_column_fast",
+   "pattern": "aimed_soon"
+  },
+  {
+   "t": 2700,
+   "spawn": "tank",
+   "count": 3,
+   "gap": 40,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 3000,
+   "spawn": "flak",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 3120,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    270,
+    180
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 3300,
+   "spawn": "missile_site",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "",
+   "launch": {
+    "spawn": "missile",
+    "count": 1,
+    "first": 70,
+    "every": 150,
+    "limit": 2,
+    "path": "missile_seek",
+    "spread": 0
+   }
+  },
+  {
+   "t": 3520,
+   "spawn": "tank",
+   "count": 3,
+   "gap": 40,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 3760,
+   "spawn": "flak",
+   "count": 2,
+   "gap": 70,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 3900,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    270,
+    190
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 4200,
+   "spawn": "fighter_red",
+   "count": 5,
+   "gap": 14,
+   "at": [
+    270,
+    150
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_red_wave",
+   "pattern": "aimed_single",
+   "bonus": {
+    "name": "SQUADRON",
+    "drop": "shield",
+    "points": 1000
+   }
+  },
+  {
+   "t": 4380,
+   "spawn": "missile_site",
+   "count": 2,
+   "gap": 110,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "",
+   "launch": {
+    "spawn": "missile",
+    "count": 1,
+    "first": 70,
+    "every": 150,
+    "limit": 2,
+    "path": "missile_seek",
+    "spread": 0
+   }
+  },
+  {
+   "t": 4700,
+   "spawn": "tank",
+   "count": 4,
+   "gap": 36,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 5000,
+   "spawn": "flak",
+   "count": 2,
+   "gap": 60,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 5100,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 22,
+   "at": [
+    270,
+    185
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_column_down",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 5350,
+   "spawn": "missile_site",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "",
+   "launch": {
+    "spawn": "missile",
+    "count": 1,
+    "first": 70,
+    "every": 150,
+    "limit": 2,
+    "path": "missile_seek",
+    "spread": 0
+   }
+  },
+  {
+   "t": 5560,
+   "spawn": "tank",
+   "count": 3,
+   "gap": 40,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 5800,
+   "spawn": "flak",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 6060,
+   "spawn": "bomber",
+   "count": 2,
+   "gap": 0,
+   "at": [
+    270,
+    90
+   ],
+   "step": [
+    0,
+    80
+   ],
+   "path": "side_bomber_down",
+   "pattern": "curtain3"
+  },
+  {
+   "t": 6300,
+   "spawn": "fighter",
+   "count": 5,
+   "gap": 16,
+   "at": [
+    270,
+    130
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 6600,
+   "spawn": "sniper",
+   "count": 3,
+   "gap": 30,
+   "at": [
+    270,
+    60
+   ],
+   "step": [
+    0,
+    55
+   ],
+   "path": "side_sniper_park",
+   "pattern": "burst3"
+  },
+  {
+   "t": 6900,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 14,
+   "at": [
+    270,
+    200
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 7200,
+   "spawn": "gunship",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    270,
+    180
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_gunship_dive",
+   "pattern": "aimed_pair"
+  },
+  {
+   "t": 7440,
+   "spawn": "gunship",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    270,
+    70
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_gunship_dive",
+   "pattern": "aimed_pair",
+   "mirror": true
+  },
+  {
+   "t": 7700,
+   "spawn": "fighter_gold",
+   "count": 3,
+   "gap": 20,
+   "at": [
+    270,
+    120
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_column_fast",
+   "pattern": "aimed_soon"
+  },
+  {
+   "t": 7960,
+   "spawn": "bomber",
+   "count": 2,
+   "gap": 0,
+   "at": [
+    270,
+    70
+   ],
+   "step": [
+    0,
+    100
+   ],
+   "path": "side_bomber_down",
+   "pattern": "curtain3"
+  },
+  {
+   "t": 8250,
+   "spawn": "fighter",
+   "count": 5,
+   "gap": 16,
+   "at": [
+    270,
+    150
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 8550,
+   "spawn": "gunship",
+   "count": 2,
+   "gap": 90,
+   "at": [
+    270,
+    150
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_gunship_dive",
+   "pattern": "aimed_pair"
+  },
+  {
+   "t": 8820,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 14,
+   "at": [
+    270,
+    44
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once",
+   "mirror": true
+  },
+  {
+   "t": 9060,
+   "spawn": "tank",
+   "count": 3,
+   "gap": 40,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 9180,
+   "spawn": "gunship",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    270,
+    170
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_gunship_dive",
+   "pattern": "aimed_pair"
+  },
+  {
+   "t": 9360,
+   "spawn": "missile_site",
+   "count": 2,
+   "gap": 120,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "",
+   "launch": {
+    "spawn": "missile",
+    "count": 1,
+    "first": 70,
+    "every": 150,
+    "limit": 2,
+    "path": "missile_seek",
+    "spread": 0
+   }
+  },
+  {
+   "t": 9600,
+   "spawn": "heavy",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    270,
+    150
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_heavy_linger",
+   "pattern": "fan_then_curtain",
+   "launch": {
+    "spawn": "fighter",
+    "count": 2,
+    "first": 110,
+    "every": 300,
+    "limit": 6,
+    "path": "side_launched",
+    "pattern": "aimed_single",
+    "spread": 24
+   }
+  },
+  {
+   "t": 9780,
+   "spawn": "flak",
+   "count": 2,
+   "gap": 80,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 10140,
+   "spawn": "tank",
+   "count": 3,
+   "gap": 40,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 10380,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 14,
+   "at": [
+    270,
+    200
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once"
+  },
+  {
+   "t": 10800,
+   "spawn": "fighter_red",
+   "count": 5,
+   "gap": 14,
+   "at": [
+    270,
+    110
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_red_wave",
+   "pattern": "aimed_single",
+   "bonus": {
+    "name": "SQUADRON",
+    "drop": "shield",
+    "points": 1000
+   }
+  },
+  {
+   "t": 10980,
+   "spawn": "flak",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 11160,
+   "spawn": "tank",
+   "count": 2,
+   "gap": 40,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 11400,
+   "spawn": "fighter",
+   "count": 5,
+   "gap": 16,
+   "at": [
+    270,
+    150
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 11520,
+   "spawn": "flak",
+   "count": 2,
+   "gap": 70,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 11700,
+   "spawn": "fighter_gold",
+   "count": 3,
+   "gap": 20,
+   "at": [
+    270,
+    100
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_column_fast",
+   "pattern": "aimed_soon"
+  }
+ ],
+ "boss": "histone_bunker",
+ "ends": "boss_beaten"
+}

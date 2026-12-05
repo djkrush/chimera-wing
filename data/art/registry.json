@@ -661,6 +661,250 @@
    "status": "placeholder",
    "note": "CHIMERA Guardian banking right, full (the browser game's sprite)"
   },
+  "assets/placeholder/side/bomber_side.png": {
+   "status": "placeholder",
+   "note": "Enemy bomber from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/bunker_battery.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's battery, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/bunker_battery_wreck.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's battery, destroyed"
+  },
+  "assets/placeholder/side/bunker_core.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's core, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/bunker_core_wreck.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's core, destroyed"
+  },
+  "assets/placeholder/side/bunker_lift.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's lift, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/bunker_lift_wreck.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's lift, destroyed"
+  },
+  "assets/placeholder/side/bunker_mast.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's mast, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/bunker_mast_wreck.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's mast, destroyed"
+  },
+  "assets/placeholder/side/bunker_tower.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's tower, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/bunker_tower_wreck.png": {
+   "status": "placeholder",
+   "note": "The HISTONE BUNKER's tower, destroyed"
+  },
+  "assets/placeholder/side/chimera_battloid_side.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA battloid from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/chimera_battloid_side_down.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA battloid from the side, nose down"
+  },
+  "assets/placeholder/side/chimera_battloid_side_flip_1.png": {
+   "status": "placeholder",
+   "note": "Side view: the battloid coming about, frame 1"
+  },
+  "assets/placeholder/side/chimera_battloid_side_flip_2.png": {
+   "status": "placeholder",
+   "note": "Side view: the battloid coming about, frame 2"
+  },
+  "assets/placeholder/side/chimera_battloid_side_flip_3.png": {
+   "status": "placeholder",
+   "note": "Side view: the battloid coming about, frame 3"
+  },
+  "assets/placeholder/side/chimera_battloid_side_flip_4.png": {
+   "status": "placeholder",
+   "note": "Side view: the battloid coming about, frame 4"
+  },
+  "assets/placeholder/side/chimera_battloid_side_flip_5.png": {
+   "status": "placeholder",
+   "note": "Side view: the battloid coming about, frame 5"
+  },
+  "assets/placeholder/side/chimera_battloid_side_flip_6.png": {
+   "status": "placeholder",
+   "note": "Side view: the battloid coming about, frame 6"
+  },
+  "assets/placeholder/side/chimera_battloid_side_up.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA battloid from the side, nose up"
+  },
+  "assets/placeholder/side/chimera_fighter_side.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA fighter from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/chimera_fighter_side_down.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA fighter from the side, nose down"
+  },
+  "assets/placeholder/side/chimera_fighter_side_flip_1.png": {
+   "status": "placeholder",
+   "note": "Side view: the fighter coming about, frame 1"
+  },
+  "assets/placeholder/side/chimera_fighter_side_flip_2.png": {
+   "status": "placeholder",
+   "note": "Side view: the fighter coming about, frame 2"
+  },
+  "assets/placeholder/side/chimera_fighter_side_flip_3.png": {
+   "status": "placeholder",
+   "note": "Side view: the fighter coming about, frame 3"
+  },
+  "assets/placeholder/side/chimera_fighter_side_flip_4.png": {
+   "status": "placeholder",
+   "note": "Side view: the fighter coming about, frame 4"
+  },
+  "assets/placeholder/side/chimera_fighter_side_flip_5.png": {
+   "status": "placeholder",
+   "note": "Side view: the fighter coming about, frame 5"
+  },
+  "assets/placeholder/side/chimera_fighter_side_flip_6.png": {
+   "status": "placeholder",
+   "note": "Side view: the fighter coming about, frame 6"
+  },
+  "assets/placeholder/side/chimera_fighter_side_up.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA fighter from the side, nose up"
+  },
+  "assets/placeholder/side/chimera_guardian_side.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA guardian from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/chimera_guardian_side_down.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA guardian from the side, nose down"
+  },
+  "assets/placeholder/side/chimera_guardian_side_flip_1.png": {
+   "status": "placeholder",
+   "note": "Side view: the guardian coming about, frame 1"
+  },
+  "assets/placeholder/side/chimera_guardian_side_flip_2.png": {
+   "status": "placeholder",
+   "note": "Side view: the guardian coming about, frame 2"
+  },
+  "assets/placeholder/side/chimera_guardian_side_flip_3.png": {
+   "status": "placeholder",
+   "note": "Side view: the guardian coming about, frame 3"
+  },
+  "assets/placeholder/side/chimera_guardian_side_flip_4.png": {
+   "status": "placeholder",
+   "note": "Side view: the guardian coming about, frame 4"
+  },
+  "assets/placeholder/side/chimera_guardian_side_flip_5.png": {
+   "status": "placeholder",
+   "note": "Side view: the guardian coming about, frame 5"
+  },
+  "assets/placeholder/side/chimera_guardian_side_flip_6.png": {
+   "status": "placeholder",
+   "note": "Side view: the guardian coming about, frame 6"
+  },
+  "assets/placeholder/side/chimera_guardian_side_up.png": {
+   "status": "placeholder",
+   "note": "The CHIMERA guardian from the side, nose up"
+  },
+  "assets/placeholder/side/chimera_side_morph_battloid_fighter_1.png": {
+   "status": "placeholder",
+   "note": "Side view: battloid to fighter, frame 1"
+  },
+  "assets/placeholder/side/chimera_side_morph_battloid_fighter_2.png": {
+   "status": "placeholder",
+   "note": "Side view: battloid to fighter, frame 2"
+  },
+  "assets/placeholder/side/chimera_side_morph_battloid_fighter_3.png": {
+   "status": "placeholder",
+   "note": "Side view: battloid to fighter, frame 3"
+  },
+  "assets/placeholder/side/chimera_side_morph_battloid_fighter_4.png": {
+   "status": "placeholder",
+   "note": "Side view: battloid to fighter, frame 4"
+  },
+  "assets/placeholder/side/chimera_side_morph_fighter_guardian_1.png": {
+   "status": "placeholder",
+   "note": "Side view: fighter to guardian, frame 1"
+  },
+  "assets/placeholder/side/chimera_side_morph_fighter_guardian_2.png": {
+   "status": "placeholder",
+   "note": "Side view: fighter to guardian, frame 2"
+  },
+  "assets/placeholder/side/chimera_side_morph_fighter_guardian_3.png": {
+   "status": "placeholder",
+   "note": "Side view: fighter to guardian, frame 3"
+  },
+  "assets/placeholder/side/chimera_side_morph_fighter_guardian_4.png": {
+   "status": "placeholder",
+   "note": "Side view: fighter to guardian, frame 4"
+  },
+  "assets/placeholder/side/chimera_side_morph_guardian_battloid_1.png": {
+   "status": "placeholder",
+   "note": "Side view: guardian to battloid, frame 1"
+  },
+  "assets/placeholder/side/chimera_side_morph_guardian_battloid_2.png": {
+   "status": "placeholder",
+   "note": "Side view: guardian to battloid, frame 2"
+  },
+  "assets/placeholder/side/chimera_side_morph_guardian_battloid_3.png": {
+   "status": "placeholder",
+   "note": "Side view: guardian to battloid, frame 3"
+  },
+  "assets/placeholder/side/chimera_side_morph_guardian_battloid_4.png": {
+   "status": "placeholder",
+   "note": "Side view: guardian to battloid, frame 4"
+  },
+  "assets/placeholder/side/fighter_gold_side.png": {
+   "status": "placeholder",
+   "note": "Enemy fighter_gold from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/fighter_red_side.png": {
+   "status": "placeholder",
+   "note": "Enemy fighter_red from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/fighter_side.png": {
+   "status": "placeholder",
+   "note": "Enemy fighter from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/flak.png": {
+   "status": "placeholder",
+   "note": "flak, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/flak_shot.png": {
+   "status": "placeholder",
+   "note": "The flak gun's shell, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/gunship_side.png": {
+   "status": "placeholder",
+   "note": "Enemy gunship from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/heavy_side.png": {
+   "status": "placeholder",
+   "note": "Enemy heavy from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/missile.png": {
+   "status": "placeholder",
+   "note": "missile, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/missile_site.png": {
+   "status": "placeholder",
+   "note": "missile_site, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/sniper_side.png": {
+   "status": "placeholder",
+   "note": "Enemy sniper from the side, by Blender (first take, 2026-12-05)"
+  },
+  "assets/placeholder/side/tank.png": {
+   "status": "placeholder",
+   "note": "tank, by Blender (first take, 2026-12-05)"
+  },
   "assets/ships/chimera_battloid_flip_1.png": {
    "status": "approved",
    "note": "CHIMERA battloid coming about, frame 1 of 6: a backflip with a half twist (Blender, tools/art/blender_ship.py; approved by the owner 2026-12-05)"

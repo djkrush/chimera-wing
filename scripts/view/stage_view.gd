@@ -32,7 +32,20 @@ const RING: Color = Color8(255, 214, 66)
 const MORPH_TICKS: int = 12
 const ENEMY_SHOT_CORE: Color = Color8(255, 239, 239)
 ## An enemy shot's edge color by its kind, so the two are told apart: aimed shots red, straight shots blue.
-const ENEMY_SHOT_EDGE: Dictionary = {"aim": Color8(247, 58, 82), "straight": Color8(66, 148, 255)}
+const ENEMY_SHOT_EDGE: Dictionary = {"aim": Color8(247, 58, 82), "straight": Color8(66, 148, 255), "flak": Color8(255, 181, 66)}
+## Side view, until its backdrop is approved: three bands of sky, far hills, the ground and its marks. The ground
+## line is where the simulation's is.
+const SKY: Array[Color] = [Color8(33, 58, 132), Color8(58, 99, 173), Color8(107, 148, 206)]
+const SKY_BANDS: Array[int] = [0, 70, 130]
+const HILL: Color = Color8(49, 74, 99)
+const GROUND: Color = Color8(74, 66, 49)
+const GROUND_MARK: Color = Color8(107, 99, 74)
+const GROUND_TOP: Color = Color8(132, 123, 90)
+## An enemy with no picture yet is a plain block the size of its hit box: a machine on the ground, or one in the air.
+const BLOCK_GROUND: Color = Color8(165, 132, 82)
+const BLOCK_AIR: Color = Color8(189, 99, 115)
+## A fortress's part that is destroyed sinks into its rubble over this many ticks.
+const TOPPLE_TICKS: int = 36
 ## The field shakes this many ticks, by up to this many pixels at the ship and less with distance, when a boss part
 ## or a plane worth this many points or more blows up.
 const SHAKE_TICKS: int = 14
@@ -54,6 +67,7 @@ const PART_SHUT: Color = Color(0.55, 0.55, 0.7)
 ## A charging gun's glow: where it sits from the ship's middle (the right-hand gun, ahead), its two colors, and
 ## the most it grows to.
 const CHARGE_AT: Vector2 = Vector2(11, -6)
+const CHARGE_SIDE: Vector2 = Vector2(14, 2)
 const CHARGE: Array[Color] = [Color8(255, 132, 49), Color8(248, 224, 96)]
 const CHARGE_MOST: int = 3
 ## Anything that took a hit and lived (a plane, a boss's part) is drawn washed to white for this many ticks (the
@@ -116,16 +130,27 @@ var _form: String = ""
 var _shot_edge: Dictionary = {}
 var _seen: Dictionary = {}
 var _tilt: int = 0
+## Side view: true for a stage flown from the side; how far the ground has run; the ship's height a tick ago; the
+## far hills' heights; the pixels of a fortress's picture that lie under the ground line; when each part was destroyed.
+var _side: bool = false
+var _ground_run: float = 0.0
+var _ship_was_y: float = 0.0
+var _hills: Array[int] = []
+var _boss_sink: int = 0
+var _part_gone: Dictionary = {}
 var _last_gone: Vector2 = Vector2.ZERO
 
 
 func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 	sim = p_sim
 	var mode: String = sim.data.stage.get("mode", "")
+	_side = sim.mode.axis == 0
+	_ship_was_y = sim.ship.y
 	for form: String in sim.ship.forms:
 		var pictures: Dictionary = AssetMap.ship(map, sim.ship.hull, form, mode)
-		_ship[form] = {"level": _texture(pictures.get("level", "")), "left": _textures(pictures.get("bank_left", [])),
-				"right": _textures(pictures.get("bank_right", []))}
+		# Side view tilts the nose down and up where top-down banks left and right.
+		_ship[form] = {"level": _texture(pictures.get("level", "")), "left": _textures(pictures.get("pitch_down" if _side else "bank_left", [])),
+				"right": _textures(pictures.get("pitch_up" if _side else "bank_right", []))}
 		_flip[form] = _textures(pictures.get("flip", []))
 		var change: Dictionary = pictures.get("change_to", {})
 		for to: String in change:
@@ -139,8 +164,12 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 				var bank: Dictionary = AssetMap.enemy_bank(map, kind, mode)
 				if not bank.is_empty():
 					_enemy_bank[kind] = {"left": _texture(bank.get("left", "")), "right": _texture(bank.get("right", ""))}
+	for kind: String in AssetMap.boss_launches(sim.data):
+		if not _enemy.has(kind):
+			_enemy[kind] = _textures(AssetMap.enemy(map, kind, mode))
 	var boss_art: Dictionary = AssetMap.boss(map, sim.boss_id)
 	_boss_hull = _texture(boss_art.get("hull", ""))
+	_boss_sink = int(boss_art.get("sink", 0))
 	for group: Dictionary in (boss_art.get("engines", []) as Array):
 		var frames: Array[Texture2D] = []
 		for path: String in (group.get("frames", []) as Array):
@@ -152,7 +181,9 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 			_engines.append({"frames": frames, "ticks": maxi(1, int(group.get("ticks", 1))), "at": mouths})
 	for look: String in (boss_art.get("parts", {}) as Dictionary):
 		_boss_parts[look] = {"whole": _texture(boss_art["parts"][look]["whole"]), "wreck": _texture(boss_art["parts"][look]["wreck"])}
-	var effect: Dictionary = map.get("effect", {})
+	# Every stage's effects, and over them those only this mode's stages draw.
+	var effect: Dictionary = (map.get("effect", {}) as Dictionary).duplicate()
+	effect.merge(map.get("effect_" + mode, {}), true)
 	for gun: String in sim.data.guns:
 		_shot[gun] = _textures(effect.get("shot_" + gun, []))
 	for kind: String in (sim.data.patterns.get("kinds", {}) as Dictionary):
@@ -167,6 +198,8 @@ func setup(p_sim: Simulation, map: Dictionary, looks: SimRng) -> void:
 		_shot_edge[gun] = SHOT_EDGE.get((sim.data.guns[gun] as Dictionary).get("form", ""), SHOT_EDGE["fighter"])
 	for i: int in STARS:
 		_stars.append(Vector3(looks.below(256), looks.below(224), 1 + looks.below(3)))
+	for i: int in 32:
+		_hills.append(10 + looks.below(26))
 
 
 static func _texture(path: String) -> Texture2D:
@@ -259,6 +292,25 @@ static func moving_across(moved: float) -> int:
 	return 0 if absf(moved) < BANK_FROM else (1 if moved > 0.0 else -1)
 
 
+## Pixels a tick the ground runs back: the stage's scroll, or a fortress's own speed while it is flown over.
+static func ground_speed(p_sim: Simulation) -> float:
+	if p_sim.boss != null and p_sim.boss.flown() and not p_sim.boss.done:
+		return float((p_sim.boss.def["pass"] as Dictionary)["speed"])
+	return p_sim.scroll
+
+
+## How much of a destroyed part's picture still stands `since` ticks after it was destroyed: all of it at 0, none
+## from TOPPLE_TICKS on.
+static func topple_share(since: int) -> float:
+	return clampf(1.0 - float(since) / float(TOPPLE_TICKS), 0.0, 1.0)
+
+
+## How far a shot's picture, which points up the screen, is turned to point along its flight in side view
+## ([forward, up] a tick): a quarter turn for a shot flying level ahead.
+static func shot_turn(vx: float, vy: float) -> float:
+	return atan2(vx, vy)
+
+
 ## How many ticks an explosion of a size shows: its frames' worth, or the plain block's when it has none.
 func burst_ticks(size: String) -> int:
 	var frames: int = (_burst_frames.get(size, []) as Array).size()
@@ -272,7 +324,9 @@ static func burst_frame(left: int, frames: int) -> int:
 
 ## Called by the runner after each tick with the tick's new event lines.
 func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
-	_scroll += star_pace(sim.ship.facing, sim.ship.turn, sim.ship.turn_whole)
+	var pace: float = star_pace(sim.ship.facing, sim.ship.turn, sim.ship.turn_whole)
+	_scroll += pace
+	_ground_run += pace * ground_speed(sim)
 	_shake = maxi(_shake - 1, 0)
 	for line: String in new_lines:
 		var parts: PackedStringArray = line.split(" ")
@@ -325,7 +379,16 @@ func after_tick(new_lines: PackedStringArray = PackedStringArray()) -> void:
 		_morph_from = _form
 		_morph = MORPH_TICKS
 	_form = sim.ship.form
-	_tilt = move_toward(_tilt, sim.ship.moved_across * BANK_STEPS, 1) as int
+	var leaning: int = sim.ship.moved_across
+	if _side:
+		# From the side the nose goes down (the `left` pictures) and up with the ship's height.
+		leaning = signi(roundi((sim.ship.y - _ship_was_y) * 10.0))
+		_ship_was_y = sim.ship.y
+		if sim.boss != null:
+			for part: SimTarget in sim.boss.parts:
+				if not part.alive and not _part_gone.has(part.part):
+					_part_gone[part.part] = sim.tick
+	_tilt = move_toward(_tilt, leaning * BANK_STEPS, 1) as int
 	queue_redraw()
 
 
@@ -366,9 +429,12 @@ func _draw() -> void:
 		var size: int = maxi(1, _shake_size * _shake / SHAKE_TICKS)
 		shift = Vector2(size if (sim.tick / 2) % 2 == 0 else -size, size if (sim.tick / 3) % 2 == 0 else -size)
 		draw_set_transform(shift)
-	for star: Vector3 in _stars:
-		var y: int = posmod(int(star.y) + int(_scroll * star.z / 2.0), int(SCREEN.y))
-		draw_rect(Rect2(star.x, y, 1, 1), STAR_BRIGHT if star.z > 2 else STAR_DIM)
+	if _side:
+		_draw_land()
+	else:
+		for star: Vector3 in _stars:
+			var y: int = posmod(int(star.y) + int(_scroll * star.z / 2.0), int(SCREEN.y))
+			draw_rect(Rect2(star.x, y, 1, 1), STAR_BRIGHT if star.z > 2 else STAR_DIM)
 	var sighting: Dictionary = sim.data.stage.get("sighting", {})
 	var since: int = sim.tick - int(sighting.get("from", 0))
 	if not sighting.is_empty() and sim.boss_id != "" and since >= 0 and since < int(sighting.get("ticks", 0)):
@@ -385,7 +451,9 @@ func _draw() -> void:
 			draw_rect(Rect2(FAR_X + 3, far_y - 2, 2, 8), FAR_HULL)
 			draw_rect(Rect2(FAR_X, far_y - 9, 1, 1), FAR_LIGHT)
 			draw_rect(Rect2(FAR_X, far_y + 7, 1, 1), FAR_LIGHT)
-	if sim.boss != null and not sim.boss.done and sim.boss.flown() and _boss_hull != null:
+	if _side and sim.boss != null and not sim.boss.done:
+		_draw_fortress()
+	elif sim.boss != null and not sim.boss.done and sim.boss.flown() and _boss_hull != null:
 		# A hull flown over: its picture under the ship, running down the field and, on every second pass, back up it.
 		var corner: Vector2 = project(sim.boss.x, sim.boss.y) - Vector2(Vector2i(_boss_hull.get_size() / 2.0))
 		draw_texture(_boss_hull, corner)
@@ -425,7 +493,7 @@ func _draw() -> void:
 				draw_rect(Rect2(at.x - 3 + (sim.tick / 5) % 3, at.y - 3, 4, 4), FIRE[(sim.tick / 4) % 2])
 				draw_rect(Rect2(at.x + 1 - (sim.tick / 7) % 3, at.y + 1, 3, 3), FIRE[(sim.tick / 6) % 2])
 	for target: SimTarget in sim.targets.items:
-		if target.part != "" and not _boss_parts.is_empty():
+		if target.part != "" and (not _boss_parts.is_empty() or _side):
 			continue
 		if target.part != "":
 			var at: Vector2 = project(target.x, target.y)
@@ -440,8 +508,19 @@ func _draw() -> void:
 		var hit_tint: Color = PART_HIT if part_flashes(sim.tick, target.hurt_at) else Color.WHITE
 		if banked != null:
 			_sprite(banked, project(target.x, target.y), true, 1.0, hit_tint)
+		elif not frames.is_empty() and target.path.get("curve", "") == "seek":
+			# A missile's picture points left; it is turned to its flight.
+			var missile: Texture2D = frames[0]
+			draw_set_transform(shift + project(target.x, target.y), Vector2(target.vx, -target.vy).angle() - PI)
+			draw_texture(missile, -Vector2(Vector2i(missile.get_size() / 2.0)), hit_tint)
+			draw_set_transform(shift)
 		elif not frames.is_empty():
-			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), true, 1.0, hit_tint)
+			# From above an enemy's picture points up and is drawn pointing down; from the side it already points left.
+			_sprite(frames[(sim.tick / 4) % frames.size()], project(target.x, target.y), not _side, 1.0, hit_tint)
+		else:
+			var at: Vector2 = project(target.x, target.y)
+			var half: Vector2 = Vector2(roundi(target.hw), roundi(target.hh))
+			draw_rect(Rect2(at - half, half * 2), SHOT_CORE if hit_tint != Color.WHITE else (BLOCK_GROUND if target.layer == "ground" else BLOCK_AIR))
 	for pickup: SimPickup in sim.pickups:
 		var pictures: Array[Texture2D] = _item.get(pickup.kind, [] as Array[Texture2D])
 		if not pictures.is_empty():
@@ -455,6 +534,13 @@ func _draw() -> void:
 	for bullet: SimBullet in sim.player_bullets.items:
 		var at: Vector2 = project(bullet.x, bullet.y)
 		var shot: Array[Texture2D] = _shot.get(bullet.gun, [] as Array[Texture2D])
+		if not shot.is_empty() and _side:
+			# A shot's picture points up the screen, as it flies in top-down: from the side it is turned to its flight.
+			var picture: Texture2D = shot[(bullet.age / SHOT_FRAME_TICKS) % shot.size()]
+			draw_set_transform(shift + at, shot_turn(bullet.vx, bullet.vy))
+			draw_texture(picture, -Vector2(Vector2i(picture.get_size() / 2.0)))
+			draw_set_transform(shift)
+			continue
 		if not shot.is_empty():
 			_sprite(shot[(bullet.age / SHOT_FRAME_TICKS) % shot.size()], at, false)
 			continue
@@ -499,7 +585,7 @@ func _draw() -> void:
 			_sprite(_ship_picture(), project(sim.ship.x, sim.ship.y), back)
 	if sim.ship.alive and sim.ship.charge > 0 and sim.ship.charge_full > 0:
 		# The gun charging: a glow at the right-hand gun that grows and brightens until it fires.
-		var glow: Vector2 = project(sim.ship.x, sim.ship.y) + Vector2(CHARGE_AT.x, CHARGE_AT.y * sim.ship.facing)
+		var glow: Vector2 = project(sim.ship.x, sim.ship.y) + (Vector2(CHARGE_SIDE.x * sim.ship.facing, CHARGE_SIDE.y) if _side else Vector2(CHARGE_AT.x, CHARGE_AT.y * sim.ship.facing))
 		var size: int = charge_size(sim.ship.charge, sim.ship.charge_full)
 		draw_rect(Rect2(glow.x - size, glow.y - size, size * 2 + 1, size * 2 + 1), CHARGE[(sim.tick / 2) % 2])
 		draw_rect(Rect2(glow.x - size + 1, glow.y - size + 1, maxi(1, size * 2 - 1), maxi(1, size * 2 - 1)), SHOT_CORE)
@@ -530,4 +616,80 @@ func _sprite(picture: Texture2D, at: Vector2, facing_down: bool, wide: float = 1
 	var size: Vector2 = picture.get_size()
 	var width: int = maxi(1, roundi(size.x * wide))
 	var corner: Vector2 = at - Vector2(width / 2, int(size.y) / 2)
+	if _side:
+		# From the side a thing that is turned about is mirrored left to right, not top to bottom.
+		draw_texture_rect(picture, Rect2(corner, Vector2(-width if facing_down else width, size.y)), false, tint)
+		return
 	draw_texture_rect(picture, Rect2(corner, Vector2(width, -size.y if facing_down else size.y)), false, tint)
+
+
+## Side view's backdrop until one is approved: bands of sky, far hills that run at a quarter of the ground's pace,
+## and the ground with marks that run at its pace.
+func _draw_land() -> void:
+	var line: int = int(SCREEN.y - SimSideView.GROUND)
+	for i: int in SKY.size():
+		var top: int = SKY_BANDS[i]
+		var foot: int = SKY_BANDS[i + 1] if i + 1 < SKY_BANDS.size() else line
+		draw_rect(Rect2(-8, top - (8 if i == 0 else 0), SCREEN.x + 16, foot - top + (8 if i == 0 else 0)), SKY[i])
+	var far: int = int(_ground_run / 4.0)
+	for column: int in range(-1, 18):
+		var index: int = posmod(column + far / 16, _hills.size())
+		var x: int = column * 16 - posmod(far, 16)
+		var next_height: int = _hills[posmod(index + 1, _hills.size())]
+		draw_colored_polygon(PackedVector2Array([Vector2(x, line), Vector2(x, line - _hills[index]), Vector2(x + 16, line - next_height), Vector2(x + 16, line)]), HILL)
+	draw_rect(Rect2(-8, line, SCREEN.x + 16, SimSideView.GROUND + 8), GROUND)
+	draw_rect(Rect2(-8, line, SCREEN.x + 16, 1), GROUND_TOP)
+	var run: int = int(_ground_run)
+	for mark: int in range(-1, 10):
+		draw_rect(Rect2(mark * 32 - posmod(run, 32), line + 4, 12, 2), GROUND_MARK)
+
+
+## A fortress on the ground: its picture, or a plain wall when it has none; each part's picture or block, washed
+## to white when hit; a destroyed part sinking into its wreck, which then burns.
+func _draw_fortress() -> void:
+	var line: float = SCREEN.y - SimSideView.GROUND
+	var length: float = float((sim.boss.def["pass"] as Dictionary)["length"])
+	var left: float = roundf(sim.boss.x - length / 2.0)
+	if _boss_hull != null:
+		draw_texture(_boss_hull, Vector2(left, line - _boss_hull.get_size().y + _boss_sink))
+	else:
+		draw_rect(Rect2(left, line - 34, length, 34), BOSS_HULL)
+		draw_rect(Rect2(left, line - 34, length, 3), BOSS_SHUT)
+		# With no picture of the walls, a plain shaft stands under each part that is above them.
+		for part: SimTarget in sim.boss.parts:
+			var foot: Vector2 = project(part.x, part.y - part.hh)
+			if foot.y < line - 34:
+				draw_rect(Rect2(foot.x - 7, foot.y, 14, line - 34 - foot.y), BOSS_HULL)
+				draw_rect(Rect2(foot.x - 7, foot.y, 2, line - 34 - foot.y), BOSS_SHUT)
+	for part: SimTarget in sim.boss.parts:
+		var at: Vector2 = project(part.x, part.y)
+		if at.x < -40.0 or at.x > SCREEN.x + 40.0:
+			continue
+		var look: Dictionary = _boss_parts.get(part.part.get_slice("_", 0), {})
+		var half: Vector2 = Vector2(roundi(part.hw), roundi(part.hh))
+		var hit: bool = part_flashes(sim.tick, part.hurt_at)
+		var standing: float = 1.0 if part.alive else topple_share(sim.tick - int(_part_gone.get(part.part, sim.tick)))
+		if look.is_empty():
+			if part.alive:
+				draw_rect(Rect2(at - half, half * 2), SHOT_CORE if hit else (BOSS_SHUT if part.protected else BOSS_PART))
+				draw_rect(Rect2(at - half, half * 2), SHOT_CORE, false)
+			else:
+				draw_rect(Rect2(at.x - half.x, at.y + half.y - half.y * 2 * maxf(standing, 0.3), half.x * 2, half.y * 2 * maxf(standing, 0.3)), WRECK)
+		else:
+			var whole: Texture2D = look["whole"] as Texture2D
+			var size: Vector2 = whole.get_size()
+			var corner: Vector2 = at - Vector2(Vector2i(size / 2.0))
+			if part.alive:
+				draw_texture(whole, corner, PART_HIT if hit else Color.WHITE)
+			else:
+				var wreck: Texture2D = look["wreck"] as Texture2D
+				if wreck != null:
+					draw_texture(wreck, at + Vector2(-int(wreck.get_size().x) / 2, int(size.y) / 2 - int(wreck.get_size().y)))
+				if standing > 0.0:
+					# What still stands slides down into the rubble: the top of the picture, drawn lower.
+					var shown: float = roundf(size.y * standing)
+					draw_texture_rect_region(whole, Rect2(corner + Vector2(0, size.y - shown), Vector2(size.x, shown)), Rect2(0, 0, size.x, shown))
+		if not part.alive:
+			var foot: float = at.y + half.y
+			draw_rect(Rect2(at.x - 3 + (sim.tick / 5) % 3, foot - 6, 4, 4), FIRE[(sim.tick / 4) % 2])
+			draw_rect(Rect2(at.x + 1 - (sim.tick / 7) % 3, foot - 3, 3, 3), FIRE[(sim.tick / 6) % 2])

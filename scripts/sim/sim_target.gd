@@ -27,6 +27,13 @@ var group: int = -1
 ## it has launched.
 var launch: Dictionary = {}
 var launched: int = 0
+## A steered path's velocity (a missile that seeks).
+var vx: float = 0.0
+var vy: float = 0.0
+## A boss's part that need not be destroyed to beat the boss, and the bonus a part pays when it is destroyed after
+## the parts it names ({name, points, after}).
+var optional: bool = false
+var bonus: Dictionary = {}
 var pattern: Dictionary = {}
 ## The age at which its pattern first fires; -1 with no pattern.
 var first_fire: int = -1

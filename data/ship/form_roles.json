@@ -7,6 +7,14 @@
     5
    ],
    "job": "Fast, small target, strong forward-only gun"
+  },
+  "side_view": {
+   "speed": 2.4,
+   "hit": [
+    5,
+    4
+   ],
+   "job": "Fast, strong forward-only gun: planes, and gun towers at its own height"
   }
  },
  "guardian": {
@@ -17,6 +25,14 @@
     6
    ],
    "job": "A wide spread from the nose and both arms, much weaker per hit: for clearing groups"
+  },
+  "side_view": {
+   "speed": 1.8,
+   "hit": [
+    6,
+    5
+   ],
+   "job": "Fires level from the nose and down from both arms, much weaker per hit: everything on the ground"
   }
  },
  "battloid": {
@@ -26,7 +42,15 @@
     6,
     7
    ],
-   "job": "Slow, armored, very strong focused fire"
+   "job": "Slow, very strong focused fire"
+  },
+  "side_view": {
+   "speed": 1.3,
+   "hit": [
+    6,
+    7
+   ],
+   "job": "Slow, very strong focused fire ahead: heavies and a fortress's core"
   }
  }
 }

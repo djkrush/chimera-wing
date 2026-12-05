@@ -6,7 +6,8 @@ extends RefCounted
 ## A pattern's bullet may be turned off that line (`turn`, radians) and start to one side of the target (`side`,
 ## pixels across), which writes a fan and a curtain.
 
-const FLIGHTS: Array[String] = ["aimed", "straight"]
+##   rise      straight up the screen (flak from the ground, in side view)
+const FLIGHTS: Array[String] = ["aimed", "straight", "rise"]
 
 
 ## The age at which a pattern first fires, drawn from its `first` range (both ends included).
@@ -54,7 +55,16 @@ static func velocity(flight: String, speed: float, from_x: float, from_y: float,
 		var distance: float = sqrt(dx * dx + dy * dy)
 		if distance > 0.001:
 			return [dx / distance * speed, dy / distance * speed]
+	if flight == "rise":
+		return [0.0, speed]
 	return [0.0, -speed]
+
+
+## The same in a mode's own space: on the `x` axis (side view) a straight shot flies back along forward.
+static func velocity_along(axis: int, flight: String, speed: float, from_x: float, from_y: float, ship_x: float, ship_y: float) -> Array[float]:
+	if axis == 0 and flight == "straight":
+		return [-speed, 0.0]
+	return velocity(flight, speed, from_x, from_y, ship_x, ship_y)
 
 
 ## What is wrong with the pattern file's data, as sentences.

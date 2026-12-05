@@ -84,6 +84,11 @@ def stage_assets(stage_id: str, hull: str = "chimera", root: Path = ROOT) -> lis
             _add(found, table.get("enemy_bank", {}).get(kind, {}).get(mode, {}))
     _add(found, table.get("boss", {}).get(stage.get("boss", ""), {}))
     _add(found, table.get("effect", {}))
+    _add(found, table.get("effect_" + mode, {}))     # effects only this mode's stages draw (side view's flak shell)
+    bosses = json.loads((ROOT / "data/bosses/bosses.json").read_text(encoding="utf-8")).get("bosses", {})
+    for part in bosses.get(stage.get("boss", ""), {}).get("parts", {}).values():     # the planes a boss's lift sends
+        _add(found, table.get("enemy", {}).get(part.get("launch", {}).get("spawn", ""), {}).get(mode, []))
+        _add(found, table.get("enemy_bank", {}).get(part.get("launch", {}).get("spawn", ""), {}).get(mode, {}))
     if table.get("font"):
         _add(found, read(table["font"]).get("image", ""))
     _add(found, table.get("event_sound", {}))

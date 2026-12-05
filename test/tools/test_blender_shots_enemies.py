@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/art"))
 import blender_enemies
 import blender_shots
+import blender_side
 
 
 class Shots(unittest.TestCase):
@@ -16,7 +17,8 @@ class Shots(unittest.TestCase):
         guns = json.loads((ROOT / "data/ship/guns.json").read_text(encoding="utf-8"))
         kinds = json.loads((ROOT / "data/enemies/patterns.json").read_text(encoding="utf-8"))["kinds"]
         self.assertEqual(set(blender_shots.GUNS), set(guns))
-        self.assertEqual(set(blender_shots.SHOTS), set(guns) | {"enemy_" + ("aim" if k == "aim" else k) for k in kinds} | {"bomb"})
+        side = {name[:-5] for name in blender_side.SHOTS}     # side view's own enemy shots are made by blender_side.py
+        self.assertEqual(set(blender_shots.SHOTS) | {"enemy_" + k for k in side}, set(guns) | {"enemy_" + k for k in kinds} | {"bomb"})
 
     def test_every_frame_has_shapes_that_fit_its_picture(self) -> None:
         for name, (width, height, frames, ticks) in blender_shots.SHOTS.items():
@@ -63,9 +65,9 @@ class Shots(unittest.TestCase):
 class Enemies(unittest.TestCase):
     def test_every_enemy_in_the_game_has_a_level_picture_and_one_banked_each_way(self) -> None:
         enemies = json.loads((ROOT / "data/enemies/enemies.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(blender_enemies.ENEMIES), set(enemies))
+        self.assertEqual(set(blender_enemies.ENEMIES) | set(blender_side.GROUND), set(enemies), "a plane, or a side-view machine")
         names = [n for n, _w, _h, _r in blender_enemies.frames()]
-        for enemy in enemies:
+        for enemy in blender_enemies.ENEMIES:
             for end in ("", "_bank_l", "_bank_r"):
                 self.assertIn(f"{enemy}_top{end}", names)
         self.assertEqual(len(names), len(set(names)))
@@ -153,3 +155,35 @@ class Lean(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Side(unittest.TestCase):
+    def test_every_plane_and_every_form_has_its_side_pictures(self) -> None:
+        names = {name for name, _w, _h in blender_side.jobs()}
+        for enemy in blender_enemies.ENEMIES:
+            self.assertIn(f"{enemy}_side", names)
+        for form in blender_side.FORMS:
+            for end in ("", "_up", "_down", "_flip_1", f"_flip_{blender_side.FLIP_STEPS}"):
+                self.assertIn(f"chimera_{form}_side{end}", names)
+        self.assertEqual(len([n for n in names if "_morph_" in n]), 3 * blender_side.MORPH_STEPS)
+
+    def test_every_part_of_the_bunker_has_a_whole_and_a_wrecked_picture_that_fits(self) -> None:
+        bosses = json.loads((ROOT / "data/bosses/bosses.json").read_text(encoding="utf-8"))["bosses"]
+        looks = {part.split("_")[0] for part in bosses["histone_bunker"]["parts"]}
+        self.assertEqual(looks, set(blender_side.BUNKER))
+        for name, (width, height) in blender_side.machine_names().items():
+            xs = [x for verts, _faces, _color in blender_side.machine(name).shapes for x, _y, _z in verts]
+            ys = [y for verts, _faces, _color in blender_side.machine(name).shapes for _x, y, _z in verts]
+            self.assertLessEqual(max(xs) - min(xs), width + 1.0, name)
+            self.assertLessEqual(max(ys) - min(ys), height + 1.0, name)
+
+    def test_a_level_form_is_the_top_down_model_untouched_and_the_side_view_only_turns_it(self) -> None:
+        pose = blender_side.side_pose("fighter")
+        model = blender_side.blender_ship.build(pose)
+        self.assertEqual(blender_side.dipped(model, pose), model.shapes, "no dip and no stand: nothing moves")
+        seen = blender_side.seen_from_the_side([(0.0, 10.0, 0.0), (0.0, -10.0, 0.0)], True)
+        self.assertGreater(seen[0][0], seen[1][0], "ours: the nose is to the right")
+        theirs = blender_side.seen_from_the_side([(0.0, 10.0, 0.0), (0.0, -10.0, 0.0)], False)
+        self.assertLess(theirs[0][0], theirs[1][0], "theirs: the nose is to the left")
+        hung = blender_side.swung([(0.0, -10.0, 0.0)], 0.0, 0.0, 60.0)
+        self.assertLess(hung[0][2], 0.0, "a leg that trails behind hangs down")

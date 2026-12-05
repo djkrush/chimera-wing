@@ -15,7 +15,7 @@ extends RefCounted
 const AIM_AHEAD: float = 24.0
 const FIRES: Array[String] = ["aimed", "fan", "ring"]
 const STEP_FIELDS: Array[String] = ["t", "fire", "kind", "count", "spread", "speed", "angle", "turn"]
-const PART_FIELDS: Array[String] = ["at", "hit", "hp", "points", "program", "offset", "waits_on"]
+const PART_FIELDS: Array[String] = ["at", "hit", "hp", "points", "program", "offset", "waits_on", "optional", "bonus", "launch"]
 
 var id: String = ""
 var def: Dictionary = {}
@@ -168,13 +168,21 @@ func may_fire(part: SimTarget, step: Dictionary, ship_along: float, facing: int 
 	return not flown() or step.get("fire", "") != "aimed" or (at - ship_along) * facing >= AIM_AHEAD
 
 
-## How many parts still live.
+## How many parts that must be destroyed still live (a part marked `optional` is not counted).
 func left() -> int:
 	var out: int = 0
 	for part: SimTarget in parts:
-		if part.alive:
+		if part.alive and not part.optional:
 			out += 1
 	return out
+
+
+## True when every part named is destroyed.
+func all_gone(ids: Array) -> bool:
+	for part: SimTarget in parts:
+		if part.alive and ids.has(part.part):
+			return false
+	return true
 
 
 ## The steps a part's program fires on this tick of the boss's clock, each with the number of its cycle:

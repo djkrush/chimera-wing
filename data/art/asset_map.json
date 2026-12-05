@@ -28,6 +28,31 @@
       "assets/ships/chimera_fighter_flip_5.png",
       "assets/ships/chimera_fighter_flip_6.png"
      ]
+    },
+    "side_view": {
+     "level": "assets/placeholder/side/chimera_fighter_side.png",
+     "pitch_up": [
+      "assets/placeholder/side/chimera_fighter_side_up.png"
+     ],
+     "pitch_down": [
+      "assets/placeholder/side/chimera_fighter_side_down.png"
+     ],
+     "change_to": {
+      "guardian": [
+       "assets/placeholder/side/chimera_side_morph_fighter_guardian_1.png",
+       "assets/placeholder/side/chimera_side_morph_fighter_guardian_2.png",
+       "assets/placeholder/side/chimera_side_morph_fighter_guardian_3.png",
+       "assets/placeholder/side/chimera_side_morph_fighter_guardian_4.png"
+      ]
+     },
+     "flip": [
+      "assets/placeholder/side/chimera_fighter_side_flip_1.png",
+      "assets/placeholder/side/chimera_fighter_side_flip_2.png",
+      "assets/placeholder/side/chimera_fighter_side_flip_3.png",
+      "assets/placeholder/side/chimera_fighter_side_flip_4.png",
+      "assets/placeholder/side/chimera_fighter_side_flip_5.png",
+      "assets/placeholder/side/chimera_fighter_side_flip_6.png"
+     ]
     }
    },
    "guardian": {
@@ -56,6 +81,31 @@
       "assets/ships/chimera_guardian_flip_4.png",
       "assets/ships/chimera_guardian_flip_5.png",
       "assets/ships/chimera_guardian_flip_6.png"
+     ]
+    },
+    "side_view": {
+     "level": "assets/placeholder/side/chimera_guardian_side.png",
+     "pitch_up": [
+      "assets/placeholder/side/chimera_guardian_side_up.png"
+     ],
+     "pitch_down": [
+      "assets/placeholder/side/chimera_guardian_side_down.png"
+     ],
+     "change_to": {
+      "battloid": [
+       "assets/placeholder/side/chimera_side_morph_guardian_battloid_1.png",
+       "assets/placeholder/side/chimera_side_morph_guardian_battloid_2.png",
+       "assets/placeholder/side/chimera_side_morph_guardian_battloid_3.png",
+       "assets/placeholder/side/chimera_side_morph_guardian_battloid_4.png"
+      ]
+     },
+     "flip": [
+      "assets/placeholder/side/chimera_guardian_side_flip_1.png",
+      "assets/placeholder/side/chimera_guardian_side_flip_2.png",
+      "assets/placeholder/side/chimera_guardian_side_flip_3.png",
+      "assets/placeholder/side/chimera_guardian_side_flip_4.png",
+      "assets/placeholder/side/chimera_guardian_side_flip_5.png",
+      "assets/placeholder/side/chimera_guardian_side_flip_6.png"
      ]
     }
    },
@@ -86,6 +136,31 @@
       "assets/ships/chimera_battloid_flip_5.png",
       "assets/ships/chimera_battloid_flip_6.png"
      ]
+    },
+    "side_view": {
+     "level": "assets/placeholder/side/chimera_battloid_side.png",
+     "pitch_up": [
+      "assets/placeholder/side/chimera_battloid_side_up.png"
+     ],
+     "pitch_down": [
+      "assets/placeholder/side/chimera_battloid_side_down.png"
+     ],
+     "change_to": {
+      "fighter": [
+       "assets/placeholder/side/chimera_side_morph_battloid_fighter_1.png",
+       "assets/placeholder/side/chimera_side_morph_battloid_fighter_2.png",
+       "assets/placeholder/side/chimera_side_morph_battloid_fighter_3.png",
+       "assets/placeholder/side/chimera_side_morph_battloid_fighter_4.png"
+      ]
+     },
+     "flip": [
+      "assets/placeholder/side/chimera_battloid_side_flip_1.png",
+      "assets/placeholder/side/chimera_battloid_side_flip_2.png",
+      "assets/placeholder/side/chimera_battloid_side_flip_3.png",
+      "assets/placeholder/side/chimera_battloid_side_flip_4.png",
+      "assets/placeholder/side/chimera_battloid_side_flip_5.png",
+      "assets/placeholder/side/chimera_battloid_side_flip_6.png"
+     ]
     }
    }
   }
@@ -94,36 +169,77 @@
   "fighter": {
    "top_down": [
     "assets/enemies/fighter_top.png"
+   ],
+   "side_view": [
+    "assets/placeholder/side/fighter_side.png"
    ]
   },
   "heavy": {
    "top_down": [
     "assets/enemies/heavy_top.png"
+   ],
+   "side_view": [
+    "assets/placeholder/side/heavy_side.png"
    ]
   },
   "fighter_red": {
    "top_down": [
     "assets/enemies/fighter_red_top.png"
+   ],
+   "side_view": [
+    "assets/placeholder/side/fighter_red_side.png"
    ]
   },
   "fighter_gold": {
    "top_down": [
     "assets/enemies/fighter_gold_top.png"
+   ],
+   "side_view": [
+    "assets/placeholder/side/fighter_gold_side.png"
    ]
   },
   "bomber": {
    "top_down": [
     "assets/enemies/bomber_top.png"
+   ],
+   "side_view": [
+    "assets/placeholder/side/bomber_side.png"
    ]
   },
   "sniper": {
    "top_down": [
     "assets/enemies/sniper_top.png"
+   ],
+   "side_view": [
+    "assets/placeholder/side/sniper_side.png"
    ]
   },
   "gunship": {
    "top_down": [
     "assets/enemies/gunship_top.png"
+   ],
+   "side_view": [
+    "assets/placeholder/side/gunship_side.png"
+   ]
+  },
+  "missile_site": {
+   "side_view": [
+    "assets/placeholder/side/missile_site.png"
+   ]
+  },
+  "tank": {
+   "side_view": [
+    "assets/placeholder/side/tank.png"
+   ]
+  },
+  "flak": {
+   "side_view": [
+    "assets/placeholder/side/flak.png"
+   ]
+  },
+  "missile": {
+   "side_view": [
+    "assets/placeholder/side/missile.png"
    ]
   }
  },
@@ -151,7 +267,8 @@
   "boss_end": "assets/audio/sfx/bossEnd.wav"
  },
  "song": {
-  "take_b_progressive": "assets/audio/music/take_b_progressive.ogg"
+  "take_b_progressive": "assets/audio/music/take_b_progressive.ogg",
+  "take_e_trance": "assets/audio/music/take_e_trance.ogg"
  },
  "backdrop": {},
  "effect": {
@@ -323,6 +440,35 @@
      ]
     }
    ]
+  },
+  "histone_bunker": {
+   "parts": {
+    "tower": {
+     "whole": "assets/placeholder/side/bunker_tower.png",
+     "wreck": "assets/placeholder/side/bunker_tower_wreck.png"
+    },
+    "battery": {
+     "whole": "assets/placeholder/side/bunker_battery.png",
+     "wreck": "assets/placeholder/side/bunker_battery_wreck.png"
+    },
+    "lift": {
+     "whole": "assets/placeholder/side/bunker_lift.png",
+     "wreck": "assets/placeholder/side/bunker_lift_wreck.png"
+    },
+    "mast": {
+     "whole": "assets/placeholder/side/bunker_mast.png",
+     "wreck": "assets/placeholder/side/bunker_mast_wreck.png"
+    },
+    "core": {
+     "whole": "assets/placeholder/side/bunker_core.png",
+     "wreck": "assets/placeholder/side/bunker_core_wreck.png"
+    }
+   }
   }
+ },
+ "effect_side_view": {
+  "enemy_shot_flak": [
+   "assets/placeholder/side/flak_shot.png"
+  ]
  }
 }

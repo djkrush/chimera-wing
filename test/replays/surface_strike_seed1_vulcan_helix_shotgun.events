@@ -1,0 +1,488 @@
+0 stage_start surface_strike side_view 1 chimera vulcan helix shotgun 3 histone_bunker
+60 state 4283899417 55 124 9 0 0
+120 spawn fighter 270 150
+120 state 2013870833 55 124 9 0 1
+136 spawn fighter 270 150
+152 spawn fighter 270 150
+164 kill fighter vulcan
+168 spawn fighter 270 150
+172 kill fighter vulcan
+177 kill fighter vulcan
+180 state 932611783 55 162 8 0 1
+184 spawn fighter 270 150
+187 kill fighter vulcan
+192 kill fighter vulcan
+240 state 565309700 55 167 9 0 0
+300 state 2378669755 55 167 9 0 0
+360 state 353260764 55 167 9 0 0
+420 spawn fighter 270 90
+420 state 292819669 55 167 9 0 1
+436 spawn fighter 270 90
+452 spawn fighter 270 90
+468 spawn fighter 270 90
+480 state 3107584999 55 83 7 1 4
+482 kill fighter vulcan
+484 spawn fighter 270 90
+484 kill fighter vulcan
+492 kill fighter vulcan
+506 kill fighter vulcan
+530 kill fighter vulcan
+540 state 2585124399 55 112 9 1 0
+600 state 2317466478 55 112 9 0 0
+660 state 5160437 55 112 9 0 0
+700 spawn fighter 270 200
+714 spawn fighter 270 200
+720 state 2754955879 55 141 9 0 2
+728 spawn fighter 270 200
+742 spawn fighter 270 200
+755 kill fighter vulcan
+762 kill fighter vulcan
+777 kill fighter vulcan
+780 state 1271367110 55 191 8 0 1
+790 kill fighter vulcan
+840 state 1382379352 55 191 9 0 0
+900 spawn fighter 270 44
+900 state 638621846 55 191 9 0 1
+900 sum 900 0 0 300 14 0 11
+909 form guardian
+914 spawn fighter 270 44
+928 spawn fighter 270 44
+942 spawn fighter 270 44
+958 form battloid
+960 state 2179963315 55 99 10 0 4
+961 form fighter
+961 kill fighter helix
+995 kill fighter vulcan
+1012 kill fighter vulcan
+1020 state 1316525582 55 94 8 1 1
+1034 kill fighter vulcan
+1080 state 1428716238 55 85 10 2 0
+1140 spawn fighter 270 120
+1140 state 814860567 55 85 10 0 1
+1156 spawn fighter 270 120
+1172 spawn fighter 270 120
+1188 spawn fighter 270 120
+1196 kill fighter vulcan
+1200 state 4013238282 55 116 8 1 3
+1204 spawn fighter 270 120
+1204 kill fighter vulcan
+1204 kill fighter vulcan
+1219 kill fighter vulcan
+1225 kill fighter vulcan
+1260 state 3297042584 55 101 10 1 0
+1320 state 451224981 55 101 10 0 0
+1380 state 4148705452 55 101 10 0 0
+1420 spawn fighter_gold 270 170
+1440 spawn fighter_gold 270 170
+1440 state 2340352107 55 118 10 0 2
+1460 spawn fighter_gold 270 170
+1477 kill fighter_gold vulcan
+1491 kill fighter_gold vulcan
+1500 kill fighter_gold vulcan
+1500 state 1526044651 55 169 7 3 0
+1560 state 3163730918 55 178 10 3 0
+1620 state 1806627619 55 178 10 1 0
+1640 spawn fighter 270 200
+1654 spawn fighter 270 200
+1668 spawn fighter 270 200
+1678 kill fighter vulcan
+1680 state 2597230248 55 200 8 0 2
+1682 spawn fighter 270 200
+1686 kill fighter vulcan
+1691 kill fighter vulcan
+1701 kill fighter vulcan
+1740 state 888877024 55 200 10 0 0
+1800 state 3663782444 55 200 10 0 0
+1800 sum 1748 49 3 600 30 0 16
+1860 spawn fighter 270 44
+1860 state 3496824260 55 200 10 0 1
+1869 form guardian
+1874 spawn fighter 270 44
+1888 spawn fighter 270 44
+1902 spawn fighter 270 44
+1920 state 233757823 55 106 12 0 4
+1921 kill fighter helix
+1924 form battloid
+1926 form fighter
+1951 kill fighter vulcan
+1970 kill fighter vulcan
+1980 state 2090152781 55 93 7 2 1
+1983 kill fighter vulcan
+2040 state 4254911073 55 101 9 2 0
+2100 spawn fighter 270 140
+2100 state 3716195774 55 101 9 0 1
+2116 spawn fighter 270 140
+2132 spawn fighter 270 140
+2146 kill fighter vulcan
+2148 spawn fighter 270 140
+2160 state 3817338261 55 153 7 1 3
+2161 kill fighter vulcan
+2162 kill fighter vulcan
+2164 spawn fighter 270 140
+2172 kill fighter vulcan
+2182 kill fighter vulcan
+2220 state 1621738595 55 165 9 1 0
+2280 state 816377397 55 165 9 1 0
+2340 state 2429857706 55 165 9 0 0
+2400 spawn fighter_gold 270 80
+2400 state 413202278 55 165 9 0 1
+2420 spawn fighter_gold 270 80
+2440 spawn fighter_gold 270 80
+2460 state 3302036150 55 81 9 2 3
+2466 kill fighter_gold vulcan
+2475 kill fighter_gold vulcan
+2484 kill fighter_gold vulcan
+2520 state 21030550 55 91 9 3 0
+2580 state 3191362112 55 91 9 2 0
+2640 state 2477276124 55 91 9 0 0
+2700 spawn tank 272 30
+2700 state 3896504720 55 91 9 0 1
+2700 sum 2591 104 5 902 42 0 16
+2727 form guardian
+2740 spawn tank 272 30
+2760 state 2064261989 55 77 9 1 2
+2780 spawn tank 272 30
+2820 state 3551856150 55 77 6 2 3
+2880 state 3551856150 55 87 8 4 3
+2889 kill tank helix
+2940 state 3551856150 55 102 9 5 2
+2996 kill tank helix
+3000 spawn flak 272 31
+3000 state 495454733 55 113 10 3 2
+3045 kill tank helix
+3060 state 495454733 55 78 6 3 1
+3111 kill flak helix
+3113 form battloid
+3115 form fighter
+3120 spawn fighter 270 180
+3120 state 2247960905 55 78 8 5 1
+3142 spawn fighter 270 180
+3164 spawn fighter 270 180
+3180 state 427892695 55 177 9 1 3
+3199 kill fighter vulcan
+3210 kill fighter vulcan
+3219 kill fighter vulcan
+3240 state 3343465948 55 179 9 1 0
+3300 spawn missile_site 272 30
+3300 state 990303282 55 179 10 1 1
+3316 form guardian
+3360 state 3209471513 55 98 10 0 1
+3369 spawn missile 202 30
+3391 form battloid
+3393 form fighter
+3399 kill missile_site helix
+3414 kill missile vulcan
+3420 state 4193803607 55 60 7 0 0
+3480 state 2894596126 55 60 9 0 0
+3520 spawn tank 272 30
+3540 state 2959267931 55 60 9 0 1
+3547 form guardian
+3560 spawn tank 272 30
+3600 spawn tank 272 30
+3600 state 553086088 55 74 8 1 3
+3600 sum 2972 619 9 1228 51 0 16
+3660 state 553086088 55 87 8 3 3
+3707 kill tank helix
+3720 state 553086088 55 85 6 4 2
+3760 spawn flak 272 31
+3780 state 1638354267 55 78 9 5 3
+3813 kill tank helix
+3830 spawn flak 272 31
+3840 state 2306949885 55 74 8 5 3
+3845 kill tank helix
+3900 spawn fighter 270 190
+3900 state 2584277074 55 78 8 4 3
+3922 spawn fighter 270 190
+3938 kill flak helix
+3944 spawn fighter 270 190
+3960 state 4161315422 55 78 4 5 4
+4016 kill flak helix
+4017 form battloid
+4019 form fighter
+4020 state 4161315422 55 85 6 5 3
+4080 state 2588081859 55 176 9 5 3
+4110 kill fighter ram
+4110 hit fighter fighter 2
+4140 state 2851546230 55 176 9 3 1
+4200 spawn fighter_red 270 150
+4200 state 988286971 55 176 9 0 1
+4212 kill fighter_red vulcan
+4214 spawn fighter_red 270 150
+4228 spawn fighter_red 270 150
+4237 kill fighter_red vulcan
+4238 kill fighter_red vulcan
+4242 spawn fighter_red 270 150
+4255 kill fighter_red vulcan
+4256 spawn fighter_red 270 150
+4260 state 4082441534 55 181 9 0 1
+4275 kill fighter_red vulcan
+4275 bonus SQUADRON 1000
+4275 drop shield 250 176
+4320 state 2270288435 163 176 6 0 0
+4337 pickup shield 3
+4380 spawn missile_site 272 30
+4380 state 3903117900 101 176 5 0 1
+4396 form guardian
+4440 state 2213018289 58 95 10 0 1
+4449 spawn missile 202 30
+4471 form battloid
+4473 form fighter
+4477 kill missile_site helix
+4490 spawn missile_site 272 30
+4500 state 3836124284 58 60 9 0 2
+4500 sum 3377 1110 13 1546 63 1 16
+4505 kill missile vulcan
+4526 form guardian
+4559 spawn missile 202 30
+4560 state 1992532049 58 75 8 0 2
+4582 form battloid
+4584 form fighter
+4610 kill missile vulcan
+4620 state 4177737184 58 76 7 0 1
+4634 form guardian
+4660 kill missile_site helix
+4680 state 3283145348 58 76 6 0 0
+4687 form battloid
+4689 form fighter
+4700 spawn tank 272 30
+4736 spawn tank 272 30
+4737 form guardian
+4740 state 113011021 58 76 14 0 2
+4772 spawn tank 272 30
+4800 state 4179893351 58 76 6 2 3
+4808 spawn tank 272 30
+4860 state 800122707 58 91 8 3 4
+4913 kill tank helix
+4920 state 800122707 58 101 8 6 3
+4980 state 800122707 58 109 10 5 3
+4992 kill tank helix
+5000 spawn flak 272 31
+5040 state 1477001534 54 83 7 4 3
+5051 kill tank helix
+5060 spawn flak 272 31
+5100 spawn fighter 270 185
+5100 kill tank helix
+5100 state 2305522069 54 96 6 8 3
+5122 spawn fighter 270 185
+5144 spawn fighter 270 185
+5150 kill flak helix
+5160 state 3912178230 54 76 8 5 4
+5199 kill flak helix
+5200 form battloid
+5202 form fighter
+5220 state 2737319508 54 124 6 2 3
+5280 state 340047546 54 172 9 3 3
+5340 state 1086754845 54 170 9 2 2
+5350 spawn missile_site 272 30
+5366 form guardian
+5400 state 3980935797 54 107 14 0 1
+5400 sum 3664 1717 19 1877 72 1 18
+5419 spawn missile 202 30
+5441 form battloid
+5443 form fighter
+5460 state 1828233206 54 59 7 0 2
+5470 kill missile vulcan
+5498 form guardian
+5520 state 643285777 54 76 10 0 1
+5522 kill missile_site helix
+5550 form battloid
+5552 form fighter
+5560 spawn tank 272 30
+5580 state 2301151903 54 76 6 0 1
+5600 spawn tank 272 30
+5601 form guardian
+5640 spawn tank 272 30
+5640 state 1074896199 54 76 8 1 3
+5700 state 1074896199 54 78 8 3 3
+5760 state 1074896199 54 89 5 5 3
+5776 kill tank helix
+5800 spawn flak 272 31
+5820 state 76666875 54 103 9 4 3
+5872 kill tank helix
+5880 state 76666875 54 118 10 5 2
+5903 kill tank helix
+5940 state 76666875 54 78 8 5 1
+5949 kill flak helix
+5950 form battloid
+5952 form fighter
+6000 state 2929776200 54 78 10 1 0
+6060 spawn bomber 270 90
+6060 spawn bomber 270 170
+6060 state 1745568526 54 78 9 0 2
+6120 state 111265585 54 90 9 3 2
+6128 kill bomber vulcan
+6180 state 1070636278 54 169 9 6 1
+6204 kill bomber vulcan
+6240 state 4197927140 54 169 10 6 0
+6300 spawn fighter 270 130
+6300 state 2410195128 54 191 10 3 1
+6300 sum 4117 2158 25 2191 80 1 18
+6316 spawn fighter 270 130
+6332 spawn fighter 270 130
+6347 kill fighter vulcan
+6348 spawn fighter 270 130
+6353 kill fighter vulcan
+6360 kill fighter vulcan
+6360 state 2701630278 54 152 7 1 1
+6364 spawn fighter 270 130
+6368 kill fighter vulcan
+6378 kill fighter vulcan
+6420 state 737206658 54 136 10 1 0
+6480 state 3990248962 54 136 10 0 0
+6540 state 1573226742 54 136 10 0 0
+6600 spawn sniper 270 60
+6600 state 727520672 54 136 10 0 1
+6630 spawn sniper 270 115
+6660 spawn sniper 270 170
+6660 state 914576602 54 61 10 0 3
+6686 kill sniper vulcan
+6720 state 4121898203 54 114 10 6 2
+6734 kill sniper vulcan
+6780 state 556381194 54 169 8 9 1
+6809 kill sniper vulcan
+6840 state 3010015975 54 169 10 3 0
+6900 spawn fighter 270 200
+6900 state 4122106299 54 169 10 0 1
+6914 spawn fighter 270 200
+6928 spawn fighter 270 200
+6939 kill fighter vulcan
+6942 spawn fighter 270 200
+6947 kill fighter vulcan
+6954 kill fighter vulcan
+6960 state 173802547 54 200 8 0 1
+6962 kill fighter vulcan
+7020 state 3336845696 54 200 10 0 0
+7080 state 4086794304 54 200 10 0 0
+7140 state 2944064100 54 200 10 0 0
+7200 spawn gunship 270 180
+7200 state 1182536368 54 200 10 0 1
+7200 sum 5017 2158 25 2491 92 1 19
+7260 state 797767350 54 216 10 0 0
+7320 state 3559732555 54 216 10 0 0
+7380 state 1204650558 54 216 10 0 0
+7440 spawn gunship 270 70
+7440 state 3743946520 54 216 10 0 1
+7457 form guardian
+7500 state 745583987 54 125 12 0 1
+7513 form battloid
+7515 form fighter
+7560 state 1763688662 54 118 10 0 0
+7620 state 919440830 54 118 10 0 0
+7680 state 1904219409 54 118 10 0 0
+7700 spawn fighter_gold 270 120
+7713 kill fighter_gold vulcan
+7720 spawn fighter_gold 270 120
+7731 kill fighter_gold vulcan
+7740 spawn fighter_gold 270 120
+7740 state 1791399771 54 118 10 0 1
+7762 kill fighter_gold vulcan
+7800 state 190229528 54 120 10 1 0
+7860 state 54750460 54 110 10 1 0
+7920 state 3501876925 54 110 10 0 0
+7960 spawn bomber 270 70
+7960 spawn bomber 270 170
+7980 state 3070655405 54 110 10 0 2
+8040 state 904008397 54 72 9 6 2
+8073 kill bomber vulcan
+8100 state 2157146583 54 137 10 6 1
+8100 sum 5859 2214 27 2794 96 1 19
+8160 state 3403732824 54 187 9 9 1
+8188 kill bomber vulcan
+8210 hit straight fighter 2
+8220 state 4220850736 54 180 10 2 0
+8250 spawn fighter 270 150
+8266 spawn fighter 270 150
+8271 kill fighter vulcan
+8280 state 78104663 54 163 10 0 1
+8282 spawn fighter 270 150
+8294 kill fighter vulcan
+8298 spawn fighter 270 150
+8298 kill fighter vulcan
+8309 kill fighter vulcan
+8314 spawn fighter 270 150
+8317 kill fighter vulcan
+8340 state 2316437955 54 161 10 0 0
+8400 state 392073226 54 161 10 0 0
+8460 state 366780913 54 161 10 0 0
+8520 state 704683931 54 161 10 0 0
+8550 spawn gunship 270 150
+8580 state 4119860047 54 180 10 0 1
+8640 spawn gunship 270 150
+8640 state 626256057 54 216 9 2 2
+8700 state 1450387766 54 209 10 4 1
+8760 state 1811371581 54 211 10 2 0
+8820 spawn fighter 270 44
+8820 state 2945076838 54 211 10 0 1
+8830 form guardian
+8834 spawn fighter 270 44
+8848 spawn fighter 270 44
+8862 spawn fighter 270 44
+8880 state 1295629468 54 119 14 0 4
+8881 form battloid
+8883 form fighter
+8913 kill fighter vulcan
+8916 kill fighter vulcan
+8933 kill fighter vulcan
+8940 state 2717298034 54 110 8 3 1
+8941 kill fighter vulcan
+9000 state 3631948253 54 119 9 3 0
+9000 sum 6706 2265 29 3096 106 2 19
+9060 spawn tank 272 30
+9060 state 3865597066 54 119 9 0 1
+9087 form guardian
+9100 spawn tank 272 30
+9120 state 4227105683 54 78 10 0 2
+9140 spawn tank 272 30
+9180 spawn gunship 270 170
+9180 state 2182895451 54 78 6 2 4
+9240 state 2182895451 54 92 8 5 4
+9292 kill tank helix
+9300 state 2182895451 54 85 8 6 2
+9309 kill tank helix
+9316 hit aim guardian 1
+9317 kill tank special
+9317 special 1 5 1
+9318 form battloid
+9320 form fighter
+9360 spawn missile_site 272 30
+9360 state 1248184689 54 90 9 0 1
+9376 form guardian
+9420 state 1972014680 54 78 6 0 1
+9429 spawn missile 202 30
+9451 form battloid
+9453 form fighter
+9480 spawn missile_site 272 30
+9480 state 2006556207 54 61 8 0 3
+9481 kill missile vulcan
+9502 form guardian
+9528 kill missile_site helix
+9540 state 3910882369 54 76 8 0 1
+9549 spawn missile 202 30
+9571 form battloid
+9573 form fighter
+9600 spawn heavy 270 150
+9600 state 4283606894 54 61 5 0 3
+9603 kill missile vulcan
+9625 form guardian
+9650 kill missile_site helix
+9660 state 1248609156 54 94 8 0 1
+9679 form battloid
+9709 spawn fighter 186 156
+9709 spawn fighter 210 156
+9720 state 1640921714 54 165 4 5 3
+9728 form fighter
+9749 kill fighter vulcan
+9752 kill fighter special
+9752 special 0 5 2
+9780 spawn flak 272 31
+9780 state 958094941 54 169 5 0 2
+9785 form guardian
+9787 form battloid
+9840 state 2448321481 54 181 4 7 2
+9860 spawn flak 272 31
+9900 state 3464222146 54 186 4 9 3
+9900 sum 7006 2696 198 3396 115 3 19
+9903 hit straight battloid 0
+9960 state 3464222146 54 205 3 8 3
+9999 hit straight battloid 0
+9999 stage_end failed 9999 5 115 128 18600

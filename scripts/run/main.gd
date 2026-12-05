@@ -115,7 +115,9 @@ static func numbers_after(args: PackedStringArray, flag: String) -> Array[int]:
 
 
 func _capture(at_tick: int, last: bool) -> void:
-	await RenderingServer.frame_post_draw
+	# Drawn now and not awaited: a window that is covered or minimized is never drawn by the engine's own loop, and a
+	# capture that waited for its next frame hung there (twice on 2026-12-05, while the owner worked in other windows).
+	RenderingServer.force_draw(false)
 	var folder: String = Settings.out_dir("shots")
 	DirAccess.make_dir_recursive_absolute(folder)
 	var frame: Image = get_viewport().get_texture().get_image()

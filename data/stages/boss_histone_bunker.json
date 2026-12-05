@@ -1,0 +1,32 @@
+{
+ "name": "BOSS: HISTONE BUNKER",
+ "mode": "side_view",
+ "target_ticks": 6000,
+ "scroll": 1.0,
+ "caps": {
+  "player": 100,
+  "enemy": 200,
+  "targets": 40
+ },
+ "song": "take_e_trance",
+ "timeline": [
+  {
+   "t": 60,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 16,
+   "at": [
+    270,
+    140
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  }
+ ],
+ "boss": "histone_bunker",
+ "ends": "boss_beaten"
+}

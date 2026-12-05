@@ -144,6 +144,9 @@ class Model:
         self.move = (0.0, 0.0, 0.0)
         self.turn = 0.0
         self.sign = 1
+        # Which of the shapes are the legs (their places in `shapes`), for a view that hangs them down (blender_side.py).
+        self.legs: set[int] = set()
+        self.gun: set[int] = set()
 
     def place(self, p: tuple) -> tuple:
         c, s = math.cos(math.radians(self.turn)), math.sin(math.radians(self.turn))
@@ -238,6 +241,7 @@ def build(pose: dict) -> Model:
         # a leg: the engine nacelle, intake at the hip, nozzle at the end, which opens into the foot
         m.move = (pose["leg_x"], pose["leg_y"], 0.0)
         m.turn = pose["leg_turn"]
+        first_leg_shape = len(m.shapes)
         length, foot = pose["leg_len"], pose["foot"]
         knee = -length * 0.5
         m.loft([(0.9, 1.2, 0.9, -1.0), (0.0, 1.5, 1.2, -1.0)], "dark")
@@ -245,6 +249,7 @@ def build(pose: dict) -> Model:
         m.box(0.0, knee - 0.4, 0.2, 1.3, 0.7, 0.35, "lgray")
         m.box(0.0, -length + 3.6, 0.1, 1.1, 0.5, 0.3, "yellow")
         m.loft([(-length + 2.6, 1.3 + 0.7 * foot, 1.0 + 0.3 * foot, -1.0), (-length, 1.0 + 1.5 * foot, 0.8 + 0.5 * foot, -1.0)], "dark")
+        m.legs.update(range(first_leg_shape, len(m.shapes)))
         m.turn = 0.0
         # an arm: shoulder, forearm, fist, swung from the shoulder; tucked under the body in the Fighter
         m.move = (pose["arm_x"], pose["arm_y"], 0.0)
@@ -261,8 +266,10 @@ def build(pose: dict) -> Model:
             hand = (pose["arm_x"] - math.sin(turn) * 8.2 + 1.3, pose["arm_y"] + math.cos(turn) * 8.2 - 4.2)
             rest = (0.0, pose["chest_y"] - 5.0)
             m.move = (rest[0] + (hand[0] - rest[0]) * g, rest[1] + (hand[1] - rest[1]) * g, 0.0)
+            first_gun_shape = len(m.shapes)
             m.box(0.0, 3.0, -0.9 + 0.9 * g, 0.7, 5.0, 0.65, "dark", bevel=0.15)
             m.box(0.0, 8.6, -0.9 + 0.9 * g, 0.4, 0.9, 0.4, "gray")
+            m.gun.update(range(first_gun_shape, len(m.shapes)))
     m.sign = 1
     m.move = (0.0, 0.0, 0.0)
     return m

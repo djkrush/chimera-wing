@@ -1,0 +1,46 @@
+0 stage_start fixture_side side_view 1 chimera vulcan helix shotgun 3 -
+60 spawn fighter 270 140
+60 state 2383559219 55 124 9 0 1
+76 spawn fighter 270 140
+92 spawn fighter 270 140
+102 kill fighter vulcan
+108 spawn fighter 270 140
+109 kill fighter vulcan
+119 kill fighter vulcan
+120 state 2384770599 55 158 8 0 1
+130 kill fighter vulcan
+180 state 932611783 55 158 9 0 0
+240 state 196204992 55 158 9 0 0
+260 spawn tank 272 30
+287 form guardian
+300 spawn tank 272 30
+300 state 386250400 55 132 11 0 2
+360 state 386250400 55 77 8 2 2
+420 spawn flak 272 31
+420 state 2616012616 55 77 8 3 3
+479 kill tank helix
+480 state 2616012616 55 87 3 4 2
+526 kill tank helix
+540 state 2616012616 55 77 6 4 1
+560 spawn missile_site 272 30
+585 kill flak helix
+600 state 2616012616 55 77 8 0 1
+629 spawn missile 202 30
+651 form battloid
+653 form fighter
+660 state 2378669755 55 76 4 0 2
+684 kill missile vulcan
+703 form guardian
+720 state 212436567 55 76 7 0 1
+729 kill missile_site helix
+750 form battloid
+752 form fighter
+780 state 615260890 55 76 10 0 0
+800 spawn fighter 270 200
+814 spawn fighter 270 200
+828 spawn fighter 270 200
+840 state 4140952925 55 153 10 0 3
+871 kill fighter vulcan
+876 kill fighter vulcan
+896 kill fighter vulcan
+896 stage_end cleared 896 0 12 12 1750

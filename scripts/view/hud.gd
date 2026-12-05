@@ -48,6 +48,8 @@ const DIM: Color = Color8(132, 132, 132)
 const SHIELD: Color = Color8(66, 230, 189)
 const BOMB: Color = Color8(255, 181, 66)
 const PANEL_BACK: Color = Color8(0, 0, 33)
+## The CLEAR panel's line for a boss that counts its passes (the owner, 2026-12-05).
+const PASSES: String = "PASSES %d"
 
 var text: BitmapText = BitmapText.new()
 var sim: Simulation = null
@@ -107,6 +109,8 @@ func panel_lines() -> Array[String]:
 		out.append(HITS % sim.hits)
 		if show_percent:
 			out.append(PERCENT % percent(sim.kills, sim.spawned))
+		if sim.boss != null and sim.boss.def.has("passes_bonus"):
+			out.append(PASSES % sim.boss.passes)
 	else:
 		out.append(DOWN % [sim.kills, sim.spawned])
 	return out

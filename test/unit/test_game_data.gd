@@ -61,8 +61,24 @@ func test_every_guardian_gun_fires_straight_from_the_nose_and_outward_from_each_
 func test_no_top_down_stage_has_a_ground_enemy() -> void:
 	for id: String in _stage_ids():
 		var data: SimData = DataLoader.stage_data(id)
+		if data.stage["mode"] != "top_down":
+			continue
 		for entry: Dictionary in data.stage["timeline"]:
 			assert_eq(data.enemies[entry["spawn"]]["layer"], "air", "%s: %s" % [id, entry["spawn"]])
+
+
+func test_a_side_view_stage_scrolls_and_its_ground_machines_ride_the_scroll() -> void:
+	var seen: int = 0
+	for id: String in _stage_ids():
+		var data: SimData = DataLoader.stage_data(id)
+		if data.stage["mode"] != "side_view":
+			continue
+		seen += 1
+		assert_gt(float(data.stage.get("scroll", 0)), 0.0, id)
+		for entry: Dictionary in data.stage["timeline"]:
+			var ground: bool = data.enemies[entry["spawn"]]["layer"] == "ground"
+			assert_eq(data.paths[entry["path"]]["curve"] == "ground", ground, "%s: %s" % [id, entry["spawn"]])
+	assert_gt(seen, 0, "there is a side-view stage")
 
 
 func test_every_gun_the_chimera_lists_fires_the_volley_its_data_gives() -> void:

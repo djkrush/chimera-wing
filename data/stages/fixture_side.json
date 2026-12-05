@@ -1,0 +1,103 @@
+{
+ "name": "PROVING: SIDE",
+ "mode": "side_view",
+ "target_ticks": 2400,
+ "scroll": 1.0,
+ "caps": {
+  "player": 100,
+  "enemy": 200,
+  "targets": 40
+ },
+ "timeline": [
+  {
+   "t": 60,
+   "spawn": "fighter",
+   "count": 4,
+   "gap": 16,
+   "at": [
+    270,
+    140
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_weave",
+   "pattern": "aimed_single"
+  },
+  {
+   "t": 260,
+   "spawn": "tank",
+   "count": 2,
+   "gap": 40,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_drive",
+   "pattern": "tank_shot"
+  },
+  {
+   "t": 420,
+   "spawn": "flak",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "flak3"
+  },
+  {
+   "t": 560,
+   "spawn": "missile_site",
+   "count": 1,
+   "gap": 0,
+   "at": [
+    272,
+    0
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "ground_fixed",
+   "pattern": "",
+   "launch": {
+    "spawn": "missile",
+    "count": 1,
+    "first": 70,
+    "every": 150,
+    "limit": 2,
+    "path": "missile_seek",
+    "spread": 0
+   }
+  },
+  {
+   "t": 800,
+   "spawn": "fighter",
+   "count": 3,
+   "gap": 14,
+   "at": [
+    270,
+    200
+   ],
+   "step": [
+    0,
+    0
+   ],
+   "path": "side_swoop",
+   "pattern": "aimed_once"
+  }
+ ],
+ "ends": "all_spawned_gone"
+}

@@ -87,6 +87,54 @@
      "turn": 0.2
     }
    ]
+  },
+  "tower_gun": {
+   "cycle": 300,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "aimed",
+     "kind": "aim",
+     "count": 2,
+     "spread": 0.12,
+     "speed": 1.6
+    },
+    {
+     "t": 120,
+     "fire": "fan",
+     "kind": "straight",
+     "count": 3,
+     "spread": 0.3,
+     "speed": 1.4,
+     "angle": 1.2
+    }
+   ]
+  },
+  "battery": {
+   "cycle": 240,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "aimed",
+     "kind": "aim",
+     "count": 3,
+     "spread": 0.3,
+     "speed": 1.1
+    }
+   ]
+  },
+  "core_rings": {
+   "cycle": 220,
+   "steps": [
+    {
+     "t": 0,
+     "fire": "ring",
+     "kind": "straight",
+     "count": 8,
+     "speed": 1.2,
+     "turn": 0.2
+    }
+   ]
   }
  },
  "bosses": {
@@ -336,6 +384,196 @@
      "points": 3000,
      "program": "bridge_rings",
      "offset": 0
+    }
+   }
+  },
+  "histone_bunker": {
+   "name": "HISTONE BUNKER",
+   "pass": {
+    "across": 0,
+    "length": 768,
+    "speed": 1.0,
+    "turn_ticks": 72
+   },
+   "dying_ticks": 150,
+   "passes_bonus": {
+    "par": 3,
+    "points": 5000
+   },
+   "parts": {
+    "tower_1": {
+     "at": [
+      -302,
+      78
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "tower_gun",
+     "offset": 0
+    },
+    "tower_2": {
+     "at": [
+      -241,
+      62
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "tower_gun",
+     "offset": 8
+    },
+    "battery_1": {
+     "at": [
+      -181,
+      16
+     ],
+     "hit": [
+      12,
+      9
+     ],
+     "hp": 12,
+     "points": 800,
+     "program": "battery",
+     "offset": 60
+    },
+    "tower_3": {
+     "at": [
+      -121,
+      86
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "tower_gun",
+     "offset": 16
+    },
+    "lift": {
+     "at": [
+      -60,
+      10
+     ],
+     "hit": [
+      14,
+      8
+     ],
+     "hp": 16,
+     "points": 1500,
+     "launch": {
+      "spawn": "fighter",
+      "count": 1,
+      "first": 120,
+      "every": 420,
+      "limit": 99,
+      "max_up": 6,
+      "path": "side_lift",
+      "pattern": "aimed_single",
+      "spread": 0
+     }
+    },
+    "mast": {
+     "at": [
+      0,
+      74
+     ],
+     "hit": [
+      6,
+      10
+     ],
+     "hp": 8,
+     "points": 800,
+     "optional": true,
+     "bonus": {
+      "name": "TOWERS",
+      "points": 5000,
+      "after": [
+       "tower_1",
+       "tower_2",
+       "tower_3",
+       "tower_4",
+       "tower_5",
+       "tower_6"
+      ]
+     }
+    },
+    "core": {
+     "at": [
+      60,
+      40
+     ],
+     "hit": [
+      14,
+      14
+     ],
+     "hp": 360,
+     "points": 3000,
+     "program": "core_rings",
+     "offset": 30
+    },
+    "tower_4": {
+     "at": [
+      121,
+      70
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "tower_gun",
+     "offset": 24
+    },
+    "tower_5": {
+     "at": [
+      181,
+      86
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "tower_gun",
+     "offset": 32
+    },
+    "battery_2": {
+     "at": [
+      241,
+      16
+     ],
+     "hit": [
+      12,
+      9
+     ],
+     "hp": 12,
+     "points": 800,
+     "program": "battery",
+     "offset": 120
+    },
+    "tower_6": {
+     "at": [
+      302,
+      62
+     ],
+     "hit": [
+      13,
+      14
+     ],
+     "hp": 8,
+     "points": 500,
+     "program": "tower_gun",
+     "offset": 40
     }
    }
   }

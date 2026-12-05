@@ -42,6 +42,16 @@ static func boss(map: Dictionary, id: String) -> Dictionary:
 	return (map.get("boss", {}) as Dictionary).get(id, {})
 
 
+## The enemies a stage's boss launches from its parts (a lift's fighters): their ids.
+static func boss_launches(data: SimData) -> Array[String]:
+	var out: Array[String] = []
+	for part: Dictionary in ((data.boss_def().get("parts", {}) as Dictionary).values()):
+		var spawn: String = (part.get("launch", {}) as Dictionary).get("spawn", "")
+		if spawn != "" and not out.has(spawn):
+			out.append(spawn)
+	return out
+
+
 ## The font sheet's layout: { "image", "cell", "columns", "advance", "chars" }.
 static func font(map: Dictionary) -> Dictionary:
 	var layout: String = map.get("font", "")
@@ -62,8 +72,12 @@ static func stage_assets(map: Dictionary, data: SimData, hull: String) -> Packed
 		for type: String in [entry.get("spawn", ""), (entry.get("launch", {}) as Dictionary).get("spawn", "")]:
 			_add(found, enemy(map, type, mode))
 			_add(found, enemy_bank(map, type, mode))
+	for type: String in boss_launches(data):
+		_add(found, enemy(map, type, mode))
+		_add(found, enemy_bank(map, type, mode))
 	_add(found, boss(map, data.boss_id()))
 	_add(found, map.get("effect", {}))
+	_add(found, map.get("effect_" + mode, {}))
 	_add(found, font(map).get("image", ""))
 	_add(found, map.get("event_sound", {}))
 	for kind: String in ["song", "backdrop"]:

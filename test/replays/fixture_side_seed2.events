@@ -1,0 +1,48 @@
+0 stage_start fixture_side side_view 2 chimera twin spread laser 3 -
+60 spawn fighter 270 140
+60 state 540738 55 124 6 0 1
+76 spawn fighter 270 140
+92 spawn fighter 270 140
+101 kill fighter twin
+108 spawn fighter 270 140
+111 kill fighter twin
+112 kill fighter twin
+115 kill fighter twin
+120 state 1670953222 55 160 4 0 0
+180 state 1670953222 55 160 4 0 0
+240 state 1670953222 55 160 6 0 0
+260 spawn tank 272 30
+287 form guardian
+300 spawn tank 272 30
+300 state 818967331 55 135 7 0 2
+360 state 818967331 55 75 7 1 2
+420 spawn flak 272 31
+420 state 3895821145 55 75 7 3 3
+480 state 3895821145 55 92 7 3 3
+535 kill tank spread
+540 state 3895821145 55 99 7 5 2
+558 kill tank spread
+560 spawn missile_site 272 30
+600 state 3895821145 55 79 8 2 2
+602 kill flak spread
+629 spawn missile 202 30
+651 form battloid
+654 form fighter
+660 state 3895821145 55 78 6 0 2
+683 kill missile twin
+705 form guardian
+720 state 3895821145 55 76 9 0 1
+744 kill missile_site spread
+758 form battloid
+760 form fighter
+780 state 3895821145 55 76 6 0 0
+800 spawn fighter 270 200
+814 spawn fighter 270 200
+828 spawn fighter 270 200
+840 state 1384496955 55 153 6 0 3
+870 kill fighter twin
+895 kill fighter twin
+900 state 1384496955 55 148 5 0 1
+900 sum 478 417 5 212 11 0 16
+921 kill fighter twin
+921 stage_end cleared 921 0 12 12 1750

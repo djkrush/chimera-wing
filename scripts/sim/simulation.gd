@@ -40,6 +40,8 @@ var score: int = 0
 var boss: SimBoss = null
 ## The boss this flight is flown with: its id, or "" for none.
 var boss_id: String = ""
+## Pixels a tick the ground goes back (a side-view stage's `scroll`; 0 where there is none).
+var scroll: float = 0.0
 
 ## The rule set this flight is flown by (the stage's `mode`).
 var mode: SimMode = SimMode.new()
@@ -66,6 +68,7 @@ func _init(p_data: SimData, p_rng: SimRng, hull_id: String = "chimera", shields:
 	stage = SimStage.new(data.stage)
 	_mode = data.stage.get("mode", "")
 	mode = SimMode.of(_mode)
+	scroll = float(data.stage.get("scroll", 0))
 	_hull = data.hulls.get(hull_id, {})
 	var caps: Dictionary = data.stage.get("caps", {})
 	player_bullets = SimPool.new(int(caps.get("player", 0)))
@@ -177,6 +180,14 @@ func _add_target(due: Dictionary) -> void:
 	target.flip = -1.0 if due.get("mirror", false) else 1.0
 	target.group = int(due.get("group", -1))
 	target.launch = due.get("launch", {})
+	var curve: String = target.path.get("curve", "line")
+	if curve == "ground":
+		target.y = mode.ground + target.hh
+	elif curve == "seek":
+		var heading: Array = target.path["heading"]
+		var length: float = sqrt(float(heading[0]) * float(heading[0]) + float(heading[1]) * float(heading[1]))
+		target.vx = float(heading[0]) / length * float(target.path["speed"])
+		target.vy = float(heading[1]) / length * float(target.path["speed"])
 	if due["pattern"] != "":
 		target.pattern = data.patterns["patterns"][due["pattern"]]
 		target.first_fire = SimPattern.first_fire(target.pattern, rng)
@@ -208,6 +219,9 @@ func _start_boss() -> void:
 		target.offset = int(part.get("offset", 0))
 		for other: Variant in (part.get("waits_on", []) as Array):
 			target.waits_on.append(String(other))
+		target.optional = bool(part.get("optional", false))
+		target.bonus = part.get("bonus", {})
+		target.launch = part.get("launch", {})
 		target.protected = true
 		targets.add(target)
 		boss.parts.append(target)
@@ -235,6 +249,11 @@ func _fly_boss() -> void:
 	if not boss.holding():
 		return
 	for part: SimTarget in boss.parts:
+		# A part that launches (a lift): by the boss's clock, and only while few enough planes are up.
+		if part.alive and not part.protected and not part.launch.is_empty():
+			var since: int = boss.clock - int(part.launch.get("first", 0))
+			if since >= 0 and since % maxi(1, int(part.launch.get("every", 1))) == 0 and _planes_up() < int(part.launch.get("max_up", 99)):
+				_launch(part)
 		if not part.alive or part.protected or part.program.is_empty():
 			continue
 		for due: Array in SimBoss.steps_due(part.program, part.offset, boss.clock):
@@ -257,8 +276,16 @@ func _fly_boss() -> void:
 ## The last part is gone: every enemy bullet is removed and the boss breaks up; the ship cannot be hit meanwhile.
 func _boss_beaten() -> void:
 	events.add(tick, "boss_end", [boss.id, boss.clock])
+	var par: Dictionary = boss.def.get("passes_bonus", {})
+	if not par.is_empty() and boss.passes <= int(par.get("par", 0)):
+		score += int(par.get("points", 0))
+		events.add(tick, "bonus", ["PASSES", int(par.get("points", 0))])
 	for bullet: SimBullet in enemy_bullets.items:
 		bullet.alive = false
+	# What is left goes with it: a part that was not needed, and any plane it launched.
+	for target: SimTarget in targets.items:
+		if target.alive and (target.part == "" or target.optional):
+			target.alive = false
 	boss.dying = int(boss.def.get("dying_ticks", 0))
 	if ship.facing < 0 and ship.turn == 0:
 		# Beaten on a pass flown back: the ship comes about once more, to leave the way it came.
@@ -406,8 +433,21 @@ func _fly_targets() -> void:
 		target.age += 1
 		if target.part != "":
 			continue
-		target.x = target.start_x + target.flip * SimPath.across(target.path, target.age)
-		target.y = target.start_y + SimPath.forward(target.path, target.age)
+		var curve: String = target.path.get("curve", "line")
+		if curve == "ground":
+			# A machine on the ground goes back with the scroll, less what it drives forward.
+			target.x = target.start_x - (scroll - float(target.path.get("drive", 0))) * target.age
+			target.y = mode.ground + target.hh
+		elif curve == "seek":
+			_seek(target)
+		elif mode.axis == 1:
+			target.x = target.start_x + target.flip * SimPath.across(target.path, target.age)
+			target.y = target.start_y + SimPath.forward(target.path, target.age)
+		else:
+			# Side view: a path's pair is (forward, up), and a mirrored path is flipped top to bottom.
+			var weave: float = SimPath.sway(target.path, target.age)
+			target.x = target.start_x + SimPath.across(target.path, target.age) - weave
+			target.y = target.start_y + target.flip * (SimPath.forward(target.path, target.age) + weave)
 		if mode.off_field(target.x, target.y, SimMode.TARGET_PAST):
 			target.alive = false
 			continue
@@ -419,9 +459,35 @@ func _fly_targets() -> void:
 		_launch(target)
 
 
+## A missile that seeks: for its first ticks it turns toward the ship, by no more than its turn a tick; then straight.
+func _seek(target: SimTarget) -> void:
+	if target.age <= int(target.path.get("ticks", 0)):
+		var want: float = atan2(ship.y - target.y, ship.x - target.x)
+		var now: float = atan2(target.vy, target.vx)
+		var turn: float = clampf(wrapf(want - now, -PI, PI), -float(target.path["turn"]), float(target.path["turn"]))
+		var speed: float = float(target.path["speed"])
+		target.vx = cos(now + turn) * speed
+		target.vy = sin(now + turn) * speed
+	target.x += target.vx
+	target.y += target.vy
+	if mode.grounded(target.y):
+		target.alive = false
+
+
 func _launch_due(target: SimTarget) -> bool:
 	var since: int = target.age - int(target.launch.get("first", 0))
-	return since >= 0 and since % maxi(1, int(target.launch.get("every", 1))) == 0 and target.launched < int(target.launch.get("limit", 0))
+	if since < 0 or since % maxi(1, int(target.launch.get("every", 1))) != 0 or target.launched >= int(target.launch.get("limit", 0)):
+		return false
+	return not target.launch.has("max_up") or _planes_up() < int(target.launch["max_up"])
+
+
+## How many targets that are not a boss's parts are on the field.
+func _planes_up() -> int:
+	var out: int = 0
+	for other: SimTarget in targets.items:
+		if other.alive and other.part == "":
+			out += 1
+	return out
 
 
 ## A plane launches its planes: `count` of them from where it is, `spread` pixels apart, every other one mirrored.
@@ -440,13 +506,15 @@ func _fire_pattern(target: SimTarget) -> void:
 		if target.ammo <= 0:
 			return
 		var kind: Dictionary = data.patterns["kinds"][shot["kind"]]
-		var from_x: float = target.x + float(shot.get("side", 0))
-		var velocity: Array[float] = SimPattern.turned(SimPattern.velocity(kind["flight"], float(shot["speed"]), from_x, target.y,
+		# `side` starts a shot to one side of the target: across in top-down, up in side view.
+		var from_x: float = target.x + (float(shot.get("side", 0)) if mode.axis == 1 else 0.0)
+		var from_y: float = target.y + (float(shot.get("side", 0)) if mode.axis == 0 else 0.0)
+		var velocity: Array[float] = SimPattern.turned(SimPattern.velocity_along(mode.axis, kind["flight"], float(shot["speed"]), from_x, from_y,
 				ship.x, ship.y), float(shot.get("turn", 0)))
 		var bullet: SimBullet = SimBullet.new()
 		bullet.kind = shot["kind"]
 		bullet.x = from_x
-		bullet.y = target.y
+		bullet.y = from_y
 		bullet.vx = velocity[0]
 		bullet.vy = velocity[1]
 		bullet.hw = float(kind["hit"][0])
@@ -487,6 +555,9 @@ func _hurt(target: SimTarget, amount: int, by: String, x: float, y: float) -> vo
 			_group_kill(target.group, target.x, target.y)
 		return
 	events.add(tick, "boss_part", [target.type, target.part, by])
+	if not target.bonus.is_empty() and boss != null and boss.all_gone(target.bonus.get("after", [])):
+		score += int(target.bonus.get("points", 0))
+		events.add(tick, "bonus", [target.bonus.get("name", "bonus"), int(target.bonus.get("points", 0))])
 	if boss != null and boss.left() == 0 and not boss.beaten():
 		_boss_beaten()
 

@@ -68,5 +68,45 @@
   "points": 400,
   "ammo": 8,
   "layer": "air"
+ },
+ "tank": {
+  "hp": 6,
+  "hit": [
+   9,
+   6
+  ],
+  "points": 250,
+  "ammo": 6,
+  "layer": "ground"
+ },
+ "flak": {
+  "hp": 8,
+  "hit": [
+   8,
+   7
+  ],
+  "points": 300,
+  "ammo": 99,
+  "layer": "ground"
+ },
+ "missile_site": {
+  "hp": 4,
+  "hit": [
+   9,
+   6
+  ],
+  "points": 200,
+  "ammo": 0,
+  "layer": "ground"
+ },
+ "missile": {
+  "hp": 2,
+  "hit": [
+   4,
+   3
+  ],
+  "points": 50,
+  "ammo": 0,
+  "layer": "air"
  }
 }

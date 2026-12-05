@@ -5,7 +5,7 @@ extends RefCounted
 ## the gun's and the armor's docs/designs/phase-e.md section 5.
 
 const FORMS: Array[String] = ["fighter", "guardian", "battloid"]
-const MODES: Array[String] = ["top_down"]
+const MODES: Array[String] = ["top_down", "side_view"]
 const LAYERS: Array[String] = ["air", "ground"]
 const BULLET_FIELDS: Array[String] = ["from", "velocity", "damage", "hit", "scatter", "pierce", "life", "blast", "sway"]
 
@@ -152,6 +152,11 @@ func problems(hull_id: String) -> PackedStringArray:
 		out.append("stage %s: no boss %s" % [stage_id, boss])
 	if (boss != "") != (stage.get("ends", "") == "boss_beaten"):
 		out.append("stage %s: ends is boss_beaten exactly when the stage names a boss" % stage_id)
+	for part_id: String in (boss_def().get("parts", {}) as Dictionary):
+		var launch: Dictionary = (boss_def()["parts"][part_id] as Dictionary).get("launch", {})
+		if not launch.is_empty() and (not enemies.has(launch.get("spawn", "")) or not paths.has(launch.get("path", "")) or int(launch.get("every", 0)) < 1 or int(launch.get("limit", 0)) < 1
+				or (launch.get("pattern", "") != "" and not (patterns.get("patterns", {}) as Dictionary).has(launch["pattern"]))):
+			out.append("boss %s, part %s: launch needs an enemy, a path and a pattern that exist, and every and limit of 1 or more" % [boss, part_id])
 	if (boss_def().get("parts", {}) as Dictionary).size() >= maxi(1, int(caps.get("targets", 0))):
 		out.append("stage %s: the boss's parts must leave room in the target pool" % stage_id)
 	if not hulls.has(hull_id):
@@ -194,4 +199,15 @@ func problems(hull_id: String) -> PackedStringArray:
 		if mode == "top_down" and (enemies.get(type, {}) as Dictionary).get("layer", "") == "ground" and not told.has(type):
 			told[type] = true
 			out.append("stage %s: the ground enemy %s cannot be in a top-down stage" % [stage_id, type])
+		# A machine on the ground rides the stage's scroll, and only such a machine does.
+		var on_ground: bool = (enemies.get(type, {}) as Dictionary).get("layer", "") == "ground"
+		var ground_path: bool = (paths.get(entry.get("path", ""), {}) as Dictionary).get("curve", "") == "ground"
+		if mode == "side_view" and on_ground != ground_path and not told.has(type + "/path"):
+			told[type + "/path"] = true
+			out.append("stage %s: %s: a ground enemy flies a ground path, and nothing else does" % [stage_id, type])
+		if ground_path and float(stage.get("scroll", 0)) <= 0.0 and not told.has("/scroll"):
+			told["/scroll"] = true
+			out.append("stage %s: a stage with ground enemies needs a scroll above zero" % stage_id)
+	if stage.has("scroll") and (mode != "side_view" or float(stage["scroll"]) <= 0.0):
+		out.append("stage %s: scroll belongs to a side-view stage and is above zero" % stage_id)
 	return out

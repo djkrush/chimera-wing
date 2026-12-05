@@ -13,6 +13,13 @@
     2
    ],
    "flight": "straight"
+  },
+  "flak": {
+   "hit": [
+    2,
+    3
+   ],
+   "flight": "rise"
   }
  },
  "patterns": {
@@ -171,6 +178,36 @@
     110
    ],
    "every": 0,
+   "bullets": [
+    {
+     "kind": "aim",
+     "speed": 1.6
+    }
+   ]
+  },
+  "flak3": {
+   "first": [
+    30,
+    70
+   ],
+   "every": 130,
+   "burst": [
+    3,
+    10
+   ],
+   "bullets": [
+    {
+     "kind": "flak",
+     "speed": 2.2
+    }
+   ]
+  },
+  "tank_shot": {
+   "first": [
+    40,
+    90
+   ],
+   "every": 100,
    "bullets": [
     {
      "kind": "aim",
