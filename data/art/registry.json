@@ -577,50 +577,6 @@
    "status": "approved",
    "note": "The game's font: the browser game's, 54 characters, layout in data/art/font.json (the owner, 2026-12-04)"
   },
-  "assets/placeholder/effects/weather_cloud_a_0.png": {
-   "status": "placeholder",
-   "note": "Side view's middle layer, a large cloud (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_cloud_b_0.png": {
-   "status": "placeholder",
-   "note": "Side view's middle layer, a cloud (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_cloud_c_0.png": {
-   "status": "placeholder",
-   "note": "Side view's middle layer, a small cloud (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_dust_0.png": {
-   "status": "placeholder",
-   "note": "Side view, the dust behind a driving ground machine, frame 1 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_dust_1.png": {
-   "status": "placeholder",
-   "note": "Side view, the dust behind a driving ground machine, frame 2 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_dust_2.png": {
-   "status": "placeholder",
-   "note": "Side view, the dust behind a driving ground machine, frame 3 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_dust_3.png": {
-   "status": "placeholder",
-   "note": "Side view, the dust behind a driving ground machine, frame 4 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_smoke_0.png": {
-   "status": "placeholder",
-   "note": "Side view, the smoke over a fortress's wrecked part, frame 1 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_smoke_1.png": {
-   "status": "placeholder",
-   "note": "Side view, the smoke over a fortress's wrecked part, frame 2 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_smoke_2.png": {
-   "status": "placeholder",
-   "note": "Side view, the smoke over a fortress's wrecked part, frame 3 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
-  "assets/placeholder/effects/weather_smoke_3.png": {
-   "status": "placeholder",
-   "note": "Side view, the smoke over a fortress's wrecked part, frame 4 of 4 (Blender, tools/art/blender_weather.py); on the owner's page, not yet approved"
-  },
   "assets/placeholder/enemies/bomber_side_0.png": {
    "status": "placeholder",
    "note": "Enemy bomber from the side, engine frame 0 (the browser game's sprite)"

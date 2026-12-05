@@ -21,7 +21,8 @@ RAMPS = 5
 SKY = (164, 210, 238, 255)
 # name -> (width, height, frames, ticks a frame is held)
 WEATHER = {"cloud_a": (72, 30, 1, 1), "cloud_b": (48, 22, 1, 1), "cloud_c": (30, 10, 1, 1), "dust": (26, 16, 4, 5), "smoke": (14, 28, 4, 7)}
-# Not yet approved by the owner: installed among the placeholders until he does.
+# The owner failed all of these on 2026-12-05 ("All failed ... we will revisit blender effects"): none is in the
+# game. Kept as the starting point for that revisit; `--install` would put them among the placeholders.
 PENDING = ("cloud_a", "cloud_b", "cloud_c", "dust", "smoke")
 CLOUD = ("#f8f8f8", "#c8d8e8", "#98b0c8")
 DUST = ("#f0dcb0", "#d0b080", "#a08050")

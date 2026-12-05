@@ -473,18 +473,6 @@
  "effect_side_view": {
   "enemy_shot_flak": [
    "assets/effects/shot_enemy_flak_0.png"
-  ],
-  "dust": [
-   "assets/placeholder/effects/weather_dust_0.png",
-   "assets/placeholder/effects/weather_dust_1.png",
-   "assets/placeholder/effects/weather_dust_2.png",
-   "assets/placeholder/effects/weather_dust_3.png"
-  ],
-  "smoke": [
-   "assets/placeholder/effects/weather_smoke_0.png",
-   "assets/placeholder/effects/weather_smoke_1.png",
-   "assets/placeholder/effects/weather_smoke_2.png",
-   "assets/placeholder/effects/weather_smoke_3.png"
   ]
  }
 }

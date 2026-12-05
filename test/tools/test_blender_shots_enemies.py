@@ -165,16 +165,6 @@ class Weather(unittest.TestCase):
                     self.assertLessEqual(abs(x) + hw, width / 2 + 1, f"{name} frame {frame}")
                     self.assertLessEqual(abs(y) + hh, height / 2 + 1, f"{name} frame {frame}")
 
-    def test_what_the_game_draws_is_what_the_tool_makes(self) -> None:
-        import blender_weather
-        made = {path for name in blender_weather.WEATHER for path in blender_weather.installed(name)}
-        table = json.loads((ROOT / "data/art/asset_map.json").read_text(encoding="utf-8"))
-        backdrop = json.loads((ROOT / "data/art/backdrops/earth_mountains.json").read_text(encoding="utf-8"))
-        drawn = set(table["effect_side_view"]["dust"]) | set(table["effect_side_view"]["smoke"])
-        for layer in backdrop["layers"]:
-            drawn |= set(layer.get("files", []))
-        self.assertEqual(drawn, made)
-
 
 class Side(unittest.TestCase):
     def test_every_plane_and_every_form_has_its_side_pictures(self) -> None:

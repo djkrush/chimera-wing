@@ -36,12 +36,10 @@ What is done, what is waiting on the owner, and what is next. A new session read
   only; the stand-ins and the other two backdrop files removed; the bunker's parts stand on the base's pedestals,
   port and bay; its pass is 512 long. No wave was added: the bot now needs five passes, and the mission measures
   about 4:21 (G17). Recordings re-made.
-- **With him now: the page "the bunker on your base; clouds, dust and smoke"**
-  (https://claude.ai/artifact/VA3kBMKhX5nqLfueKAdLNp; description `tools/review/pages/phase-g-base-weather.json`):
-  the fit of the parts on the base (F), and the Blender clouds (C), dust (D) and smoke (S), which are in the game
-  as placeholders (`tools/art/blender_weather.py`; `assets/placeholder/effects/weather_*`). **After his answers:**
-  mark what he approves (move it to `assets/effects/`, empty `PENDING` in the tool) and take out what he leaves
-  out; then the budget run, the build, and the sign-off page (`python tools/review/build_signoff.py surface_strike`).
+- **Answered 2026-12-05:** "All failed. Move on and we will revisit blender effects on side-view and the rest of
+  the game when we have something to play first." The clouds, dust and smoke are out of the game (the tool
+  `tools/art/blender_weather.py` and the `drift` layer stay for the revisit, O16). Claude reads "all" as the three
+  effects; the fit of the parts on the base (card F) has no clear answer and is asked again on the sign-off page.
 - **Still to do in Phase G after his answers:** a sound page if he wants sounds for the missile and flak (they
   are silent until they hit); the budget run; the sign-off page (`python tools/review/build_signoff.py
   surface_strike`) and his outcome. Then stop: Phase I is next, not H.
@@ -163,6 +161,7 @@ the second guns and the special, in Phase E):
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H (after the milestone) |
 | O15 | Whether a repeatable mission also ends in a boss | Chat | Phase L |
+| O16 | Blender effects for side view and the rest of the game (clouds, dust, smoke failed 2026-12-05): revisit "when we have something to play first" | A page, when he says | After the playable milestone |
 | O6 | How short takeoff and landing are, and whether they can be skipped | Chat or a page | Phase J |
 | O7 | Silencing, redesigned | A page | Phase L |
 | O8 | The economy's unit (a rule per system is proposed) | Chat | Phase L |

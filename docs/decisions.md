@@ -1395,3 +1395,12 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
 - **With him:** the page "the bunker on your base; clouds, dust and smoke"
   (https://claude.ai/artifact/VA3kBMKhX5nqLfueKAdLNp): the fit, and the Blender clouds, dust and smoke (his yes
   of the costs page), which are placeholders until he answers.
+
+## 2026-12-05: Blender clouds, dust and smoke: failed
+- **His words:** "All failed. Move on and we will revisit blender effects on side-view and the rest of the game
+  when we have something to play first."
+- **Done:** the three effects are out of the game and its registry. The tool and the `drift` layer kind stay as a
+  starting point (roadmap O16). No Blender effects are brought to him again until he asks.
+- **Claude's reading, his to correct:** "all" means the clouds, the dust and the smoke. The page's first card
+  (the parts on Base 1) is not counted as answered; it is asked again on the sign-off page.
+
