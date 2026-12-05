@@ -995,3 +995,24 @@ What was done:
   whether ORBIT PATROL is lengthened now, are asked of him (`docs/roadmap.md` O12, O13).
 - The page for his answers: "the B2 hulls, the backflips and the Guardian",
   https://claude.ai/artifact/L5JsdZUWc7GU15y5nGbvdU.
+
+## 2026-12-05: the page "the B2 hulls, the backflips and the Guardian"
+
+His answers, in his words:
+- The hull: "Revise (see my note) | Keep all these. However these look more like a battleship for the water (which
+  we should add in a later atmosphere mission as the boss) and not like a space battleship. The main difference
+  is that the nose of the ship doesn't have to cut through water." He gave two example pictures from his
+  Downloads folder (a Hyperion-class space warship; Star Destroyers) and said: "Make new RD Base prototypes with
+  this new input and then we can focus on one of them for the RD Pro design".
+- The flips: "Approve the Guardian's and the Battloid's". Installed to `assets/ships/`, marked approved.
+- The Guardian without its gun pod: "Yes, that is what I meant".
+- The ship staying put: "Good".
+
+What follows from the hull answer:
+- The sixteen bought hulls stay in `tools/art/bought/boss_hull/` for a water battleship, the boss of a later
+  atmosphere mission (roadmap, for later). B2 stays in the build as a placeholder until a space hull is picked.
+- Two requests for space hulls are written, not sent: `tools/art/requests/boss_hull_space_wedge.json` (a long
+  flat dagger widening to a squared stern, after the Star Destroyers) and `boss_hull_space_slab.json` (angular
+  armoured slabs with a forked bow, after the Hyperion). Claude read "RD Base" as RD Lite, the model of the first
+  prototypes: four takes each, $0.20 each, $0.40 together, balance $9.58. His pictures are described in words and
+  are not sent to Retro Diffusion (they are other people's pictures). Waiting for his yes to the cost.

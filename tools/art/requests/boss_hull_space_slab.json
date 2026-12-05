@@ -1,0 +1,9 @@
+{
+ "prompt": "a huge space battleship built of long angular armoured slabs: a forked bow of two blunt prongs with a deep notch between them, straight slab sides with angled facets and side sponsons, a wide blocky midsection, a squared stern with engine blocks, patchwork of light and dark armour panels, seen from directly above, bow pointing down, the hull runs the full height of the picture, built for space and not for water: no ship's prow, no keel, no waterline, flat armoured upper deck, dense hull plating and panel lines, trenches, vents, hatches, sensor masts, rows of small violet running lights, gunmetal grey-blue steel, flat open deck space along the centre line for gun turrets, no weapons, no turrets, no bridge tower, symmetrical, machine built, dark and menacing, plain black space background",
+ "prompt_style": "rd_lite__topdown",
+ "width": 160,
+ "height": 480,
+ "num_images": 4,
+ "seed": 1,
+ "remove_bg": true
+}

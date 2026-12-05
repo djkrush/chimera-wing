@@ -50,12 +50,12 @@
       ]
      },
      "flip": [
-      "assets/placeholder/chimera_flip/chimera_guardian_flip_1.png",
-      "assets/placeholder/chimera_flip/chimera_guardian_flip_2.png",
-      "assets/placeholder/chimera_flip/chimera_guardian_flip_3.png",
-      "assets/placeholder/chimera_flip/chimera_guardian_flip_4.png",
-      "assets/placeholder/chimera_flip/chimera_guardian_flip_5.png",
-      "assets/placeholder/chimera_flip/chimera_guardian_flip_6.png"
+      "assets/ships/chimera_guardian_flip_1.png",
+      "assets/ships/chimera_guardian_flip_2.png",
+      "assets/ships/chimera_guardian_flip_3.png",
+      "assets/ships/chimera_guardian_flip_4.png",
+      "assets/ships/chimera_guardian_flip_5.png",
+      "assets/ships/chimera_guardian_flip_6.png"
      ]
     }
    },
@@ -79,12 +79,12 @@
       ]
      },
      "flip": [
-      "assets/placeholder/chimera_flip/chimera_battloid_flip_1.png",
-      "assets/placeholder/chimera_flip/chimera_battloid_flip_2.png",
-      "assets/placeholder/chimera_flip/chimera_battloid_flip_3.png",
-      "assets/placeholder/chimera_flip/chimera_battloid_flip_4.png",
-      "assets/placeholder/chimera_flip/chimera_battloid_flip_5.png",
-      "assets/placeholder/chimera_flip/chimera_battloid_flip_6.png"
+      "assets/ships/chimera_battloid_flip_1.png",
+      "assets/ships/chimera_battloid_flip_2.png",
+      "assets/ships/chimera_battloid_flip_3.png",
+      "assets/ships/chimera_battloid_flip_4.png",
+      "assets/ships/chimera_battloid_flip_5.png",
+      "assets/ships/chimera_battloid_flip_6.png"
      ]
     }
    }

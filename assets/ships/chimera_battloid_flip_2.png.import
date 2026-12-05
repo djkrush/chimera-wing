@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hul2kbrvw7n6"
-path="res://.godot/imported/chimera_battloid_flip_2.png-f9e51fe2f1f742612bef35ab90bed979.ctex"
+uid="uid://c6ge3vvmtnnhf"
+path="res://.godot/imported/chimera_battloid_flip_2.png-d4ec6ec11ec980d8234da18c535ff920.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/placeholder/chimera_flip/chimera_battloid_flip_2.png"
-dest_files=["res://.godot/imported/chimera_battloid_flip_2.png-f9e51fe2f1f742612bef35ab90bed979.ctex"]
+source_file="res://assets/ships/chimera_battloid_flip_2.png"
+dest_files=["res://.godot/imported/chimera_battloid_flip_2.png-d4ec6ec11ec980d8234da18c535ff920.ctex"]
 
 [params]
 

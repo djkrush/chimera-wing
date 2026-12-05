@@ -72,6 +72,12 @@ What is done, what is waiting on the owner, and what is next. A new session read
   of an RD Pro hull: nothing is bought until his yes). **After his answers:** buy and show the RD Pro take if
   he says yes; install what he approves to `assets/boss/` as approved; move the parts to that hull's deck;
   re-make the recordings; then the sign-off page (`python tools/review/build_signoff.py orbit_patrol`).
+- **Answered 2026-12-05:** flips approved and installed, the Guardian without its pod confirmed, staying put
+  good. The hull: the bought ones read as water battleships; he wants space-hull prototypes after two pictures of
+  his, then RD Pro on one. Two RD Lite requests are written (`tools/art/requests/boss_hull_space_*.json`, $0.40
+  together, balance $9.58) and **wait for his yes to the cost**.
+- **For later (his words, 2026-12-05):** a water battleship as the boss of an atmosphere mission; the sixteen
+  bought hulls are kept for it.
 - **For later (his words, 2026-12-04):** boss ships with elevators that launch fighters, and missile batteries.
 - **Decided 2026-12-04 and in the game:** the CHIMERA; the explosions; all shots, the bomb, the seven enemies
   with banking, the shield item; the sounds of the four second guns, the plate, the item and the boss beaten;
@@ -104,7 +110,7 @@ the second guns and the special, in Phase E):
 | # | What | Where he answers | Needed by |
 |---|---|---|---|
 | O3 | Nothing he must do. The four Retro Diffusion pictures are on the Phase C page; if they change his mind about Blender he says so | The page "Chimera Wing: the art route and the font" | Before Phase F's art |
-| O11 | His pick of a hull for the boss; the Guardian's and Battloid's flips; whether the Guardian without its gun pod is what he meant | The page in "Now" | Before Phase F's sign-off |
+| O11 | His yes to $0.40 for eight RD Lite space-hull prototypes, then his pick | Chat, then a page | Before Phase F's sign-off |
 | O12 | With two boss missions a planet, what becomes of the ring and behind-the-ship modes (they were the two missions without a boss): dropped, kept for repeatable missions, or given bosses | Chat | Before Phase G ends |
 | O13 | ORBIT PATROL with its boss runs about three and a half minutes; his new length is 4 to 5. Lengthen it now (a plan of the added waves for him first) or at Earth's assembly | Chat | Before Phase F's sign-off |
 | O5 | Whether the ring and behind-the-ship modes are first judged on stand-in art | Chat | Start of Phase H |
