@@ -10,7 +10,14 @@ What is done, what is waiting on the owner, and what is next. A new session read
   PATROL ending in METHYL PICKET (space, top-down) and a side-view mission ending in the HISTONE BUNKER (planet),
   and **Phase G builds the HISTONE BUNKER itself**. ORBIT PATROL stays near 3 minutes (his exception to 4 to 5).
   METHYL PICKET's fight is made longer in Phase I with its guns left at 8; numbers go to him on a page first.
-- **Phase G, the side-view mode, is in progress** (plan `docs/designs/phase-g.md`).
+- **Phase G, the side-view mode, is in progress** (plan `docs/designs/phase-g.md`; U.N. Squadron researched,
+  `docs/research/shooters.md`). **With him now: the stage's plan page**, "Chimera Wing: the side-view mission's
+  plan (Earth, on the planet)" (https://claude.ai/artifact/Vsmo1b7fVNdtK4RozgXSQT; description
+  `tools/review/pages/phase-g-stage-plan.json`). His to answer: the outline (S1), the enemies (S2), the Guardian
+  firing forward and down (R), the HISTONE BUNKER (B), coming about or always flying right (B2), the seeking
+  missile (N1), planes from behind (N2), the radar mast and PASSES (N3), the art routes (A), a boss song (M, O14),
+  the mission's name (T). **Nothing of the stage is built before his answer.** Next while he reads: the phase
+  plan's order of work, steps 3 to 5 (the mode object, the side-view rule set, a block-drawn proving stage).
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in
@@ -121,7 +128,7 @@ What is done, what is waiting on the owner, and what is next. A new session read
 
 ## Open
 
-Waiting on the owner (**O10, first: the top-down stage's plan page**, link under "Now"; O1 and O2, the instruments and the first songs and effects, were answered in Phase B; O4,
+Waiting on the owner (**first: the side-view stage's plan page**, link under "Now"; O10, the top-down plan, was answered in Phase F; O1 and O2, the instruments and the first songs and effects, were answered in Phase B; O4,
 the second guns and the special, in Phase E):
 
 | # | What | Where he answers | Needed by |

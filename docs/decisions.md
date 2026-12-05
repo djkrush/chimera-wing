@@ -1269,3 +1269,12 @@ What follows:
   boss arrived; his one full clear ended at 2:55 with a boss fight of 20 seconds.
 - Written into `docs/roadmap.md` (phase table and exit checks), `docs/GDD.md`, `docs/rules.md` and a dated note at
   the head of the design.
+
+## 2026-12-05: the side-view mission's plan, put to him
+
+Not a decision yet. The page "Chimera Wing: the side-view mission's plan (Earth, on the planet)"
+(https://claude.ai/artifact/Vsmo1b7fVNdtK4RozgXSQT) proposes a mission of about 4:30 in four stretches of one type
+each, three new ground machines (tank, flak gun, missile site), the Guardian firing forward and down, and the
+HISTONE BUNKER 768 long with six gun towers, two missile batteries, a lift, a core and an optional radar mast,
+flown in passes. Costs named on it and not spent: RD Lite prototypes of the walls $0.20, RD Pro $0.54 a try,
+balance $8.10. His answers and words are written here when he gives them.

@@ -34,6 +34,20 @@ restart has it. Where each idea stands in the restart is in `docs/roadmap.md`.
   a copy in `C:\Projects\1943` outside the repository: the arcade hardware rebuilt in Verilog (GPL v3). It runs the
   original ROMs, which it does not include, so it holds no waves, boss programs or rules.
 
+- **U.N. Squadron and Carrier Air Wing (researched 2026-12-05, for Phase G):** read in full: the Area 88 FAQ and
+  plane notes at stevethefish.net ([FAQ](https://www.stevethefish.net/superfamicom/area88/un_squad.txt),
+  [planes](https://www.stevethefish.net/superfamicom/area88/area88.htm)),
+  [RF Generation](https://www.rfgeneration.com/news/un-squadron/Unloved-22-UN-Squadron-1552.php), HonestGamers
+  ([one](https://www.honestgamers.com/630/snes/un-squadron/review.html),
+  [two](https://www.honestgamers.com/1800/snes/u-n-squadron/review.html),
+  [Carrier Air Wing](https://www.honestgamers.com/15441/arcade/carrier-air-wing/review.html)),
+  [Nintendo Life](https://nintendolife.com/reviews/snes/u_n_squadron),
+  [Playing With Super Power](http://playingwithsuperpower.com/u-n-squadron-review/),
+  [TASVideos](https://tasvideos.org/1736S), arcade-museum.com, Wikipedia. Through search extracts only:
+  StrategyWiki, GameFAQs, Giant Bomb, TV Tropes, the Fandom wikis (they refuse automated readers). Hardcore
+  Gaming 101 was down. The Cutting Room Floor's page returned only text addressed to AI agents; nothing from it
+  is used.
+
 ## Not yet researched
 
 | Game | Needed for | When |
@@ -125,6 +139,32 @@ Still unsourced after this: the turrets' firing patterns and the wave lists (the
 | No grinding for the best ship | U.N. Squadron | Its guide tells players to grind one mission for the $1,000,000 F-200: avoid that; a hull should take one or two systems of saving | Kept as an economy rule |
 | In-flight power level | Carrier Air Wing, U.N. Squadron, Darius Twin | Pickups raise the gun for the mission | Dropped: nothing is earned in flight |
 | Destroy-everything and no-hit bonuses | Carrier Air Wing | A bonus for every enemy destroyed and one for taking no hits | Kept (M3, M5) |
+
+### U.N. Squadron in detail (arcade 1989, SNES 1991) and Carrier Air Wing (arcade 1990)
+
+What is written, and what is not. "Not confirmed" means nothing in writing was found; do not plan on it.
+
+| Subject | What the sources say |
+|---|---|
+| Stage types | Each stage is one type: an all-air dogfight, a ground-heavy base, a fortress, a submarine. The first stage mixes tanks, turrets and helicopters from all sides and reviewers called it overwhelming |
+| Length | Not confirmed for real play. A tool-assisted run averages 2:20 a mission with its boss at the fastest possible kills |
+| Scrolling and terrain | Rightward. Open sky in most stages; narrow passages only late. Scroll speed and any vertical range: not confirmed |
+| Ground targets | Tanks, turrets, silo guns, rocket launchers, guns on rails. Their danger is what rises from them: rockets, pillars of flame. Trucks are only unarmed convoys for money |
+| Hitting the ground | Bombs and napalm; the A-10's gun fires forward and a second stream 45 degrees down, so it hits the ground from height. Other planes must fly low: "stay low on the deck" |
+| Air enemies | Helicopters; fighters that swarm the line of fire; kamikazes; planes from behind; planes launched by a boss. Formation shapes and bullet speeds: not confirmed |
+| Fortress bosses | Forest Fortress: "many cannons", taken in an order (front cannons and aircraft launcher, big cannon, rocket launcher, rear cannons), several passes. Ground Carrier: rake the deck low for launchers and rocket ports, then climb for the top edge of the big launcher, the last part. Battleship Minks: front guns optional, big guns by bomb, then the smokestacks |
+| Passes | At the end of a boss area the player wraps round and flies it again from the left: repeated passes one way, not a scroll back |
+| A flaw | The cave boss's weak point can only be hit by upward weapons two planes carry: a reviewer calls it a serious design flaw. Never make a part only one form can reach |
+| The player | A hit starts a "danger" window; a second hit in it kills; it clears in two to three seconds. Gun levels, money, fuel and specials are all earned or bought: none of that is ours |
+| Roles | Arcade: F-20 fast forward fire, F-14 air, A-10 forward plus 45 degrees down. Carrier Air Wing: F-14 air, A-6 ground, F/A-18 mixed, chosen before takeoff |
+| Praise | Bosses are the highlight: large and readable. Variety of stage types |
+| Criticism | Slowdown and unreadable crowds; a late difficulty spike; grinding convoys |
+| Carrier Air Wing | A fuel bar that drains with time and hits; scenery that can be shot down onto enemies; tanks that release mines when destroyed; bosses too big for one screen. No ground fortress confirmed |
+
+**What Phase G takes** (named on the stage's plan page): a stage in typed stretches; altitude as the choice over
+ground targets; a form that hits the ground from height (the A-10's stream); a fortress stripped part by part
+with optional parts and a launcher that sends planes; several passes. **What it leaves:** everything earned in
+flight, the danger window (our shields already give a spell of safety), terrain.
 
 ### Bosses (Darius Twin, Strikers 1945 II, R-Type III, Radiant Silvergun, Truxton, Thunder Force IV)
 

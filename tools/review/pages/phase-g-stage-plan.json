@@ -1,0 +1,137 @@
+{
+ "title": "Chimera Wing: the side-view mission's plan (Earth, on the planet)",
+ "intro": "This is the plan for Earth's second mission: a side-view stage in the manner of U.N. Squadron that ends in the HISTONE BUNKER, a ground fortress. Nothing on this page is built and nothing costs money; the one thing that will cost money (the bunker's walls) comes back on its own page with the total before anything is bought.\n\nYour rules are kept throughout: nothing is earned in flight; D-pad, B, A, R, L and Start only; every enemy is a machine; anything hit that lives flashes white; no boss health bar; boss guns fire by fixed programs; bosses never escape; open sky with no terrain to hit; the science is real.\n\nMy recommendation is the first choice on every card. Times are from the start of the stage. Hit points are on the game's scale: the twin cannon does 2 a bolt (4 a volley), a spread shot 1, the charge laser 24, the plain fighter has 2. Every number is a starting number, tuned by your play.\n\nI researched U.N. Squadron for this and say on card U which ideas come from it. Some things could not be found in writing (how long its stages run, its scroll speed, its formation shapes), so nothing here claims to copy those.",
+ "cards": [
+  {
+   "id": "S1",
+   "heading": "The mission in outline",
+   "text": "A low run over Earth's surface to the fortress that holds the planet. The ship flies right over a ground line; the sky is open and there is nothing to crash into. The fortress is scenery: shots and the ship pass over its walls, and only its guns and works can be hit.\n\nAbout 4 minutes 30 seconds: 3 minutes 10 of stage, then the bunker. The song is Trance E, which you approved for planet 1's side-view stages.\n\nThe stage is in four stretches, each of one type. That is U.N. Squadron's way (each of its stages is an air fight, or a ground base, or a fortress), and its one stage that mixes everything from all sides at once is the one reviewers called overwhelming. Each stretch gives one form its job, so the mission asks for all three.\n\nYou may fly at any height. Machines on the ground fire upward, so flying low to shoot them head-on is dangerous and hitting them from above is safe: height is the choice, as it is over U.N. Squadron's bases.",
+   "table": {
+    "columns": ["Stretch", "Time", "What it is", "The form it asks for"],
+    "rows": [
+     ["1. The descent", "0:00 to 0:45", "Air only. Fighters in weaving lines from ahead, then swooping in from above and below", "Fighter"],
+     ["2. The road", "0:45 to 1:40", "Ground heavy. Tank columns, fixed guns and missile sites under light air cover. The first red squadron at 1:10", "Guardian"],
+     ["3. The screen", "1:40 to 2:30", "Air only, heavier. Bombers, snipers that park at the right edge, gunships in pairs", "Fighter, then Battloid for the gunships"],
+     ["4. The outer works", "2:30 to 3:10", "Both at once, now that each has been met alone. Tanks and missile sites below, gunships above, and the heavy, which stays and launches fighters. The second red squadron at 3:00", "All three"],
+     ["The HISTONE BUNKER", "3:10 to about 4:30", "Fought alone, as METHYL PICKET is", "All three (card B)"]
+    ]
+   },
+   "choices": ["Approve the outline", "Revise (see my note)"]
+  },
+  {
+   "id": "S2",
+   "heading": "The enemies",
+   "text": "The seven planes you approved for ORBIT PATROL return, seen from the side, with the same hit points and the same two kinds of shot (red aimed, blue straight). Three ground machines are new. A ground machine stands on the ground line and comes toward you with the scroll.\n\nThe two red squadrons work as they do in ORBIT PATROL: destroy all five and one shield drops, never above what you took off with.\n\nThe ground machines' pictures do not exist yet; all three would be made in Blender and come to you moving on a page, with the planes' side views.",
+   "table": {
+    "columns": ["Enemy", "Where", "Takes", "What it does"],
+    "rows": [
+     ["Fighter (and the gold one, faster)", "Air", "2", "Weaving lines from ahead; one aimed shot"],
+     ["Red squadron", "Air", "2 each", "Five in a line; destroyed whole, it drops a shield"],
+     ["Bomber", "Air", "10", "Slow; a fan of three aimed shots"],
+     ["Sniper", "Air", "8", "Parks at the right edge and fires bursts of three, then leaves"],
+     ["Gunship", "Air", "14", "Comes in pairs; aimed pairs; keeps firing"],
+     ["Heavy", "Air", "46", "Stays on screen, fires fans and launches fighters two at a time"],
+     ["Tank (new)", "Ground", "6", "Drives slowly forward against the scroll; one aimed shot at a time"],
+     ["Flak gun (new)", "Ground, fixed", "8", "Bursts of three shots straight up: a wall to fly round or to time"],
+     ["Missile site (new)", "Ground, fixed", "4", "Card N1"]
+    ]
+   },
+   "choices": ["Approve the enemies", "Revise (see my note)"]
+  },
+  {
+   "id": "R",
+   "heading": "What each form does in side view",
+   "text": "This is the one place the design and the browser game disagree, so it is yours. The design says the Guardian fires forward and down at the ground. In the browser game the CHIMERA's Guardian never fired down: its spread was a level fan ahead, and only other hulls had bombs.\n\nI recommend forward and down. Your rule for every Guardian gun still holds: the nose fires straight and each arm on a diagonal. Seen from the side, the nose fires level and the two arms fire below it, at 25 and 50 degrees down. That is U.N. Squadron's A-10, whose gun fires ahead and at 45 degrees down so it can hit a base without flying low. It gives the Guardian a job no other form has, where a level fan would only be a weaker Fighter.\n\nNo part of anything is reachable by one form only. Every ground machine and every part of the bunker can also be hit by flying low with the Fighter or the Battloid. U.N. Squadron's cave boss can only be hurt by two of its planes, and its own reviewers call that a design flaw.",
+   "table": {
+    "columns": ["Form", "First gun", "Second gun", "Its job here"],
+    "rows": [
+     ["Fighter", "Twin cannon: two bolts level ahead, one above the other", "Vulcan: a fast narrow stream ahead", "Planes, and gun towers at its own height"],
+     ["Guardian", "3-way spread: level, 25 and 50 degrees down", "Helix wave: the same three lines, weaving", "Everything on the ground, from a safe height"],
+     ["Battloid", "Charge laser: one long beam ahead", "Shotgun: four heavy balls in a short fan ahead", "The heavy, the gunships and the bunker's core"]
+    ]
+   },
+   "choices": ["Guardian fires forward and down", "Guardian fires a level fan: up, ahead and down", "Revise (see my note)"]
+  },
+  {
+   "id": "B",
+   "heading": "The boss: HISTONE BUNKER",
+   "text": "A fortress dug into the ground, three screens long (768 pixels): a long wall with gun towers standing up out of it, missile batteries low in its face, a lift that raises fighters out of a pit, a radar mast, and a keep with the core behind glass. Walls, bunkers and domes, not a ship, as your art direction says. It carries two things you asked for on 2026-12-04 for later bosses: a lift that launches fighters, and missile batteries.\n\nThe science it stands on, which is real: in a cell, DNA is wound around spools made of eight histone proteins; one spool with its DNA is a nucleosome, about 147 letters of DNA to a spool. Tightly packed spools keep genes shut. The core is drawn as that: a spool with a strand wound round it. The briefing's words are written and checked in Phase J.\n\nIt is fought as METHYL PICKET is: the towers and works can be hit in any order, the core from the start, and it is beaten when everything but the radar mast is destroyed. A destroyed tower falls and leaves rubble. The towers take what METHYL PICKET's guns take, by your rule: one laser blast, two twin volleys, three spreads.\n\nWhat I left out of the browser game's bunker, and why: its core was shielded until every turret fell (you ruled the other way for METHYL PICKET's bridge); its beam silenced a form (silencing is Phase L); a destroyed gun broke loose and flew at you (this is the first fortress; kept plain).",
+   "table": {
+    "columns": ["Part", "How many", "Takes", "Where", "What it fires (a fixed program)", "Best form"],
+    "rows": [
+     ["Gun tower", "6", "8", "On towers of different heights, in the sky", "An aimed pair, then a fan of three upward; the six fire in a ripple along the wall", "Fighter"],
+     ["Missile battery", "2", "12", "Low in the wall's face", "Three slow aimed shots", "Guardian"],
+     ["Lift", "1", "16", "A pit in the middle", "No shots. Raises one fighter every 7 seconds while fewer than six planes are up", "Guardian"],
+     ["Core", "1", "120", "In the keep, behind glass", "A ring of eight, each ring turned a little from the last", "Battloid"],
+     ["Radar mast", "1", "8", "Beside the keep", "Nothing. Not needed to win (card N3)", "Any"]
+    ]
+   },
+   "choices": ["Approve the bunker", "Revise (see my note)"]
+  },
+  {
+   "id": "B2",
+   "heading": "How the bunker is flown again",
+   "text": "The bunker passes under you at 1 pixel a tick, so one pass is about 17 seconds. A good flight should need three or four passes, which with the turns is about 1 minute 15 to 1 minute 30. That is where the mission's last minute comes from.\n\nTwo ways to fly it again once its far end has gone by.\n\nComing about is your own design from METHYL PICKET: the ship flips where it is, faces left, and fights back along the wall the other way, as many times as it takes. Each form needs a new flip made for the side view (in Blender, free, on a page for you).\n\nU.N. Squadron does it the other way: you always fly right, and at the end of the fortress it comes round again from the right edge. No flip and no flying left, so it is less art and simpler, but the wall jumps back to its start.",
+   "choices": ["Come about and fly back, as over METHYL PICKET", "Always fly right; the bunker comes round again", "Revise (see my note)"]
+  },
+  {
+   "id": "N1",
+   "heading": "Offered: the missile site fires a missile that seeks",
+   "text": "A third kind of enemy shot, after aimed and straight. The site fires one slow missile that turns toward you for its first second and then flies straight, so it can be led round and dodged. It is violet, the browser game's color for a shot that seeks. The sign-off list needs an enemy for every kind of shot, and the missile site is that enemy.\n\nWithout it, the missile site fires an ordinary aimed shot and is a weaker tank that does not move.",
+   "choices": ["Take it", "Leave it: an aimed shot", "Revise (see my note)"]
+  },
+  {
+   "id": "N2",
+   "heading": "Offered: planes from behind, with a warning",
+   "text": "Three fighters come in from the left edge, with an arrow on that edge for most of a second before they do. U.N. Squadron has planes from behind.\n\nI recommend leaving them out of this mission. The browser game's own code keeps them out of the first planet, with the note \"no ambushes from behind in the first mission\", and Earth is the first planet. They would come in on a later planet.",
+   "choices": ["Leave them out of Earth", "Put one such wave in stretch 4", "Revise (see my note)"]
+  },
+  {
+   "id": "N3",
+   "heading": "Offered: the radar mast and the PASSES line",
+   "text": "Two things you kept in the browser game's boss interview, both paying points only, so nothing is earned in flight.\n\nThe radar mast: destroy all six gun towers before the mast and its wreck pays a bonus (TOWERS FIRST). Destroy the mast early and nothing is lost but the bonus.\n\nPASSES: the CLEAR panel shows how many passes the bunker took, with a bonus for three or fewer.",
+   "choices": ["Take both", "The mast only", "PASSES only", "Neither"]
+  },
+  {
+   "id": "A",
+   "heading": "Art and sound: how each thing is made, and what will cost money",
+   "text": "Nothing is bought now. This card is so the total does not surprise you later.\n\nBy Blender, free, each on a page before it goes in: the CHIMERA from the side in three forms with nose-up and nose-down frames, its changes of form and its flip; the seven planes from the side (the models you approved, turned); the tank, flak gun and missile site; the bunker's gun towers, batteries, lift, mast and core, and each one's wreck.\n\nDrawn by the game, free, on a page: the backdrop (bands of sky, far hills, the ground).\n\nBought, Retro Diffusion, only after your yes to the total on its own page: the bunker's walls. I would ask for bare walls with clear ramparts and no guns painted on, since Blender guns sat badly over painted ones on the slab. First four RD Lite prototypes, $0.20. Then RD Pro on your pick: it draws 256 pixels a side at most, so a wall 768 long is three pieces, $0.54 a try. The balance today is $8.10.\n\nSound: Trance E for the stage. The effects you have approved cover the planes, hits, explosions and boss parts. A missile's launch and flak may need new ones, which would come on a sound page.",
+   "choices": ["Approve the routes", "Revise (see my note)"]
+  },
+  {
+   "id": "M",
+   "heading": "Does the bunker have its own song?",
+   "text": "You said on 2026-12-05 that there should be music when fighting the boss. METHYL PICKET plays on with its stage's song, Progressive B, and I never asked whether a boss should have a song of its own.\n\nIf yes, I would write boss takes in your four styles on the approved instruments and bring them on a mixing page, free. One boss song could serve both of Earth's bosses, or each could have its own.",
+   "choices": ["The stage's song plays on (as now)", "One boss song for both of Earth's bosses: bring takes", "A song for each boss: bring takes"]
+  },
+  {
+   "id": "T",
+   "heading": "The mission's name",
+   "text": "The stage list and the briefing need a name beside ORBIT PATROL. Two offers; write your own in the note if neither is right.",
+   "choices": ["SURFACE STRIKE", "THE LONG WALL", "My own (see my note)"]
+  },
+  {
+   "id": "U",
+   "heading": "Which ideas come from which shooters",
+   "text": "Named as the design asks. Where the notes had no written source for something, the plan does not claim it.",
+   "table": {
+    "columns": ["Idea", "From", "Where it is used"],
+    "rows": [
+     ["Open sky over a ground line; nothing to crash into", "U.N. Squadron, Carrier Air Wing", "The whole mission"],
+     ["A stage of one type at a time", "U.N. Squadron", "The four stretches"],
+     ["Height as the choice over ground targets; their danger rises from them", "U.N. Squadron (\"stay low on the deck\"; rockets and pillars of flame)", "Tanks, flak guns, missile sites"],
+     ["A gun that fires ahead and down, so one craft owns the ground", "U.N. Squadron's A-10", "The Guardian (card R)"],
+     ["A fortress of many guns stripped part by part over several passes", "U.N. Squadron's Forest Fortress", "The bunker"],
+     ["A part that is not needed to win", "U.N. Squadron's battleship Minks (its front guns)", "The radar mast"],
+     ["A launcher on the boss that sends planes", "U.N. Squadron's fortress and carrier", "The lift"],
+     ["Never a weak point only one craft can reach", "U.N. Squadron's cave boss, as the fault to avoid", "Every part"],
+     ["Ground fortresses, not beached ships; destruction that shows", "Truxton, Thunder Force IV; your boss interview", "The bunker's look, its falling towers"],
+     ["Guns firing fixed steps in a ripple", "The 1942 remake's code, R-Type III; your rule", "The six gun towers"],
+     ["Bonus by the order of kills", "Strikers 1945", "The radar mast (card N3)"],
+     ["A plane that stays, takes many hits and launches fighters", "1943, as in ORBIT PATROL", "The heavy"],
+     ["Coming about over the boss", "Your design for METHYL PICKET", "Card B2"]
+    ]
+   }
+  }
+ ]
+}
