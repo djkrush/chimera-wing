@@ -2,6 +2,37 @@
 
 Newest first. One entry a phase or a sign-off; small fixes are in the git log.
 
+## 2026-12-05: Phase F, the top-down mode (built; the sign-off page is with Matt, his outcome not yet given)
+
+ORBIT PATROL, a 1943-style top-down stage of two and a half minutes, and METHYL PICKET, a capital ship flown over
+in passes until destroyed, which he took off the stage for now and which is flown from its own stage.
+`Top-Down Stage.cmd` and `Top-Down Boss.cmd` start them; the stage list starts every stage with any guns.
+
+- **Exit check, item by item:**
+  1. Matt has approved the stage's plan page: yes, 2026-12-04 (`docs/decisions.md`).
+  2. The sign-off list of section 12: six of seven. Forms and guns, an enemy for each bullet kind, every play
+     event written, the replay, bot and budget tests, and everything loaded approved: met. HUD, pause, defeat
+     and clear: tests pass, his to judge in play. **"With its simple boss and without": not met on this stage**,
+     because on 2026-12-05 he took the boss off ORBIT PATROL ("For now don't give it a boss"); the boss is whole
+     and flown from `Top-Down Boss.cmd`.
+  3. His outcome recorded: not yet. The page is "Chimera Wing: sign-off of ORBIT PATROL"
+     (https://claude.ai/artifact/W2B8mHFwvZtKKn3jGPyrkM).
+- **The stage:** seven kinds of enemy on `legs` paths, 26 filler groups so something is always coming in, a red
+  squadron that drops one shield when destroyed whole, a carrier plane that launches fighters.
+- **The boss:** a hull 480 long (his Slab 3, redrawn by RD Pro) with nine guns and a bridge made in Blender, each
+  firing a fixed program. At the hull's end the ship comes about where it is, with a backflip and half twist in
+  every form, and fights back down the hull. A part that is hit flashes and sounds. Engine flames by Blender.
+- **The ship since Phase E:** no armor plate; the laser is a charge laser (a press charges it half a second, then
+  one long beam; held, one every half second); the gun pod is held only by the Battloid.
+- **Around it:** the HUD and its PAUSE, FAILED and CLEAR panels, with MUSIC and SOUND volumes kept between runs;
+  the stage list; frame capture; stage shortcuts; the journal reader and the playtest report page; the budget
+  test (0.71 ms of 2.0 in the build); the sign-off page builder.
+- **Art and sound:** all by Blender but the boss's hull. Retro Diffusion spent in this phase: $2.68 on 22 hull
+  pictures, all kept in `tools/art/bought/boss_hull/` (the vault); balance $8.10.
+- **Tests:** everything but the bots in about 25 seconds (was 231).
+- **His change to the whole game, 2026-12-05:** every mission ends in a boss; a planet is two missions, space then
+  planet; ring and behind-the-ship missions get bosses too. The phases after G are still to be re-planned for it.
+
 ## 2026-12-04: Phase E, the ship (done: Matt approved it on build 40C13CD)
 
 The CHIMERA has its three forms, two guns for each, and its special. `Play Chimera Wing.cmd` starts a proving
