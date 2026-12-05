@@ -30,7 +30,7 @@ REPLAYS: tuple[tuple[str, int, str], ...] = (tuple((stage, seed, "") for stage i
                                              + (("orbit_patrol", 1, SECOND_GUNS), ("orbit_patrol", 1, NO_BOSS))
                                              + tuple(("fixture_side", seed, "") for seed in (1, 2, 3)) + (("fixture_side", 1, SECOND_GUNS),)
                                              + tuple(("boss_histone_bunker", seed, "") for seed in (1, 2))
-                                             + tuple(("surface_strike", seed, "") for seed in (9, 12))  # two of the four seeds of 1 to 20 on which the bot clears it
+                                             + tuple(("surface_strike", seed, "") for seed in (9, 15))  # two of the seeds the bot clears it on; on 15 it also takes a pickup
                                              + (("surface_strike", 1, SECOND_GUNS), ("surface_strike", 9, NO_BOSS))
                                              + tuple(("boss_methyl_picket", seed, "") for seed in (1, 2)))
 STORE = ROOT / "test/replays"
