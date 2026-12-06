@@ -45,14 +45,17 @@ What is done, what is waiting on the owner, and what is next. A new session read
   total redo". Kept: backdrop, ground, the bunker's base. To redo: every side-view sprite and animation (ship,
   planes, ground machines, shots, the bunker's parts). **Phase G is not done.** Next: his answers on how the redo
   is made (route, money, what is worst); nothing is built or bought before them.
-- **The redo, by Retro Diffusion (his answers; the play stays).** Bought so far $1.20, balance $5.70 (task ids in
-  `docs/decisions.md`, **never send again**; vault `tools/art/bought/side/`). His picks: Fighter take 3, drone
-  take 2, tank take 2, tower take 2 (not installed: the redo goes in as a whole). **With him now: the pick page**
-  (https://claude.ai/artifact/VQPD6ouYqUAVKkWTrmjaZm; `tools/review/pages/phase-g-redo-picks-2.json`): a Guardian
-  and a Battloid (made from his Fighter as the reference), and his yes to the next buy (the stills left, $2.60, or
-  the six planes, $1.20). **After his answers:** write those requests with his pick of the group as
-  `reference_files`, buy only what he said yes to, next pick page. He is asked before every buy. `rd.py` needs an
-  animation request (an input picture; prices in `docs/decisions.md`) before any animation is bought.
+- **The redo: Retro Diffusion pictures he picks, made into Blender models** (his word, 2026-12-05: "Use the
+  current selections and make them in blender with the same detail"; `tools/art/blender_pixel.py`, G18). Bought
+  so far $1.20, balance $5.70 (task ids in `docs/decisions.md`, **never send again**; vault
+  `tools/art/bought/side/`). Picked: Fighter 3, Guardian 3, Battloid 0, drone 2, tank 2, tower 2. The ship, the
+  drone and the tank are in the game as placeholders. **With him now: the page "your picked sprites made in
+  Blender"** (https://claude.ai/artifact/Y5iboe1Uq6Xd6eqUnc9iic; `tools/review/pages/phase-g-redo-blender.json`). **After his
+  answers:** what he approves moves out of `assets/placeholder/` and is marked approved, and the old Blender side
+  files (`assets/ships/chimera_*side*`, `assets/enemies/*_side.png` as replaced) are deleted with their registry
+  lines; the tower is fitted to the pedestals by a drawing offset, not by moving its hit box; the 13 pictures
+  still missing (six planes, flak gun, missile site, missile, battery, lift, mast, core) are bought only as he
+  says on card N, each with its group's pick as `reference_files`; wrecks of the bunker's parts are still to solve.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in

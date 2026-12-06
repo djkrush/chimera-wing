@@ -657,6 +657,14 @@
    "status": "placeholder",
    "note": "Enemy methyl from above, engine frame 1 (the browser game's sprite)"
   },
+  "assets/placeholder/enemies/rd_fighter_side.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/enemies/rd_tank_side.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
   "assets/placeholder/enemies/sam_side_0.png": {
    "status": "placeholder",
    "note": "Enemy sam from the side, engine frame 0 (the browser game's sprite)"
@@ -691,7 +699,39 @@
   },
   "assets/placeholder/ships/chimera_battloid_side.png": {
    "status": "placeholder",
-   "note": "CHIMERA Battloid from the side (the browser game's sprite)"
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_down.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_flip_1.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_flip_2.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_flip_3.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_flip_4.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_flip_5.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_flip_6.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_battloid_side_up.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
   },
   "assets/placeholder/ships/chimera_battloid_top.png": {
    "status": "placeholder",
@@ -715,7 +755,39 @@
   },
   "assets/placeholder/ships/chimera_fighter_side.png": {
    "status": "placeholder",
-   "note": "CHIMERA Fighter from the side (the browser game's sprite)"
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_down.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_flip_1.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_flip_2.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_flip_3.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_flip_4.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_flip_5.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_flip_6.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_fighter_side_up.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
   },
   "assets/placeholder/ships/chimera_fighter_top.png": {
    "status": "placeholder",
@@ -739,7 +811,39 @@
   },
   "assets/placeholder/ships/chimera_guardian_side.png": {
    "status": "placeholder",
-   "note": "CHIMERA Guardian from the side (the browser game's sprite)"
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_down.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_flip_1.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_flip_2.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_flip_3.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_flip_4.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_flip_5.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_flip_6.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_guardian_side_up.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
   },
   "assets/placeholder/ships/chimera_guardian_top.png": {
    "status": "placeholder",
@@ -760,6 +864,54 @@
   "assets/placeholder/ships/chimera_guardian_top_bank_r2.png": {
    "status": "placeholder",
    "note": "CHIMERA Guardian banking right, full (the browser game's sprite)"
+  },
+  "assets/placeholder/ships/chimera_side_morph_battloid_fighter_1.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_battloid_fighter_2.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_battloid_fighter_3.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_battloid_fighter_4.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_fighter_guardian_1.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_fighter_guardian_2.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_fighter_guardian_3.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_fighter_guardian_4.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_guardian_battloid_1.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_guardian_battloid_2.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_guardian_battloid_3.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
+  },
+  "assets/placeholder/ships/chimera_side_morph_guardian_battloid_4.png": {
+   "status": "placeholder",
+   "note": "Side view by Blender from the owner's picked Retro Diffusion picture (tools/art/blender_pixel.py); on his page, not yet approved"
   },
   "assets/ships/chimera_battloid_flip_1.png": {
    "status": "approved",

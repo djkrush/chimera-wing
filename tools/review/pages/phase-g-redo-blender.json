@@ -1,0 +1,144 @@
+{
+ "title": "Chimera Wing: your picked sprites made in Blender",
+ "intro": "Your word: \"Use the current selections and make them in blender with the same detail\". Your picks are recorded: Guardian take 3, Battloid take 0, with the Fighter 3, drone 2, tank 2 and tower 2 from before. Nothing was bought; the balance is $5.70.\n\nHow they are made, plainly: each Blender model is your picked picture made solid, one small block for every pixel in that pixel's color. Seen level, the model is your picture exactly (I checked all six pixel for pixel). The legs, the arm and the gun are cut out as hinged parts, and Blender turns the model and swings the parts for the frames a picture alone cannot give. Nothing was drawn on your pictures; the vault files are untouched.\n\nThe ship, the drone and the tank are in the game as placeholders so you can see them in play. The old flak gun, missile site, other planes and bunker parts are still the old ones.",
+ "cards": [
+  {
+   "id": "P",
+   "heading": "In play",
+   "text": "Stored bot flights of SURFACE STRIKE with the new ship, drone and tank. The sprites are larger than before (the Fighter is 62 wide where it was 37); hit boxes did not change, so shots pass through the edges of the picture as they did before.",
+   "images": [
+    {
+     "path": "../../../tools/out/shots/g_redo_forms.gif",
+     "caption": "Changing form in play",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/out/shots/g_redo_play.gif",
+     "caption": "The tanks",
+     "scale": 2
+    },
+    {
+     "path": "../../../tools/out/shots/g_redo_drones.gif",
+     "caption": "The drones",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "This is the look: go on",
+    "Better, but (see my note)",
+    "Not this (see my note)"
+   ]
+  },
+  {
+   "id": "F",
+   "heading": "The CHIMERA: nose up and down",
+   "text": "Each form level (your picture exactly), then turned nose up and nose down by Blender. A turned picture has rougher edges than a drawn one: look at the outlines.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/pixel/fighter.gif",
+     "caption": "Fighter",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/pixel/guardian.gif",
+     "caption": "Guardian",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/pixel/battloid.gif",
+     "caption": "Battloid",
+     "scale": 4
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)",
+    "Level only: no nose up and down"
+   ]
+  },
+  {
+   "id": "C",
+   "heading": "The CHIMERA: the changes of form",
+   "text": "Four frames between each pair of forms. Fighter to Guardian: the nose lifts, then the legs and the gun swing down. Guardian to Battloid: it rears up on its legs and stands. Battloid to Fighter: it leans forward, the legs trail, and it is a jet again. The parts are your pictures' own legs and gun; the body changes from one picture to the next part of the way through, which you can see in the slow one.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/pixel/ship_forms.gif",
+     "caption": "At the game's speed",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/pixel/ship_forms_slow.gif",
+     "caption": "Slowed",
+     "scale": 4
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "A",
+   "heading": "The CHIMERA: coming about",
+   "text": "Over the bunker the ship turns back for the next pass: half a loop for the Fighter and Guardian, a whole turn head over heels for the Battloid, with the picture narrowing through the middle of it as it rolls. This is the weakest of the three: the model has no top or underside to show, only your side picture.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/pixel/fighter_about.gif",
+     "caption": "Fighter",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/pixel/guardian_about.gif",
+     "caption": "Guardian",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/pixel/battloid_about.gif",
+     "caption": "Battloid",
+     "scale": 4
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)",
+    "Make it simpler (see my note)"
+   ]
+  },
+  {
+   "id": "E",
+   "heading": "The drone, the tank and the tower",
+   "text": "The drone turns nose up and down as the ship does. The tank and the tower are your pictures as they are; neither has moving parts yet (the tank's cannon stays level, as in your pick). The tower is not in the game yet: it is larger than the present one and I will fit it to the pedestals without changing its hit box.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/pixel/drone.gif",
+     "caption": "The drone",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/pixel/tank_side.png",
+     "caption": "The tank",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/pixel/tower_side.png",
+     "caption": "The tower",
+     "scale": 4
+    }
+   ],
+   "choices": [
+    "Approve",
+    "Revise (see my note)"
+   ]
+  },
+  {
+   "id": "N",
+   "heading": "What comes next",
+   "text": "Six planes, the flak gun, the missile site, the missile and four bunker parts still have no picked picture. To make them this way I need a picture of each. Two ways:\n\n- Buy them as planned: four takes each, $2.60 for all, leaves $3.10. No animation needs buying now, since Blender does it, so the money goes further than the last page said.\n- Buy one take each instead of four: $0.65 for all, leaves $5.05, and buy again only where a take is not good enough.",
+   "choices": [
+    "Four takes each ($2.60, leaves $3.10)",
+    "One take each ($0.65, leaves $5.05)",
+    "Not yet (see my note)"
+   ]
+  }
+ ]
+}

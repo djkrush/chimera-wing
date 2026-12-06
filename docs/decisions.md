@@ -1446,3 +1446,19 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
 - **With him:** the pick page (https://claude.ai/artifact/VQPD6ouYqUAVKkWTrmjaZm): a Guardian, a Battloid, and the
   next buy (all the stills left, $2.60, or the six planes only, $1.20). Not sent.
 
+## 2026-12-05: the picked sprites made in Blender
+- **His answers and his words:** "G: Take 3 / T: Take 0 | The best one is 0. / B: Not yet (see my note)" and "Use
+  the current selections and make them in blender with the same detail".
+- **Picks, by file:** `side_ship_guardian_lite_3.png`, `side_ship_battloid_lite_0.png` (with Fighter 3, drone 2,
+  tank 2, tower 2 from before), all in `tools/art/bought/side/`.
+- **How (Claude's choice, told to him on the page):** `tools/art/blender_pixel.py` builds each model from the
+  picked picture, a block a pixel, parts cut out and hinged; level, the model is the picture exactly (checked for
+  all six); Blender gives nose up and down, the changes of form and coming about. Nothing drawn on a bought
+  picture. Tech-design G18.
+- **In the game as placeholders:** the ship's 39 side frames (`assets/placeholder/ships/`), the drone and the tank
+  (`assets/placeholder/enemies/rd_*`). The earlier approved Blender files are still on disk until he answers.
+- **Nothing bought.** Balance $5.70.
+- **With him:** the page "your picked sprites made in Blender" (https://claude.ai/artifact/Y5iboe1Uq6Xd6eqUnc9iic): the look in
+  play, nose up and down, the changes of form, coming about, the drone, tank and tower, and how the 13 pictures
+  still missing are bought (four takes each $2.60, or one each $0.65).
+
