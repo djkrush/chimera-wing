@@ -1433,3 +1433,16 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
 - **With him:** the pick page (https://claude.ai/artifact/N2CiD6uoTGEsP5kWnTo916): a take of each, and the next
   buy (Guardian and Battloid from his picked Fighter, $0.40; with a new tank $0.60). Not sent.
 
+## 2026-12-05: side view by Retro Diffusion: his first picks; the Guardian and Battloid bought
+- **His answers:** "P: Take 3 / N: Take 2 / K: Take 2 / W: Take 2 / B: Yes: the Guardian and the Battloid ($0.40,
+  leaves $5.70)".
+- **Picks, by file (not yet installed: the redo goes in as a whole):** `side_ship_fighter_lite_3.png`,
+  `side_enemy_fighter_lite_2.png`, `side_tank_lite_2.png` (cannon level; he was told), `side_tower_lite_2.png`,
+  all in `tools/art/bought/side/`.
+- **Bought, RD Lite, four takes each with his Fighter as the reference, $0.40; balance $5.70. Never send again:**
+  the Guardian, task ee20b4c0-adbb-4e11-8911-fdef4ef88636, `side_ship_guardian_lite_0..3.png`; the Battloid, task
+  e852638c-dbb6-4bb3-9c08-81e094dfdbbb, `side_ship_battloid_lite_0..3.png`.
+- **What came back:** the reference carried over: hull, trim, wings and tail match the Fighter on all eight.
+- **With him:** the pick page (https://claude.ai/artifact/VQPD6ouYqUAVKkWTrmjaZm): a Guardian, a Battloid, and the
+  next buy (all the stills left, $2.60, or the six planes only, $1.20). Not sent.
+

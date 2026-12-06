@@ -1,0 +1,95 @@
+{
+ "title": "Chimera Wing: side view by Retro Diffusion: the Guardian and the Battloid",
+ "intro": "Your picks are recorded: Fighter take 3, drone take 2, tank take 2, tower take 2. Bought at your yes: the Guardian and the Battloid, $0.40. The balance is $5.70. The eight pictures are in the vault, numbered here as their files are. Nothing has been drawn over and none is in the game yet.\n\nBoth were made with your Fighter as the reference picture, and it carried over: the same white hull, trim, wings and tail on all eight.",
+ "cards": [
+  {
+   "id": "G",
+   "heading": "The Guardian",
+   "text": "The Fighter's body flying level with the legs swung down and the gun pod under the nose. Take 0 has a loose part hanging under the nose. These are 64 by 48, larger than the present 37 by 37; the hit box does not change.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/side/side_ship_guardian_lite_0.png",
+     "caption": "Take 0",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_guardian_lite_1.png",
+     "caption": "Take 1",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_guardian_lite_2.png",
+     "caption": "Take 2",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_guardian_lite_3.png",
+     "caption": "Take 3",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/side_rd/guardian_scene.png",
+     "caption": "On your backdrop at the game's size: your Fighter first, then takes 0 to 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Take 0",
+    "Take 1",
+    "Take 2",
+    "Take 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "T",
+   "heading": "The Battloid",
+   "text": "Standing, facing right, head, arms, legs and gun pod all seen, wings and tail on its back. Takes 0, 1 and 3 have a thin red or grey line at the head (a laser or antenna) that I would leave as it came. These are 48 by 64.",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/side/side_ship_battloid_lite_0.png",
+     "caption": "Take 0",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_battloid_lite_1.png",
+     "caption": "Take 1",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_battloid_lite_2.png",
+     "caption": "Take 2",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_battloid_lite_3.png",
+     "caption": "Take 3",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/side_rd/battloid_scene.png",
+     "caption": "On your backdrop at the game's size: your Fighter first, then takes 0 to 3",
+     "scale": 2
+    }
+   ],
+   "choices": [
+    "Take 0",
+    "Take 1",
+    "Take 2",
+    "Take 3",
+    "None of them (see my note)"
+   ]
+  },
+  {
+   "id": "B",
+   "heading": "The next buy",
+   "text": "The stills that are left, four takes each at $0.20 a thing, each made with your pick of its group as the reference:\n\n- the six other planes (drone as reference): $1.20\n- the flak gun, the missile site and the missile (tank as reference): $0.60\n- the bunker's battery, lift, mast and core (tower as reference): $0.80\n\nAll of them: $2.60, which would leave $3.10. The animations after that are about $2.70 by the service's prices, so there would be about $0.40 to spare and no room for a second try of anything without more money on the account.\n\nNothing is sent before your yes.",
+   "choices": [
+    "Yes: all the stills ($2.60, leaves $3.10)",
+    "Yes: the six planes only ($1.20, leaves $4.50)",
+    "Animate the ship first: bring me that price (see my note)",
+    "Not yet (see my note)"
+   ]
+  }
+ ]
+}

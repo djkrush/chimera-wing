@@ -1,0 +1,24 @@
+{
+ "request": {
+  "prompt": "the jet fighter of the reference picture fully transformed into a humanoid battle robot, seen exactly from the side, facing right, standing upright: a head with a visor and a laser on top, a chest made from the jet's nose and canopy, the wings folded on its back with the tail fins, two arms, the right hand holding a long gun pod aimed forward to the right, two long legs with thruster feet; in the style of a 1980s anime variable fighter in battroid mode; the same machine as the reference picture, same white hull with blue and red trim, same parts; 16-bit console shooter sprite, crisp dark outline, clean metal shading with highlights, lots of small mechanical detail, single object, nothing else in the picture, plain flat background",
+  "prompt_style": "rd_lite__scifi",
+  "width": 48,
+  "height": 64,
+  "num_images": 4,
+  "seed": 1,
+  "remove_bg": true,
+  "reference_files": [
+   "tools/art/bought/side/side_ship_fighter_lite_3.png"
+  ]
+ },
+ "task_id": "e852638c-dbb6-4bb3-9c08-81e094dfdbbb",
+ "files": [
+  "side_ship_battloid_lite_0.png",
+  "side_ship_battloid_lite_1.png",
+  "side_ship_battloid_lite_2.png",
+  "side_ship_battloid_lite_3.png"
+ ],
+ "cost": 0.2,
+ "balance_after": 5.7,
+ "date": "2026-12-05"
+}
