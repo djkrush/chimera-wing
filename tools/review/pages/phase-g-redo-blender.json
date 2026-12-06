@@ -1,11 +1,11 @@
 {
- "title": "Chimera Wing: your picked sprites made in Blender",
- "intro": "Second version of this page. Your word on the first: the Fighter, Guardian and Battloid \"need to be rendered in blender so it can transform smoothly\". You were right: I had made three separate models, one from each picture, and switched between them partway through a change. That is redone.\n\nThe CHIMERA is now one Blender model with one set of parts: the jet's nose, its rear (wings, tail, engines), the torso with the head, the arm with the gun pod, and two legs with a knee each. A form is a pose of those parts, and there are eight frames between each pair of forms, every part moving the whole way. The parts are cut from your picked pictures (the jet from your Fighter; the torso, arm and legs from your Battloid), a block for every pixel, so the detail is the pictures' own. Nothing was drawn on them.\n\nWhat this costs you, plainly:\n- The Fighter, level, is your picked Fighter exactly (checked pixel for pixel).\n- The Guardian and the Battloid are poses of this one model. They are not your picked Guardian and Battloid pictures: the Guardian is your Fighter with the Battloid's legs and gun swung out; the Battloid has your Fighter's wings and tail folded on its back in place of the ones drawn in your pick.\n- A part a form does not show is folded small behind the body and grows as it swings out (the torso and legs behind the fuselage in the Fighter, the nose behind the torso in the Battloid).\n\nNothing was bought; the balance is $5.70. The ship, the drone and the tank are in the game as placeholders.",
+ "title": "Chimera Wing: the CHIMERA from the side, one Blender model",
+ "intro": "Third version of this page. Your word: \"I don't want to use RD to create the main fighter, guardian, battleoid. Work on changing the blender model to work in side-view and still transform. We will focus on enemies later. The RD approved images are just a guide not a rule.\"\n\nDone that way. The CHIMERA here is a real Blender model, with no picture in it: a chest, a nose with its canopy, a head, a backpack with wings and tail fins, two legs (thigh, shin, foot) that are the engine nacelles, two arms, and the gun pod. The three forms are poses of those same parts, and there are eight frames between each pair of forms with every part moving the whole way. Nothing is folded small or swapped.\n\nFrom your guide pictures I took the size (the Fighter is about 62 pixels long, where the old one was 37), the white hull with blue and red trim, the red feet, the hard-edged shading and the dark outline.\n\nNothing was bought; the balance is $5.70. The model is in the game as a placeholder. This page is about the ship only; enemies wait, as you said.",
  "cards": [
   {
    "id": "C",
-   "heading": "The CHIMERA: one model changing form",
-   "text": "Fighter to Guardian: the legs unfold from behind the fuselage and swing down, the arm brings the gun pod under the nose. Guardian to Battloid: the torso and head rise, the legs straighten under it, the rear of the jet folds onto its back and the nose folds down behind the chest. Battloid to Fighter is the same in reverse, straight to the jet. In the game a change takes 12 ticks, a fifth of a second, so the eight frames pass quickly; the slow one shows each.",
+   "heading": "One model changing form",
+   "text": "How it folds, nose to the right:\n- Fighter: the legs lie straight back under the fuselage as the engines, the arms between them, the head inside the chest, the gun pod under the belly.\n- Guardian: the same jet with the legs swung down and forward and bent back at the knee, the arms out.\n- Battloid: the chest stands upright; the nose folds down its front so the canopy faces forward; the head rises from where the nose was; the backpack folds up behind the shoulders with the wings and fins; the near hand holds the gun pod level.\n\nIn the game a change takes 12 ticks, a fifth of a second, so the eight frames pass quickly; the slow one shows each.",
    "images": [
     {
      "path": "../../../tools/out/art/rig/forms.gif",
@@ -35,29 +35,60 @@
    ],
    "choices": [
     "Approve: this is the ship",
-    "The change is right, but a form needs work (see my note)",
+    "Right direction: keep working (see my note)",
     "Slow the change down in the game (see my note)",
     "Not this (see my note)"
    ]
   },
   {
+   "id": "D",
+   "heading": "Beside your guide pictures",
+   "text": "Your three guide pictures, for comparison. The model does not copy them; say which things from the guide you most want carried further (shape of the nose, size of the wings, the Battloid's build, more trim).",
+   "images": [
+    {
+     "path": "../../../tools/art/bought/side/side_ship_fighter_lite_3.png",
+     "caption": "Guide: Fighter",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/rig/chimera_fighter_side.png",
+     "caption": "Model: Fighter",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_guardian_lite_3.png",
+     "caption": "Guide: Guardian",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/rig/chimera_guardian_side.png",
+     "caption": "Model: Guardian",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/art/bought/side/side_ship_battloid_lite_0.png",
+     "caption": "Guide: Battloid",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/rig/chimera_battloid_side.png",
+     "caption": "Model: Battloid",
+     "scale": 4
+    }
+   ],
+   "choices": [
+    "Close enough to the guide",
+    "Carry more over from the guide (see my note)"
+   ]
+  },
+  {
    "id": "P",
    "heading": "In play",
-   "text": "Stored bot flights of SURFACE STRIKE with the new ship, drone and tank. The sprites are larger than before (the Fighter is 62 wide where it was 37); hit boxes did not change, so shots pass through the edges of the picture as they did before.",
+   "text": "A stored bot flight of SURFACE STRIKE with the model changing form. Hit boxes did not change.",
    "images": [
     {
      "path": "../../../tools/out/shots/g_rig_forms.gif",
      "caption": "Changing form in play",
-     "scale": 2
-    },
-    {
-     "path": "../../../tools/out/shots/g_redo_play.gif",
-     "caption": "The tanks (the ship here is the first version's)",
-     "scale": 2
-    },
-    {
-     "path": "../../../tools/out/shots/g_redo_drones.gif",
-     "caption": "The drones",
      "scale": 2
     }
    ],
@@ -70,7 +101,7 @@
   {
    "id": "F",
    "heading": "The CHIMERA: nose up and down",
-   "text": "Each form level, then turned nose up and nose down by Blender. A turned picture has rougher edges than a drawn one: look at the outlines.",
+   "text": "Each form level, then turned nose up and nose down.",
    "images": [
     {
      "path": "../../../tools/out/art/rig/fighter.gif",
@@ -97,7 +128,7 @@
   {
    "id": "A",
    "heading": "The CHIMERA: coming about",
-   "text": "Over the bunker the ship turns back for the next pass: half a loop for the Fighter and Guardian, a whole turn head over heels for the Battloid, with the picture narrowing through the middle of it as it rolls. This is the weakest of the three: the model has no top or underside to show, only your side picture.",
+   "text": "Over the bunker the ship turns back for the next pass: half a loop for the Fighter and Guardian, a whole turn head over heels for the Battloid. The roll in the middle is still done by narrowing the picture, not by turning the model; I can turn the model for real next if the rest is right.",
    "images": [
     {
      "path": "../../../tools/out/art/rig/fighter_about.gif",
@@ -119,42 +150,6 @@
     "Approve",
     "Revise (see my note)",
     "Make it simpler (see my note)"
-   ]
-  },
-  {
-   "id": "E",
-   "heading": "The drone, the tank and the tower",
-   "text": "The drone turns nose up and down as the ship does. The tank and the tower are your pictures as they are; neither has moving parts yet (the tank's cannon stays level, as in your pick). The tower is not in the game yet: it is larger than the present one and I will fit it to the pedestals without changing its hit box.",
-   "images": [
-    {
-     "path": "../../../tools/out/art/pixel/drone.gif",
-     "caption": "The drone",
-     "scale": 4
-    },
-    {
-     "path": "../../../tools/out/art/pixel/tank_side.png",
-     "caption": "The tank",
-     "scale": 4
-    },
-    {
-     "path": "../../../tools/out/art/pixel/tower_side.png",
-     "caption": "The tower",
-     "scale": 4
-    }
-   ],
-   "choices": [
-    "Approve",
-    "Revise (see my note)"
-   ]
-  },
-  {
-   "id": "N",
-   "heading": "What comes next",
-   "text": "Six planes, the flak gun, the missile site, the missile and four bunker parts still have no picked picture. To make them this way I need a picture of each. Two ways:\n\n- Buy them as planned: four takes each, $2.60 for all, leaves $3.10. No animation needs buying now, since Blender does it, so the money goes further than the last page said.\n- Buy one take each instead of four: $0.65 for all, leaves $5.05, and buy again only where a take is not good enough.",
-   "choices": [
-    "Four takes each ($2.60, leaves $3.10)",
-    "One take each ($0.65, leaves $5.05)",
-    "Not yet (see my note)"
    ]
   }
  ]

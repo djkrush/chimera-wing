@@ -43,23 +43,33 @@ class Pixel(unittest.TestCase):
 
 
 class Rig(unittest.TestCase):
-    def test_every_form_poses_every_part_and_a_part_hangs_from_a_part_that_exists(self) -> None:
+    def test_every_part_has_shapes_a_place_in_every_pose_and_hangs_from_a_part_that_exists(self) -> None:
+        made = blender_rig.shapes()
+        self.assertEqual(set(made), set(blender_rig.PARENT))
+        for name, above in blender_rig.PARENT.items():
+            self.assertTrue(made[name], name)
+            self.assertIn(above or name, blender_rig.PARENT)
+            for (verts, faces), color in made[name]:
+                self.assertIn(color, blender_rig.COLORS)
+                self.assertTrue(all(0 <= i < len(verts) for face in faces for i in face), name)
         for form in blender_rig.FORMS:
-            self.assertEqual(set(blender_rig.POSES[form]), set(blender_rig.PARTS), form)
-        for name, part in blender_rig.PARTS.items():
-            self.assertTrue((ROOT / part["file"]).is_file(), name)
-            self.assertIn(part.get("parent", name), blender_rig.PARTS)
+            self.assertEqual(set(blender_rig.placing(blender_rig.POSES[form])), set(blender_rig.PARENT), form)
 
-    def test_a_frame_between_two_forms_is_part_of_the_way_for_every_part(self) -> None:
-        half = blender_rig.mix(blender_rig.POSES["fighter"], blender_rig.POSES["guardian"], 0.5)
-        self.assertEqual(half["thigh_near"][2], (-90 + 40) / 2.0)
-        self.assertEqual(blender_rig.mix(blender_rig.POSES["fighter"], blender_rig.POSES["guardian"], 1.0)["arm"], [50, 41, 0, 2, 1])
+    def test_a_frame_between_two_forms_is_part_of_the_way_for_every_number(self) -> None:
+        a, b = blender_rig.POSES["fighter"], blender_rig.POSES["battloid"]
+        half = blender_rig.mix(a, b, 0.5)
+        self.assertEqual(half["nose"], (a["nose"] + b["nose"]) / 2.0)
+        self.assertEqual(half["thigh"][1], (a["thigh"][1] + b["thigh"][1]) / 2.0)
+        whole = blender_rig.mix(a, b, 1.0)
+        self.assertAlmostEqual(whole["shoulder"][1], b["shoulder"][1])
+        self.assertEqual(whole["chest"], b["chest"])
 
-    def test_a_part_is_the_largest_joined_group_its_boxes_catch_and_takes_no_pixel_twice(self) -> None:
-        solid = {(0, 0), (1, 0), (2, 0), (7, 0)}
-        first = blender_rig.cut(solid, set(), [[0, 0, 9, 0]])
-        self.assertEqual(first, {(0, 0), (1, 0), (2, 0)})
-        self.assertEqual(blender_rig.cut(solid, first, [[0, 0, 9, 0]]), {(7, 0)})
+    def test_the_fighter_keeps_its_legs_straight_back_and_the_battloid_stands_upright(self) -> None:
+        self.assertEqual(blender_rig.POSES["fighter"]["thigh"], [0.0, 0.0])
+        self.assertEqual(blender_rig.POSES["battloid"]["chest"][2], 90.0)
+
+    def test_every_color_a_frame_may_hold_is_known(self) -> None:
+        self.assertEqual(len(blender_rig.palette()), 3 * len(blender_rig.COLORS) + 1)
 
 
 if __name__ == "__main__":

@@ -1474,3 +1474,16 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
   picked pictures (told to him on the page). A part a form does not show is folded small behind the body.
 - **With him:** the same page, second version (https://claude.ai/artifact/Y5iboe1Uq6Xd6eqUnc9iic).
 
+## 2026-12-05: the ship is the Blender model; the bought pictures are a guide
+- **His words:** "I don't want to use RD to create the main fighter, guardian, battleoid. Work on changing the
+  blender model to work in side-view and still transform. We will focus on enemies later. The RD approved images
+  are just a guide not a rule."
+- **Standing from this:** no bought picture is ever part of the CHIMERA. His picks (Fighter 3, Guardian 3,
+  Battloid 0) guide size, colors, trim and style only. Enemies wait until he says; no buy is proposed meanwhile.
+- **Done:** `tools/art/blender_rig.py` rewritten as a real model (chest, nose, head, backpack with wings and
+  fins, legs of thigh, shin and foot, arms, gun pod); the forms are poses, eight frames between each pair, nothing
+  folded small or swapped; three flat tones a color and a dark outline (tech-design G19). The version cut from the
+  bought pictures is gone.
+- **In the game as a placeholder** (`assets/placeholder/ships/chimera_*side*`). Balance $5.70, nothing bought.
+- **With him:** the same page, third version (https://claude.ai/artifact/Y5iboe1Uq6Xd6eqUnc9iic).
+

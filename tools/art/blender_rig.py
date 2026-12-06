@@ -1,22 +1,29 @@
-"""The CHIMERA from the side as one Blender model that transforms (the owner, 2026-12-05: "the fighter, guardian,
-and battleoid need to be rendered in blender so it can transform smoothly"). One set of parts serves all three
-forms: the jet's nose and its rear (wings, tail, engines), the torso with the head, the arm with the gun pod, and
-two legs with a knee each. A form is a pose of those parts, and a frame between two forms is a pose part of the way
-from one to the other, so every part can be followed through a change.
+"""The CHIMERA from the side: one Blender model that transforms (the owner, 2026-12-05: "Work on changing the
+blender model to work in side-view and still transform ... The RD approved images are just a guide not a rule").
+It is a real model, not a picture: a chest, a nose with its canopy, a head, a backpack with wings and tail fins,
+two legs (thigh, shin, foot) that are the engine nacelles, two arms, and the gun pod. A form is a pose of those
+parts, and a frame between two forms is a pose part of the way from one to the other, so every part can be
+followed through a change. The owner's picked Retro Diffusion pictures guide its size, colors and trim only.
 
   python tools/art/blender_rig.py [--out <folder>]
 
-The parts are cut from the pictures the owner picked (the Fighter for the jet, the Battloid for the torso, arm
-and legs) and made solid as tools/art/blender_pixel.py does: a block for every pixel in its color. Nothing is
-drawn on a bought picture. The Fighter, level, is its picked picture exactly. The Guardian and the Battloid are
-poses of this model, not their picked pictures.
+How it folds, seen from the side with the nose to the right:
+  Fighter    the legs lie straight back under the fuselage as the engines, the arms between them, the head inside
+             the chest, the gun pod under the belly.
+  Guardian   the same jet with the legs swung down and forward, bent back at the knee, and the arms out.
+  Battloid   the chest stands upright; the nose folds down the front of it (the canopy faces forward), the head
+             rises out of where the nose was, the backpack folds up behind the shoulders, the legs hang down and
+             the near hand holds the gun pod level.
 
-A part that a form does not show is folded small behind the body (the torso, arm and legs behind the fuselage in
-the Fighter; the nose behind the torso in the Battloid) and grows to its size as it swings out.
+The look: each color is three flat tones (lit, base, shade) picked by the light, so the shading has hard edges as
+drawn sprites do; every shape carries a dark shell that shows as its outline. A frame is rendered four times too
+large and each pixel takes the color most of its samples show.
 
-Output, in tools/out/art/rig/ unless told: the same file names the game draws (chimera_<form>_side, _up, _down,
+Output, in tools/out/art/rig/ unless told: the file names the game draws (chimera_<form>_side, _up, _down,
 _flip_1..6, chimera_side_morph_<from>_<to>_1..N), and for the approval page forms.gif, forms_slow.gif and a
 moving picture of each form (nose up and down, coming about). Nothing is installed.
+
+Units are sprite pixels. In a part's own space x runs along the part and y across it; z is toward the viewer.
 """
 import json
 import math
@@ -27,37 +34,53 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blender_pixel                                                                         # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-FIGHTER = blender_pixel.VAULT + "side_ship_fighter_lite_3.png"
-BATTLOID = blender_pixel.VAULT + "side_ship_battloid_lite_0.png"
 SIZE = 88
+OVERSIZE = 4
 FORMS = ("fighter", "guardian", "battloid")
 MORPH_STEPS = 8
 FLIP_STEPS = 6
 PITCH = {"fighter": 14.0, "guardian": 12.0, "battloid": 8.0}
 STANDS = ("battloid",)
-# name -> the picture it is cut from, the boxes [x0, y0, x1, y1] that are it (the picture's pixels, both ends
-# counted; of what they catch, the largest joined group), where it hinges, and the part it hangs from. In a
-# picture, an earlier part takes a pixel before a later one.
-PARTS = {
-    "rear": {"file": FIGHTER, "boxes": [[0, 0, 35, 31]], "pivot": [36, 17]},
-    "front": {"file": FIGHTER, "boxes": [[36, 0, 63, 31]], "pivot": [36, 17]},
-    "arm": {"file": BATTLOID, "boxes": [[28, 15, 47, 24]], "pivot": [29, 20]},
-    "thigh_far": {"file": BATTLOID, "boxes": [[14, 28, 25, 41]], "pivot": [21, 30]},
-    "shin_far": {"file": BATTLOID, "boxes": [[4, 42, 24, 63]], "pivot": [18, 42], "parent": "thigh_far"},
-    "thigh_near": {"file": BATTLOID, "boxes": [[26, 28, 38, 41]], "pivot": [30, 30]},
-    "shin_near": {"file": BATTLOID, "boxes": [[25, 42, 47, 63]], "pivot": [33, 42], "parent": "thigh_near"},
-    "torso": {"file": BATTLOID, "boxes": [[17, 0, 40, 29], [13, 15, 16, 26]], "pivot": [24, 22]},
+OUTLINE = "#181828"
+SHELL = 1.0
+# The way the light travels: to the right, down, and away from the viewer.
+LIGHT = (0.25, -0.72, -0.64)
+# color -> (lit, base, shade)
+COLORS = {
+    "white": ("#f8f8f8", "#d0d4e0", "#8890b0"),
+    "light": ("#d8dce8", "#a8b0c8", "#687090"),
+    "gray": ("#a0a4b0", "#70748a", "#484c60"),
+    "dark": ("#606478", "#404458", "#282838"),
+    "blue": ("#5878e0", "#3050b8", "#203080"),
+    "red": ("#e85050", "#b02838", "#701828"),
+    "glass": ("#a8e0f8", "#3868a8", "#203060"),
+    "yellow": ("#f8d860", "#d8a020", "#906010"),
 }
-# A pose: part -> [x, y, turn, layer, size]. x, y: where the part's hinge is in the frame (a part that hangs from
-# another ignores them); turn in degrees, counter-clockwise; layer: above 0 is nearer than the jet, below 0
-# farther; size: 1 is the part's own size.
+# part -> the part it hangs from
+PARENT = {"chest": None, "nose": "chest", "head": "chest", "pack": "chest", "wing_near": "pack", "wing_far": "pack",
+          "thigh_near": "chest", "shin_near": "thigh_near", "foot_near": "shin_near",
+          "thigh_far": "chest", "shin_far": "thigh_far", "foot_far": "shin_far",
+          "arm_near": "chest", "fore_near": "arm_near", "arm_far": "chest", "fore_far": "arm_far", "gun": "chest"}
+# Where a part that never slides is hinged, in the space of the part it hangs from.
+HINGE = {"nose": (8.0, -3.4), "pack": (-6.0, 3.2), "wing_near": (-7.0, 0.6), "wing_far": (-7.0, 0.6),
+         "thigh_near": (-5.0, -4.4), "thigh_far": (-5.0, -4.4), "shin_near": (-11.5, 0.0), "shin_far": (-11.5, 0.0),
+         "foot_near": (-14.5, 0.0), "foot_far": (-14.5, 0.0), "fore_near": (-6.5, 0.0), "fore_far": (-6.5, 0.0)}
+# How far toward the viewer a part sits (the far ones away): a leg is outside the body, a wing outside a leg.
+DEPTH = {"thigh_near": 3.4, "thigh_far": -3.4, "wing_near": 5.2, "wing_far": -5.2}
+# A pose. chest: where it is in the frame and its turn (degrees, counter-clockwise; 90 stands it upright).
+# nose, pack, wing: their turn at the hinge. head: how far along the chest it is (inside it until it rises).
+# thigh, shin, foot, arm, fore: [near, far] turns, each from the line of the part it hangs from; 0 lies a leg
+# straight back along the body. shoulder: [x, y, depth] of the shoulders on the chest. gun: [x, y, turn, depth].
 POSES = {
-    "fighter": {"rear": [48, 45, 0, 0, 1], "front": [48, 45, 0, 0, 1], "torso": [38, 45, -90, -3, 0.55], "arm": [40, 46, 0, -3, 0.55],
-                "thigh_far": [44, 47, -90, -3, 0.55], "shin_far": [0, 0, 0, -3, 1], "thigh_near": [46, 45, -90, -3, 0.55], "shin_near": [0, 0, 0, -3, 1]},
-    "guardian": {"rear": [48, 36, 0, 0, 1], "front": [48, 36, 0, 0, 1], "torso": [38, 36, -90, -3, 0.55], "arm": [50, 41, 0, 2, 1],
-                 "thigh_far": [34, 40, 40, -1, 1], "shin_far": [0, 0, -62, -1, 1], "thigh_near": [40, 41, 40, 1, 1], "shin_near": [0, 0, -62, 1, 1]},
-    "battloid": {"rear": [31, 25, 60, -2, 0.8], "front": [44, 30, -90, -3, 0.6], "torso": [44, 36, 0, 0, 1], "arm": [49, 34, 0, 2, 1],
-                 "thigh_far": [41, 44, 0, -1, 1], "shin_far": [0, 0, 0, -1, 1], "thigh_near": [50, 44, 0, 1, 1], "shin_near": [0, 0, 0, 1, 1]},
+    "fighter": {"chest": [47.0, 40.0, 0.0], "nose": 0.0, "head": 3.0, "pack": 0.0, "wing": 0.0,
+                "thigh": [0.0, 0.0], "shin": [0.0, 0.0], "foot": [0.0, 0.0],
+                "shoulder": [3.0, -4.0, 1.2], "arm": [0.0, 0.0], "fore": [0.0, 0.0], "gun": [-3.0, -7.6, 0.0, 0.0]},
+    "guardian": {"chest": [47.0, 32.0, 0.0], "nose": 0.0, "head": 3.0, "pack": 0.0, "wing": 14.0,
+                 "thigh": [112.0, 96.0], "shin": [-58.0, -50.0], "foot": [38.0, 34.0],
+                 "shoulder": [4.5, -2.6, 5.4], "arm": [118.0, 104.0], "fore": [28.0, 24.0], "gun": [-3.0, -7.6, 0.0, 0.0]},
+    "battloid": {"chest": [42.0, 30.0, 90.0], "nose": -162.0, "head": 13.0, "pack": -128.0, "wing": -38.0,
+                 "thigh": [26.0, -18.0], "shin": [-16.0, 6.0], "foot": [50.0, 66.0],
+                 "shoulder": [5.0, -0.8, 5.6], "arm": [10.0, -14.0], "fore": [78.0, 24.0], "gun": [-1.2, -9.6, -90.0, 7.4]},
 }
 BACK = (164, 210, 238, 255)
 
@@ -67,9 +90,150 @@ except ImportError:
     bpy = None
 
 
+# ---- the model -----------------------------------------------------------------------------------------------------
+def loft(stations: list, sides: int = 12) -> tuple[list, list]:
+    """A rounded body along x through cross-sections (x, y of the center, half height, half depth)."""
+    verts, faces = [], []
+    for x, cy, hh, hd in stations:
+        for i in range(sides):
+            a = math.tau * (i + 0.5) / sides
+            verts.append((x, cy + math.sin(a) * hh, math.cos(a) * hd))
+    for s in range(len(stations) - 1):
+        for i in range(sides):
+            a, b = s * sides + i, s * sides + (i + 1) % sides
+            faces.append((a, a + sides, b + sides, b))
+    faces.append(tuple(range(sides - 1, -1, -1)))
+    faces.append(tuple(range(len(verts) - sides, len(verts))))
+    return verts, faces
+
+
+def slab(outline: list, z0: float, z1: float) -> tuple[list, list]:
+    """A flat shape in the picture's plane (points counter-clockwise) with thickness from z0 to z1."""
+    n = len(outline)
+    verts = [(x, y, z0) for x, y in outline] + [(x, y, z1) for x, y in outline]
+    faces = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    return verts, faces
+
+
+def box(x0: float, y0: float, x1: float, y1: float, z0: float, z1: float) -> tuple[list, list]:
+    return slab([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], z0, z1)
+
+
+def _leg(side: float) -> dict:
+    """A leg's three parts; `side` is 1 for the near one. Each runs back along -x from its hinge."""
+    trim = (0.0, 3.0) if side > 0 else (-3.0, 0.0)
+    white = "white" if side > 0 else "light"      # the far leg is a tone darker, so the two can be told apart
+    return {
+        "thigh": [(loft([(1.4, 0.0, 2.3, 2.2), (0.6, 0.0, 2.9, 2.6)]), "dark"),
+                  (loft([(0.6, 0.0, 2.9, 2.6), (-5.0, 0.0, 3.3, 2.8), (-11.0, 0.0, 2.9, 2.6)]), white),
+                  (box(-4.4, -3.4, -3.2, 3.4, *trim), "blue"),
+                  (loft([(-10.2, 0.0, 2.3, 2.9), (-12.6, 0.0, 2.3, 2.9)]), "gray")],
+        "shin": [(loft([(0.4, 0.0, 2.7, 2.5), (-5.0, 0.0, 3.5, 2.9), (-11.0, 0.0, 3.4, 2.8), (-14.2, 0.0, 2.9, 2.6)]), white),
+                 (box(-4.6, -3.7, -3.4, 3.7, *trim), "red"),
+                 (box(-12.2, 0.6, -7.0, 1.6, *trim), "blue"),
+                 (loft([(-13.6, 0.0, 2.5, 2.9), (-15.2, 0.0, 2.5, 2.9)]), "gray")],
+        "foot": [(loft([(0.6, 0.0, 2.6, 2.4), (-3.4, 0.0, 3.6, 2.9), (-6.4, 0.0, 3.2, 2.7)]), "red"),
+                 (loft([(-6.2, 0.0, 2.5, 2.2), (-7.4, 0.0, 2.1, 1.9)]), "dark")],
+    }
+
+
+def _arm(side: float) -> dict:
+    white = "white" if side > 0 else "light"
+    return {
+        "arm": [(loft([(2.2, 0.0, 2.6, 2.3), (-1.6, 0.0, 3.0, 2.5)]), white),
+                (box(-0.4, -3.1, 0.6, 3.1, *((0.0, 2.7) if side > 0 else (-2.7, 0.0))), "red"),
+                (loft([(-1.4, 0.0, 2.0, 1.9), (-6.2, 0.0, 1.9, 1.8)]), white)],
+        "fore": [(loft([(0.8, 0.0, 1.7, 1.9), (-0.6, 0.0, 1.7, 1.9)]), "gray"),
+                 (loft([(-0.4, 0.0, 1.9, 1.8), (-5.6, 0.0, 2.3, 2.0)]), white),
+                 (box(-4.4, -2.5, -3.4, 2.5, 0.0, 2.2), "blue"),
+                 (loft([(-5.6, 0.0, 1.5, 1.5), (-8.0, 0.0, 1.7, 1.6)]), "gray")],
+    }
+
+
+def shapes() -> dict[str, list]:
+    """Every part as its shapes: ((points, faces), color), in the part's own space, hinge at the origin."""
+    out: dict[str, list] = {}
+    out["chest"] = [
+        (loft([(-8.5, 0.0, 3.4, 3.9), (-3.0, 0.4, 4.4, 4.4), (4.0, 0.6, 4.6, 4.5), (8.0, 0.3, 3.7, 4.0)]), "white"),
+        (box(-7.0, -0.2, 8.0, 0.9, 0.0, 4.5), "blue"),
+        (box(0.5, -3.4, 5.5, -1.2, 0.0, 4.4), "dark"),
+        (box(-6.5, 1.6, -1.0, 2.4, 0.0, 4.3), "red"),
+    ]
+    # the nose, hinged at the chest's front lower corner: its middle line is 3.6 above the hinge
+    out["nose"] = [
+        (loft([(0.0, 3.6, 3.5, 3.9), (7.0, 3.5, 3.1, 3.3), (15.0, 2.9, 1.9, 2.0), (21.0, 2.4, 0.9, 0.9)]), "white"),
+        (loft([(20.6, 2.4, 1.0, 1.0), (24.6, 2.1, 0.25, 0.25)]), "dark"),
+        (loft([(2.6, 6.2, 0.9, 1.4), (6.0, 6.9, 1.9, 1.9), (10.5, 6.2, 1.7, 1.7), (14.6, 4.7, 0.5, 0.8)]), "glass"),
+        (box(0.0, 3.0, 17.0, 3.9, 0.0, 4.0), "red"),
+        (box(0.0, 1.9, 13.0, 2.6, 0.0, 4.0), "blue"),
+        (box(1.5, 0.3, 6.5, 1.3, 0.0, 3.9), "gray"),
+    ]
+    # the head: a helmet with a visor on the side that faces forward once the chest stands up, and a laser on top
+    out["head"] = [
+        (loft([(-3.2, 0.0, 2.6, 2.6), (0.6, -0.2, 3.3, 3.0), (3.6, 0.2, 2.4, 2.3)]), "white"),
+        (box(-0.8, -4.0, 2.2, -1.0, -3.3, 3.3), "glass"),
+        (box(2.4, -1.4, 3.6, 2.0, -3.2, 3.2), "blue"),
+        (box(-2.6, -2.6, -1.4, 2.4, -3.2, 3.2), "red"),
+        (loft([(3.2, 1.2, 0.5, 0.5), (8.6, 2.4, 0.3, 0.3)], 6), "gray"),
+        (box(-4.2, -1.8, -3.0, 1.8, -1.8, 1.8), "gray"),
+    ]
+    # the backpack: the jet's rear deck with the engines' housing, and the two tail fins
+    fin = [(-22.0, 1.6), (-11.0, 1.6), (-20.5, 13.6), (-27.0, 13.6)]
+    tip = [(-25.4, 10.8), (-18.3, 10.8), (-20.5, 13.6), (-27.0, 13.6)]
+    band = [(-23.6, 7.4), (-15.6, 7.4), (-16.7, 8.8), (-24.3, 8.8)]
+    out["pack"] = [
+        (loft([(0.8, 0.2, 1.9, 3.6), (-8.0, 0.4, 2.3, 3.9), (-20.0, 0.2, 2.2, 3.7), (-25.0, 0.0, 1.7, 3.2)]), "white"),
+        (box(-23.0, 0.9, -2.0, 1.7, 0.0, 4.1), "blue"),
+        (loft([(-24.6, -0.2, 1.7, 3.0), (-27.4, -0.2, 1.3, 2.4)]), "dark"),
+        (slab(fin, -3.6, -2.9), "light"),
+        (slab(fin, 2.9, 3.6), "white"),
+        (slab(band, 2.9, 3.75), "red"),
+        (slab(tip, 2.9, 3.75), "blue"),
+    ]
+    # a swing wing, drawn as it is seen from a little above: swept down and back from its pivot
+    wing = [(-9.0, 0.6), (-25.0, -12.4), (-20.0, -12.4), (4.5, 0.6)]
+    wing_tip = [(-21.3, -9.4), (-25.0, -12.4), (-20.0, -12.4), (-14.4, -9.4)]
+    wing_band = [(-17.6, -6.4), (-19.5, -7.9), (-11.5, -7.9), (-8.7, -6.4)]
+    out["wing_near"] = [(slab(wing, -0.35, 0.35), "white"), (slab(wing_tip, -0.35, 0.5), "blue"), (slab(wing_band, -0.35, 0.5), "red")]
+    out["wing_far"] = [(slab([(x, -y * 0.55 + 1.0) for x, y in reversed(wing)], -0.35, 0.35), "light")]
+    for side, name in ((1.0, "near"), (-1.0, "far")):
+        leg = _leg(side)
+        out[f"thigh_{name}"], out[f"shin_{name}"], out[f"foot_{name}"] = leg["thigh"], leg["shin"], leg["foot"]
+        arm = _arm(side)
+        out[f"arm_{name}"], out[f"fore_{name}"] = arm["arm"], arm["fore"]
+    out["gun"] = [
+        (loft([(-7.0, 0.0, 1.5, 1.5), (-5.0, 0.0, 2.0, 1.9), (6.0, 0.0, 2.0, 1.9), (8.0, 0.0, 1.5, 1.5)]), "dark"),
+        (box(-3.0, -0.4, 5.0, 0.5, 0.0, 2.1), "gray"),
+        (loft([(8.0, 0.2, 0.9, 0.9), (13.5, 0.2, 0.8, 0.8)], 8), "gray"),
+        (box(-1.5, -3.2, 0.5, -1.6, -0.9, 0.9), "dark"),
+    ]
+    return out
+
+
 def mix(a: dict, b: dict, share: float) -> dict:
-    """The pose `share` of the way from one pose to another: every number of every part moves evenly."""
-    return {part: [a[part][i] + (b[part][i] - a[part][i]) * share for i in range(5)] for part in a}
+    """The pose `share` of the way from one pose to another: every number moves evenly."""
+    def between(x, y):
+        return [between(i, j) for i, j in zip(x, y)] if isinstance(x, list) else x + (y - x) * share
+    return {key: between(a[key], b[key]) for key in a}
+
+
+def placing(pose: dict) -> dict[str, tuple[float, float, float, float]]:
+    """Where a pose puts every part, in the space of the part it hangs from: (x, y, depth, turn). The chest is
+    placed in the frame, x from the left and y from the top."""
+    out = {"chest": (pose["chest"][0], pose["chest"][1], 0.0, pose["chest"][2]),
+           "nose": (*HINGE["nose"], 0.0, pose["nose"]), "head": (pose["head"], 0.2, 0.0, 0.0),
+           "pack": (*HINGE["pack"], 0.0, pose["pack"]),
+           "wing_near": (*HINGE["wing_near"], DEPTH["wing_near"], pose["wing"]),
+           "wing_far": (*HINGE["wing_far"], DEPTH["wing_far"], pose["wing"]),
+           "gun": (pose["gun"][0], pose["gun"][1], pose["gun"][3], pose["gun"][2])}
+    for i, name in enumerate(("near", "far")):
+        side = 1.0 if i == 0 else -1.0
+        out[f"thigh_{name}"] = (*HINGE[f"thigh_{name}"], DEPTH[f"thigh_{name}"], pose["thigh"][i])
+        out[f"shin_{name}"] = (*HINGE[f"shin_{name}"], 0.0, pose["shin"][i])
+        out[f"foot_{name}"] = (*HINGE[f"foot_{name}"], 0.0, pose["foot"][i])
+        out[f"arm_{name}"] = (pose["shoulder"][0], pose["shoulder"][1], side * pose["shoulder"][2], pose["arm"][i])
+        out[f"fore_{name}"] = (*HINGE[f"fore_{name}"], 0.0, pose["fore"][i])
+    return out
 
 
 def frames() -> list[tuple[str, dict, float, float, bool]]:
@@ -88,82 +252,126 @@ def frames() -> list[tuple[str, dict, float, float, bool]]:
     return out
 
 
-def cut(solid: set, taken: set, boxes: list) -> set:
-    """The pixels of one part: of the free solid pixels its boxes catch, the largest joined group."""
-    left = {(x, y) for x, y in solid - taken if any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in boxes)}
-    best: set = set()
-    while left:
-        group, edge = set(), [left.pop()]
-        while edge:
-            x, y = edge.pop()
-            group.add((x, y))
-            for near in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if near in left:
-                    left.remove(near)
-                    edge.append(near)
-        if len(group) > len(best):
-            best = group
-    return best
-
-
-def read_parts() -> dict:
-    """Every part as the cells Blender builds: [x, y, red, green, blue, depth] for each of its pixels."""
-    out: dict = {}
-    taken: dict[str, set] = {}
-    pictures: dict[str, dict] = {}
-    for name, part in PARTS.items():
-        if part["file"] not in pictures:
-            whole = blender_pixel.read_pixels_of(ROOT / part["file"])
-            pictures[part["file"]] = {(c[0], c[1]): c for c in whole["cells"]}
-            taken[part["file"]] = set()
-        cells = pictures[part["file"]]
-        mine = cut(set(cells), taken[part["file"]], part["boxes"])
-        taken[part["file"]] |= mine
-        # a part is thick by its own shape, not by the picture it was cut from
-        w = max(x for x, _y in cells) + 1
-        h = max(y for _x, y in cells) + 1
-        deep = blender_pixel.depths([[(x, y) in mine for x in range(w)] for y in range(h)])
-        out[name] = [[x, y, *cells[(x, y)][2:5], deep[y][x]] for x, y in sorted(mine)]
-    return out
+def palette() -> list[tuple[int, int, int]]:
+    """Every color a frame may hold: the three tones of each color and the outline."""
+    def rgb(text: str) -> tuple[int, int, int]:
+        return (int(text[1:3], 16), int(text[3:5], 16), int(text[5:7], 16))
+    return sorted({rgb(tone) for tones in COLORS.values() for tone in tones} | {rgb(OUTLINE)})
 
 
 # ---- inside Blender ------------------------------------------------------------------------------------------------
+def _rgba(text: str) -> tuple[float, float, float, float]:
+    return (*(blender_pixel._linear(int(text[i:i + 2], 16)) for i in (1, 3, 5)), 1.0)
+
+
+def _toon(name: str, tones: tuple[str, str, str]):
+    """A material that shows one of three flat tones by how the light falls on it."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    nodes.clear()
+    lit = nodes.new("ShaderNodeBsdfDiffuse")
+    lit.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+    seen = nodes.new("ShaderNodeShaderToRGB")
+    ramp = nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "CONSTANT"
+    stops = ramp.color_ramp.elements
+    stops[0].position, stops[0].color = 0.0, _rgba(tones[2])
+    stops[1].position, stops[1].color = 0.3, _rgba(tones[1])
+    top = stops.new(0.74)
+    top.color = _rgba(tones[0])
+    emit = nodes.new("ShaderNodeEmission")
+    out = nodes.new("ShaderNodeOutputMaterial")
+    links.new(lit.outputs["BSDF"], seen.inputs["Shader"])
+    links.new(seen.outputs["Color"], ramp.inputs["Fac"])
+    links.new(ramp.outputs["Color"], emit.inputs["Color"])
+    links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+def _shell():
+    """The outline's material: a flat dark color seen only from inside, so a shape's grown shell shows as its edge."""
+    mat = bpy.data.materials.new("outline")
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    nodes.clear()
+    emit = nodes.new("ShaderNodeEmission")
+    emit.inputs["Color"].default_value = _rgba(OUTLINE)
+    out = nodes.new("ShaderNodeOutputMaterial")
+    mat.node_tree.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    mat.use_backface_culling = True
+    return mat
+
+
 def render_all(folder: str, job_file: str) -> None:
     job = json.loads(Path(job_file).read_text(encoding="utf-8"))
     scene, cam = blender_pixel.scene_for_pixels()
-    materials: dict = {}
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    sun.data.energy = 3.2
+    sun.data.use_shadow = False       # a shape's own outline shell would shade it
+    # the light falls from above, a little from behind the model's tail, and from the viewer's side
+    import mathutils
+    sun.rotation_euler = mathutils.Vector(LIGHT).to_track_quat("-Z", "Y").to_euler()
+    scene.collection.objects.link(sun)
+    scene.world = bpy.data.worlds.new("world")
+    scene.world.use_nodes = True
+    scene.world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+    toons = {name: _toon(name, tones) for name, tones in COLORS.items()}
+    shell = _shell()
     root = bpy.data.objects.new("root", None)
     scene.collection.objects.link(root)
-    objects: dict = {}
-    for name, part in PARTS.items():
-        px, py = part["pivot"]
-        obj = bpy.data.objects.new(name, blender_pixel.mesh_of(name, job["parts"][name], px, py, materials))
-        scene.collection.objects.link(obj)
-        objects[name] = obj
-    for name, part in PARTS.items():
-        above = part.get("parent")
-        objects[name].parent = objects[above] if above else root
-        if above:
-            objects[name].location = (part["pivot"][0] - PARTS[above]["pivot"][0], PARTS[above]["pivot"][1] - part["pivot"][1], 0.0)
-    scene.render.resolution_x = scene.render.resolution_y = SIZE * blender_pixel.OVERSIZE
+    parts: dict = {}
+    for name in PARENT:
+        parts[name] = bpy.data.objects.new(name, None)
+        scene.collection.objects.link(parts[name])
+    for name, above in PARENT.items():
+        parts[name].parent = parts[above] if above else root
+    for name, listed in shapes().items():
+        for i, ((verts, faces), color) in enumerate(listed):
+            mesh = bpy.data.meshes.new(f"{name}_{i}")
+            mesh.from_pydata(verts, [], faces)
+            mesh.materials.append(toons[color])
+            mesh.materials.append(shell)
+            obj = bpy.data.objects.new(f"{name}_{i}", mesh)
+            obj.parent = parts[name]
+            scene.collection.objects.link(obj)
+            hull = obj.modifiers.new("outline", "SOLIDIFY")
+            hull.thickness = SHELL
+            hull.offset = 1.0
+            hull.use_flip_normals = True
+            hull.use_rim = False
+            hull.material_offset = 1
+    scene.render.resolution_x = scene.render.resolution_y = SIZE * OVERSIZE
     scene.render.resolution_percentage = 100
     cam.data.ortho_scale = SIZE
     for file_name, how, turn, roll, stands in job["frames"]:
         root.rotation_euler = (0.0, 0.0, math.radians(turn))
         root.scale = blender_pixel.rolled(roll, stands)
-        for name, (x, y, swing, layer, size) in how.items():
-            obj = objects[name]
-            height = layer * (2.0 * blender_pixel.DEPTH + 0.5)
-            if PARTS[name].get("parent"):
-                # it stays on its hinge; only its own layer is set, against the part it hangs from
-                obj.location.z = height - how[PARTS[name]["parent"]][3] * (2.0 * blender_pixel.DEPTH + 0.5)
+        for name, (x, y, depth, swing) in placing(how).items():
+            if name == "chest":
+                parts[name].location = (x - SIZE / 2.0, SIZE / 2.0 - y, depth)
             else:
-                obj.location = (x - SIZE / 2.0, SIZE / 2.0 - y, height)
-            obj.rotation_euler = (0.0, 0.0, math.radians(swing))
-            obj.scale = (size, size, 1.0)
+                parts[name].location = (x, y, depth)
+            parts[name].rotation_euler = (0.0, 0.0, math.radians(swing))
         scene.render.filepath = str(Path(folder) / f"{file_name}.png")
         bpy.ops.render.render(write_still=True)
         print(f"RENDERED {file_name}")
+
+
+def edged(picture):
+    """The picture with a dark line one pixel wide all round it, as a drawn sprite has: every clear pixel that
+    touches a solid one by a side becomes the outline's color."""
+    import snes_convert
+    line = (*(int(v) for v in snes_convert.to15([int(OUTLINE[i:i + 2], 16) for i in (1, 3, 5)])), 255)
+    out = picture.copy()
+    src, put = picture.load(), out.load()
+    w, h = picture.size
+    for y in range(h):
+        for x in range(w):
+            if src[x, y][3] == 0 and any(0 <= x + dx < w and 0 <= y + dy < h and src[x + dx, y + dy][3] != 0
+                                         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                put[x, y] = line
+    return out
 
 
 # ---- outside Blender -----------------------------------------------------------------------------------------------
@@ -173,6 +381,7 @@ def main(argv: list[str] | None = None) -> int:
     import subprocess
     from PIL import Image
     import blender_find
+    import snes_convert
     ap = argparse.ArgumentParser(description="Make the CHIMERA from the side as one Blender model that transforms.")
     ap.add_argument("--out", type=Path, default=ROOT / "tools/out/art/rig")
     a = ap.parse_args(argv)
@@ -183,21 +392,20 @@ def main(argv: list[str] | None = None) -> int:
         print(e)
         return 1
     wanted = frames()
-    parts = read_parts()
     big = a.out / "renders"
     big.mkdir(parents=True, exist_ok=True)
     job = big / "job.json"
-    job.write_text(json.dumps({"parts": parts, "frames": wanted}), encoding="utf-8")
+    job.write_text(json.dumps({"frames": wanted}), encoding="utf-8")
     run = [blender, "--background", "--factory-startup", "--python", str(Path(__file__).resolve()), "--", str(big), str(job)]
     done = subprocess.run(run, capture_output=True, text=True, encoding="utf-8", errors="replace")
     missing = [f[0] for f in wanted if not (big / f"{f[0]}.png").is_file()]
     if done.returncode != 0 or missing:
         print(f"Blender did not render {', '.join(missing[:5]) or 'cleanly'}:\n" + (done.stdout + done.stderr)[-3000:])
         return 1
-    palette = sorted({tuple(cell[2:5]) for cells in parts.values() for cell in cells})
+    colors = sorted({tuple(int(v) for v in snes_convert.to15(c)) for c in palette()})
     made: dict[str, Image.Image] = {}
     for frame in wanted:
-        made[frame[0]] = blender_pixel.settle(Image.open(big / f"{frame[0]}.png"), SIZE, SIZE, palette)
+        made[frame[0]] = edged(blender_pixel.settle(Image.open(big / f"{frame[0]}.png"), SIZE, SIZE, colors))
         made[frame[0]].save(a.out / f"{frame[0]}.png")
     shutil.rmtree(big)
 

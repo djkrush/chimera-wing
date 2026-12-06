@@ -45,17 +45,19 @@ What is done, what is waiting on the owner, and what is next. A new session read
   total redo". Kept: backdrop, ground, the bunker's base. To redo: every side-view sprite and animation (ship,
   planes, ground machines, shots, the bunker's parts). **Phase G is not done.** Next: his answers on how the redo
   is made (route, money, what is worst); nothing is built or bought before them.
-- **The redo: Retro Diffusion pictures he picks, made into Blender models** (his word, 2026-12-05: "Use the
-  current selections and make them in blender with the same detail"; `tools/art/blender_pixel.py`, G18). The ship is **one model that transforms** (his word after the first version switched between three models: `tools/art/blender_rig.py`, G19); the page is at its second version. Bought
-  so far $1.20, balance $5.70 (task ids in `docs/decisions.md`, **never send again**; vault
-  `tools/art/bought/side/`). Picked: Fighter 3, Guardian 3, Battloid 0, drone 2, tank 2, tower 2. The ship, the
-  drone and the tank are in the game as placeholders. **With him now: the page "your picked sprites made in
-  Blender"** (https://claude.ai/artifact/Y5iboe1Uq6Xd6eqUnc9iic; `tools/review/pages/phase-g-redo-blender.json`). **After his
-  answers:** what he approves moves out of `assets/placeholder/` and is marked approved, and the old Blender side
-  files (`assets/ships/chimera_*side*`, `assets/enemies/*_side.png` as replaced) are deleted with their registry
-  lines; the tower is fitted to the pedestals by a drawing offset, not by moving its hit box; the 13 pictures
-  still missing (six planes, flak gun, missile site, missile, battery, lift, mast, core) are bought only as he
-  says on card N, each with its group's pick as `reference_files`; wrecks of the bunker's parts are still to solve.
+- **The redo of side view's look (sign-off round 1), the ship first.** His word, 2026-12-05: no Retro Diffusion
+  picture in the CHIMERA; the Blender model is changed to work from the side and still transform; his picked
+  pictures (`tools/art/bought/side/`: Fighter 3, Guardian 3, Battloid 0) are "just a guide not a rule"; "We will
+  focus on enemies later". `tools/art/blender_rig.py` is that model (G19); it is in the game as a placeholder.
+  **With him now: the page "the CHIMERA from the side, one Blender model"**, third version
+  (https://claude.ai/artifact/Y5iboe1Uq6Xd6eqUnc9iic; `tools/review/pages/phase-g-redo-blender.json`).
+  **After his answers:** work his notes into the model; when he approves, move the frames to `assets/ships/`,
+  mark them approved and delete the old side frames there. Coming about still rolls by narrowing the picture: turn
+  the model for real if he wants it.
+- **Enemies, later, on his word only:** the drone and the tank from his picks are in the game as placeholders
+  (`assets/placeholder/enemies/rd_*`, `tools/art/blender_pixel.py`); his tower pick is not fitted; 13 things have
+  no picture (six planes, flak gun, missile site, missile, battery, lift, mast, core). Money: bought so far $1.20,
+  balance $5.70; task ids in `docs/decisions.md`, **never send again**. Ask before every buy.
 - **Phase A is done** (2026-12-03): the browser game is closed out at `js-final` and moved to `legacy/`; the Godot
   project, the test command, the build, the approval-page builder and the documents exist.
 - **Phase B, sound, is done** (2026-12-03; plan `docs/designs/phase-b.md`; every step and every verdict in
