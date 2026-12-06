@@ -42,7 +42,11 @@
        "assets/placeholder/ships/chimera_side_morph_fighter_guardian_1.png",
        "assets/placeholder/ships/chimera_side_morph_fighter_guardian_2.png",
        "assets/placeholder/ships/chimera_side_morph_fighter_guardian_3.png",
-       "assets/placeholder/ships/chimera_side_morph_fighter_guardian_4.png"
+       "assets/placeholder/ships/chimera_side_morph_fighter_guardian_4.png",
+       "assets/placeholder/ships/chimera_side_morph_fighter_guardian_5.png",
+       "assets/placeholder/ships/chimera_side_morph_fighter_guardian_6.png",
+       "assets/placeholder/ships/chimera_side_morph_fighter_guardian_7.png",
+       "assets/placeholder/ships/chimera_side_morph_fighter_guardian_8.png"
       ]
      },
      "flip": [
@@ -96,7 +100,11 @@
        "assets/placeholder/ships/chimera_side_morph_guardian_battloid_1.png",
        "assets/placeholder/ships/chimera_side_morph_guardian_battloid_2.png",
        "assets/placeholder/ships/chimera_side_morph_guardian_battloid_3.png",
-       "assets/placeholder/ships/chimera_side_morph_guardian_battloid_4.png"
+       "assets/placeholder/ships/chimera_side_morph_guardian_battloid_4.png",
+       "assets/placeholder/ships/chimera_side_morph_guardian_battloid_5.png",
+       "assets/placeholder/ships/chimera_side_morph_guardian_battloid_6.png",
+       "assets/placeholder/ships/chimera_side_morph_guardian_battloid_7.png",
+       "assets/placeholder/ships/chimera_side_morph_guardian_battloid_8.png"
       ]
      },
      "flip": [
@@ -150,7 +158,11 @@
        "assets/placeholder/ships/chimera_side_morph_battloid_fighter_1.png",
        "assets/placeholder/ships/chimera_side_morph_battloid_fighter_2.png",
        "assets/placeholder/ships/chimera_side_morph_battloid_fighter_3.png",
-       "assets/placeholder/ships/chimera_side_morph_battloid_fighter_4.png"
+       "assets/placeholder/ships/chimera_side_morph_battloid_fighter_4.png",
+       "assets/placeholder/ships/chimera_side_morph_battloid_fighter_5.png",
+       "assets/placeholder/ships/chimera_side_morph_battloid_fighter_6.png",
+       "assets/placeholder/ships/chimera_side_morph_battloid_fighter_7.png",
+       "assets/placeholder/ships/chimera_side_morph_battloid_fighter_8.png"
       ]
      },
      "flip": [

@@ -1462,3 +1462,15 @@ top ($0.20)"; B "All three ($0.60)"; G "Yes: four prototypes ($0.20)"; M "Yes: c
   play, nose up and down, the changes of form, coming about, the drone, tank and tower, and how the 13 pictures
   still missing are bought (four takes each $2.60, or one each $0.65).
 
+## 2026-12-05: the ship must be one Blender model that transforms
+- **His words:** "I think you skipped my last comment that the fighter, guardian, and battleoid need to be rendered
+  in blender so it can transform smoothly".
+- **What was wrong (Claude's fault):** the first version made three separate models, one from each picked picture,
+  and switched between them partway through a change of form. A thing with several forms is one model whose parts
+  carry over (his rule of 2026-12-04; skill `art-approval-page`).
+- **Redone:** `tools/art/blender_rig.py`: one set of parts (nose, rear, torso with head, arm with gun, two thighs,
+  two shins) cut from his picked Fighter and Battloid; Fighter, Guardian and Battloid are poses; eight frames
+  between each pair of forms. The Fighter, level, is his pick exactly; the Guardian and Battloid are poses, not his
+  picked pictures (told to him on the page). A part a form does not show is folded small behind the body.
+- **With him:** the same page, second version (https://claude.ai/artifact/Y5iboe1Uq6Xd6eqUnc9iic).
+

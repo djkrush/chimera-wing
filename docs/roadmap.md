@@ -46,7 +46,7 @@ What is done, what is waiting on the owner, and what is next. A new session read
   planes, ground machines, shots, the bunker's parts). **Phase G is not done.** Next: his answers on how the redo
   is made (route, money, what is worst); nothing is built or bought before them.
 - **The redo: Retro Diffusion pictures he picks, made into Blender models** (his word, 2026-12-05: "Use the
-  current selections and make them in blender with the same detail"; `tools/art/blender_pixel.py`, G18). Bought
+  current selections and make them in blender with the same detail"; `tools/art/blender_pixel.py`, G18). The ship is **one model that transforms** (his word after the first version switched between three models: `tools/art/blender_rig.py`, G19); the page is at its second version. Bought
   so far $1.20, balance $5.70 (task ids in `docs/decisions.md`, **never send again**; vault
   `tools/art/bought/side/`). Picked: Fighter 3, Guardian 3, Battloid 0, drone 2, tank 2, tower 2. The ship, the
   drone and the tank are in the game as placeholders. **With him now: the page "your picked sprites made in

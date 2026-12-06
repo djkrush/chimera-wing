@@ -1,20 +1,58 @@
 {
  "title": "Chimera Wing: your picked sprites made in Blender",
- "intro": "Your word: \"Use the current selections and make them in blender with the same detail\". Your picks are recorded: Guardian take 3, Battloid take 0, with the Fighter 3, drone 2, tank 2 and tower 2 from before. Nothing was bought; the balance is $5.70.\n\nHow they are made, plainly: each Blender model is your picked picture made solid, one small block for every pixel in that pixel's color. Seen level, the model is your picture exactly (I checked all six pixel for pixel). The legs, the arm and the gun are cut out as hinged parts, and Blender turns the model and swings the parts for the frames a picture alone cannot give. Nothing was drawn on your pictures; the vault files are untouched.\n\nThe ship, the drone and the tank are in the game as placeholders so you can see them in play. The old flak gun, missile site, other planes and bunker parts are still the old ones.",
+ "intro": "Second version of this page. Your word on the first: the Fighter, Guardian and Battloid \"need to be rendered in blender so it can transform smoothly\". You were right: I had made three separate models, one from each picture, and switched between them partway through a change. That is redone.\n\nThe CHIMERA is now one Blender model with one set of parts: the jet's nose, its rear (wings, tail, engines), the torso with the head, the arm with the gun pod, and two legs with a knee each. A form is a pose of those parts, and there are eight frames between each pair of forms, every part moving the whole way. The parts are cut from your picked pictures (the jet from your Fighter; the torso, arm and legs from your Battloid), a block for every pixel, so the detail is the pictures' own. Nothing was drawn on them.\n\nWhat this costs you, plainly:\n- The Fighter, level, is your picked Fighter exactly (checked pixel for pixel).\n- The Guardian and the Battloid are poses of this one model. They are not your picked Guardian and Battloid pictures: the Guardian is your Fighter with the Battloid's legs and gun swung out; the Battloid has your Fighter's wings and tail folded on its back in place of the ones drawn in your pick.\n- A part a form does not show is folded small behind the body and grows as it swings out (the torso and legs behind the fuselage in the Fighter, the nose behind the torso in the Battloid).\n\nNothing was bought; the balance is $5.70. The ship, the drone and the tank are in the game as placeholders.",
  "cards": [
+  {
+   "id": "C",
+   "heading": "The CHIMERA: one model changing form",
+   "text": "Fighter to Guardian: the legs unfold from behind the fuselage and swing down, the arm brings the gun pod under the nose. Guardian to Battloid: the torso and head rise, the legs straighten under it, the rear of the jet folds onto its back and the nose folds down behind the chest. Battloid to Fighter is the same in reverse, straight to the jet. In the game a change takes 12 ticks, a fifth of a second, so the eight frames pass quickly; the slow one shows each.",
+   "images": [
+    {
+     "path": "../../../tools/out/art/rig/forms.gif",
+     "caption": "At about the game's speed",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/rig/forms_slow.gif",
+     "caption": "Slowed",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/rig/chimera_fighter_side.png",
+     "caption": "Fighter",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/rig/chimera_guardian_side.png",
+     "caption": "Guardian",
+     "scale": 4
+    },
+    {
+     "path": "../../../tools/out/art/rig/chimera_battloid_side.png",
+     "caption": "Battloid",
+     "scale": 4
+    }
+   ],
+   "choices": [
+    "Approve: this is the ship",
+    "The change is right, but a form needs work (see my note)",
+    "Slow the change down in the game (see my note)",
+    "Not this (see my note)"
+   ]
+  },
   {
    "id": "P",
    "heading": "In play",
    "text": "Stored bot flights of SURFACE STRIKE with the new ship, drone and tank. The sprites are larger than before (the Fighter is 62 wide where it was 37); hit boxes did not change, so shots pass through the edges of the picture as they did before.",
    "images": [
     {
-     "path": "../../../tools/out/shots/g_redo_forms.gif",
+     "path": "../../../tools/out/shots/g_rig_forms.gif",
      "caption": "Changing form in play",
      "scale": 2
     },
     {
      "path": "../../../tools/out/shots/g_redo_play.gif",
-     "caption": "The tanks",
+     "caption": "The tanks (the ship here is the first version's)",
      "scale": 2
     },
     {
@@ -32,20 +70,20 @@
   {
    "id": "F",
    "heading": "The CHIMERA: nose up and down",
-   "text": "Each form level (your picture exactly), then turned nose up and nose down by Blender. A turned picture has rougher edges than a drawn one: look at the outlines.",
+   "text": "Each form level, then turned nose up and nose down by Blender. A turned picture has rougher edges than a drawn one: look at the outlines.",
    "images": [
     {
-     "path": "../../../tools/out/art/pixel/fighter.gif",
+     "path": "../../../tools/out/art/rig/fighter.gif",
      "caption": "Fighter",
      "scale": 4
     },
     {
-     "path": "../../../tools/out/art/pixel/guardian.gif",
+     "path": "../../../tools/out/art/rig/guardian.gif",
      "caption": "Guardian",
      "scale": 4
     },
     {
-     "path": "../../../tools/out/art/pixel/battloid.gif",
+     "path": "../../../tools/out/art/rig/battloid.gif",
      "caption": "Battloid",
      "scale": 4
     }
@@ -57,43 +95,22 @@
    ]
   },
   {
-   "id": "C",
-   "heading": "The CHIMERA: the changes of form",
-   "text": "Four frames between each pair of forms. Fighter to Guardian: the nose lifts, then the legs and the gun swing down. Guardian to Battloid: it rears up on its legs and stands. Battloid to Fighter: it leans forward, the legs trail, and it is a jet again. The parts are your pictures' own legs and gun; the body changes from one picture to the next part of the way through, which you can see in the slow one.",
-   "images": [
-    {
-     "path": "../../../tools/out/art/pixel/ship_forms.gif",
-     "caption": "At the game's speed",
-     "scale": 4
-    },
-    {
-     "path": "../../../tools/out/art/pixel/ship_forms_slow.gif",
-     "caption": "Slowed",
-     "scale": 4
-    }
-   ],
-   "choices": [
-    "Approve",
-    "Revise (see my note)"
-   ]
-  },
-  {
    "id": "A",
    "heading": "The CHIMERA: coming about",
    "text": "Over the bunker the ship turns back for the next pass: half a loop for the Fighter and Guardian, a whole turn head over heels for the Battloid, with the picture narrowing through the middle of it as it rolls. This is the weakest of the three: the model has no top or underside to show, only your side picture.",
    "images": [
     {
-     "path": "../../../tools/out/art/pixel/fighter_about.gif",
+     "path": "../../../tools/out/art/rig/fighter_about.gif",
      "caption": "Fighter",
      "scale": 4
     },
     {
-     "path": "../../../tools/out/art/pixel/guardian_about.gif",
+     "path": "../../../tools/out/art/rig/guardian_about.gif",
      "caption": "Guardian",
      "scale": 4
     },
     {
-     "path": "../../../tools/out/art/pixel/battloid_about.gif",
+     "path": "../../../tools/out/art/rig/battloid_about.gif",
      "caption": "Battloid",
      "scale": 4
     }

@@ -1,14 +1,15 @@
 """Side view's sprites by the Blender route, each built from the picture the owner picked (2026-12-05: "Use the
 current selections and make them in blender with the same detail"). A model is the picked picture itself made
 solid: every pixel is a small block of its own color, thicker toward the middle of the shape so the model has a
-body when it turns. Seen level from the side, a model is its picture, pixel for pixel. Its parts (legs, arm and gun,
-barrels) are cut out by the boxes in THINGS and hinged at their pivots, so Blender poses and turns them for the
-frames a picture alone cannot give: nose up and down, the changes of form, coming about.
+body when it turns. Seen level from the side, a model is its picture, pixel for pixel. Parts can be cut out by
+the boxes in THINGS and hinged at their pivots, so Blender poses and turns them for the frames a picture alone
+cannot give. The CHIMERA is one model of shared parts with its own tool, tools/art/blender_rig.py, which uses
+this file's blocks, scene and color rule.
 
   python tools/art/blender_pixel.py [--out <folder>] [--only <thing>]
 
 Output, in tools/out/art/pixel/ unless told: <frame>.png for every frame in frames(), and for the approval page
-one moving picture a thing (<thing>.gif) and the ship's changes of form (ship_forms.gif). Nothing is installed.
+drone.gif. Nothing is installed.
 
 Nothing is drawn on a bought picture: the vault's file is read, never written. A frame is rendered four times
 too large and each pixel takes the color most of its samples show, so no new colors are made.
@@ -31,23 +32,11 @@ ROLL_THIN = 0.7
 # pixels, both ends counted) that are cut out of the body, "pivot" [x, y] where it hinges, "layer" (above 0 is on
 # the near side of the body, below 0 the far side). Pixels in no box are the part "body".
 THINGS = {
-    "fighter": {"file": VAULT + "side_ship_fighter_lite_3.png", "size": [72, 72], "parts": {}},
-    "guardian": {"file": VAULT + "side_ship_guardian_lite_3.png", "size": [72, 72], "parts": {
-        "leg_far": {"boxes": [[0, 26, 25, 47], [8, 24, 17, 25]], "pivot": [22, 27], "layer": -1},
-        "leg_near": {"boxes": [[38, 29, 63, 47]], "pivot": [42, 29], "layer": 1},
-        "gun": {"boxes": [[30, 24, 63, 28], [26, 22, 44, 23]], "pivot": [34, 25], "layer": 2}}},
-    "battloid": {"file": VAULT + "side_ship_battloid_lite_0.png", "size": [72, 72], "stands": True, "parts": {
-        "leg_far": {"boxes": [[0, 30, 26, 63], [16, 28, 24, 29]], "pivot": [21, 29], "layer": -1},
-        "leg_near": {"boxes": [[27, 30, 47, 63]], "pivot": [31, 30], "layer": 1},
-        "gun": {"boxes": [[28, 15, 47, 24]], "pivot": [29, 20], "layer": 2}}},
     "drone": {"file": VAULT + "side_enemy_fighter_lite_2.png", "size": [56, 56], "parts": {}},
     "tank": {"file": VAULT + "side_tank_lite_2.png", "size": [72, 40], "parts": {}},
     "tower": {"file": VAULT + "side_tower_lite_2.png", "size": [56, 56], "parts": {}},
 }
-SHIP = ("fighter", "guardian", "battloid")
-PITCH = {"fighter": 14.0, "guardian": 12.0, "battloid": 8.0, "drone": 14.0}
-MORPH_STEPS = 4
-FLIP_STEPS = 6
+PITCH = {"drone": 14.0}
 BACK = (164, 210, 238, 255)
 
 try:
@@ -65,28 +54,6 @@ def pose(turn: float = 0.0, roll: float = 0.0, parts: dict | None = None, shift:
 def frames(only: str = "") -> list[tuple[str, str, dict]]:
     """Every frame as (file name, thing, pose)."""
     out: list[tuple[str, str, dict]] = []
-    for form in SHIP:
-        out += [(f"chimera_{form}_side", form, pose()), (f"chimera_{form}_side_up", form, pose(PITCH[form])),
-                (f"chimera_{form}_side_down", form, pose(-PITCH[form]))]
-        for step in range(1, FLIP_STEPS + 1):
-            share = step / (FLIP_STEPS + 1.0)
-            # coming about: half a loop and half a roll (standing, the Battloid goes right over)
-            out.append((f"chimera_{form}_side_flip_{step}", form, pose((360.0 if form == "battloid" else 180.0) * share, 180.0 * share)))
-    # Fighter to Guardian: the nose lifts, then the legs and the gun swing down out of the body.
-    tucked = [{"leg_far": 62.0, "leg_near": -58.0, "gun": 0.0}, {"leg_far": 40.0, "leg_near": -38.0, "gun": 0.0}, {"leg_far": 18.0, "leg_near": -17.0, "gun": 0.0}]
-    out.append(("chimera_side_morph_fighter_guardian_1", "fighter", pose(7.0)))
-    for step, parts in enumerate(tucked, 2):
-        out.append((f"chimera_side_morph_fighter_guardian_{step}", "guardian", pose(7.0 - 2.0 * step, 0.0, parts)))
-    # Guardian to Battloid: the body rears up on its legs, then stands.
-    out.append(("chimera_side_morph_guardian_battloid_1", "guardian", pose(22.0, 0.0, {"leg_far": 16.0, "leg_near": 16.0})))
-    out.append(("chimera_side_morph_guardian_battloid_2", "guardian", pose(48.0, 0.0, {"leg_far": 34.0, "leg_near": 36.0, "gun": -20.0})))
-    out.append(("chimera_side_morph_guardian_battloid_3", "battloid", pose(-24.0, 0.0, {"leg_far": -22.0, "leg_near": -24.0, "gun": 14.0}, (0.0, -3.0))))
-    out.append(("chimera_side_morph_guardian_battloid_4", "battloid", pose(-10.0, 0.0, {"leg_far": -9.0, "leg_near": -10.0, "gun": 6.0}, (0.0, -1.0))))
-    # Battloid to Fighter: it leans forward, the legs trail back, and it is a jet again.
-    out.append(("chimera_side_morph_battloid_fighter_1", "battloid", pose(-22.0, 0.0, {"leg_far": 14.0, "leg_near": 12.0})))
-    out.append(("chimera_side_morph_battloid_fighter_2", "battloid", pose(-50.0, 0.0, {"leg_far": 30.0, "leg_near": 26.0, "gun": -16.0})))
-    out.append(("chimera_side_morph_battloid_fighter_3", "guardian", pose(18.0, 0.0, {"leg_far": 56.0, "leg_near": -52.0})))
-    out.append(("chimera_side_morph_battloid_fighter_4", "fighter", pose(8.0)))
     out += [("drone_side", "drone", pose()), ("drone_side_up", "drone", pose(-PITCH["drone"])), ("drone_side_down", "drone", pose(PITCH["drone"]))]
     out += [("tank_side", "tank", pose()), ("tower_side", "tower", pose())]
     return [f for f in out if only in ("", f[1])]
@@ -168,47 +135,31 @@ def _material(color: tuple[int, int, int], made: dict):
     return mat
 
 
-def _build(name: str, thing: dict, pixels: dict, materials: dict) -> dict:
-    """The thing's parts as objects hinged at their pivots under one root at the picture's middle."""
-    w, h = pixels["size"]
-    root = bpy.data.objects.new(name, None)
-    bpy.context.scene.collection.objects.link(root)
-    cells: dict[str, list] = {}
-    which = parts_of(thing, [(c[0], c[1]) for c in pixels["cells"]])
-    for x, y, r, g, b, deep in pixels["cells"]:
-        cells.setdefault(which[(x, y)], []).append((x, y, (r, g, b), deep))
-    objects = {"root": root}
-    for part, listed in cells.items():
-        spec = thing["parts"].get(part, {"pivot": [w / 2.0, h / 2.0], "layer": 0})
-        px, py = spec["pivot"]
-        verts, faces, slots, colors = [], [], [], []
-        for x, y, color, deep in listed:
-            x0, y0 = x - px, py - y - 1.0
-            base = len(verts)
-            verts += [(x0, y0, -deep), (x0 + 1, y0, -deep), (x0 + 1, y0 + 1, -deep), (x0, y0 + 1, -deep),
-                      (x0, y0, deep), (x0 + 1, y0, deep), (x0 + 1, y0 + 1, deep), (x0, y0 + 1, deep)]
-            for face in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
-                faces.append(tuple(base + i for i in face))
-                if color not in colors:
-                    colors.append(color)
-                slots.append(colors.index(color))
-        mesh = bpy.data.meshes.new(f"{name}_{part}")
-        mesh.from_pydata(verts, [], faces)
-        for color in colors:
-            mesh.materials.append(_material(color, materials))
-        for polygon, slot in zip(mesh.polygons, slots):
-            polygon.material_index = slot
-        obj = bpy.data.objects.new(f"{name}_{part}", mesh)
-        obj.parent = root
-        # the part's own layer lifts it clear of the body it lies on, toward the camera or away
-        obj.location = (px - w / 2.0, h / 2.0 - py, spec["layer"] * (2.0 * DEPTH + 0.5))
-        bpy.context.scene.collection.objects.link(obj)
-        objects[part] = obj
-    return objects
+def mesh_of(name: str, cells: list, px: float, py: float, materials: dict):
+    """Cells ([x, y, red, green, blue, depth]) as one mesh of blocks, its origin at the picture's point (px, py)."""
+    verts, faces, slots, colors = [], [], [], []
+    for x, y, r, g, b, deep in cells:
+        color = (r, g, b)
+        x0, y0 = x - px, py - y - 1.0
+        base = len(verts)
+        verts += [(x0, y0, -deep), (x0 + 1, y0, -deep), (x0 + 1, y0 + 1, -deep), (x0, y0 + 1, -deep),
+                  (x0, y0, deep), (x0 + 1, y0, deep), (x0 + 1, y0 + 1, deep), (x0, y0 + 1, deep)]
+        for face in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+            faces.append(tuple(base + i for i in face))
+            if color not in colors:
+                colors.append(color)
+            slots.append(colors.index(color))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    for color in colors:
+        mesh.materials.append(_material(color, materials))
+    for polygon, slot in zip(mesh.polygons, slots):
+        polygon.material_index = slot
+    return mesh
 
 
-def render_all(folder: str, job_file: str) -> None:
-    job = json.loads(Path(job_file).read_text(encoding="utf-8"))
+def scene_for_pixels():
+    """An empty scene that renders blocks as their own flat colors, one sample a pixel: (scene, camera)."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
@@ -225,6 +176,35 @@ def render_all(folder: str, job_file: str) -> None:
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     scene.view_settings.view_transform = "Standard"
+    return scene, cam
+
+
+def _build(name: str, thing: dict, pixels: dict, materials: dict) -> dict:
+    """The thing's parts as objects hinged at their pivots under one root at the picture's middle."""
+    w, h = pixels["size"]
+    root = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(root)
+    cells: dict[str, list] = {}
+    which = parts_of(thing, [(c[0], c[1]) for c in pixels["cells"]])
+    for x, y, r, g, b, deep in pixels["cells"]:
+        cells.setdefault(which[(x, y)], []).append((x, y, (r, g, b), deep))
+    objects = {"root": root}
+    for part, listed in cells.items():
+        spec = thing["parts"].get(part, {"pivot": [w / 2.0, h / 2.0], "layer": 0})
+        px, py = spec["pivot"]
+        mesh = mesh_of(f"{name}_{part}", [[x, y, *color, deep] for x, y, color, deep in listed], px, py, materials)
+        obj = bpy.data.objects.new(f"{name}_{part}", mesh)
+        obj.parent = root
+        # the part's own layer lifts it clear of the body it lies on, toward the camera or away
+        obj.location = (px - w / 2.0, h / 2.0 - py, spec["layer"] * (2.0 * DEPTH + 0.5))
+        bpy.context.scene.collection.objects.link(obj)
+        objects[part] = obj
+    return objects
+
+
+def render_all(folder: str, job_file: str) -> None:
+    job = json.loads(Path(job_file).read_text(encoding="utf-8"))
+    scene, cam = scene_for_pixels()
     materials: dict = {}
     built: dict[str, dict] = {}
     for name, thing in THINGS.items():
@@ -251,11 +231,16 @@ def render_all(folder: str, job_file: str) -> None:
 
 # ---- outside Blender -----------------------------------------------------------------------------------------------
 def read_pixels(name: str) -> dict:
-    """A thing's picked picture as the cells Blender builds: [x, y, red, green, blue, depth] for each solid pixel."""
+    """A thing's picked picture as the cells Blender builds."""
+    return read_pixels_of(ROOT / THINGS[name]["file"])
+
+
+def read_pixels_of(path: Path) -> dict:
+    """A picture as the cells Blender builds: [x, y, red, green, blue, depth] for each solid pixel."""
     from PIL import Image
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import snes_convert
-    picture = Image.open(ROOT / THINGS[name]["file"]).convert("RGBA")
+    picture = Image.open(path).convert("RGBA")
     w, h = picture.size
     data = picture.load()
     solid = [[data[x, y][3] >= ALPHA_CUT for x in range(w)] for y in range(h)]
@@ -337,16 +322,6 @@ def main(argv: list[str] | None = None) -> int:
             shown.append(back.convert("RGB"))
         shown[0].save(path, save_all=True, append_images=shown[1:], duration=ms, loop=0, disposal=1)
 
-    if all(form in used for form in SHIP):
-        for form in SHIP:
-            level, up, down = f"chimera_{form}_side", f"chimera_{form}_side_up", f"chimera_{form}_side_down"
-            moving(a.out / f"{form}.gif", [level] * 3 + [up] * 3 + [level] * 3 + [down] * 3, 130, (72, 72))
-            moving(a.out / f"{form}_about.gif", [level] * 4 + [f"chimera_{form}_side_flip_{s}" for s in range(1, FLIP_STEPS + 1)] + [level] * 4, 70, (72, 72))
-        order = []
-        for a_form, b_form in (("fighter", "guardian"), ("guardian", "battloid"), ("battloid", "fighter")):
-            order += [f"chimera_{a_form}_side"] * 8 + [f"chimera_side_morph_{a_form}_{b_form}_{s}" for s in range(1, MORPH_STEPS + 1)]
-        moving(a.out / "ship_forms.gif", order, 67, (72, 72))
-        moving(a.out / "ship_forms_slow.gif", order, 260, (72, 72))
     if "drone" in used:
         moving(a.out / "drone.gif", ["drone_side"] * 3 + ["drone_side_up"] * 3 + ["drone_side"] * 3 + ["drone_side_down"] * 3, 130, (56, 56))
     print(f"{len(wanted)} frames in {a.out}")
